@@ -1,0 +1,181 @@
+"""Offline tests for deterministic export and isolated operation of a KE fetch kit."""
+
+from contextlib import redirect_stderr, redirect_stdout
+import copy
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    import ke_fetch
+    import ke_pack
+finally:
+    sys.path.pop(0)
+
+
+class Response(io.BytesIO):
+    def __init__(self, url, body, start):
+        super().__init__(body[start:])
+        self.url = url
+        self.status = 206 if start else 200
+        self.headers = {"Content-Length": str(len(body) - start),
+                        "Content-Range": f"bytes {start}-{len(body) - 1}/{len(body)}"}
+
+    def geturl(self):
+        return self.url
+
+
+class FetchKitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.tmp = Path(tmp.name)
+        cls.zip = cls.tmp / "one.zip"
+        cls.kit = cls.tmp / "independent"
+        with patch("socket.socket.connect", side_effect=AssertionError):
+            cls.meta = ke_pack.export(cls.zip)
+        with ZipFile(cls.zip) as z:
+            z.extractall(cls.kit)
+        cls.catalog, cls.doc = ke_fetch.read_kit(cls.kit)
+
+    def cli(self, *args, ok=True, kit=None):
+        result = subprocess.run([sys.executable, "-I", "-B", str((kit or self.kit) / "ke_fetch.py"), *args],
+                                cwd=self.tmp, capture_output=True, timeout=20, encoding="utf-8")
+        self.assertEqual(result.returncode == 0, ok, result.stderr)
+        if not ok:
+            self.assertEqual(result.stdout, "")
+        return result
+
+    def test_identical_export_and_minimal_content(self):
+        other = self.tmp / "different-path" / "two.zip"
+        self.assertEqual(ke_pack.export(other), self.meta)
+        self.assertEqual(self.zip.read_bytes(), other.read_bytes())
+        with self.assertRaises(ValueError):
+            ke_pack.export(other)
+        self.assertEqual(hashlib.sha256(other.read_bytes()).hexdigest(), self.meta["sha256"])
+        with ZipFile(other) as z:
+            self.assertEqual(z.namelist(), sorted(["AGENTS.md", "SHA256SUMS", "plans.json",
+                                                   "ke_fetch.py", "ke_catalog.py"]))
+            self.assertIsNone(z.testzip())
+            for name in z.namelist():
+                self.assertEqual(z.getinfo(name).date_time, (1980, 1, 1, 0, 0, 0))
+                self.assertNotIn(str(ROOT).encode(), z.read(name))
+                self.assertNotIn(str(Path.home()).encode(), z.read(name))
+            self.assertIn("取件", z.read("AGENTS.md").decode("utf-8"))
+            for field in (b'"steps"', b'"seed"', b'"target"', b'"range_only"', b'"optional_archive"',
+                          b'"repository_inputs"', b".pmtiles", b"prepare-ke.py"):
+                self.assertNotIn(field, z.read("plans.json"))
+
+    def test_all_choices_have_only_direct_inputs(self):
+        expected = {(8, "rescue"): (6, 1_796_846_068), (32, "field"): (72, 10_299_529_011),
+                    (64, "balanced"): (263, 41_149_248_277), (128, "balanced"): (263, 41_149_248_277),
+                    (128, "legacy"): (265, 61_054_264_693), (128, "community"): (269, 75_098_983_813),
+                    (128, "archive"): (271, 95_004_000_229), (256, "archive"): (271, 95_004_000_229),
+                    (512, "archive"): (271, 95_004_000_229)}
+        self.assertEqual({(r["capacity_gb"], r["profile"]) for r in self.doc["plans"]}, set(expected))
+        self.assertEqual({r["capacity_gb"] for r in self.doc["plans"] if r["default"]},
+                         {8, 32, 64, 128, 256, 512})
+        for (capacity, profile), counts in expected.items():
+            with self.subTest(capacity=capacity, profile=profile):
+                chosen, inputs = ke_fetch.select(self.doc, capacity, profile)
+                self.assertEqual(chosen, profile)
+                data = self.catalog.downloads(inputs)
+                self.assertEqual((len(data), sum(d["bytes"] for d in data.values())), counts)
+        allowed = ke_pack.catalog.read_catalog()
+        excluded = {a["url"] for mod in allowed.values() for a in mod["inputs"] if a["kind"] != "download"}
+        self.assertFalse(excluded & {a["url"] for a in self.doc["assets"].values()})
+
+    def test_isolated_cli_and_filters(self):
+        args = ("--capacity", "128", "--profile", "legacy", "--module", "manuals", "--json")
+        result = json.loads(self.cli("plan", *args).stdout)
+        self.assertEqual(result["profile"], "legacy")
+        self.assertEqual((result["download_count"], result["remaining_bytes"]), (4, 3_239_125))
+        self.assertFalse((self.kit / ".ke").exists())
+        selected = json.loads(self.cli("plan", "--capacity", "128", "--id",
+                                       "qwen4-cudart-windows-x64", "--json").stdout)
+        self.assertEqual(selected["download_count"], 1)
+        self.assertIn("/b13267/", selected["downloads"][0]["url"])
+        self.cli("verify", *args, ok=False)
+        self.cli("fetch", *args, ok=False)
+        self.cli("fetch", *args, "--budget-bytes", "0", "--cache", str(self.tmp / "zero"), ok=False)
+        for bad in (("--module", "wiki"), ("--profile", "archive"), ("--id", "cdc-132189", "missing"),
+                    ("--module", "manuals", "--id", "cdc-132189")):
+            self.cli("plan", "--capacity", "8", *bad, ok=False)
+
+    def test_modified_kit_rejected_before_import_or_fetch(self):
+        altered = self.tmp / "tampered"
+        with ZipFile(self.zip) as z:
+            z.extractall(altered)
+        (altered / "ke_catalog.py").write_bytes(b"raise RuntimeError('should not run')\n")
+        result = self.cli("fetch", "--capacity", "8", "--budget-bytes", "0", kit=altered, ok=False)
+        self.assertIn("checksum mismatch", result.stderr)
+        self.assertFalse((altered / ".ke").exists())
+
+    def test_rejects_unapproved_sources_and_noncanonical_names(self):
+        for change in (dict(url="https://example.org/a.pdf"), dict(url="http://stacks.cdc.gov/source"),
+                       dict(url="https://stacks.cdc.gov/a.pdf?secret=x"), dict(url="https://stacks.cdc.gov/a.pmtiles"),
+                       dict(url="https://stacks.cdc.gov/view/cdc/132189"),
+                       dict(cache=".ke/assets/../x.asset"), dict(cache=".ke/assets/" + "0" * 64 + ".asset"),
+                       dict(bytes=0), dict(sha256=""), dict(command="run")):
+            with self.subTest(change=change):
+                document = copy.deepcopy(self.doc)
+                document["assets"]["cdc-132189"].update(change)
+                with self.assertRaises(ValueError):
+                    ke_fetch.validate(self.catalog, document)
+
+    def test_simulated_resumption_cache_and_budget(self):
+        name, payload = "cdc-132189", b"local fixture only"
+        cache = self.tmp / "test-cache"
+        cache.mkdir()
+        cat = self.catalog
+        row = dict(self.doc["assets"][name], bytes=len(payload), sha256=hashlib.sha256(payload).hexdigest())
+        row["cache"] = ".ke/assets/" + cat.cache_name(row)
+        plan = dict(capacity_gb=8, profile="rescue", default=True, downloads=[name],
+                    download_count=1, download_bytes=len(payload))
+        document = dict(schema=1, assets={name: row}, plans=[plan])
+        ke_fetch.validate(cat, document)
+        target = cache / cat.cache_name(row)
+        part = target.with_suffix(".part")
+        part.write_bytes(payload[:5])
+        need = len(payload) - 5
+
+        def run(action, *args):
+            text = io.StringIO()
+            with redirect_stdout(text), redirect_stderr(io.StringIO()):
+                ke_fetch.main([action, "--capacity", "8", "--id", name, "--cache", str(cache), "--json", *args])
+            return json.loads(text.getvalue())
+
+        with patch.object(ke_fetch, "read_kit", return_value=(cat, document)), \
+                patch.object(cat, "build_opener") as factory, patch("socket.socket.connect", side_effect=AssertionError):
+            self.assertEqual(run("plan")["remaining_bytes"], need)
+            with self.assertRaises(SystemExit):
+                run("fetch", "--budget-bytes", str(need - 1))
+            factory.assert_not_called()
+            factory.return_value.open.return_value = Response(row["url"], payload, 5)
+            self.assertEqual(run("fetch", "--budget-bytes", str(need))["fetched_bytes"], need)
+            request = factory.return_value.open.call_args.args[0]
+            self.assertEqual(request.get_header("Range"), "bytes=5-")
+            self.assertEqual(target.read_bytes(), payload)
+            self.assertFalse(part.exists())
+            self.assertEqual(run("verify")["verified_count"], 1)
+            self.assertEqual(run("fetch", "--budget-bytes", "0")["fetched_bytes"], 0)
+            target.write_bytes(b"x" * len(payload))
+            for action in ("plan", "verify", "fetch"):
+                with self.assertRaises(SystemExit):
+                    run(action, *(["--budget-bytes", str(len(payload))] if action == "fetch" else []))
+            self.assertEqual(target.read_bytes(), b"x" * len(payload))
+            factory.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()

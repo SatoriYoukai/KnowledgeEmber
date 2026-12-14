@@ -8,7 +8,17 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 
 下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
 
-[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md)
+[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md)
+
+## 给只需要下载清单的人
+
+制作端运行 `python -B scripts/ke_pack.py --out .ke/KE-Fetch.zip`，得到六档默认方案和 128 GB 的三组备选。把 ZIP 与独立的 SHA-256 记录交给接收者，即使没有源码仓库权限，也可在解压目录中运行以下命令。只读计划，无需登录。
+
+```powershell
+python -I -B ke_fetch.py plan --capacity 128 --json
+```
+
+详见[单独下载与断点续传](docs/FETCH.md)。接收端只需 Python 3.10+ 标准库。它只获取公开的固定输入，编译、安装、签名验收、区域底图和历史原文另行处理。完整制盘仍需源码。
 
 ## 给制盘 Agent
 
