@@ -202,6 +202,8 @@ def load_plan(config, destination_override=None):
             if key == MANIFEST or key.startswith(MANIFEST + "/") or key in wanted:
                 raise ValueError(f"Duplicate or reserved release target: {name}")
             known = expected.get(relative.casefold())
+            if component_id == "package" and config.get("strict_package", False) and not known:
+                raise ValueError(f"Unlisted package file appeared after planning: {relative}")
             size = known["bytes"] if source_missing else path.stat().st_size
             if known:
                 used_expected.add(relative.casefold())

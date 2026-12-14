@@ -25,7 +25,7 @@ node --test tests/test_ocr_history_state.cjs
 
 ## 本地资料服务 ke-web
 
-在**制盘电脑**上首次构建时允许联网，准备 curl.exe。脚本下载固定的 [.NET SDK 10.0.403](https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.403/dotnet-sdk-10.0.403-win-x64.zip) 压缩包，按 SHA-512 核验，使用项目内的 NuGet 配置恢复依赖。SDK 包为 300,745,255 字节，另需运行包、解压及发布空间。可用 `-Plan` 查看具体路径和 SDK 摘要，此命令不安装、不联网，也不校验现存压缩包。
+在**制盘电脑**上首次构建时允许联网，准备 curl.exe。脚本按[模块清单](../catalog/modules.json)核对 [.NET SDK 10.0.403](https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.403/dotnet-sdk-10.0.403-win-x64.zip) 与两份 NuGet 运行包的来源和版本。SDK 压缩包为 300,745,255 字节，采用 SHA-512 校验。两份 win-x64 运行包均为 10.0.14，合计 52,763,920 字节，逐件核对 SHA-256。空缓存时这三项共需下载 353,509,175 字节，另需解压、编译和发布空间。可用 `-Plan` 查看路径及摘要，此命令不安装、不联网，也不校验现存压缩包。
 
 ```powershell
 .\scripts\build-ke-web.ps1
@@ -34,9 +34,12 @@ python -B tests/test_ke_web.py
 
 发布目录默认是 `.ke\staging\publish\ke-web`。测试需要本机 Python 在 PATH 中，以便编程工作区的验证用例执行示例命令。测试使用临时样本，记录位于 `.ke\staging\ke-web-tests\http-results.json`。单独运行测试但缺少可执行文件时会报错，使用 unittest 自动发现时则跳过该组。
 
-已保留 SDK 压缩包和 NuGet 缓存的制盘电脑可在断网下尝试下列命令。只允许缓存内的本地包源，依赖缺失时应补齐缓存再构建。
+`-Plan` 和成品 `ke-publish-manifest.json` 中的 `source_files` 以仓库根为起点，记录每项构建输入的相对路径、字节数和 SHA-256。范围包括 `src/KeWeb/` 下的 C# 源码（跳过 `bin`、`obj` 与点开头的目录）、`KeWeb.csproj`、`global.json`、`NuGet.Config` 和 `scripts/` 里的 `build-ke-web.ps1` 与 `dev-env.ps1`。构建前后会比对该清单。内容或行尾发生改变时要重新构建。组装按当前源码副本重新计算摘要，缺失来源清单的旧产物需要重新生成。SDK 压缩包单独按 SHA-512 检查，发布目录其余文件按 `files` 校验。
+
+已保留 SDK 压缩包和 NuGet 缓存的制盘电脑可在断网下使用以下命令。先用 `-VerifyInputs` 核对三份归档的大小和摘要，此步骤不解压、不联网、不调用 .NET。两份 NuGet 包可预置在 `.ke/staging/nuget/packages/` 根目录，文件名见 `-Plan` 的 `runtime_packages`。已还原到包名和版本子目录中的同名归档也会校验。两种构建模式均从本地包源恢复，缺少固定包时仅联网模式会从锁定 URL 下载。发布前再次核对运行包缓存。
 
 ```powershell
+.\scripts\build-ke-web.ps1 -VerifyInputs
 .\scripts\build-ke-web.ps1 -Offline
 ```
 

@@ -50,8 +50,8 @@ class CatalogTests(unittest.TestCase):
         modules = catalog.read_catalog()
         self.assertEqual(set(modules), {"wiki", "kiwix", "maps", "glyphs", "map-ui",
                                          "ocr", "manuals", "whisper", "codex", "ke-web"})
-        self.assertEqual(len(catalog.downloads(modules)), 254)
-        self.assertEqual(catalog.plan(modules)["download_bytes"], 28_480_385_445)
+        self.assertEqual(len(catalog.downloads(modules)), 256)
+        self.assertEqual(catalog.plan(modules)["download_bytes"], 28_533_149_365)
         wiki = json.loads((ROOT / "config/wiki-content-windows-x64.json").read_bytes())
         archive = modules["wiki"]["inputs"][0]
         self.assertEqual(archive["url"], wiki["source"])
@@ -84,7 +84,7 @@ class CatalogTests(unittest.TestCase):
         files = catalog.downloads(modules)
         self.assertFalse(any(row["url"].endswith(".pmtiles") for row in files.values()))
         self.assertEqual(len(catalog.downloads({"manuals": modules["manuals"]})), 4)
-        self.assertEqual(sum(row["kind"] == "archive" for row in modules["manuals"]["inputs"]), 5)
+        self.assertEqual(sum(row["kind"] == "archive" for row in modules["manuals"]["inputs"]), 16)
         self.selection["example"]["inputs"].append({"kind": "range"})
         self.assertEqual(catalog.downloads(self.selection), {self.target.name: self.row})
 

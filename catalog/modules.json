@@ -2148,7 +2148,7 @@
       "mode": "subset",
       "builder": "scripts/prepare-manuals.py",
       "runtime": [],
-      "note": "4 个固定 PDF 可尝试重取。另 5 件须有已验证的历史 HTML，实时 URL 仅供溯源。排除速查卡和待审资料。",
+      "note": "4 个固定 PDF 可下载。完整 9 件原文还需 16 个历史正文与许可快照，实时 URL 仅供溯源，不能用当前页面冒充旧快照。",
       "inputs": [
         {
           "id": "cdc-132189",
@@ -2179,44 +2179,132 @@
           "sha256": "c6120aec3967f380f25fa677509014e359ac158b1955724cec821046c822f03f"
         },
         {
-          "id": "government-flood-drought-plan-2022",
+          "id": "cdc-132189-record",
+          "kind": "archive",
+          "url": "https://stacks.cdc.gov/view/cdc/132189",
+          "bytes": 60048,
+          "sha256": "77d11220a51c860b3fdce65e83eaca28d301bc1780612ff9beb8721c6f0478de",
+          "path": "resources/manuals/evidence/cdc-132189-record.source.txt"
+        },
+        {
+          "id": "cdc-104068-record",
+          "kind": "archive",
+          "url": "https://stacks.cdc.gov/view/cdc/104068",
+          "bytes": 61310,
+          "sha256": "b3af2db9ddb2977039361332a0803345863b4e4eb768c92069c08f8310e21d3e",
+          "path": "resources/manuals/evidence/cdc-104068-record.source.txt"
+        },
+        {
+          "id": "cdc-140835-record",
+          "kind": "archive",
+          "url": "https://stacks.cdc.gov/view/cdc/140835",
+          "bytes": 58289,
+          "sha256": "ee5884ebb6b6c84ea855d2eaf21defe6491df2e335465e1d2c4cfbc543c2457b",
+          "path": "resources/manuals/evidence/cdc-140835-record.source.txt"
+        },
+        {
+          "id": "cdc-content-copyright",
+          "kind": "archive",
+          "url": "https://stacks.cdc.gov/Content%20and%20Copyright",
+          "bytes": 31633,
+          "sha256": "bd859bf17104c0b109542dd6e8248957f23fd6a66d1a0614af43acec25ec98ff",
+          "path": "resources/manuals/evidence/cdc-content-copyright.source.txt"
+        },
+        {
+          "id": "cdc-agency-materials",
+          "kind": "archive",
+          "url": "https://www.cdc.gov/other/agencymaterials.html",
+          "bytes": 84012,
+          "sha256": "421e5a7aba5b8dbe41aa1d89c5499e24484adf0239a1879d3e0fccc1751fd838",
+          "path": "resources/manuals/evidence/cdc-agency-materials.source.txt"
+        },
+        {
+          "id": "government-flood-plan-response",
           "kind": "archive",
           "url": "https://www.mee.gov.cn/zcwj/gwywj/202207/t20220707_987881.shtml",
-          "bytes": 86984,
-          "sha256": "afc11926a66828db05d2007b81ed90f2299dcbfd6b0e17cd20d2c56aeb39ddf3",
-          "path": "resources/manuals/originals/government-flood-drought-plan-2022.html"
+          "bytes": 128476,
+          "sha256": "9995090ac6bdbe313d73e0e165a51db437ea19bb260e8b3fe2b76184f5bfc125",
+          "path": "resources/manuals/evidence/government-flood-plan-response.source.txt"
         },
         {
-          "id": "prc-emergency-response-law-2024",
+          "id": "prc-copyright-law",
           "kind": "archive",
-          "url": "https://www.gov.cn/yaowen/liebiao/202406/content_6960130.htm",
-          "bytes": 50168,
-          "sha256": "fd2dd4c598cf22cb1ad7888191a7919b991d97b3bd00cbb788278ebadce90db8",
-          "path": "resources/manuals/originals/prc-emergency-response-law-2024.html"
+          "url": "https://www.nsfc.gov.cn/p1/2871/2872/69475.html",
+          "bytes": 82635,
+          "sha256": "24dfe27edbe95aad10125aa9fb582453ff3730b825d791c470c7c139e698844b",
+          "path": "resources/manuals/evidence/prc-copyright-law.source.txt"
         },
         {
-          "id": "nema-evacuate",
+          "id": "cc-by-4-legalcode",
+          "kind": "archive",
+          "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+          "bytes": 48742,
+          "sha256": "58230517b7895aa219ff46a6ed63e67057a1582fb9ea054b16728a8c13525650",
+          "path": "resources/manuals/evidence/cc-by-4-legalcode.source.txt"
+        },
+        {
+          "id": "nema-evacuate-body",
           "kind": "archive",
           "url": "https://zh-hans.getready.govt.nz/prepared/household/impacts/have-to-evacuate",
-          "bytes": 4930,
-          "sha256": "cb5045ea3b77048c0ab8582113abf6c892b760d5a2e3d0a8bd60d06f1641b3f9",
-          "path": "resources/manuals/originals/nema-evacuate.html"
+          "bytes": 2119,
+          "sha256": "5cf84c134d010976fe43379bec4d6c9bbb2f875320ea163042ed0c81ba99d4fd",
+          "path": "resources/manuals/evidence/nema-evacuate-body.source.txt"
         },
         {
-          "id": "nema-supplies",
+          "id": "nema-supplies-body",
           "kind": "archive",
           "url": "https://zh-hans.getready.govt.nz/prepared/household/supplies",
-          "bytes": 7944,
-          "sha256": "d42a44d70e020d070a0e7a52d0a207ee44073274d05ee8811939ad694965e0c6",
-          "path": "resources/manuals/originals/nema-supplies.html"
+          "bytes": 5185,
+          "sha256": "cbca3195be7301170cb662b482ca6a4c85483b605598df52bf35ea14ae5259fd",
+          "path": "resources/manuals/evidence/nema-supplies-body.source.txt"
         },
         {
-          "id": "moenv-14042",
+          "id": "nema-copyright-body",
+          "kind": "archive",
+          "url": "https://getready.govt.nz/about-this-site",
+          "bytes": 1353,
+          "sha256": "d8b51dca58fb1fd2711c16e1a9f5833fef190c9eae315beb23c9e565c86bc963",
+          "path": "resources/manuals/evidence/nema-copyright-body.source.txt"
+        },
+        {
+          "id": "moenv-14042-body",
           "kind": "archive",
           "url": "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14042",
-          "bytes": 4320,
-          "sha256": "57b0ce3af76a344016fa217bcb195866401860ba089ccd3c3593c1291969fbd2",
-          "path": "resources/manuals/originals/moenv-14042.html"
+          "bytes": 1284,
+          "sha256": "302a77db59d82c3f4f3230f094d6cbec265853ce38fb6f5b40ac05dee9d454e5",
+          "path": "resources/manuals/evidence/moenv-14042-body.source.txt"
+        },
+        {
+          "id": "moenv-913-license",
+          "kind": "archive",
+          "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html",
+          "bytes": 1652,
+          "sha256": "54ba05aa8b8a84480af359781cbecf5c038ad51c18517cde0cafffd5ed32a6ff",
+          "path": "resources/manuals/evidence/moenv-913-license.source.txt"
+        },
+        {
+          "id": "moenv-license-chain",
+          "kind": "archive",
+          "url": "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14042",
+          "bytes": 978,
+          "sha256": "37a5f88e391ffb33c97db8fa61757d41a40e3c46a3cb2e580bbebeb599cf7e5a",
+          "path": "resources/manuals/evidence/moenv-license-chain.source.txt"
+        },
+        {
+          "id": "cdc-158986-record",
+          "kind": "archive",
+          "url": "https://stacks.cdc.gov/view/cdc/158986",
+          "bytes": 58534,
+          "sha256": "9bf27a40b60fd00ad3634eb43843a24b0f1ce5a418e9c30fb483ff4739ee8814",
+          "path": "resources/manuals/evidence/cdc-158986-record.source.txt"
+        },
+        {
+          "id": "prc-emergency-response-law-2024-response",
+          "kind": "archive",
+          "url": "https://www.gov.cn/yaowen/liebiao/202406/content_6960130.htm",
+          "bytes": 75042,
+          "sha256": "3c1ccc10a381bb9a759d6ba757de6fd9fc372b4ab61d18fe553f9ad1d586eed2",
+          "path": "resources/manuals/evidence/prc-emergency-response-law-2024-response.source.txt"
         }
       ],
       "reference_files": [
@@ -2374,7 +2462,7 @@
       "mode": "build",
       "builder": "scripts/build-ke-web.ps1",
       "runtime": [],
-      "note": "按原脚本锁定 SHA-512，字节数来自上游响应头。NuGet 恢复依赖可能另需联网，构建后检查新版本适用性。",
+      "note": "固定 SDK 与两个 win-x64 运行时包。按原始 SDK SHA-512 和 NuGet 实物 SHA-256 核验，seed 后可尝试离线恢复。",
       "inputs": [
         {
           "id": "dotnet-sdk-10.0.403-win-x64",
@@ -2383,6 +2471,22 @@
           "bytes": 300745255,
           "sha512": "7a114c318fa7f1d9822991b534b2814d0e78386ceda816b371f5141acefe741d87ccb606ede06cadac8f9ac5070e32b708a67bbd1619ff5e5a7858a27874ef48",
           "seed": "staging/toolchain/dotnet-sdk-10.0.403-win-x64.zip"
+        },
+        {
+          "id": "microsoft.aspnetcore.app.runtime.win-x64-10.0.14",
+          "kind": "download",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.runtime.win-x64/10.0.14/microsoft.aspnetcore.app.runtime.win-x64.10.0.14.nupkg",
+          "bytes": 12784020,
+          "sha256": "91638ac8382c437e71c0739a0e3123290f9bf48bcd01e616352a86add5571089",
+          "seed": "staging/nuget/packages/microsoft.aspnetcore.app.runtime.win-x64.10.0.14.nupkg"
+        },
+        {
+          "id": "microsoft.netcore.app.runtime.win-x64-10.0.14",
+          "kind": "download",
+          "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.14/microsoft.netcore.app.runtime.win-x64.10.0.14.nupkg",
+          "bytes": 39979900,
+          "sha256": "a3ea61b4a2da6d28e562dd1cdacf80eb4dd6b9727b0a2b47f9d6aba90dbbcb1f",
+          "seed": "staging/nuget/packages/microsoft.netcore.app.runtime.win-x64.10.0.14.nupkg"
         }
       ],
       "reference_files": [

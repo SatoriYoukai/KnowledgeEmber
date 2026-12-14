@@ -8,6 +8,8 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 
 下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
 
+[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [检索方式](docs/SEARCH.md)
+
 ## 给制盘 Agent
 
 本仓库保存源代码、小册、测试、许可、版本锁和配方。权重、百科、地图、第三方原件和编译产物从上游单独取得。请先阅读 [AGENTS.md](AGENTS.md)，下列命令在克隆根目录执行。PowerShell 需要 Python 3.10+、curl 和 Windows 的 .NET Framework C# 编译器。
@@ -51,7 +53,7 @@ python -B scripts/assemble-release.py --config .ke/rescue.json --verify
 基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。预算中的新资料与恢复空间尚未填入。多一份独立副本往往比同一介质内重复文件更有用。
 
 - [模型清单](assets.json) · [按档组合](config/profiles.json) · [新模型来源与限制](docs/MODELS.md) · [小模型评测组](config/evaluation/README.md)
-- [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [Windows 构建与组装](docs/BUILD.md)
+- [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [免启动检索](docs/SEARCH.md) · [Windows 构建与组装](docs/BUILD.md)
 - [原文筛选与隔离规则](docs/CONTENT.md) · [分块校验和恢复](docs/INTEGRITY.md) · [第三方组件](THIRD-PARTY.md)
 
 ## 当前限制

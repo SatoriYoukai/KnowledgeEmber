@@ -82,7 +82,7 @@ def _maps(info, directory, catalog):
             and source["published_blake3"] == base["blake3"] and info["zooms"] == [0, 15]
             and source["full_source_hash_verified"] is False
             and guard["failure"] is None and guard["limit_bytes"] == base["limit_bytes"]
-            and 0 < guard["reserved_bytes"] <= base["limit_bytes"], "Map source or Range budget mismatch")
+            and 0 < guard["body_bytes_read"] <= guard["reserved_bytes"] <= base["limit_bytes"], "Map source or Range budget mismatch")
     items = [info["boundary"], info["output"], *info["licenses"], *info["build_evidence"]]
     result = _index(items, "file")
     budget, receipt = _read(directory / "range-budget-snapshot.json")
@@ -158,12 +158,40 @@ def _kiwix(info, spec, locked):
     return rows
 
 
+def _web_sources():
+    """Match build-ke-web.ps1 on this checkout, with original file bytes."""
+    root = ROOT / "src/KeWeb"
+    paths = [root / name for name in ("global.json", "NuGet.Config", "KeWeb.csproj")]
+    paths += [ROOT / "scripts" / name for name in ("dev-env.ps1", "build-ke-web.ps1")]
+    paths += [item for item in root.rglob("*.cs") if not any(
+        name.startswith(".") or name.casefold() in {"bin", "obj"}
+        for name in item.relative_to(root).parent.parts)]
+    return {item.relative_to(ROOT).as_posix(): _hash(item) for item in paths}
+
+
+def _web_packages(catalog):
+    package_rows = []
+    for item in catalog["inputs"]:
+        if not item["url"].endswith(".nupkg"):
+            continue
+        package, version, filename = item["url"].split("/")[-3:]
+        require(filename == f"{package}.{version}.nupkg" and version == "10.0.14", "Invalid runtime package")
+        package_rows.append(dict(package=package, version=version, file=filename, url=item["url"], **_record(item)))
+    require(len(package_rows) == 2, "Expected two runtime packages")
+    return sorted(package_rows, key=lambda row: row["package"])
+
+
 def _inventory(spec, directory, info, marker, catalog, locked):
     key = spec["id"]
     if key == "ke-web":
         require(info["self_contained"] is True and info["runtime_identifier"] == "win-x64"
                 and info["sdk"] == "10.0.403" and info["runtime"] == "10.0.14"
                 and info["target_framework"] == "net10.0", "Unexpected web runtime")
+        require(_index(info.get("source_files", [])) == _web_sources(),
+                "Web source snapshot missing or changed. Rebuild with scripts/build-ke-web.ps1.")
+        packages = info.get("runtime_packages", [])
+        require(isinstance(packages, list) and sorted(packages, key=lambda r: r["package"]) == _web_packages(catalog),
+                "Unexpected or missing NuGet runtime packages. Rebuild ke-web.")
     elif key == "ocr":
         _sources(info["sources"], catalog)
         require(info["engine"] == "Tesseract.js 7.0.0" and set(info["languages"]) == {"chi_sim", "eng"},
@@ -189,6 +217,9 @@ def _inventory(spec, directory, info, marker, catalog, locked):
         return _kiwix(info, spec, locked)
     elif key == "whisper":
         _sources([*info["inputs"], info["model"]], catalog)
+        require(info.get("producer_script_sha256") == _hash(ROOT / "scripts/prepare-whisper-static.py")["sha256"]
+                and info.get("prerequisite_script_sha256") == _hash(ROOT / "scripts/prepare-whisper.py")["sha256"],
+                "Whisper producer snapshot missing or changed. Rebuild using prepare-whisper-static.py.")
         rows = _index(info["deployment_files"] + info["licenses"])
         require(info["module"] == "whisper-windows-x64-static" and info["version"] == "1.9.5"
                 and info["pe_audit"]["windows_system_dlls_only"] is True

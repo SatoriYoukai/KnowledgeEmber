@@ -62,6 +62,42 @@ def check_preview(preview, profile):
     return expected
 
 
+def locked_files(preview, assets):
+    """Publish only recognized preview paths, pinning weights and unpacked runtime files."""
+    expected = {}
+    def add(row):
+        key = prep.safe_path(row["path"]).as_posix()
+        if key.casefold() in expected:
+            raise ValueError(f"Duplicate package input: {key}")
+        expected[key.casefold()] = row
+
+    runtimes = read(ROOT / "config/runtime-files.json")
+    for asset in assets:
+        if asset["kind"] == "file":
+            add(dict(path=asset["target"], bytes=asset["bytes"], sha256=asset["sha256"]))
+        else:
+            for row in runtimes[asset["sha256"]]:
+                add(dict(row, path=asset["target"] + "/" + row["path"]))
+    notice = ROOT / "THIRD-PARTY.md"
+    add(dict(path=notice.name, bytes=notice.stat().st_size, sha256=prep.digest(notice)))
+    for folder in ("package", "core", "licenses"):
+        base = ROOT / folder
+        for source in asm.tree_files(base, []):
+            name = source.relative_to(base if folder=="package" else ROOT).as_posix()
+            if name.startswith("resources/manuals/") or name == "Start-KE.exe":
+                continue
+            add(dict(path=name, bytes=source.stat().st_size, sha256=prep.digest(source)))
+    # The launcher is stamped by the local compiler. The manuals and index have
+    # already passed the independent catalogue and renderer checks.
+    for item in asm.tree_files(preview):
+        name = item.relative_to(preview).as_posix()
+        if name in ("find.html", "assets.json", "Start-KE.exe") or name.startswith("resources/manuals/"):
+            add(dict(path=name, bytes=item.stat().st_size, sha256=prep.digest(item)))
+        elif name.casefold() not in expected:
+            raise ValueError(f"Unexpected preview input: {name}")
+    return list(expected.values())
+
+
 def make_config(work, preview, destination, profile, modules, limit):
     work, preview, destination = [asm.checked_path(str(p.absolute())) for p in (work, preview, destination)]
     if asm.overlap(preview, destination):
@@ -71,8 +107,7 @@ def make_config(work, preview, destination, profile, modules, limit):
     cfg = dict(schema=1, destination=str(destination), asset_store=str(work / "assets"),
                staging=str(work / "staging/assemble-release"), package_source=str(preview),
                limit_bytes=asm.byte_limit(limit), components=components, mutable_roots=["user","logs","work"],
-               adopt_existing=[], package_files=[dict(path=a["target"], bytes=a["bytes"], sha256=a["sha256"])
-                                                 for a in assets if a["kind"] == "file"])
+               adopt_existing=[], package_files=locked_files(preview, assets), strict_package=True)
     return cfg
 
 

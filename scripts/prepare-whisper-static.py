@@ -286,6 +286,8 @@ def main():
     if os.name != "nt":
         parser.error("This producer builds with the pinned native Windows x64 toolchain.")
     builder = previous.builder_module()
+    producer_digest = builder.digest(Path(__file__))
+    helper_digest = builder.digest(ROOT / "scripts/prepare-whisper.py")
     for path in [destination, asset_store, staging]:
         builder.check_space(path, 0)
         path.mkdir(parents=True, exist_ok=True)
@@ -346,8 +348,12 @@ def main():
         if "--no-gpu" not in helper_text or "--output-txt" not in helper_text:
             raise ValueError("The built CLI did not expose the expected transcription interface.")
         model_cache = builder.cached_asset(previous.MODEL, asset_store, staging, curl)
+        if (builder.digest(Path(__file__)) != producer_digest
+                or builder.digest(ROOT / "scripts/prepare-whisper.py") != helper_digest):
+            raise ValueError("Whisper producer changed during the build. Rebuild from a stable checkout.")
         manifest = {
             "schema": 1, "module": "whisper-windows-x64-static", "version": "1.9.5",
+            "producer_script_sha256": producer_digest, "prerequisite_script_sha256": helper_digest,
             "source_commit": WHISPER_COMMIT, "toolchain_commit": W64_COMMIT, "inputs": source_records,
             "tools": tools, "standalone_build_tool_packages": [],
             "archive_reader": archive_reader,

@@ -74,23 +74,30 @@ def _plain(path, *, directory=False, optional=False):
     return True
 
 
+def _verified_catalog(manuals):
+    # Load only the verifier next to this script. No code or untrusted catalogue from root.
+    spec = importlib.util.spec_from_file_location("ke_manuals", PROJECT / "scripts" / "prepare-manuals.py")
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    return verifier.verify_existing(manuals)
+
+
 def _originals(root):
     resources = root / "resources"
     manuals = resources / "manuals"
     if not (_plain(resources, directory=True, optional=True) and
             _plain(manuals, directory=True, optional=True)):
         return []
-    # Load only the verifier next to this script. No code or untrusted catalogue from root.
-    spec = importlib.util.spec_from_file_location("ke_manuals", PROJECT / "scripts" / "prepare-manuals.py")
-    verifier = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(verifier)
-    catalog = verifier.verify_existing(manuals)
+    catalog = _verified_catalog(manuals)
     items = {item["id"]: item for item in catalog["items"] if item["status"] == "available"}
     result = []
     for key, (task, source, keywords) in ORIGINALS.items():
         if key not in items:
             continue
         item = items[key]
+        expected = f"originals/{key}.{'pdf' if source == 'cdc' else 'html'}"
+        if item["href"] != expected:
+            raise ValueError(f"Unexpected original path for {key}")
         date = {"retrieved": "获取于", "published": "发布于"}.get(item.get("date_kind"), "资料日期")
         result.append(Entry(key, task, source, item["title"], "resources/manuals/" + item["href"],
                             date + " " + item["date"], item["scope"], keywords, item["language"], item["issuer"]))
@@ -253,7 +260,7 @@ SCRIPT = r"""
     "圖图 學学 課课 題题 數数 積积 線线 斷断 電电 筆笔 紙纸 畫画 長长 體体 氣气 燒烧 發发 雙双 衛卫 飲饮 颱台 風风 後后 復复 變变 黃黄 異异 " +
     "災灾 難难 瀉泻 凍冻 預预 臺台 灣湾 環环 國国 蘭兰 員员 務务 辦办 廳厅 應应 對对 華华 萬万 條条 規规 權权 訂订 簡简 標标 溫温 侖仑 " +
     "資资 儲储 庫库 計计 帳账 賬账 餘余 購购 夠够 還还 額额 點点 結结 撐撑 幾几 準准 裝装 離离 級级 開开 閉闭 劃划 匯汇 驗验 識识 " +
-    "藥药 劑剂 醫医 淨净 療疗 壓压 搶抢 甦苏 蘇苏 嗆呛 傷伤 燙烫 險险 緊紧 麼么 樣样 問问 嗎吗 斷断";
+    "藥药 劑剂 醫医 淨净 療疗 壓压 搶抢 甦苏 蘇苏 嗆呛 傷伤 燙烫 險险 緊紧 麼么 樣样 問问 嗎吗";
   var table = {};
   pairs.split(" ").forEach(function (pair) { table[pair[0]] = pair[1]; });
   function fold(text) {

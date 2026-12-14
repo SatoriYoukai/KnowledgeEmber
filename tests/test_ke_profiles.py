@@ -52,6 +52,25 @@ class Profiles(unittest.TestCase):
             else:
                 self.assertIn("qwen4-windows-x64-",row["target"])
 
+    def test_runtime_file_lock(self):
+        runtimes = frontier.read("config/runtime-files.json")
+        keys = frontier.read("config/profiles.json")["archive"]
+        archive = [r for r in ke.load_assets(False,keys) if r["kind"]=="archive"]
+        self.assertEqual(set(runtimes),{r["sha256"] for r in archive})
+        for asset in archive:
+            rows = runtimes[asset["sha256"]]
+            self.assertEqual(len(rows),len({r["path"].casefold() for r in rows}))
+            for row in rows:
+                ke.safe_path(row["path"])
+                self.assertRegex(row["sha256"],r"^[a-f0-9]{64}$")
+            if "cudart" not in asset["id"]:
+                self.assertIn("llama-server.exe",{r["path"] for r in rows})
+        for profile in frontier.read("config/profiles.json"):
+            with self.subTest(profile=profile):
+                actual = sum(sum(item["bytes"] for item in runtimes[r["sha256"]]) if r["kind"]=="archive"
+                             else r["bytes"] for r in ke.load_assets(False,frontier.read("config/profiles.json")[profile]))
+                self.assertEqual(actual,frontier.footprint(profile)[0])
+
     def test_evaluation_is_separate(self):
         self.assertGreaterEqual(len(ke.evaluation_options()),8)
         for name in ke.evaluation_options():

@@ -39,15 +39,15 @@ python -B scripts/prepare-map-ui.py
 | manuals | 3,239,125 | `python -B scripts/prepare-manuals.py --pdf-only --destination .ke/work/manuals` | 新目标目录，4 份固定 PDF，另有已审旧快照路线 |
 | whisper | 804,293,255 | `python -B scripts/prepare-whisper-static.py` | Windows 原生静态工具和小型多语言模型。检查输入格式及转写准确性 |
 | codex | 228,582,419 | `python -B scripts/prepare-codex.py`，随后 `--verify` | 仅编程工具，另配本地模型和工作区。构建使用全新目录 |
-| ke-web | 300,745,255 | PowerShell 运行 `./scripts/build-ke-web.ps1` | 官方 SDK 压缩包，NuGet 恢复另计。默认监听本机，未经隔离不要公开编程接口 |
+| ke-web | 353,509,175 | PowerShell 运行 `./scripts/build-ke-web.ps1` | 官方 SDK 压缩包及两个 .NET 10.0.14 运行时包。默认监听本机，未经隔离不要公开编程接口 |
 
-全部直接输入共 254 个，去重合计 28,480,385,445 字节。这个数字不包含对话模型、地图 Range 流量、NuGet、临时构建目录和成品副本。工具链更新后应重新计算。
+全部直接输入共 256 个，去重合计 28,533,149,365 字节。这个数字不包含对话模型、地图 Range 流量、其他构建依赖、临时构建目录和成品副本。工具链更新后应重新计算。
 
 ## 不可直接下载的三种输入
 
 1. `repo` 的三个文件随 Git 提交。浙江边界是转换后的快照。MSYS2 数据库和签名是已锁定的同一批快照。其 URL 用于追溯，上游滚动更新后无法保证返回相同字节。
 2. `range` 是 139,407,008,771 字节的全球底图，绝不能传给普通下载器。历史记录只保留上游公布的 BLAKE3，未校验整张底图。裁切浙江区域要使用专用脚本。累计范围请求预算为 1 GiB，初始已预留 88,279,012 字节。账本丢失应恢复原件，禁止以重新初始化清空已有消耗。若日期快照已撤下，应重做选版、边界核查和预算，不可悄悄改用最新底图。
-3. `archive` 是 5 份历史 HTML。上游页面 URL 只指原出处，字节数和 SHA-256 针对保留下来的离线版本。有完整旧手册目录时，可用 `python -B scripts/prepare-manuals.py --source OLD_DIRECTORY --destination .ke/work/manuals-full` 迁移 9 份白名单资料，再用 `--verify --destination .ke/work/manuals-full` 验收。严禁整目录拷入旧版速查卡及待审核页。
+3. `archive` 为重建 5 份网页原文提供 16 份历史正文与许可快照。上游 URL 用于溯源，字节数和 SHA-256 均指冻结的快照。详见[手册重建指南](CONTENT.md)。有完整旧手册目录时，可用 `python -B scripts/prepare-manuals.py --source OLD_DIRECTORY --destination .ke/work/manuals-full` 迁移 9 份白名单资料，再用 `--verify --destination .ke/work/manuals-full` 验收。严禁整目录拷入旧版速查卡及待审核页。
 
 ## Kiwix 配方来源与重建边界
 
@@ -58,10 +58,26 @@ python -B scripts/prepare-map-ui.py
 - 61 份包或源码签名摘要来自历史发布记录，其余 27 份通过官方 HTTPS 签名 URL 补取并计算摘要。哈希核对与 GnuPG 验签应分别完成。打包时还要保留对应源码及许可，不得跳过嵌入资源和字体的授权复核。
 - 旧版分发状态为 `distribution_blocked`。任何输入、脚本或样本通过校验，都不表示完整候选盘已获对外分发许可。
 
+## 从模块收据到组装配方
+
+`scripts/ke_release.py` 的 `--modules` 选项使用下列分组。程序通过 `scripts/ke_components.py` 读取 `config/components.json` 的第 2 版规则及各模块实际构建收据，按文件冻结绝对来源路径、目标、字节数和 SHA-256。新配方只放在个人工作目录，不提交到 Git。
+
+| 组装名 | 所需模块或输入 |
+|---|---|
+| web | ke-web |
+| ocr | ocr、ke-web。统一使用 `assets-derived/ocr-v3`，与预览中已有的页面和许可输入逐项比对后去重 |
+| maps | maps、glyphs、map-ui、ke-web |
+| wiki | wiki、kiwix、ke-web、仓库中的内容来源记录。ZIM 直接读取 `.ke/assets`，只为组装时可跳过 wiki 的 seed |
+| whisper | whisper 及缓存中的语音模型 |
+| codex | codex |
+
+手册由可信预览目录按[手册流程](CONTENT.md)加入，不作为额外组装参数。缺收据时配方标记未就绪。缺少文件、哈希不符、目录穿越或陌生收据项会中止。固定的依赖文件必须符合仓库锁定值，允许本机产生的文件仅限固定名单，按实际构建收据和现物复算。Web 需绑定本次源码和制作脚本，Whisper 需绑定两个制作脚本。旧机截图、审批和日志不会代替新构建证据。不要用旧版整盘或下载的未知收据冒充在受信任环境运行的生成脚本。
+
 ## 本地回归
 
 ```powershell
 python -B tests/test_ke_catalog.py
+python -B tests/test_ke_components.py
 ```
 
 测试覆盖预算预检、精确续传、降级拒绝、损坏缓存保护、固定摘要、仓库输入、构建配方及非下载项隔离。使用本地模拟响应，无需联网。

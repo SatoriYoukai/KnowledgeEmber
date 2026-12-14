@@ -39,6 +39,18 @@ class AssembleTests(unittest.TestCase):
             "mutable_roots": ["user", "logs", "work"],
         }
 
+    def test_strict_package_rejects_extra_nested_private_file(self):
+        self.config["strict_package"] = True
+        self.config["package_files"] = [
+            dict(path=f.relative_to(self.package).as_posix(), bytes=f.stat().st_size,
+                 sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+            for f in self.package.rglob("*") if f.is_file()]
+        release.load_plan(self.config)
+        (self.package / "nested" / "personal.txt").write_bytes(b"do not publish")
+        with self.assertRaisesRegex(ValueError, "Unlisted package file"):
+            release.load_plan(self.config)
+        self.assertFalse(self.destination.exists())
+
     def assemble(self):
         return release.assemble(self.config)
 
