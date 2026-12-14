@@ -14,7 +14,7 @@ import unicodedata
 
 
 CHUNK_BYTES = 8 * 1024 * 1024
-MAX_BYTES = 100_000_000_000
+MAX_BYTES = 460_000_000_000
 MAX_MANIFEST = 64 * 1024 * 1024
 RELEASE = "release-manifest.json"
 FORMAT = "ke-integrity-v1"

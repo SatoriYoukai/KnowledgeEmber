@@ -12,7 +12,7 @@
 
 采用 [Qwen 官方开放权重](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8) 的 [ggml-org 转换](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/3491e7cd686ae33d406931faf76db98fc6cb9c06)。后者的 [.src_sha](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/raw/3491e7cd686ae33d406931faf76db98fc6cb9c06/.src_sha) 与原模型提交一致。清单采用这个固定提交的大小。上线初期发布文章中的量化和容量可能不同。本次 Q4_K 和 Q4_K_M 三片哈希逐一相同，保留后一组即可。
 
-主清单为 [assets-qwen4-windows-x64.json](../assets.json)，遵循资产清单 schema 1。七项均为 optional，作为整组显式选择。备选清单位于 [alternatives](../config/alternatives)，每个独立成组。若使用备选，启动器的入口文件名也需同步。主件及视觉数据合计 33,512,032,704 字节，加上 CPU、CUDA 及依赖 ZIP 得 34,341,179,163 字节。解压三份 ZIP 后合计 35,106,849,274 字节，不含外置许可证、清单、文件系统占用和制盘暂存。备选之间不累加。
+主清单为 [assets.json](../assets.json)，遵循资产清单 schema 1。七项均为 optional，作为整组显式选择。备选清单位于 [alternatives](../config/alternatives)，每个独立成组。若使用备选，启动器的入口文件名也需同步。主件及视觉数据合计 33,512,032,704 字节，加上 CPU、CUDA 及依赖 ZIP 得 34,341,179,163 字节。解压三份 ZIP 后合计 35,106,849,274 字节，不含外置许可证、清单、文件系统占用和制盘暂存。备选之间不累加。
 
 ## 加载和验收
 
@@ -36,3 +36,7 @@ python -B prepare-ke.py --evaluate eval-qwen35-4b --budget-bytes 3398986144
 ```
 
 此处的预算控制按摘要去重的选定资产总量，包含缓存文件。传输协议、重试及缓存副本另计。默认写到 .ke/evaluation/ 对应的独立目录。首次加载请先核对许可，关闭推理程序的远程拉取，并用固定样题记录文字和图像表现。
+
+## 同题比较
+
+使用同一份原文包和[20 道中文题](../evaluation/README.md)，先记录固定关键词的检索覆盖。再为每个模型启动独立的本地服务，在相同问题和证据下检查引用、算例、地域差异与缺资料时的回答。每份报告分别列出缺件、运行失败、可见答复和引用核对结果。保留问答原文供人工复核，避免以引用格式或下载量作为正确率。读图另用 [中文通知](../tests/fixtures/vision-notice.png) 及其[核对表](../tests/fixtures/vision-notice.expected.json)。

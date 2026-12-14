@@ -8,7 +8,7 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 
 下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
 
-[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [检索方式](docs/SEARCH.md)
+[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md)
 
 ## 给制盘 Agent
 
@@ -17,11 +17,14 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 ```powershell
 $env:PYTHONUTF8 = "1"
 python -B scripts/ke_frontier.py
+python -B scripts/ke_plan.py --capacity 128 --json
 python -B scripts/ke_catalog.py check
 python -B prepare-ke.py --profile rescue --plan
 ```
 
-上述步骤不下载。以下是从空目录制作轻量版的最短路径。每步检查退出码，失败就停止。可选原文包需在制盘前生成，示例下载四份已经锁定的中文 PDF。纯小册和本地助手方案可跳过这一行。
+上述步骤不下载。`ke_plan.py` 可选 8、32、64、128、256、512 GB，输出单份机器可读的[完整计划](docs/PLAN.md)。例如 128 GB 档直取 269 件，共 75,098,983,813 字节，按摘要去重，保留每个安装位置。地图分段请求另算。每个接手者在自己的设备上取件即可，无需原开发机账户或盘符。不要把地图全球源或历史网页快照当作普通下载项。
+
+以下是从空目录制作轻量版的最短路径。每步检查退出码，失败就停止。可选原文包需在制盘前生成，示例下载四份已经锁定的中文 PDF。纯小册和本地助手方案可跳过这一行。
 
 ```powershell
 .\scripts\build-launcher.ps1 -Test
@@ -38,7 +41,7 @@ python -B scripts/assemble-release.py --config .ke/rescue.json
 python -B scripts/assemble-release.py --config .ke/rescue.json --verify
 ```
 
-产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。对接收者而言，运行助手无需部署 Python。制作、分块验盘和恢复工具目前需要 Python。
+产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。Windows 接收者运行助手和[独立验盘工具](docs/INTEGRITY.md)均无需部署 Python。用 `.\scripts\build-ke-verify.ps1 -Test` 单独制作验盘工具，另存清单与摘要。生成分块清单和双副本恢复仍需 Python。
 
 ## 如何选盘
 
@@ -53,6 +56,7 @@ python -B scripts/assemble-release.py --config .ke/rescue.json --verify
 基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。预算中的新资料与恢复空间尚未填入。多一份独立副本往往比同一介质内重复文件更有用。
 
 - [模型清单](assets.json) · [按档组合](config/profiles.json) · [新模型来源与限制](docs/MODELS.md) · [小模型评测组](config/evaluation/README.md)
+- [20 道中文任务与复核办法](evaluation/README.md) · [任务与证据要求](evaluation/tasks.json)
 - [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [免启动检索](docs/SEARCH.md) · [Windows 构建与组装](docs/BUILD.md)
 - [原文筛选与隔离规则](docs/CONTENT.md) · [分块校验和恢复](docs/INTEGRITY.md) · [第三方组件](THIRD-PARTY.md)
 

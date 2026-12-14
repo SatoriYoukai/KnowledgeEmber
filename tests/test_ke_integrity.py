@@ -231,6 +231,24 @@ class IntegrityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Repeated"):
             self.check()
 
+    def test_project_ceiling_allows_exactly_460_decimal_gb_without_large_files(self):
+        limit = 460_000_000_000
+        self.assertEqual(ke.MAX_BYTES, limit)
+        record = self.release()["files"][0]
+        records = [dict(record, path="first", bytes=100_000_000_001),
+                   dict(record, path="second", bytes=359_999_999_999)]
+        self.assertEqual(ke._records(records, release=True), limit)
+        records[1]["bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "over limit"):
+            ke._records(records, release=True)
+        # A block inventory covers the receipt as well as the managed payload.
+        n = (limit + ke.CHUNK_BYTES - 1) // ke.CHUNK_BYTES
+        inventory = [dict(record, bytes=limit, chunks=["0" * 64] * n)]
+        self.assertEqual(ke._records(inventory), limit)
+        inventory.append(dict(record, path=ke.RELEASE, chunks=["1" * 64]))
+        with self.assertRaisesRegex(ValueError, "over limit"):
+            ke._records(inventory)
+
     def test_reject_directory_junction_or_symlink_for_source_donor_and_target(self):
         self.build()
         moved = self.base / "outside"
