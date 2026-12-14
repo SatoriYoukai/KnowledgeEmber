@@ -8,6 +8,8 @@
 
 ## 1. 封存时建立分块清单
 
+制作时若已经根据可信的完整配方取得 `expected_manifest_sha256`，用这一盘外值校验发布主清单。具体步骤见[构建说明](BUILD.md)。它和下文的分块清单摘要用途不同。
+
 ```powershell
 $first = 'F:\KE'
 $inventory = 'H:\KE-check\blocks.json'

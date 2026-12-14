@@ -71,5 +71,16 @@ python -B scripts/assemble-release.py --config .ke/release.local.json --verify
 
 先检查 `ready`、`unresolved_components`、`estimated_total_bytes`、`additional_space_budget_bytes` 和输出目录。预览不会复制或锁定文件，但会检查手册。缺失项会显示 `ready: false`。原配置丢失时，可运行 `python -B scripts/assemble-release.py --verify --destination "成品目录的绝对路径"` 独立核对受控文件。校验依据是盘内清单。要防止清单随文件一同被替换，应另存盘外摘要，参阅[完整性与恢复](INTEGRITY.md)。
 
+## 让验收依据独立于成品
+
+若配方中每个文件的字节和摘要都已固定且没有未决项，`--plan` 还会给出 `expected_manifest_sha256`。请核对配方、构建来源和预览目录后，把该值保存在盘外。它仅由预期清单计算，`sha256_checked` 仍为 `false`。如果值为空，说明无法提前推算，应先查缺项或对尚未固定的输入独立验收。
+
+组装完成时的 `manifest_sha256` 应与先前的盘外值一致。验盘时将盘外值传给 `--manifest-sha256`。工具先验证主清单，再按清单读取受控文件。成功的报告会显示 `ok: true` 和 `pin_checked: true`。从同一份待验目录现场计算摘要，无法证明这份目录与交付时相同。
+
+```powershell
+$releasePin = Read-Host '输入制盘时独立保存的主清单 SHA-256'
+python -B scripts/assemble-release.py --verify --destination "F:\KE" --manifest-sha256 $releasePin
+```
+
 发布标签为 `v0.2-private-candidate`。组装成功后仍需真实环境验收和逐项分发许可核对。
 

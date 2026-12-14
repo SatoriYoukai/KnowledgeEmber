@@ -85,6 +85,33 @@ class AssembleTests(unittest.TestCase):
         self.assertEqual(mismatch.returncode, 1, mismatch.stderr)
         self.assertFalse(json.loads(mismatch.stdout)["ok"])
 
+    def test_predicted_manifest_binds_approved_inputs_before_publishing(self):
+        self.assertIsNone(release.describe_plan(release.load_plan(self.config))["expected_manifest_sha256"])
+        def pin(root):
+            return [dict(path=f.relative_to(root).as_posix(), bytes=f.stat().st_size,
+                         sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+                    for f in root.rglob("*") if f.is_file()]
+        self.config["strict_package"] = True
+        self.config["package_files"] = pin(self.package)
+        self.config["components"][0]["expected_files"] = pin(self.resource)
+        plan = release.describe_plan(release.load_plan(self.config))
+        digest = plan["expected_manifest_sha256"]
+        self.assertRegex(digest, r"^[a-f0-9]{64}$")
+        self.assertFalse(plan["sha256_checked"])
+        self.assertEqual(self.assemble()["manifest_sha256"], digest)
+        verified = release.verify_release(self.destination, manifest_sha256=digest.upper())
+        self.assertTrue(verified["ok"] and verified["pin_checked"])
+        self.assertEqual(verified["manifest_sha256"], digest)
+        manifest = self.destination / release.MANIFEST
+        manifest.write_bytes(manifest.read_bytes() + b" ")
+        self.assertTrue(release.verify_release(self.destination)["ok"])
+        with patch.object(release.PREPARE, "digest", side_effect=AssertionError("payload already read")):
+            with self.assertRaisesRegex(ValueError, "trusted SHA-256"):
+                release.verify_release(self.destination, manifest_sha256=digest)
+        result = self.run_cli("--verify", "--manifest-sha256", digest, "--destination", str(self.destination))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("trusted SHA-256", result.stderr)
+
     def test_plan_does_not_hash_write_lock_or_copy(self):
         with patch.object(release.PREPARE, "digest", side_effect=AssertionError("hash")), \
                 patch.object(release.PREPARE, "atomic_copy", side_effect=AssertionError("copy")), \

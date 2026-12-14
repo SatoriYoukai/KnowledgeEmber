@@ -34,11 +34,12 @@ python -B scripts/ke_release.py --profile rescue --destination .ke/release-rescu
 python -B scripts/assemble-release.py --config .ke/rescue.json --plan
 ```
 
-确认计划内 `ready` 为 true、未混入个人资料、缓存和制盘峰值均有空间后执行以下操作。
+确认计划内 `ready` 为 true、未混入个人资料、缓存和制盘峰值均有空间后，把计划中的 `expected_manifest_sha256` 单独存放，再组装并验盘。
 
 ```powershell
 python -B scripts/assemble-release.py --config .ke/rescue.json
-python -B scripts/assemble-release.py --config .ke/rescue.json --verify
+$pin = Read-Host '输入计划中预先保存的主清单 SHA-256'
+python -B scripts/assemble-release.py --config .ke/rescue.json --verify --manifest-sha256 $pin
 ```
 
 产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。Windows 接收者运行助手和[独立验盘工具](docs/INTEGRITY.md)均无需部署 Python。用 `.\scripts\build-ke-verify.ps1 -Test` 单独制作验盘工具，另存清单与摘要。生成分块清单和双副本恢复仍需 Python。

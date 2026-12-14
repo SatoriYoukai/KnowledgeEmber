@@ -1,6 +1,7 @@
 """Assemble and verify a KE candidate tree from explicit local component paths."""
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -95,17 +96,23 @@ def public_record(record):
     return {key: record[key] for key in ("path", "bytes", "sha256", "managed", "producer")}
 
 
-def read_previous(destination):
+def read_previous(destination, manifest_sha256=None):
     path = destination / MANIFEST
     if not path.exists():
-        return None
+        return None, None, None
     checked_path(str(path))
-    value = json.loads(path.read_text(encoding="utf-8"))
+    raw = path.read_bytes()
+    if manifest_sha256 is not None:
+        if (not isinstance(manifest_sha256, str)
+                or not re.fullmatch(r"[a-fA-F0-9]{64}", manifest_sha256)
+                or hashlib.sha256(raw).hexdigest() != manifest_sha256.lower()):
+            raise ValueError("Release manifest differs from the trusted SHA-256.")
+    value = json.loads(raw.decode("utf-8"))
     if (value.get("schema") != 1 or value.get("generator") != GENERATOR
             or value.get("status") != "candidate" or not isinstance(value.get("files"), list)):
         raise ValueError(f"Existing release manifest is unrecognized and was preserved: {path}")
     known = {}
-    mutable_roots(value)
+    mutable = mutable_roots(value)
     for record in value["files"]:
         relative = PREPARE.safe_path(record["path"]).as_posix()
         key = relative.casefold()
@@ -113,7 +120,7 @@ def read_previous(destination):
             raise ValueError(f"Invalid or duplicate release manifest path: {relative}")
         expected_record(record)
         known[key] = record
-    return known
+    return known, raw, mutable
 
 
 def load_plan(config, destination_override=None):
@@ -223,8 +230,7 @@ def load_plan(config, destination_override=None):
         if any(parent.as_posix().casefold() in wanted for parent in Path(wanted[key]["path"]).parents
                if parent != Path(".")):
             raise ValueError(f"A release target is both a file and a directory: {wanted[key]['path']}")
-    previous = read_previous(destination)
-    previous_bytes = (destination / MANIFEST).read_bytes() if previous is not None else None
+    previous, previous_bytes, _ = read_previous(destination)
     existing = {}
     if destination.exists():
         if not destination.is_dir():
@@ -300,7 +306,10 @@ def incremental_space_budget(plan, manifest_size):
 def describe_plan(plan):
     records = [public_record(record) for record in plan["wanted"].values()]
     preserved_bytes = sum(record["bytes"] for record in plan["preserved"])
-    manifest_len = len(manifest_bytes(records, plan["mutable_roots"]))
+    encoded = manifest_bytes(records, plan["mutable_roots"])
+    manifest_len = len(encoded)
+    # This is a prediction from the recipe. The payload is hashed only during assembly.
+    pinned = records and not plan["unresolved"] and all(r["expected"] for r in plan["wanted"].values())
     size = sum(record["bytes"] for record in records) + preserved_bytes + manifest_len
     if size > plan["limit"]:
         raise ValueError(f"Candidate would exceed its byte limit: {size} > {plan['limit']}")
@@ -309,6 +318,7 @@ def describe_plan(plan):
             "preserved_bytes": preserved_bytes,
             "estimated_total_bytes": size, "limit_bytes": plan["limit"],
             "additional_space_budget_bytes": incremental_space_budget(plan, manifest_len),
+            "expected_manifest_sha256": hashlib.sha256(encoded).hexdigest() if pinned else None,
             "preserved_files": plan["preserved"], "excluded_sources": plan["excluded"],
             "unresolved_components": plan["unresolved"], "sha256_checked": False}
 
@@ -349,6 +359,10 @@ def assemble(config, destination_override=None):
             else:
                 actions.append((source, output, current, None))
         encoded = manifest_bytes(records, plan["mutable_roots"])
+        expected_digest = budget["expected_manifest_sha256"]
+        digest = hashlib.sha256(encoded).hexdigest()
+        if expected_digest and expected_digest != digest:
+            raise ValueError("Assembled manifest does not match the pinned recipe.")
         total = sum(record["bytes"] for record in records) + sum(record["bytes"] for record in plan["preserved"]) + len(encoded)
         if total > plan["limit"]:
             raise ValueError(f"Candidate would exceed its byte limit: {total} > {plan['limit']}")
@@ -400,17 +414,16 @@ def assemble(config, destination_override=None):
             pending.replace(receipt)
         return {"status": "candidate", "acceptance": "pending", "copied": copied, "skipped": skipped,
                 "files": len(records), "total_bytes": total, "preserved_files": preserved,
-                "manifest": str(destination / MANIFEST)}
+                "manifest": str(destination / MANIFEST), "manifest_sha256": digest}
 
 
-def verify_release(destination, limit=PREPARE.LIMIT):
+def verify_release(destination, limit=PREPARE.LIMIT, manifest_sha256=None):
     limit = byte_limit(limit)
     destination = checked_path(str(destination))
-    previous = read_previous(destination)
+    previous, encoded, roots = read_previous(destination, manifest_sha256)
     if previous is None:
         raise ValueError(f"No release manifest exists: {destination / MANIFEST}")
     errors = []
-    roots = mutable_roots(json.loads((destination / MANIFEST).read_text(encoding="utf-8")))
     for record in previous.values():
         path = PREPARE.output_path(destination, record["path"])
         checked_path(str(path))
@@ -428,7 +441,10 @@ def verify_release(destination, limit=PREPARE.LIMIT):
     total = sum(path.stat().st_size for path in actual)
     if total > limit:
         errors.append(f"Candidate exceeds its byte limit: {total} > {limit}")
+    if checked_path(str(destination / MANIFEST)).read_bytes() != encoded:
+        errors.append("Release manifest changed during verification.")
     return {"ok": not errors, "status": "candidate", "acceptance": "pending", "files": len(previous),
+            "manifest_sha256": hashlib.sha256(encoded).hexdigest(), "pin_checked": manifest_sha256 is not None,
             "total_bytes": total, "untracked_files": extras, "errors": errors}
 
 
@@ -436,10 +452,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, help="Local component paths and limits. Required to plan or assemble.")
     parser.add_argument("--destination", help="Absolute path to the candidate directory.")
+    parser.add_argument("--manifest-sha256", help="For --verify, require this trusted digest before reading the manifest.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="Read sizes and validate included manuals, without writing.")
     mode.add_argument("--verify", action="store_true", help="Check every recorded SHA-256 without source inputs.")
     args = parser.parse_args()
+    if args.manifest_sha256 is not None and not args.verify:
+        parser.error("Use --manifest-sha256 with --verify only.")
     if args.config is None and not (args.verify and args.destination):
         parser.error("Supply --config FILE, or --verify --destination ABSOLUTE_PATH for an existing candidate.")
     config = {}
@@ -449,7 +468,8 @@ def main():
         if not isinstance(config, dict):
             raise ValueError("Expected a JSON configuration object.")
     if args.verify:
-        report = verify_release(args.destination or config["destination"], config.get("limit_bytes", PREPARE.LIMIT))
+        report = verify_release(args.destination or config["destination"], config.get("limit_bytes", PREPARE.LIMIT),
+                                args.manifest_sha256)
     elif args.plan:
         report = describe_plan(load_plan(config, args.destination))
     else:
