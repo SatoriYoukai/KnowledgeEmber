@@ -14,6 +14,17 @@ python -B scripts/ke_plan.py --capacity 128 --json
 
 必须指定容量。命令只读取仓库，既不探测远端，也不读取个人缓存或改写地图账本。清单校验失败时返回非零退出码，不输出部分计划。只在退出码为零后消费标准输出。请在同一受信任的源码版本下生成和执行计划。
 
+## 同一容量下单选大模型
+
+省略 `--profile` 使用下表默认档。64、128、256、512 GB 还可固定全部资料模块和恢复预留，比较不同大模型组合。首行只列出能装下的配置。第二行演示以 128 GB 介质保留 27B，输出与该组合一致的下载项和独立组装路径。每份预览请使用同一次编译的启动器和相应原文包。换版本时使用新的工作目录。
+
+```powershell
+python -B scripts/ke_frontier.py --compare-gb 128 --json
+python -B scripts/ke_plan.py --capacity 128 --profile legacy --json
+```
+
+备选方案中的 `content_budget_bytes` 为可新增资料的全部预算。`proposed_content_gb` 是其中建议使用的整数 GB 数，受剩余预算限制。详见[同盘取舍](CAPACITY.md)。
+
 ## 选择容量
 
 下表按十进制 GB 选择介质，下载量按字节列出。数字来自当前版本的[容量规则](../scripts/ke_frontier.py)、[档位](../config/profiles.json)、[模型和运行器](../assets.json)及[模块清单](../catalog/modules.json)。所有档位默认计入四份 PDF，共 3,239,125 字节。

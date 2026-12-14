@@ -195,6 +195,8 @@ def collect(selection, index):
 
 def steps(media, selection, budget, seeds):
     profile, capacity = media["profile"], media["capacity_gb"]
+    if "retained" in media:
+        capacity = f"{capacity}-{profile}"
     names = " ".join(selection)
     preview = f".ke/preview-{capacity}"
     recipe = f".ke/release-{capacity}.json"
@@ -249,9 +251,12 @@ def steps(media, selection, budget, seeds):
     return tasks
 
 
-def plan(capacity):
-    matches = [row for row in frontier.frontier() if row["capacity_gb"] == capacity]
-    require(len(matches) == 1, "Unknown or ambiguous capacity")
+def plan(capacity, profile=None):
+    if profile is None:
+        matches = [row for row in frontier.frontier() if row["capacity_gb"] == capacity]
+    else:
+        matches = [row for row in frontier.same_disk(capacity) if row["profile"] == profile]
+    require(len(matches) == 1, "No matching build fits this capacity and reserve. Check ke_frontier.py.")
     media = matches[0]
     selection = select_modules(media["modules"], catalog.read_catalog())
     direct = {}
@@ -281,6 +286,9 @@ def render(report):
     yield (f"介质基础估计 {m['estimated_base_bytes']} B，拟增资料 {m['proposed_content_gb']} GB，"
            f"恢复预留 {m['recovery_reserve_gb']} GB，共估 {m['projected_bytes']} B，"
            f"上限 {m['ceiling_gb']} GB。拟增和预留未生成。")
+    if "retained" in m:
+        yield (f"同盘备选。另存大模型 {'、'.join(m['retained']) or '无'}。"
+               f"扣除恢复预留，新增资料预算合计最多 {m['content_budget_bytes']} B，已含拟增资料。")
     yield "\n模块与依赖"
     for key, mod in report["modules"].items():
         yield f"{key}  {mod['label']}  依赖 {', '.join(mod['requires']) or '-'}  {mod.get('receipt', '')}"
@@ -314,10 +322,12 @@ def render(report):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capacity", required=True, type=int, choices=CAPACITIES, help="Decimal GB")
+    parser.add_argument("--profile", choices=frontier.FULL_PROFILES,
+                        help="Optional full-library choice from ke_frontier.py --compare-gb")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
-        report = plan(args.capacity)
+        report = plan(args.capacity, args.profile)
         print(json.dumps(report, indent=2) if args.json else "\n".join(render(report)))
     except (ValueError, TypeError, KeyError, OSError, AttributeError, IndexError) as exc:
         parser.error(f"Cannot plan from these locks: {exc}")

@@ -31,6 +31,34 @@ class PlanTests(unittest.TestCase):
     def setUpClass(cls):
         cls.reports = {n: planner.plan(n) for n in EXPECTED}
 
+    def test_same_disk_frontier(self):
+        frontier = planner.frontier
+        for n in (64, 128, 256, 512):
+            rows = frontier.same_disk(n)
+            self.assertEqual(len(rows), 1 if n == 64 else 4)
+            self.assertEqual(sum(row["default_choice"] for row in rows), 1)
+            for item in rows:
+                self.assertFalse(any(frontier.dominates(other, item) for other in rows))
+                self.assertEqual(item["content_budget_bytes"] + item["estimated_base_bytes"],
+                                 (item["ceiling_gb"] - item["recovery_reserve_gb"]) * 10**9)
+                self.assertLessEqual(item["proposed_content_gb"] * 10**9, item["content_budget_bytes"])
+                self.assertEqual(item["modules"], self.reports[128]["media"]["modules"])
+            cheaper = dict(rows[0], model_and_runtime_download_bytes=0)
+            self.assertTrue(frontier.dominates(cheaper, rows[0]))
+            self.assertFalse(frontier.dominates(rows[0], cheaper))
+
+    def test_same_disk_variants_get_independent_recipes(self):
+        for key in ("balanced", "legacy", "community", "archive"):
+            report = planner.plan(128, key)
+            self.assertEqual(report["media"]["profile"], key)
+            self.assertTrue(any(f"--profile {key} " in x for x in commands(report)))
+            self.assertTrue(any(f".ke/release-128-{key}.json" in x for x in commands(report)))
+            self.assertEqual(report["catalog_download_bytes"], self.reports[128]["catalog_download_bytes"])
+        self.assertEqual(planner.plan(128, "archive")["media"]["proposed_content_gb"], 6)
+        for n, key in [(32, "balanced"), (64, "community"), (128, "unknown")]:
+            with self.assertRaises(ValueError):
+                planner.plan(n, key)
+
     def test_six_options_match_both_source_locks(self):
         self.assertEqual(set(planner.CAPACITIES), set(EXPECTED))
         profiles = planner.read("config/profiles.json")

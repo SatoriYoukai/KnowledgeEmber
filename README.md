@@ -55,6 +55,8 @@ python -B scripts/assemble-release.py --config .ke/rescue.json --verify
 
 基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。预算中的新资料与恢复空间尚未填入。多一份独立副本往往比同一介质内重复文件更有用。
 
+同一张盘也有不同的取舍。运行 `python -B scripts/ke_frontier.py --compare-gb 128`，固定完整资料模块和恢复预留，比较 27B、35B、两者兼备或只带小模型四种组合。选定后用 `python -B scripts/ke_plan.py --capacity 128 --profile community --json` 生成对应下载计划。
+
 - [模型清单](assets.json) · [按档组合](config/profiles.json) · [新模型来源与限制](docs/MODELS.md) · [小模型评测组](config/evaluation/README.md)
 - [20 道中文任务与复核办法](evaluation/README.md) · [任务与证据要求](evaluation/tasks.json)
 - [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [免启动检索](docs/SEARCH.md) · [Windows 构建与组装](docs/BUILD.md)

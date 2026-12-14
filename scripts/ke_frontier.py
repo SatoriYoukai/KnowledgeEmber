@@ -13,6 +13,7 @@ OLD_RUNTIME = {"runtimes/windows-x64-cpu": 64_247_581, "runtimes/windows-x64-cud
 BASE = 100_000_000
 TOOLS = ("web", "ocr", "maps", "whisper")
 ALL = tuple(MODULE)
+FULL_PROFILES = ("balanced", "legacy", "community", "archive")
 # Capacity, engineered ceiling, model profile, modules, proposed curated content, recovery reserve.
 OPTIONS = [
     (8, 7, "rescue", (), 3, 1),
@@ -59,14 +60,68 @@ def frontier(options=OPTIONS):
     return rows
 
 
+def dominates(a, b):
+    """Prefer more retained models, more headroom for new documents, and less downloading."""
+    models_a, models_b = set(a["retained"]), set(b["retained"])
+    space_a, space_b = a["content_budget_bytes"], b["content_budget_bytes"]
+    transfer_a, transfer_b = a["model_and_runtime_download_bytes"], b["model_and_runtime_download_bytes"]
+    return (models_a >= models_b and space_a >= space_b and transfer_a <= transfer_b
+            and (models_a != models_b or space_a != space_b or transfer_a != transfer_b))
+
+
+def same_disk(capacity):
+    """Pareto set for the four full-library configurations, under the same reserve."""
+    selected = [opt for opt in OPTIONS if opt[0] == capacity and opt[3] == ALL]
+    if len(selected) != 1:
+        raise ValueError("Choose 64, 128, 256 or 512 GB to compare full library builds.")
+    _, ceiling, default, _, content, repair = selected[0]
+    profiles = read("config/profiles.json")
+    common = set(profiles["balanced"])
+    old = {"qwen-27b", "qwen-27b-mmproj"}
+    new = set(profiles["qwen4"])
+    if common & (old | new) or old & new or not new:
+        raise ValueError("The common and optional model groups must be disjoint.")
+    fits = []
+    for key in FULL_PROFILES:
+        kept = []
+        expected = set(common)
+        if key in ("legacy", "archive"):
+            kept.append("27B")
+            expected.update(old)
+        if key in ("community", "archive"):
+            kept.append("35B-A3B")
+            expected.update(new)
+        if set(profiles[key]) != expected or len(profiles[key]) != len(expected):
+            raise ValueError(f"Incomparable or incomplete asset profile: {key}")
+        installed, _ = footprint(key)
+        available = (ceiling - repair) * GB - installed - BASE - sum(MODULE.values())
+        if available < 0:
+            continue
+        proposed = min(content, available // GB)
+        media, = frontier([(capacity, ceiling, key, ALL, proposed, repair)])
+        media.update(retained=kept, content_budget_bytes=available, default_choice=key == default)
+        fits.append(media)
+    return [a for a in fits if not any(dominates(b, a) for b in fits)]
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--json", action="store_true")
-    p.add_argument("--max-gb", type=int, default=512)
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument("--max-gb", type=int, default=512)
+    selection.add_argument("--compare-gb", type=int, choices=[64, 128, 256, 512])
     args = p.parse_args()
-    rows = [r for r in frontier() if r["capacity_gb"] <= args.max_gb]
+    rows = same_disk(args.compare_gb) if args.compare_gb else [
+        r for r in frontier() if r["capacity_gb"] <= args.max_gb]
     if args.json:
         print(json.dumps(rows, indent=2))
+    elif args.compare_gb:
+        print("GB   profile       large models      base   recovery*  documents*   model downloads")
+        for r in rows:
+            print(f"{r['capacity_gb']:3}  {r['profile']:12}  {' + '.join(r['retained']) or '-':16}"
+                  f" {r['estimated_base_bytes']/GB:6.2f}  {r['recovery_reserve_gb']:9}  "
+                  f"{r['content_budget_bytes']/GB:10.2f}  {r['model_and_runtime_download_bytes']/GB:16.2f}")
+        print("* documents = ceiling minus base and recovery reserve. No extra documents or parity generated.")
     else:
         print("GB   profile      base   content*   recovery*   total*   ceiling  free*")
         for r in rows:
