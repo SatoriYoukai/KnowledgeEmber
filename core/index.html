@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-fDSMcZJIK4cdjOC5I8hVDRn9YISG9oE8qf8UAk/zrxk='; base-uri 'none'; form-action 'none'">
+<title>智识火种 · 断网手册</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #f1f0e9; color: #182e2c; font: 100%/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+body,h1,h2,h3,p,figure { margin: 0; }
+h1,h2 { font-family: "Songti SC","Noto Serif CJK SC",SimSun,serif; line-height: 1.3; }
+h1 { font-size: 2.1rem; }
+h2 { margin: .38em 0 .26em; font-size: 1.95rem; }
+h3 { margin: 1.25em 0 .35em; font-size: 1.1rem; color: #174f48; }
+a { color: #125e54; text-underline-offset: .25em; }
+button,input { font: inherit; border-radius: .25rem; }
+button { cursor: pointer; background: #135a4d; border: 1px solid #135a4d; color: white; padding: .45em .95em; }
+button:hover { background: #0a4038; }
+button.secondary { background: transparent; color: #155649; }
+button.secondary:hover, nav a:hover { background: #e2ede7; }
+:focus-visible { outline: 3px solid #a44a1e; outline-offset: 3px; }
+.page { display: grid; grid-template-columns: 15rem minmax(0,1fr); gap: 3rem; max-width: 73rem; margin: auto; padding: 2.5rem 2rem; }
+.side { position: sticky; top: 1.6rem; align-self: start; }
+.signature { display: flex; align-items: center; gap: .65rem; margin-bottom: .8rem; color: #9e3b15; font-weight: bold; letter-spacing: .18em; }
+.signature svg { width: 2.15rem; height: 2.15rem; }
+.intro { margin: .7em 0 1.1em; }
+nav { border-top: 1px solid #adbeb4; }
+nav a { display: flex; align-items: center; gap: .8rem; padding: .85em .25em; text-decoration: none; border-bottom: 1px solid #ccd3ca; font-weight: bold; }
+nav b,.eyebrow { color: #9e3b15; font: bold .86rem/1.6 Consolas,monospace; letter-spacing: .04em; }
+.side button { margin-top: 1.1rem; }
+.note,.meta { color: #485d57; font-size: .92rem; }
+.side .note { margin-top: .85rem; }
+article { background: #fffef9; border-top: 4px solid #1d574c; margin-bottom: 2.2rem; padding: 2rem 2.65rem; scroll-margin-top: 1rem; }
+article:target { border-color: #ae481e; }
+article:last-child { margin-bottom: 0; }
+.meta,footer { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+footer { margin-top: 1.6rem; padding-top: .65rem; border-top: 1px solid #b5c5bd; color: #4d625c; font-size: .85rem; }
+ol { margin: .55em 0; padding-left: 1.55em; }
+li { margin: .3em 0; }
+li::marker { color: #155649; font-weight: bold; }
+table { border-collapse: collapse; width: 100%; margin: .65em 0; table-layout: fixed; font-size: .95rem; }
+th,td { border: 1px solid #91a69e; padding: .35em .45em; overflow-wrap: anywhere; }
+th { text-align: left; font-weight: 600; background: #e9f0eb; }
+tbody th { width: 28%; }
+td { height: 2.55rem; }
+.ledger { font-variant-numeric: tabular-nums; }
+.ledger th,.ledger td { text-align: center; }
+.ledger th:nth-child(2) { width: 25%; }
+.ledger th:first-child { width: 19%; }
+.blank td { height: 3.3rem; }
+.example,.rules { padding: .8rem 1rem; margin-top: .8rem; background: #f7f0e4; border-left: 3px solid #b25025; }
+.rules { border-color: #1b6559; background: #edf3ee; }
+.example strong,.rules strong { display: block; margin-bottom: .2em; }
+.lines { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.lines span { flex: 1 1 8rem; border-bottom: 1px solid #94a49e; padding-top: .55rem; line-height: 2.3; }
+.calc { margin-top: 1.4rem; border: 1px solid #9bbab0; padding: 1.15rem; background: #f2f7f4; }
+.calc h3 { margin-top: 0; }
+.numbers { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; margin: .95rem 0; }
+.numbers label { font-size: .95rem; font-weight: bold; }
+input { width: 100%; display: block; margin-top: .2rem; border: 1px solid #78978b; background: white; padding: .45em; font-size: 1rem; color: #182e2c; }
+input[aria-invalid="true"] { border: 2px solid #a03a0d; padding: calc(.45em - 1px); }
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+output { display: block; padding: .7rem 1rem; margin: 1rem 0 .6rem; font-variant-numeric: tabular-nums; font-weight: bold; background: #174f48; color: white; overflow-wrap: anywhere; }
+output.error { background: #833315; }
+.drawing { display: grid; grid-template-columns: 1fr minmax(9rem,43%); gap: 1.6rem; align-items: center; margin-top: 1em; }
+.drawing svg { display: block; width: 100%; height: auto; }
+.drawing figcaption { font-size: .9em; text-align: center; }
+.drawing h3 { margin-top: 0; }
+@media (max-width: 930px), (max-height: 680px) {
+  .page { display: block; max-width: 52rem; padding: 1.2rem; }
+  .side { position: static; padding: .25rem .3rem 1.35rem; }
+  .signature { margin-bottom: .25rem; }
+  .intro { margin: .45rem 0 .7rem; }
+  nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1rem; }
+  nav a { padding: .65em 0; }
+  .side button { margin-top: .8rem; }
+  .side .note { margin-top: .5rem; }
+}
+@media (max-width: 600px) {
+  .page { padding: .8rem .55rem; }
+  article { padding: 1rem .8rem; margin-bottom: 1.2rem; }
+  nav { column-gap: .6rem; }
+  nav a { gap: .45rem; font-size: .95rem; }
+  h1,h2 { font-size: 1.65rem; }
+  .numbers { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .drawing { display: block; }
+  .drawing figure { max-width: 20em; margin: 1em auto; }
+  .calc { padding: .8rem; }
+  table { font-size: .88rem; }
+  th,td { padding: .32em; }
+  .ledger th,.ledger td { padding: .25em .1em; }
+  .meta { font-size: .8rem; }
+}
+@page { size: A4 portrait; margin: 14mm 15mm; }
+@media print {
+  html,body,.page,article { background: white; margin: 0; padding: 0; }
+  html { font-size: 11pt; line-height: 1.55; }
+  *,article:target { color: #000 !important; background: transparent !important; border-color: #333 !important; }
+  .page { display: block; }
+  .side,.screen,.calc,footer a { display: none !important; }
+  article { break-after: page; page-break-after: always; padding-top: 3mm; border-top: 2pt solid; }
+  article:last-of-type { break-after: auto; page-break-after: auto; }
+  h2 { font-size: 20pt; }
+  h3 { margin-top: 4.5mm; font-size: 13pt; }
+  tr,figure,.rules,.example { page-break-inside: avoid; break-inside: avoid; }
+  .rules,.example { margin-top: 3.5mm; padding: 2mm 3mm; border: 1px solid; border-left-width: 3px; }
+  td { height: 11mm; }
+  .blank td { height: 14mm; }
+  footer { margin-top: 5mm; padding-top: 2mm; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="side" id="start">
+  <div class="signature">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <path fill="currentColor" d="M21 2C22 10 31 12 28 21Q26 26 20 27C12 26 10 19 14 14Q15 18 17 18C14 11 21 9 21 2Z"/>
+      <path fill="none" stroke="#184d44" stroke-width="2.5" stroke-linejoin="round" d="M3 24L20 31L37 24M3 30L20 37L37 30"/>
+    </svg>
+    智识火种
+  </div>
+  <h1>断网手册</h1>
+  <p class="intro">选一件事，照着做。五张纸都能单独抄用。</p>
+  <nav aria-label="按场景查找">
+    <a href="#contact"><b>01</b>联系家人</a>
+    <a href="#ledger"><b>02</b>交接物资</a>
+    <a href="#calculate"><b>03</b>估算余量</a>
+    <a href="#source"><b>04</b>核对消息</a>
+    <a href="#lesson"><b>05</b>停电上课</a>
+  </nav>
+  <button id="print" type="button" hidden>打印手册</button>
+  <p class="note">用浏览器打印，建议选 A4 纵向。打印版只含空表和固定例题，可按页码选印。</p>
+  <p class="note">免安装，单个网页可离线打开。另有纯文本版 KE.txt。表格供手写，填写后请自行保管。</p>
+</header>
+<main>
+<article id="contact" aria-labelledby="contact-title">
+  <div class="meta"><span class="eyebrow">01 / 05　家庭联络卡</span><span>智识火种 · 断网手册</span></div>
+  <h2 id="contact-title">失去联系，下一次怎样碰头？</h2>
+  <p>平时一起填好这张卡，各自留一份。让每个人照着自己的卡说一遍时间、地点和备用约定，发现差别就一起改。</p>
+  <h3>先记下能帮忙转达的人</h3>
+  <table aria-label="家庭联系人">
+    <thead><tr><th scope="col">称呼</th><th scope="col">常用联系方式</th><th scope="col">备用方式或转达人</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>把约定写到能找到同一个地方</h3>
+  <p class="note">“图书馆见”容易走散。写清哪座图书馆、哪个门、门里还是门外，另写约定何时失效。以下各项由家人商定。</p>
+  <table aria-label="联络和碰头约定">
+    <tbody>
+      <tr><th scope="row">下次联系</th><td>　月　日　　时　　分　　方式</td></tr>
+      <tr><th scope="row">碰头地点与标志</th><td></td></tr>
+      <tr><th scope="row">约定时段</th><td>　月　日　　时　　分至　　月　日　　时　　分</td></tr>
+      <tr><th scope="row">错过时如何联系</th><td></td></tr>
+      <tr><th scope="row">备用地点与时间</th><td></td></tr>
+      <tr><th scope="row">谁已确认这版</th><td></td></tr>
+    </tbody>
+  </table>
+  <div class="rules"><strong>托人捎话时，一次说清</strong>我是＿＿。请在＿＿前转告＿＿。我在＿＿，下一次会在＿＿时通过＿＿联系。请把你听到的时间和地点念一遍。</div>
+  <div class="lines"><span>更新日期</span><span>约定有效至</span><span>记录人</span></div>
+  <p class="note">只写联络所需的信息。给别人复制手册时，用空白版。地点与时间需按现场情况重新确认。</p>
+  <footer><span>KE v0.2　原创空表 · 01</span><a href="#start">返回目录</a></footer>
+</article>
+
+<article id="ledger" aria-labelledby="ledger-title">
+  <div class="meta"><span class="eyebrow">02 / 05　物资台账</span><span>智识火种 · 断网手册</span></div>
+  <h2 id="ledger-title">换人接手，账和实物对得上吗？</h2>
+  <p>一张表只记一种物品、一个地点、一种单位。整包和散件先换成同一单位。第一行写清起数，之后每次收发另起一行。</p>
+  <div class="lines"><span>品名</span><span>地点</span><span>单位</span><span>页码</span></div>
+  <h3>每次收发后立即结算</h3>
+  <p><strong>结存 = 上次结存 + 本次收到 − 本次发出。</strong>没有收发填 0，未查清的数标“待核”。</p>
+  <table class="ledger" aria-label="收发记录空表">
+    <thead><tr><th scope="col">日期时间</th><th scope="col">来自或交给谁</th><th scope="col">收到</th><th scope="col">发出</th><th scope="col">结存</th><th scope="col">经手</th></tr></thead>
+    <tbody>
+      <tr><td></td><td>起数</td><td>—</td><td>—</td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="example"><strong>例题 · 练习纸以张为单位</strong>开箱时有 42 张，收到 2 包，每包 5 张，先记收到 10 张，结存 52 张。后来发出 12 张，再记一行，结存 40 张。</div>
+  <h3>交接前，另一个人重新数一遍</h3>
+  <p>差额 = 实点数 − 账面结存。若实点 39 张，差额是 −1 张。先查单位和收发记录，把差额及核实经过另记一行，保留原数。</p>
+  <div class="lines"><span>账面结存</span><span>实点数</span><span>差额</span></div>
+  <div class="lines"><span>待核事项及经手人</span><span>交接时间与双方签字</span></div>
+  <footer><span>KE v0.2　原创空表 · 02</span><a href="#start">返回目录</a></footer>
+</article>
+<article id="calculate" aria-labelledby="calculate-title">
+  <div class="meta"><span class="eyebrow">03 / 05　余量计算</span><span>智识火种 · 断网手册</span></div>
+  <h2 id="calculate-title">按现在的用量，还能用几天？</h2>
+  <p>只算一种物品。先确定起数对应的时间，只加减此后已发生的收发。如果手里已有最新实点数，就把它填作起数，收到和发出都填 0。</p>
+  <section id="calculator" class="calc" aria-labelledby="calc-title" hidden>
+    <h3 id="calc-title">本地计算器</h3>
+    <p id="format" class="note">前五项用同一单位，填 0 至 999999.999，最多三位小数。每日合计须大于 0，计划天数为 1 至 9999 的整数。</p>
+    <div class="numbers">
+      <label>起数<input id="opening" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
+      <label>收到总量<input id="received" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
+      <label>发出总量<input id="issued" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
+      <label>预留不动<input id="reserve" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
+      <label>每日合计用量<input id="daily" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
+      <label>计划天数<input id="days" type="text" inputmode="numeric" autocomplete="off" aria-describedby="format"></label>
+    </div>
+    <div class="actions">
+      <button type="button" id="run">计算</button>
+      <button type="button" id="sample" class="secondary">填入纸张例题</button>
+      <button type="button" id="clear" class="secondary">清空</button>
+    </div>
+    <output id="answer" aria-live="polite" aria-atomic="true">填完六项后点“计算”，也可以先试例题。</output>
+    <p class="note">本页不上传、不主动保存输入。用完可点“清空”。打印时只保留手算页。</p>
+  </section>
+  <noscript><p class="screen note">脚本已关闭，请按下面的步骤用纸笔计算。</p></noscript>
+  <h3>纸笔算法</h3>
+  <ol>
+    <li><strong>结存</strong> = 起数 + 收到总量 − 发出总量。</li>
+    <li><strong>可用量</strong> = 结存 − 预留不动的数量。若结存或可用量为负，先查账和预留数。</li>
+    <li><strong>完整天数</strong> = 可用量 ÷ 每日合计用量，只取整数部分。零用量或未知用量无法推算天数。</li>
+    <li><strong>零头</strong> = 可用量 − 完整天数 × 每日合计用量。</li>
+    <li><strong>计划所需</strong> = 每日合计用量 × 计划天数。所需减可用，正数表示还缺多少，负数去掉负号就是剩余量。等于 0 时刚好够用。</li>
+  </ol>
+  <div class="example">
+    <strong>例题 · 一叠纸能否用满 10 天？</strong>
+    <p>起数 42 张，收到 10 张，发出 12 张，结存 40 张。留出 6 张，可用 34 张。每天合计用 4 张，34 ÷ 4 = 8 余 2，能用满 8 天，还剩 2 张。</p>
+    <p>计划 10 天需 4 × 10 = 40 张，可用 34 张，还缺 6 张。验算一下，8 × 4 + 2 + 6 = 40 张，正好等于结存。</p>
+  </div>
+  <h3>每日用量拿不准时</h3>
+  <p>把最近几天的用量逐日记下来。例如连续三天分别用了 3、4、5 张纸，平均每天 4 张。按每天 4 张算，34 张够用满 8 天。换成每天 5 张再算，只够 6 天。两种估计都注明假设。</p>
+  <h3>换成自己的数再算一次</h3>
+  <div class="lines"><span>物品及单位</span><span>起数</span><span>收到</span><span>发出</span></div>
+  <div class="lines"><span>结存</span><span>预留</span><span>可用量</span><span>每日合计</span></div>
+  <div class="lines"><span>完整天数</span><span>零头</span><span>计划天数</span><span>还缺或剩余</span></div>
+  <p class="note">仅按用量不变、没有新增收发估算。用量由实际记录确定，例题数字不代表任何物品的建议用量。</p>
+  <footer><span>KE v0.2　原创算例 · 03</span><a href="#start">返回目录</a></footer>
+</article>
+
+<article id="source" aria-labelledby="source-title">
+  <div class="meta"><span class="eyebrow">04 / 05　消息核对单</span><span>智识火种 · 断网手册</span></div>
+  <h2 id="source-title">两个人都这样说，消息来自哪里？</h2>
+  <p>把亲眼见到的、别人转述的、自己推测的分开写。两人转述同一张通知，只算一个出处。记不清的地方标“待核”，留给下一位接手的人。</p>
+  <div class="example">
+    <strong>练习 · 一条没有日期的口信</strong>
+    <p>周三上午，小林和小余都说“阅览室明天开门”。一问，两人看的都是周一写的同一张便条。便条里的“明天”指周二。周四开不开，仍然不知道。</p>
+  </div>
+  <h3>先把原话放回当时的时间和地点</h3>
+  <table class="blank" aria-label="现场消息记录">
+    <tbody>
+      <tr><th scope="row">收到时间与记录人</th><td></td></tr>
+      <tr><th scope="row">最初是谁发布的</th><td></td></tr>
+      <tr><th scope="row">原文位置或编号</th><td></td></tr>
+      <tr><th scope="row">原话或亲眼所见</th><td></td></tr>
+      <tr><th scope="row">发布时间</th><td></td></tr>
+      <tr><th scope="row">适用人群、地点与时段</th><td></td></tr>
+      <tr><th scope="row">经谁转达</th><td></td></tr>
+      <tr><th scope="row">另一个独立出处</th><td></td></tr>
+    </tbody>
+  </table>
+  <h3>传给下一位时，带上不确定的部分</h3>
+  <div class="lines"><span>已确认的部分及依据</span></div>
+  <div class="lines"><span>仍待核实或有冲突的部分</span></div>
+  <div class="lines"><span>由谁复核</span><span>下次核对时间与地点</span></div>
+  <p class="note">更正时留下原记录、改动原因和时间。转达时把“明天”换成明确日期，原话仍照录。</p>
+  <footer><span>KE v0.2　原创空表 · 04</span><a href="#start">返回目录</a></footer>
+</article>
+
+<article id="lesson" aria-labelledby="lesson-title">
+  <div class="meta"><span class="eyebrow">05 / 05　停电纸笔课</span><span>智识火种 · 断网手册</span></div>
+  <h2 id="lesson-title">把一间屋子画在纸上</h2>
+  <p>准备一支笔和一张纸，两个人轮流出题。学完这节课，你能用格子表示实际长度，还能让别人只看图就找对位置。</p>
+  <div class="drawing">
+    <div>
+      <h3>先约定一格代表多长</h3>
+      <p>假设一间长方形屋子长 6 米、宽 4 米。画 12 列、8 行大小相同的正方格，每格的边长代表 0.5 米。横着数 12 格，正好是 6 米。</p>
+      <p>在左下角写“起点”。沿格线向右数 4 格，再向上数 2 格，在交点上画一个圆圈。</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 260 180" role="img" aria-label="十二列八行的空白方格，左下角黑点为起点">
+        <rect x="10" y="10" width="240" height="160" fill="none" stroke="#243b36" stroke-width="1.5"/>
+        <path fill="none" stroke="#85958e" stroke-width=".8" d="M30 10v160 M50 10v160 M70 10v160 M90 10v160 M110 10v160 M130 10v160 M150 10v160 M170 10v160 M190 10v160 M210 10v160 M230 10v160 M10 30h240 M10 50h240 M10 70h240 M10 90h240 M10 110h240 M10 130h240 M10 150h240"/>
+        <circle cx="10" cy="170" r="4.5" fill="#1c3831"/>
+      </svg>
+      <figcaption>左下角为起点，每格边长代表 0.5 米。</figcaption>
+    </figure>
+  </div>
+  <h3>把下方的答案遮住，再向同伴提问</h3>
+  <ol>
+    <li>圆圈在起点右边几米、上方几米？沿刚才的两段格线一共走了几米？</li>
+    <li>把圆圈和起点当作对角，画出一个边沿格线的长方形。里面有几格？代表多大面积？</li>
+    <li>另画一张图，改成每格边长代表 1 米。屋子该画几列几行？原来的圆圈现在画在哪个交点？</li>
+  </ol>
+  <div class="lines"><span>我的计算</span></div>
+  <div class="lines"><span>同伴的验算</span></div>
+  <div class="rules">
+    <strong>核对答案</strong>
+    <p>① 右 2 米，上 1 米，沿这两段共 3 米。② 里面有 4 × 2 = 8 格。每小格代表 0.5 × 0.5 = 0.25 平方米，合计 2 平方米。也可用 2 米 × 1 米验算。</p>
+    <p>③ 改画 6 列、4 行，从左下角向右 2 格、向上 1 格。图上的格数变了，屋子的实际大小和圆圈的位置都没变。</p>
+  </div>
+  <h3>换你来教</h3>
+  <p>换一个交点，写下起点、方向、每格长度和实际距离，交给同伴另画一张图。两张图对不上时，先查是不是把第一条线当成了第一格。</p>
+  <footer><span>KE v0.2　原创练习 · 05</span><a href="#start">返回目录</a></footer>
+</article>
+<aside class="note" aria-label="来源和适用范围">
+  <strong>来源与边界</strong>　智识火种项目编写，2026 年 12 月 15 日。表格为空白模板，算例和口信均为虚构。计算依据是收支相抵、带余除法与长方形面积公式。本册供记录和教学使用，不含实时信息、医疗或安全处置指引。
+</aside>
+</main>
+</div>
+<script>
+(function () {
+  "use strict";
+  function byId(id) { return document.getElementById(id); }
+  var names = ["起数", "收到总量", "发出总量", "预留数量", "每日合计用量", "计划天数"];
+  var fields = ["opening", "received", "issued", "reserve", "daily", "days"].map(byId);
+  var output = byId("answer");
+  var example = ["42", "10", "12", "6", "4", "10"];
+
+  // Integer thousandths avoid rounding up the number of complete days.
+  // Even the largest daily amount times 9999 stays below 2^53.
+  function read(value, isDays) {
+    var text = value.trim().replace(/[０-９．]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 65248);
+    });
+    if (isDays) return /^[0-9]{1,4}$/.test(text) && Number(text) > 0 ? Number(text) : null;
+    var m = /^([0-9]{1,6})(?:[.]([0-9]{1,3}))?$/.exec(text);
+    return m ? Number(m[1]) * 1000 + Number(((m[2] || "") + "000").slice(0, 3)) : null;
+  }
+  function quantity(n) {
+    var fraction = String(1000 + n % 1000).slice(1).replace(/0+$/, "");
+    return String(Math.floor(n / 1000)) + (fraction ? "." + fraction : "");
+  }
+  function report(message, error) {
+    output.className = error ? "error" : "";
+    output.textContent = message;
+  }
+  function invalid(index, message) {
+    fields[index].setAttribute("aria-invalid", "true");
+    report(message, true);
+    fields[index].focus();
+  }
+  function resetErrors() {
+    fields.forEach(function (field) { field.removeAttribute("aria-invalid"); });
+  }
+  function calculate() {
+    resetErrors();
+    var values = [];
+    for (var i = 0; i < fields.length; i++) {
+      var v = read(fields[i].value, i === 5);
+      if (v === null) {
+        return invalid(i, names[i] + (i === 5 ? "请填 1 至 9999 的整数。" :
+          "请填 0 至 999999.999 的数字，最多三位小数。没有收发时填 0。"));
+      }
+      values.push(v);
+    }
+    var balance = values[0] + values[1] - values[2];
+    if (balance < 0) return invalid(2, "发出总量超过起数与收到总量之和，请查账。");
+    var usable = balance - values[3];
+    if (usable < 0) return invalid(3, "预留数量超过结存 " + quantity(balance) + "，请核对。");
+    var daily = values[4], days = values[5];
+    if (daily === 0) return invalid(4, "每日合计用量是 0，无法推算天数。");
+    var whole = Math.floor(usable / daily), rest = usable % daily;
+    var target = daily * days, difference = target - usable;
+    var outcome = difference === 0 ? "刚好够用" : difference > 0 ?
+      "还缺 " + quantity(difference) : "可剩 " + quantity(-difference);
+    report("结存 " + quantity(balance) + "，可用 " + quantity(usable) +
+      "。能用满 " + whole + " 天，零头 " + quantity(rest) + "。计划 " + days +
+      " 天需 " + quantity(target) + "，" + outcome + "。");
+  }
+  fields.forEach(function (field) {
+    field.addEventListener("input", function () {
+      resetErrors();
+      report("已修改，请重新计算。");
+    });
+    field.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.isComposing) calculate();
+    });
+  });
+  byId("run").addEventListener("click", calculate);
+  byId("sample").addEventListener("click", function () {
+    fields.forEach(function (field, index) { field.value = example[index]; });
+    calculate();
+  });
+  byId("clear").addEventListener("click", function () {
+    fields.forEach(function (field) { field.value = ""; });
+    resetErrors();
+    report("已清空。");
+    fields[0].focus();
+  });
+  byId("print").addEventListener("click", function () { window.print(); });
+  byId("print").hidden = false;
+  byId("calculator").hidden = false;
+}());
+</script>
+</body>
+</html>

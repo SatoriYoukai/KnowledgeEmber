@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "component_id": "wiki",
+  "kind": "zim-content-provenance",
+  "platforms": [
+    "windows-x64"
+  ],
+  "version": "2026-08",
+  "source": "https://download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim",
+  "target": "resources/wiki/wikipedia_zh_all_maxi_2026-08.zim",
+  "bytes": 26601056121,
+  "sha256": "704b43f43d2e8026990cc5577cf7571c25ab2ca5d4e4f2624a182b5f0fe57c10",
+  "verification": {
+    "status": "historical_verified",
+    "method": "Fixed byte length and independent full-file SHA-256 matched the verified official metadata.",
+    "historical_producer_record": {
+      "project_report": "reports/20261110/wiki-producer-3.8.1.json",
+      "bytes": 3230,
+      "sha256": "ccbec0f7ed9cabdd9a4c7638a0f68fb436fcebbe48606f5323a18a5614a8e4f4",
+      "scope": "Historical content preparation, not included in this repository or evidence of current release acceptance."
+    },
+    "upstream_integrity_metadata": [
+      {
+        "source": "https://download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim.sha256",
+        "bytes": 100,
+        "sha256": "9d387407c5d223da459b41403456033de042716beeaf88c7f0ff3e3e61d67e3c"
+      },
+      {
+        "source": "https://download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim.meta4",
+        "bytes": 382626,
+        "sha256": "860ecc4b6900215c0f7f96743f2ccf29ac9672e8d9d8ba98a6e5e95e11717c61"
+      }
+    ]
+  },
+  "archive_metadata": {
+    "Creator": "Wikipedia",
+    "Publisher": "openZIM",
+    "UUID": "bd5231a5-b3d7-4193-7f9b-3bf7764f195a",
+    "Date": "2026-08-03"
+  },
+  "runtime_binding": {
+    "manifest": "release-manifest.json",
+    "component_id": "kiwix",
+    "required_tools_version": "3.8.2",
+    "license_materials_selector": {
+      "manifest": "release-manifest.json",
+      "target_prefixes": [
+        "licenses/msys2/",
+        "licenses/build-recipes/",
+        "licenses/upstream/"
+      ],
+      "source_prefixes": [
+        "sources/msys2/",
+        "sources/upstream/",
+        "build-scripts/"
+      ]
+    },
+    "status": "Check component kiwix, kiwix-manifest.json and the listed paths. Private engineering status only; source, font, media and embedded-resource reviews remain open."
+  },
+  "historical_validation_runtime": {
+    "tools_version": "3.8.1",
+    "scope": "Historical internal content smoke only.",
+    "formal_release_runtime": false
+  },
+  "rights": {
+    "item_terms": "Retain the original article and media notices, exceptions, source and revision attribution, and apply their respective terms.",
+    "single_article_observation": {
+      "title": "中国计算机学会计算机博物馆",
+      "html_bytes": 35208,
+      "html_sha256": "e4d2d0d870a399b20234e8e513843943e62a471c77c5c7dd2379b7090fdcfda5",
+      "source_revision_url": "https://zh.wikipedia.org/wiki/?title=%E4%B8%AD%E5%9B%BD%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E4%BC%9A%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8D%9A%E7%89%A9%E9%A6%86&oldid=93524727",
+      "last_edited": "2026-07-17",
+      "footer_text_license_label": "Creative Commons Attribution-Share Alike 4.0",
+      "footer_text_license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh",
+      "text_exception_qualifier": "unless otherwise noted",
+      "media_qualifier": "Additional terms may apply for the media files.",
+      "html_img_tag_count": 1,
+      "visible_per_image_author_or_license_in_observed_html": false,
+      "scope": "These observations cover this single article HTML. Each archive item retains its own rights and attribution conditions.",
+      "engineering_observation_sha256": "87f94954f01e7177e4b294fed39e41d6925e8970402f848d65b84c90d1963444"
+    },
+    "historical_metadata_key_responses": {
+      "License": 404,
+      "Licence": 404,
+      "scope": "HTTP responses for these two keys during the historical internal smoke."
+    },
+    "license_text_files": [
+      {
+        "source": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt",
+        "target": "licenses/wiki/CC-BY-SA-4.0-legalcode.txt",
+        "bytes": 20138,
+        "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+        "media_type": "text/plain; charset=utf-8"
+      }
+    ]
+  }
+}

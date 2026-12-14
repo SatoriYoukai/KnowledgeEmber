@@ -1,0 +1,624 @@
+{
+  "schema": 1,
+  "module": "kiwix-static-crt-and-headers-corresponding-source",
+  "approval": "6.2KE consulting approved one complete shared fixed-commit source body with exact independent CRT and headers recipes; conveyed by parent",
+  "publication_root": "sources/msys2/crt-headers-closure",
+  "source_bodies": [
+    {
+      "id": "mingw-w64-shared-e3d18511f",
+      "archive_relative_path": "../mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst",
+      "archive_filename": "mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst",
+      "archive_bytes": 59897216,
+      "archive_sha256": "1da3dad4f6916d0c23e8fe76c38ed79946fb32078f94047c0475229b8112a1db",
+      "archive_signature_relative_path": "../mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst.sig",
+      "archive_signature_primary_fingerprint": "5F944B027F7FE2091985AA2EFA11531AA0AA7F57",
+      "source_repo_path_inside_archive": "mingw-w64-winpthreads/mingw-w64",
+      "source_commit": "e3d18511f9759d455cae20c34703eea4a0723cf3",
+      "source_tree": "0954b57774bff5dc6b3491d25d82b510d2590986",
+      "git_archive_bytes": 140769280,
+      "git_archive_sha256": "f96372df71b5f32f54e0c3d37e59dfc4628b41137f64a87e7ca67eda6d197185",
+      "pack_index_fsck_and_commit_verification": "passed",
+      "git_metadata_required": true,
+      "git_metadata_reason": "Both exact package recipes compute pkgver using git describe --long on the fixed commit. Retain the complete bare repository, its object packs and refs.",
+      "must_ship_even_if_winpthread_DLL_is_not_selected": true
+    }
+  ],
+  "packages": [
+    {
+      "name": "mingw-w64-ucrt-x86_64-crt",
+      "base": "mingw-w64-crt",
+      "version": "14.0.0.r598.ge3d18511f-1",
+      "original_binary": {
+        "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-crt-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+        "bytes": 4097457,
+        "sha256": "e863d0d1c5cef1269738f23dcc155b9b0d161d198b93d9d5aa481cb3a2f2cf53",
+        "signature_primary_fingerprint": "5F944B027F7FE2091985AA2EFA11531AA0AA7F57"
+      },
+      "recipe": {
+        "path": "packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD",
+        "bytes": 3764,
+        "sha256": "18a0d7c5e32a7a118f220c681f3acccc8210a77bc1a08b4ef0b823932c8b9422"
+      },
+      "recipe_origin_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/07f00a4d37082cdeaeefc366ff939b9975cf83fd/mingw-w64-crt/PKGBUILD",
+      "recipe_matches_signed_binary_BUILDINFO": true,
+      "package_info": {
+        "path": "packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO",
+        "bytes": 722,
+        "sha256": "bc58ea827c6590782ef40c632f6291a4fcfb2402765e81757828e3ed2eacc158"
+      },
+      "build_info": {
+        "path": "packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO",
+        "bytes": 7459,
+        "sha256": "f57791a3e52a9792da6581c9eede0958a90265dd6a97ad437bfbcc2c10606b1b"
+      },
+      "buildinfo_environment": {
+        "format": [
+          "2"
+        ],
+        "pkgname": [
+          "mingw-w64-ucrt-x86_64-crt"
+        ],
+        "pkgbase": [
+          "mingw-w64-crt"
+        ],
+        "pkgver": [
+          "14.0.0.r598.ge3d18511f-1"
+        ],
+        "pkgarch": [
+          "any"
+        ],
+        "pkgbuild_sha256sum": [
+          "18a0d7c5e32a7a118f220c681f3acccc8210a77bc1a08b4ef0b823932c8b9422"
+        ],
+        "packager": [
+          "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41616648465/job/125851650270)"
+        ],
+        "builddate": [
+          "1793700738"
+        ],
+        "builddir": [
+          "/d/W/B"
+        ],
+        "startdir": [
+          "/d/W/B"
+        ],
+        "buildtool": [
+          "makepkg"
+        ],
+        "buildtoolver": [
+          "6.1.0"
+        ],
+        "buildenv": [
+          "!distcc",
+          "color",
+          "!ccache",
+          "check",
+          "!sign"
+        ],
+        "options": [
+          "strip",
+          "docs",
+          "!libtool",
+          "staticlibs",
+          "emptydirs",
+          "zipman",
+          "purge",
+          "!debug",
+          "!lto",
+          "!autodeps"
+        ],
+        "installed": [
+          "autoconf-wrapper-20260320-3-any",
+          "autoconf2.69-2.69-4-any",
+          "autoconf2.71-2.71-4-any",
+          "autoconf2.72-2.72-4-any",
+          "autoconf2.73-2.73-1-any",
+          "automake-wrapper-20260320-3-any",
+          "automake1.15-1.15.1-4-any",
+          "automake1.16-1.16.5-1-any",
+          "automake1.17-1.17-2-any",
+          "automake1.18-1.18.1-2-any",
+          "automake1.19-1.19-1-any",
+          "base-2022.06-1-any",
+          "base-devel-2026.08-3-any",
+          "bash-5.3.20-3-x86_64",
+          "bash-completion-2.18.0-1-any",
+          "binutils-2.47-1-x86_64",
+          "bison-3.8.2-5-x86_64",
+          "brotli-1.2.1-1-x86_64",
+          "bsdtar-3.8.11-1-x86_64",
+          "bzip2-1.0.8-4-x86_64",
+          "ca-certificates-20260816-4-any",
+          "coreutils-9.0-1-x86_64",
+          "curl-8.23.0-1-x86_64",
+          "dash-0.5.13.5-1-x86_64",
+          "db-6.2.32-6-x86_64",
+          "diffutils-3.12-1-x86_64",
+          "dos2unix-7.5.7-1-x86_64",
+          "file-5.48-2-x86_64",
+          "filesystem-2026.10.18-3-x86_64",
+          "findutils-4.11.0-2-x86_64",
+          "flex-2.6.4-5-x86_64",
+          "gawk-5.4.1-1-x86_64",
+          "gcc-libs-16.2.0-1-x86_64",
+          "gdbm-1.26-1-x86_64",
+          "getent-2.18.90-6-x86_64",
+          "gettext-0.22.5-1-x86_64",
+          "git-2.56.0-1-x86_64",
+          "gmp-6.3.0-2-x86_64",
+          "gnupg-2.4.9-3-x86_64",
+          "grep-1~3.0-7-x86_64",
+          "gzip-1.15-1-x86_64",
+          "heimdal-7.8.0-8-x86_64",
+          "heimdal-libs-7.8.0-8-x86_64",
+          "inetutils-2.8-1-x86_64",
+          "info-7.2-3-x86_64",
+          "less-710-1-x86_64",
+          "libargp-20260115-1-x86_64",
+          "libasprintf-0.22.5-1-x86_64",
+          "libassuan-3.0.2-1-x86_64",
+          "libbz2-1.0.8-4-x86_64",
+          "libcbor-0.14.0-2-x86_64",
+          "libcurl-8.23.0-1-x86_64",
+          "libdb-6.2.32-6-x86_64",
+          "libedit-20240808_3.1-1-x86_64",
+          "libexpat-2.10.0-1-x86_64",
+          "libffi-3.8.0-1-x86_64",
+          "libfido2-1.17.0-1-x86_64",
+          "libgcrypt-1.12.4-1-x86_64",
+          "libgdbm-1.26-1-x86_64",
+          "libgettextpo-0.22.5-1-x86_64",
+          "libgnutls-3.8.13-2-x86_64",
+          "libgpg-error-1.61-1-x86_64",
+          "libhogweed-4.0-1-x86_64",
+          "libiconv-1.19-1-x86_64",
+          "libidn2-2.3.8-1-x86_64",
+          "libintl-0.22.5-1-x86_64",
+          "libksba-1.8.1-1-x86_64",
+          "liblz4-1.10.0-1-x86_64",
+          "liblzma-5.8.4-1-x86_64",
+          "libnettle-4.0-1-x86_64",
+          "libnghttp2-1.71.0-1-x86_64",
+          "libnghttp3-1.19.0-1-x86_64",
+          "libngtcp2-1.26.0-1-x86_64",
+          "libnpth-1.8-1-x86_64",
+          "libopenssl-3.6.5-1-x86_64",
+          "libp11-kit-0.26.5-1-x86_64",
+          "libpcre-8.45-5-x86_64",
+          "libpcre2_8-10.49-1-x86_64",
+          "libpsl-0.23.2-2-x86_64",
+          "libreadline-8.3.006-2-x86_64",
+          "libsqlite-3.54.1-1-x86_64",
+          "libssh2-1.11.1-1-x86_64",
+          "libtasn1-4.21.0-1-x86_64",
+          "libunistring-1.4.2-1-x86_64",
+          "libutil-linux-2.40.2-2-x86_64",
+          "libxcrypt-4.5.2-1-x86_64",
+          "libzstd-1.5.7-1-x86_64",
+          "m4-1.4.21-1-x86_64",
+          "make-4.4.1-3-x86_64",
+          "mingw-w64-ucrt-x86_64-autotools-2026.08.04-1-any",
+          "mingw-w64-ucrt-x86_64-binutils-2.47-4-any",
+          "mingw-w64-ucrt-x86_64-cc-libs-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-crt-14.0.0.r569.g34eeafb7d-1-any",
+          "mingw-w64-ucrt-x86_64-gcc-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-gettext-libtextstyle-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-gettext-tools-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any",
+          "mingw-w64-ucrt-x86_64-headers-14.0.0.r598.ge3d18511f-1-any",
+          "mingw-w64-ucrt-x86_64-isl-0.28-1-any",
+          "mingw-w64-ucrt-x86_64-libgcc-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-libiconv-1.19-1-any",
+          "mingw-w64-ucrt-x86_64-libltdl-2.6.2-1-any",
+          "mingw-w64-ucrt-x86_64-libstdc++-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-libtool-2.6.2-1-any",
+          "mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r569.g34eeafb7d-1-any",
+          "mingw-w64-ucrt-x86_64-mpc-1.4.1-1-any",
+          "mingw-w64-ucrt-x86_64-mpfr-4.2.2-3-any",
+          "mingw-w64-ucrt-x86_64-pkgconf-1~3.0.10-1-any",
+          "mingw-w64-ucrt-x86_64-tzdata-2026f-1-any",
+          "mingw-w64-ucrt-x86_64-windows-default-manifest-20260815-1-any",
+          "mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r569.g34eeafb7d-1-any",
+          "mingw-w64-ucrt-x86_64-zlib-1.3.2-3-any",
+          "mingw-w64-ucrt-x86_64-zstd-1.5.7-2-any",
+          "mintty-1~3.8.3-1-x86_64",
+          "mpfr-4.2.2-1-x86_64",
+          "msys2-keyring-1~20260814-1-any",
+          "msys2-launcher-1.5-3-x86_64",
+          "msys2-runtime-3.6.12-1-x86_64",
+          "nano-9.3-1-x86_64",
+          "ncurses-6.6-2-x86_64",
+          "nettle-4.0-1-x86_64",
+          "openssh-10.6p1-1-x86_64",
+          "openssl-3.6.5-1-x86_64",
+          "p11-kit-0.26.5-1-x86_64",
+          "pacman-6.1.0-29-x86_64",
+          "pacman-contrib-1.10.6-2-x86_64",
+          "pacman-mirrors-20260129-1-any",
+          "patch-2.8.1-1-x86_64",
+          "perl-5.42.3-3-x86_64",
+          "perl-authen-sasl-2.2100-2-any",
+          "perl-clone-0.51-1-x86_64",
+          "perl-convert-binhex-1.125-3-any",
+          "perl-encode-locale-1.05-3-any",
+          "perl-error-0.17031-1-any",
+          "perl-file-listing-6.16-2-any",
+          "perl-html-parser-3.86-2-x86_64",
+          "perl-html-tagset-3.24-2-any",
+          "perl-http-cookiejar-0.014-2-any",
+          "perl-http-cookies-6.12-2-any",
+          "perl-http-daemon-6.17-2-any",
+          "perl-http-date-6.08-2-any",
+          "perl-http-message-7.04-2-any",
+          "perl-http-negotiate-6.01-4-any",
+          "perl-io-html-1.004-3-any",
+          "perl-io-socket-ssl-2.099-2-any",
+          "perl-io-stringy-2.113-4-any",
+          "perl-libwww-6.83-3-any",
+          "perl-lwp-mediatypes-6.05-2-any",
+          "perl-mailtools-2.22-2-any",
+          "perl-mime-tools-5.518-2-any",
+          "perl-net-http-6.24-2-any",
+          "perl-net-smtp-ssl-1.04-3-any",
+          "perl-net-ssleay-1.96-2-x86_64",
+          "perl-termreadkey-2.38-9-x86_64",
+          "perl-timedate-2.35-2-any",
+          "perl-try-tiny-0.32-2-any",
+          "perl-uri-5.40-1-any",
+          "perl-www-robotrules-6.03-2-any",
+          "pinentry-1.3.3-1-x86_64",
+          "rebase-4.5.0-5-x86_64",
+          "sed-4.9-1-x86_64",
+          "tar-1.35-3-x86_64",
+          "time-1.10-1-x86_64",
+          "tzcode-2026f-1-x86_64",
+          "util-linux-2.40.2-2-x86_64",
+          "wget-1.25.0-5-x86_64",
+          "which-2.25-1-x86_64",
+          "xz-5.8.4-1-x86_64",
+          "zlib-1.3.2-1-x86_64",
+          "zstd-1.5.7-1-x86_64"
+        ]
+      },
+      "build_commands": {
+        "provenance": "Exact original authenticated PKGBUILD functions; not executed by this source audit",
+        "pkgver_function": "pkgver() {\n  cd mingw-w64\n  git describe --long ${_commit} | sed 's/\\([^-]*-g\\)/r\\1/;s/-/./g;s/^v//g'\n}\n",
+        "build_function": "build() {\n  declare -a _extra_config\n  case \"$CARCH\" in\n    i686)\n      _extra_config=(\"--disable-lib64\" \"--enable-lib32\")\n    ;;\n    x86_64)\n      _extra_config=(\"--disable-lib32\" \"--enable-lib64\")\n    ;;\n    armv7)\n      _extra_config=(\"--disable-lib32\" \"--disable-lib64\" \"--enable-libarm32\")\n    ;;\n    aarch64)\n      _extra_config=(\"--disable-lib32\" \"--disable-lib64\" \"--disable-libarm32\" \"--enable-libarm64\")\n    ;;\n  esac\n\n  # mingw-w64 will define __USE_MINGW_ANSI_STDIO itself on demand.\n  CFLAGS=\"${CFLAGS//-Wp,-D__USE_MINGW_ANSI_STDIO=1/}\"\n  CXXFLAGS=\"${CXXFLAGS//-Wp,-D__USE_MINGW_ANSI_STDIO=1/}\"\n\n  # This will require another `-lmsvcrt` after the last `-lmingwex`, which breaks Rust packages\n  # See also: https://github.com/msys2/MINGW-packages/pull/31309#issuecomment-5489549886\n  # Might can be removed after Rust is patched.\n  CFLAGS=\"${CFLAGS//-fstack-protector-strong/}\"\n  CXXFLAGS=\"${CXXFLAGS//-fstack-protector-strong/}\"\n\n  # This currently causes Clang to compile `__memcpy_chk` as infinite loop.\n  # See also: https://github.com/msys2/MINGW-packages/pull/31309#issuecomment-5505514064\n  # Might can be removed after mingw-w64 fixes this.\n  CFLAGS=\"${CFLAGS//-Wp,-D_FORTIFY_SOURCE=2/}\"\n  CXXFLAGS=\"${CXXFLAGS//-Wp,-D_FORTIFY_SOURCE=2/}\"\n\n  # only clang+lld support this at the moment\n  if [[ $MINGW_PACKAGE_PREFIX == *-clang-* ]]; then\n    _extra_config+=(\"--enable-cfguard\")\n  fi\n\n  if [[ $MINGW_PACKAGE_PREFIX == *-clang-* ]] || [[ $MINGW_PACKAGE_PREFIX == *-ucrt-* ]]; then\n    _extra_config+=(\"--with-default-msvcrt=ucrt\")\n  else\n    _extra_config+=(\"--with-default-msvcrt=msvcrt\")\n  fi\n\n  mkdir -p build-${MSYSTEM} && cd build-${MSYSTEM}\n\n  \"${srcdir}\"/mingw-w64/mingw-w64-crt/configure \\\n    --prefix=${MINGW_PREFIX} \\\n    --disable-dependency-tracking \\\n    \"${_extra_config[@]}\"\n\n  make\n}\n",
+        "package_function": "package() {\n  cd build-${MSYSTEM}\n  make DESTDIR=\"${pkgdir}\" install-strip\n\n  # Create empty dummy archives, to avoid failing when the compiler driver\n  # adds -lssp -lssp_nonshared when linking.\n  ar rcs \"${pkgdir}\"${MINGW_PREFIX}/lib/libssp.a\n  ar rcs \"${pkgdir}\"${MINGW_PREFIX}/lib/libssp_nonshared.a\n\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/COPYING\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt \\\n    \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/COPYING.MinGW-w64.txt\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt \\\n    \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/COPYING.MinGW-w64-runtime.txt\n}\n",
+        "target_environment_basis": "The signed package name and native payload target UCRT64 x86_64. The complete original process environment and expanded CFLAGS/CXXFLAGS/LDFLAGS are not recorded in BUILDINFO.",
+        "target_environment": {
+          "MSYSTEM": "UCRT64",
+          "MINGW_PACKAGE_PREFIX": "mingw-w64-ucrt-x86_64",
+          "MINGW_PREFIX": "/ucrt64",
+          "CARCH": "x86_64"
+        }
+      },
+      "declared_source_count": 1,
+      "declared_source_commit": "e3d18511f9759d455cae20c34703eea4a0723cf3",
+      "declared_source_vcs_sha256": "f96372df71b5f32f54e0c3d37e59dfc4628b41137f64a87e7ca67eda6d197185",
+      "source_body_ref": "mingw-w64-shared-e3d18511f",
+      "additional_declared_sources_or_patches": [],
+      "license_declaration": [
+        "spdx:ZPL-2.1"
+      ],
+      "original_license_files": [
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING",
+          "bytes": 2326,
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt",
+          "bytes": 5905,
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt",
+          "bytes": 12155,
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        }
+      ]
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-headers",
+      "base": "mingw-w64-headers",
+      "version": "14.0.0.r598.ge3d18511f-1",
+      "original_binary": {
+        "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-headers-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+        "bytes": 6896905,
+        "sha256": "b3cec87298555a7c6694bd4d421d586d08a1cb47bc5bc76e79602cbf4421d3c9",
+        "signature_primary_fingerprint": "5F944B027F7FE2091985AA2EFA11531AA0AA7F57"
+      },
+      "recipe": {
+        "path": "packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD",
+        "bytes": 2565,
+        "sha256": "fdd5817936b9736b36419f053034456d169ec0753c56ad532c556cf507344f76"
+      },
+      "recipe_origin_url": "https://raw.githubusercontent.com/msys2/MINGW-packages/07f00a4d37082cdeaeefc366ff939b9975cf83fd/mingw-w64-headers/PKGBUILD",
+      "recipe_matches_signed_binary_BUILDINFO": true,
+      "package_info": {
+        "path": "packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO",
+        "bytes": 690,
+        "sha256": "9fdba12711cf5829a23271b6301fe77b86e725c53dec048434a3a32c26888c94"
+      },
+      "build_info": {
+        "path": "packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO",
+        "bytes": 6773,
+        "sha256": "0b4f700663391cfcc76791d180ea1a7acc0d8ce99e9d4438b150577f19e316f9"
+      },
+      "buildinfo_environment": {
+        "format": [
+          "2"
+        ],
+        "pkgname": [
+          "mingw-w64-ucrt-x86_64-headers"
+        ],
+        "pkgbase": [
+          "mingw-w64-headers"
+        ],
+        "pkgver": [
+          "14.0.0.r598.ge3d18511f-1"
+        ],
+        "pkgarch": [
+          "any"
+        ],
+        "pkgbuild_sha256sum": [
+          "fdd5817936b9736b36419f053034456d169ec0753c56ad532c556cf507344f76"
+        ],
+        "packager": [
+          "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41616648465/job/125851650270)"
+        ],
+        "builddate": [
+          "1793700556"
+        ],
+        "builddir": [
+          "/d/W/B"
+        ],
+        "startdir": [
+          "/d/W/B"
+        ],
+        "buildtool": [
+          "makepkg"
+        ],
+        "buildtoolver": [
+          "6.1.0"
+        ],
+        "buildenv": [
+          "!distcc",
+          "color",
+          "!ccache",
+          "check",
+          "!sign"
+        ],
+        "options": [
+          "strip",
+          "docs",
+          "!libtool",
+          "staticlibs",
+          "emptydirs",
+          "zipman",
+          "purge",
+          "!debug",
+          "!lto",
+          "!autodeps"
+        ],
+        "installed": [
+          "autoconf-wrapper-20260320-3-any",
+          "autoconf2.69-2.69-4-any",
+          "autoconf2.71-2.71-4-any",
+          "autoconf2.72-2.72-4-any",
+          "autoconf2.73-2.73-1-any",
+          "automake-wrapper-20260320-3-any",
+          "automake1.15-1.15.1-4-any",
+          "automake1.16-1.16.5-1-any",
+          "automake1.17-1.17-2-any",
+          "automake1.18-1.18.1-2-any",
+          "automake1.19-1.19-1-any",
+          "base-2022.06-1-any",
+          "base-devel-2026.08-3-any",
+          "bash-5.3.20-3-x86_64",
+          "bash-completion-2.18.0-1-any",
+          "binutils-2.47-1-x86_64",
+          "bison-3.8.2-5-x86_64",
+          "brotli-1.2.1-1-x86_64",
+          "bsdtar-3.8.11-1-x86_64",
+          "bzip2-1.0.8-4-x86_64",
+          "ca-certificates-20260816-4-any",
+          "coreutils-9.0-1-x86_64",
+          "curl-8.23.0-1-x86_64",
+          "dash-0.5.13.5-1-x86_64",
+          "db-6.2.32-6-x86_64",
+          "diffutils-3.12-1-x86_64",
+          "dos2unix-7.5.7-1-x86_64",
+          "file-5.48-2-x86_64",
+          "filesystem-2026.10.18-3-x86_64",
+          "findutils-4.11.0-2-x86_64",
+          "flex-2.6.4-5-x86_64",
+          "gawk-5.4.1-1-x86_64",
+          "gcc-libs-16.2.0-1-x86_64",
+          "gdbm-1.26-1-x86_64",
+          "getent-2.18.90-6-x86_64",
+          "gettext-0.22.5-1-x86_64",
+          "git-2.56.0-1-x86_64",
+          "gmp-6.3.0-2-x86_64",
+          "gnupg-2.4.9-3-x86_64",
+          "grep-1~3.0-7-x86_64",
+          "gzip-1.15-1-x86_64",
+          "heimdal-7.8.0-8-x86_64",
+          "heimdal-libs-7.8.0-8-x86_64",
+          "inetutils-2.8-1-x86_64",
+          "info-7.2-3-x86_64",
+          "less-710-1-x86_64",
+          "libargp-20260115-1-x86_64",
+          "libasprintf-0.22.5-1-x86_64",
+          "libassuan-3.0.2-1-x86_64",
+          "libbz2-1.0.8-4-x86_64",
+          "libcbor-0.14.0-2-x86_64",
+          "libcurl-8.23.0-1-x86_64",
+          "libdb-6.2.32-6-x86_64",
+          "libedit-20240808_3.1-1-x86_64",
+          "libexpat-2.10.0-1-x86_64",
+          "libffi-3.8.0-1-x86_64",
+          "libfido2-1.17.0-1-x86_64",
+          "libgcrypt-1.12.4-1-x86_64",
+          "libgdbm-1.26-1-x86_64",
+          "libgettextpo-0.22.5-1-x86_64",
+          "libgnutls-3.8.13-2-x86_64",
+          "libgpg-error-1.61-1-x86_64",
+          "libhogweed-4.0-1-x86_64",
+          "libiconv-1.19-1-x86_64",
+          "libidn2-2.3.8-1-x86_64",
+          "libintl-0.22.5-1-x86_64",
+          "libksba-1.8.1-1-x86_64",
+          "liblz4-1.10.0-1-x86_64",
+          "liblzma-5.8.4-1-x86_64",
+          "libnettle-4.0-1-x86_64",
+          "libnghttp2-1.71.0-1-x86_64",
+          "libnghttp3-1.19.0-1-x86_64",
+          "libngtcp2-1.26.0-1-x86_64",
+          "libnpth-1.8-1-x86_64",
+          "libopenssl-3.6.5-1-x86_64",
+          "libp11-kit-0.26.5-1-x86_64",
+          "libpcre-8.45-5-x86_64",
+          "libpcre2_8-10.49-1-x86_64",
+          "libpsl-0.23.2-2-x86_64",
+          "libreadline-8.3.006-2-x86_64",
+          "libsqlite-3.54.1-1-x86_64",
+          "libssh2-1.11.1-1-x86_64",
+          "libtasn1-4.21.0-1-x86_64",
+          "libunistring-1.4.2-1-x86_64",
+          "libutil-linux-2.40.2-2-x86_64",
+          "libxcrypt-4.5.2-1-x86_64",
+          "libzstd-1.5.7-1-x86_64",
+          "m4-1.4.21-1-x86_64",
+          "make-4.4.1-3-x86_64",
+          "mingw-w64-ucrt-x86_64-autotools-2026.08.04-1-any",
+          "mingw-w64-ucrt-x86_64-cc-libs-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-gettext-libtextstyle-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-gettext-tools-1.0-1-any",
+          "mingw-w64-ucrt-x86_64-libgcc-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-libiconv-1.19-1-any",
+          "mingw-w64-ucrt-x86_64-libltdl-2.6.2-1-any",
+          "mingw-w64-ucrt-x86_64-libstdc++-16.2.0-6-any",
+          "mingw-w64-ucrt-x86_64-libtool-2.6.2-1-any",
+          "mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r569.g34eeafb7d-1-any",
+          "mingw-w64-ucrt-x86_64-pkgconf-1~3.0.10-1-any",
+          "mingw-w64-ucrt-x86_64-tzdata-2026f-1-any",
+          "mintty-1~3.8.3-1-x86_64",
+          "mpfr-4.2.2-1-x86_64",
+          "msys2-keyring-1~20260814-1-any",
+          "msys2-launcher-1.5-3-x86_64",
+          "msys2-runtime-3.6.12-1-x86_64",
+          "nano-9.3-1-x86_64",
+          "ncurses-6.6-2-x86_64",
+          "nettle-4.0-1-x86_64",
+          "openssh-10.6p1-1-x86_64",
+          "openssl-3.6.5-1-x86_64",
+          "p11-kit-0.26.5-1-x86_64",
+          "pacman-6.1.0-29-x86_64",
+          "pacman-contrib-1.10.6-2-x86_64",
+          "pacman-mirrors-20260129-1-any",
+          "patch-2.8.1-1-x86_64",
+          "perl-5.42.3-3-x86_64",
+          "perl-authen-sasl-2.2100-2-any",
+          "perl-clone-0.51-1-x86_64",
+          "perl-convert-binhex-1.125-3-any",
+          "perl-encode-locale-1.05-3-any",
+          "perl-error-0.17031-1-any",
+          "perl-file-listing-6.16-2-any",
+          "perl-html-parser-3.86-2-x86_64",
+          "perl-html-tagset-3.24-2-any",
+          "perl-http-cookiejar-0.014-2-any",
+          "perl-http-cookies-6.12-2-any",
+          "perl-http-daemon-6.17-2-any",
+          "perl-http-date-6.08-2-any",
+          "perl-http-message-7.04-2-any",
+          "perl-http-negotiate-6.01-4-any",
+          "perl-io-html-1.004-3-any",
+          "perl-io-socket-ssl-2.099-2-any",
+          "perl-io-stringy-2.113-4-any",
+          "perl-libwww-6.83-3-any",
+          "perl-lwp-mediatypes-6.05-2-any",
+          "perl-mailtools-2.22-2-any",
+          "perl-mime-tools-5.518-2-any",
+          "perl-net-http-6.24-2-any",
+          "perl-net-smtp-ssl-1.04-3-any",
+          "perl-net-ssleay-1.96-2-x86_64",
+          "perl-termreadkey-2.38-9-x86_64",
+          "perl-timedate-2.35-2-any",
+          "perl-try-tiny-0.32-2-any",
+          "perl-uri-5.40-1-any",
+          "perl-www-robotrules-6.03-2-any",
+          "pinentry-1.3.3-1-x86_64",
+          "rebase-4.5.0-5-x86_64",
+          "sed-4.9-1-x86_64",
+          "tar-1.35-3-x86_64",
+          "time-1.10-1-x86_64",
+          "tzcode-2026f-1-x86_64",
+          "util-linux-2.40.2-2-x86_64",
+          "wget-1.25.0-5-x86_64",
+          "which-2.25-1-x86_64",
+          "xz-5.8.4-1-x86_64",
+          "zlib-1.3.2-1-x86_64",
+          "zstd-1.5.7-1-x86_64"
+        ]
+      },
+      "build_commands": {
+        "provenance": "Exact original authenticated PKGBUILD functions; not executed by this source audit",
+        "pkgver_function": "pkgver() {\n  cd mingw-w64\n  git describe --long ${_commit} | sed 's/\\([^-]*-g\\)/r\\1/;s/-/./g;s/^v//g'\n}\n",
+        "build_function": "build() {\n  declare -a _extra_config\n  if [[ ${MSYSTEM} == MINGW* ]]; then # MINGW32 & MINGW64\n      _extra_config+=(\"--with-default-win32-winnt=0x601\") # Windows 7\n  else # UCR64 & CLANG64 & CLANGARM64\n      _extra_config+=(\"--with-default-win32-winnt=0xA00\") # Windows 10\n  fi\n\n  if [[ $MINGW_PACKAGE_PREFIX == *-clang-* ]] || [[ $MINGW_PACKAGE_PREFIX == *-ucrt-* ]]; then\n    _extra_config+=(\"--with-default-msvcrt=ucrt\")\n  else\n    _extra_config+=(\"--with-default-msvcrt=msvcrt\")\n  fi\n\n  mkdir -p build-${MSYSTEM} && cd build-${MSYSTEM}\n\n  \"${srcdir}\"/mingw-w64/mingw-w64-headers/configure \\\n    --prefix=${MINGW_PREFIX} \\\n    --enable-sdk=all \\\n    \"${_extra_config[@]}\" \\\n    --enable-idl \\\n    --without-widl\n}\n",
+        "package_function": "package() {\n  cd \"${srcdir}\"/build-${MSYSTEM}\n  make DESTDIR=\"${pkgdir}\" install\n\n  rm -v \"${pkgdir}\"${MINGW_PREFIX}/include/pthread_{signal,time,unistd}.h\n\n  install -Dm644 \"${srcdir}\"/mingw-w64/mingw-w64-headers/ddk/readme.txt \\\n    \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/ddk-readme.txt\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING -t \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING.MinGW-w64/COPYING.MinGW-w64.txt \\\n    -t \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/\n  install -Dm644 \"${srcdir}\"/mingw-w64/COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt \\\n    -t \"${pkgdir}\"${MINGW_PREFIX}/share/licenses/${_realname}/\n}\n",
+        "target_environment_basis": "The signed package name and native payload target UCRT64 x86_64. The complete original process environment and expanded CFLAGS/CXXFLAGS/LDFLAGS are not recorded in BUILDINFO.",
+        "target_environment": {
+          "MSYSTEM": "UCRT64",
+          "MINGW_PACKAGE_PREFIX": "mingw-w64-ucrt-x86_64",
+          "MINGW_PREFIX": "/ucrt64",
+          "CARCH": "x86_64"
+        }
+      },
+      "declared_source_count": 1,
+      "declared_source_commit": "e3d18511f9759d455cae20c34703eea4a0723cf3",
+      "declared_source_vcs_sha256": "f96372df71b5f32f54e0c3d37e59dfc4628b41137f64a87e7ca67eda6d197185",
+      "source_body_ref": "mingw-w64-shared-e3d18511f",
+      "additional_declared_sources_or_patches": [],
+      "license_declaration": [
+        "spdx:ZPL-2.1 AND LGPL-2.1-or-later"
+      ],
+      "original_license_files": [
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING",
+          "bytes": 2326,
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt",
+          "bytes": 5905,
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt",
+          "bytes": 12155,
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        },
+        {
+          "path": "packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt",
+          "bytes": 650,
+          "sha256": "8d8f9924e4ea5466932000bdb9a4104da1d8ca3e4c979bb8207225522ba63826"
+        }
+      ]
+    }
+  ],
+  "signature_scope": "The shared source package signature authenticates that archive. Each exact CRT and headers recipe is independently anchored by its signed binary BUILDINFO pkgbuild_sha256sum. No separate official CRT/headers source-package signature is claimed.",
+  "srcinfo_scope": "No CRT/headers SRCINFO file is supplied. Exact full PKGBUILD recipes and signed binary metadata provide the recorded declarations and build commands, per approved deduplication scope.",
+  "validation": {
+    "two_independent_binary_to_recipe_matches": "passed",
+    "both_recipe_source_commits_and_vcs_digests": "match_existing_fully_verified_shared_body",
+    "additional_declared_sources_or_patches": "none_in_either_recipe",
+    "license_originals": "copied_without_changes",
+    "actual_package_build_functions": "preserved_exactly",
+    "original_expanded_compiler_flags": "not_recorded_in_upstream_BUILDINFO",
+    "final_link_map_and_header_reference_mapping": "main_build_owner_evidence"
+  }
+}

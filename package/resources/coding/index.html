@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智识火种 KE · 离线编程工作台 (Coding Harness)</title>
+  <link rel="stylesheet" href="coding.css">
+  <script src="coding.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <a class="nav-back" href="../index.html">← 返回 KE 首页</a>
+      <strong>离线编程工作台</strong>
+      <span id="codex-badge" class="pill muted" hidden>随盘 Codex CLI 就绪</span>
+    </div>
+    <div class="controls-group">
+      <label class="ctrl">工作区
+        <select id="workspace-select"></select>
+      </label>
+      <button id="btn-custom-ws" class="btn secondary" type="button" title="绑定本机任意项目目录">打开本地目录</button>
+      <button id="btn-new-project" class="btn secondary" type="button">新建模板项目</button>
+      <label class="ctrl">模型端点
+        <input id="endpoint-input" type="text" value="http://127.0.0.1:8080" placeholder="http://127.0.0.1:端口">
+      </label>
+      <button id="btn-probe" class="btn secondary" type="button">检测</button>
+      <span id="llm-status" class="pill warn">未检测模型</span>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <aside class="panel sidebar">
+      <section class="pane-block files-pane">
+        <div class="pane-head">
+          <h2>工作区文件</h2>
+          <button id="btn-new-file" class="btn small" type="button">+ 新建</button>
+          <button id="btn-refresh-files" class="btn small secondary" type="button">刷新</button>
+        </div>
+        <div id="workspace-path-label" class="path-label"></div>
+        <ul id="file-list" class="file-list"></ul>
+      </section>
+
+      <section class="pane-block checkpoints-pane">
+        <div class="pane-head">
+          <h2>检查点与回滚</h2>
+          <button id="btn-refresh-cp" class="btn small secondary" type="button">刷新</button>
+        </div>
+        <ul id="checkpoint-list" class="checkpoint-list"></ul>
+      </section>
+    </aside>
+
+    <section class="panel center-pane">
+      <div class="pane-head editor-bar">
+        <div class="editor-tabs">
+          <span id="active-file-name" class="active-file">未打开文件</span>
+          <span id="dirty-indicator" class="dirty-dot" hidden>● 未保存</span>
+        </div>
+        <div class="editor-actions">
+          <button id="btn-view-code" class="btn small" type="button">源码视图</button>
+          <button id="btn-view-diff" class="btn small secondary" type="button">改动 Diff</button>
+          <button id="btn-save-file" class="btn small primary" type="button" disabled>保存 (Ctrl+S)</button>
+        </div>
+      </div>
+
+      <div id="editor-container" class="editor-container">
+        <textarea id="code-editor" spellcheck="false" placeholder="在左侧选择一个工作区文件查看或编辑..."></textarea>
+        <div id="diff-view" class="diff-view" hidden></div>
+      </div>
+
+      <div class="runner-pane">
+        <div class="pane-head">
+          <h2>本地命令与测试验证</h2>
+          <div class="runner-controls">
+            <input id="exec-input" type="text" value="python -m unittest discover -v" placeholder="输入工作区 PowerShell 命令...">
+            <button id="btn-run-exec" class="btn small primary" type="button">运行</button>
+          </div>
+        </div>
+        <pre id="exec-output" class="exec-output">点击「运行」在当前安全沙箱工作区内执行离线编译或测试。</pre>
+      </div>
+    </section>
+
+    <section class="panel agent-pane">
+      <div class="pane-head">
+        <h2>AI 编程代理 (Harness)</h2>
+        <select id="mode-select" aria-label="代理模式">
+          <option value="agent">Agent · 读写改码+自动测试修复</option>
+          <option value="edit">Edit · 仅读写改码（无终端）</option>
+          <option value="ask">Ask · 只读代码架构分析</option>
+        </select>
+      </div>
+
+      <div id="agent-log" class="agent-log" aria-live="polite">
+        <div class="msg system">
+          <strong>欢迎使用智识火种 KE 编程工作台</strong>
+          <p>支持 <code>1.7B / 4B / 9B / 27B</code> 全档位本地模型（原生 tool_calls + 紧凑上下文 XML 协议双模兼容）。每次改码自动保存检查点快照，支持一键无损回滚。</p>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="quick-chips">
+          <button class="chip" type="button" data-prompt="请先列出工作区文件并读取核心代码，用中文简要说明当前项目结构与功能。">分析项目结构</button>
+          <button class="chip" type="button" data-prompt="请为当前主要模块补充边界测试，运行测试验证并确保全部通过。">编写并运行单元测试</button>
+          <button class="chip" type="button" data-prompt="请检查当前代码中可能存在的边界错误或空值隐患，直接用 edit_file 修复并运行测试验证。">排查并修复 Bug</button>
+        </div>
+        <label class="verify-row">
+          <span>改码后自动验证命令（可留空自动探测）：</span>
+          <input id="verify-cmd-input" type="text" placeholder="如：python -m unittest discover -v">
+        </label>
+        <textarea id="task-input" rows="3" placeholder="输入你的编程任务（Enter 换行，Ctrl+Enter 发送）..."></textarea>
+        <div class="composer-actions">
+          <span id="agent-run-state" class="muted">就绪</span>
+          <div>
+            <button id="btn-stop-agent" class="btn secondary" type="button" disabled>停止任务</button>
+            <button id="btn-run-agent" class="btn primary" type="button">发送执行</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="modal-new-project" class="ke-dialog">
+  <form id="form-new-project" method="dialog">
+    <h3>新建离线模板项目</h3>
+    <label>项目名称（存于 user/workspace/）
+      <input id="new-proj-name" type="text" required placeholder="例如 my-tool">
+    </label>
+    <label>项目模板
+      <select id="new-proj-template">
+        <option value="python-cli">Python 命令行 + unittest 测试套件</option>
+        <option value="web-tool">离线 HTML / CSS / JS 实用网页</option>
+        <option value="csharp-console">C# 控制台（系统 .NET csc.exe 离线编译）</option>
+      </select>
+    </label>
+    <div class="dialog-actions">
+      <button id="btn-cancel-proj" class="btn secondary" type="button">取消</button>
+      <button class="btn primary" type="submit">创建并打开</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

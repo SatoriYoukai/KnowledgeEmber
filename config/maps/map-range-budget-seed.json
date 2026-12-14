@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "accounting_scope": "Strict-range-proxy cumulative reservations for the fixed source and Zhejiang boundary",
+  "source_url": "https://build.protomaps.com/20261109.pmtiles",
+  "region_sha256": "511dcd77251c13c1d3a9ffb98d3648ec5e9ff42c917d33b16f2041cd6c8f8936",
+  "limit_bytes": 1073741824,
+  "baseline_bytes": 88279012,
+  "remaining_bytes_at_opening": 985462812,
+  "approved_by": "6.2KE咨询",
+  "decision": "docs/CONSULTANT_MAP_RETRY_20261110.md",
+  "evidence": [
+    {
+      "file": "range-proxy-1794281591022999000.summary.json",
+      "bytes": 371,
+      "sha256": "aa4c53a9ef9a59ea2bc80c72e92dc32f72e5c2e25cd2beb36777f9ea396ac93a"
+    },
+    {
+      "file": "range-proxy-1794281591022999000.jsonl",
+      "bytes": 12675,
+      "sha256": "09cf7db56dc0b0fa46da97c7e50908ca3b609fb0b646353551cbc3513fc4011f"
+    }
+  ],
+  "earlier_trial_evidence": "The earlier direct-CLI trial is retained separately from this strict-proxy accounting scope."
+}

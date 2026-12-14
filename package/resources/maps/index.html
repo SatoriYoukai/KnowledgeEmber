@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>浙江离线地图 · 智识火种 KE</title>
+  <link rel="stylesheet" href="../vendor/ke-home.css">
+  <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="map-ui.css">
+  <script src="../vendor/pmtiles/pmtiles.js"></script>
+  <script src="map-ui.js" type="module"></script>
+</head>
+<body>
+<main class="map-page">
+  <nav class="topline" aria-label="主导航"><a class="brand" href="../index.html">智识火种 KE</a><a href="../../guide.html">开始使用</a></nav>
+  <header class="map-heading"><div><p class="eyebrow">ZHEJIANG / OFFLINE MAP</p><h1>浙江离线地图</h1></div><p>资料快照 2026-11-09<br>浙江省界裁切 · 瓦片 z0–15</p></header>
+  <div class="map-toolbar" aria-label="快速定位">
+    <span>快速定位</span>
+    <button type="button" data-view="province">浙江全省</button>
+    <button type="button" data-view="hangzhou">杭州</button>
+    <button type="button" data-view="jinhua">金华</button>
+    <button type="button" data-view="zhoushan">舟山</button>
+    <button type="button" data-view="shengsi">嵊泗</button>
+  </div>
+  <p id="map-status" class="map-status" role="status">地图正在准备。请通过启动器的「查应急资料」打开本页。</p>
+  <div id="map" class="map-canvas" aria-label="浙江离线地图，可用鼠标拖动、滚轮缩放或使用地图缩放按钮"></div>
+  <section class="map-notes">
+    <p>拖动地图查看周边，滚轮或右上角按钮缩放。道路、水系和居民点来自该批离线资料，现场通行情况请核实并另行记录。</p>
+    <p>数据来自 OpenStreetMap 贡献者，按 ODbL 提供。底图由 Protomaps 制作，中文字体为 Noto Sans CJK SC Regular，采用 OFL 1.1。裁切保留与省界相交的整张瓦片，边缘可显示邻省地物。</p>
+    <details><summary>查看资料来源与许可证</summary><p><a href="manifest.json">地图制作清单</a> · <a href="../glyphs/glyph-manifest.json">中文字体制作清单</a> · <a href="../vendor/map-ui-manifest.json">地图前端资源清单</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 署名与许可</a> · <a href="https://protomaps.com">Protomaps</a></p></details>
+  </section>
+</main>
+</body>
+</html>

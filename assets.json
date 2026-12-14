@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "llama-windows-x64-cpu",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cpu-x64.zip",
+      "sha256": "23729000408c6968faf5e322afc99319d3b8c576ba872ef7663d9b89810090f3",
+      "bytes": 24886431,
+      "target": "runtimes/windows-x64-cpu",
+      "optional": false,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "windows-x64"
+      ]
+    },
+    {
+      "id": "llama-windows-x64-cuda",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cuda-12.4-x64.zip",
+      "sha256": "e5914eb78199ee0874c4f2febc9fc45b9b3fafbbedd36663f203716b9289a83f",
+      "bytes": 288918486,
+      "target": "runtimes/windows-x64-cuda",
+      "optional": false,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "windows-x64"
+      ]
+    },
+    {
+      "id": "cudart-windows-x64",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+      "bytes": 391443627,
+      "target": "runtimes/windows-x64-cuda",
+      "optional": false,
+      "version": "b12211",
+      "license": "LicenseRef-NVIDIA-CUDA-12.4",
+      "license_url": "https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "windows-x64"
+      ]
+    },
+    {
+      "id": "llama-windows-arm64-cpu",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cpu-arm64.zip",
+      "sha256": "bf52f65602d713a4a13ed366a8ba8d924558bb43be04b7a37f4f5f506a6b6512",
+      "bytes": 13236751,
+      "target": "runtimes/windows-arm64-cpu",
+      "optional": true,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "windows-arm64"
+      ]
+    },
+    {
+      "id": "llama-macos-arm64",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-macos-arm64.tar.gz",
+      "sha256": "4da4edb437358d31d55938ad849d262ca31b0e0ffb35e9caedb727a0cd5a8f0f",
+      "bytes": 16711245,
+      "target": "runtimes/macos-arm64",
+      "optional": true,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "macos-arm64"
+      ]
+    },
+    {
+      "id": "llama-macos-x64",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-macos-x64.tar.gz",
+      "sha256": "6055cc672cc5c744481bb88ac1a7739ff476966c8a190ddaa20676034693a358",
+      "bytes": 12455590,
+      "target": "runtimes/macos-x64",
+      "optional": true,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "macos-x64"
+      ]
+    },
+    {
+      "id": "llama-linux-x64-cpu",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-ubuntu-x64.tar.gz",
+      "sha256": "962924b5431bc1237a9e5d26ba072d37b6fe05f79b495206e7ff6134887624c5",
+      "bytes": 23109987,
+      "target": "runtimes/linux-x64-cpu",
+      "optional": true,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "linux-x64"
+      ]
+    },
+    {
+      "id": "llama-linux-arm64-cpu",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-ubuntu-arm64.tar.gz",
+      "sha256": "6eed2da01c098f814170e941e11a8d91eed200a9a2923eac805fe116b14aff30",
+      "bytes": 18759007,
+      "target": "runtimes/linux-arm64-cpu",
+      "optional": true,
+      "version": "b12211",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/b12211/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12211",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "id": "spark-1.7b",
+      "kind": "file",
+      "url": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/resolve/6173371e7265619b7728626fe2259f5d6f3a048d/Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+      "bytes": 1768720512,
+      "target": "models/spark-1.7b.gguf",
+      "optional": false,
+      "commit": "6173371e7265619b7728626fe2259f5d6f3a048d",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/tree/6173371e7265619b7728626fe2259f5d6f3a048d",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/raw/6173371e7265619b7728626fe2259f5d6f3a048d/Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "license_url": "https://huggingface.co/XHToken/Spark-X2.6-1.7B/blob/0e60633b345b19ba9f56ed1fda197acd271e8546/LICENSE"
+    },
+    {
+      "id": "spark-4b",
+      "kind": "file",
+      "url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/8ebe316282f2dad576398a5316814ae281885015/Spark-X2.6-4B-Q4_K_M.gguf",
+      "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+      "bytes": 3543441312,
+      "target": "models/spark-4b.gguf",
+      "optional": true,
+      "commit": "8ebe316282f2dad576398a5316814ae281885015",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/tree/8ebe316282f2dad576398a5316814ae281885015",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/raw/8ebe316282f2dad576398a5316814ae281885015/Spark-X2.6-4B-Q4_K_M.gguf",
+      "license_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/8ebe316282f2dad576398a5316814ae281885015/README.md"
+    },
+    {
+      "id": "qwen-9b",
+      "kind": "file",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "bytes": 5680522464,
+      "target": "models/qwen-9b.gguf",
+      "optional": false,
+      "commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/3885219b6810b007914f3a7950a8d1b469d598a5",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/raw/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+      "license_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/README.md"
+    },
+    {
+      "id": "qwen-9b-mmproj",
+      "kind": "file",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf",
+      "sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f",
+      "bytes": 918166080,
+      "target": "models/qwen-9b-mmproj.gguf",
+      "optional": false,
+      "commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/tree/3885219b6810b007914f3a7950a8d1b469d598a5",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/raw/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf",
+      "license_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/README.md"
+    },
+    {
+      "id": "qwen-27b",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/resolve/71bc7b627595dc8a91039addd9c791ae548d6747/Qwen3.8-27B-Q4_K_M.gguf",
+      "sha256": "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747",
+      "bytes": 18973870528,
+      "target": "models/qwen-27b.gguf",
+      "optional": true,
+      "commit": "71bc7b627595dc8a91039addd9c791ae548d6747",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/tree/71bc7b627595dc8a91039addd9c791ae548d6747",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/raw/71bc7b627595dc8a91039addd9c791ae548d6747/Qwen3.8-27B-Q4_K_M.gguf",
+      "license_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/71bc7b627595dc8a91039addd9c791ae548d6747/README.md"
+    },
+    {
+      "id": "qwen-27b-mmproj",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/resolve/71bc7b627595dc8a91039addd9c791ae548d6747/mmproj-Qwen3.8-27B-BF16.gguf",
+      "sha256": "de2a49866988ea272c43dc2a43ee2662c25725a717ca5b9059ea420a97f53fe8",
+      "bytes": 931145888,
+      "target": "models/qwen-27b-mmproj.gguf",
+      "optional": true,
+      "commit": "71bc7b627595dc8a91039addd9c791ae548d6747",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/tree/71bc7b627595dc8a91039addd9c791ae548d6747",
+      "platforms": [
+        "windows-x64",
+        "windows-arm64",
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/raw/71bc7b627595dc8a91039addd9c791ae548d6747/mmproj-Qwen3.8-27B-BF16.gguf",
+      "license_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/71bc7b627595dc8a91039addd9c791ae548d6747/README.md"
+    },
+    {
+      "id": "qwen4-llama-windows-x64-cpu",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/llama-b13267-bin-win-cpu-x64.zip",
+      "sha256": "d1ece60cfb215e689e3e75bbfafd9e12f32a063d293e1a8b319710325bc30d01",
+      "bytes": 27237007,
+      "target": "runtimes/qwen4-windows-x64-cpu",
+      "optional": true,
+      "version": "b13267",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/fe1563f36b91a9c99b99e1a347e43edde8e5f880/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13267",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b13267"
+    },
+    {
+      "id": "qwen4-llama-windows-x64-cuda",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/llama-b13267-bin-win-cuda-12.4-x64.zip",
+      "sha256": "e2821de6a60dfbe4052a47663e6efc681d1b52cc80867e78d843c705146935e1",
+      "bytes": 410465825,
+      "target": "runtimes/qwen4-windows-x64-cuda",
+      "optional": true,
+      "version": "b13267",
+      "license": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/fe1563f36b91a9c99b99e1a347e43edde8e5f880/LICENSE",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13267",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b13267"
+    },
+    {
+      "id": "qwen4-cudart-windows-x64",
+      "kind": "archive",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+      "bytes": 391443627,
+      "target": "runtimes/qwen4-windows-x64-cuda",
+      "optional": true,
+      "version": "b13267",
+      "license": "LicenseRef-NVIDIA-CUDA-12.4",
+      "license_url": "https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13267",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b13267"
+    },
+    {
+      "id": "qwen4-35b-a3b-q4_k_m-00001",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+      "bytes": 10948032,
+      "target": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "optional": true,
+      "commit": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/raw/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+      "license_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE"
+    },
+    {
+      "id": "qwen4-35b-a3b-q4_k_m-00002",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+      "bytes": 27989660224,
+      "target": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "optional": true,
+      "commit": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/raw/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+      "license_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE"
+    },
+    {
+      "id": "qwen4-35b-a3b-q4_k_m-00003",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+      "bytes": 4897230240,
+      "target": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "optional": true,
+      "commit": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/raw/3491e7cd686ae33d406931faf76db98fc6cb9c06/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+      "license_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE"
+    },
+    {
+      "id": "qwen4-35b-a3b-mmproj",
+      "kind": "file",
+      "url": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/3491e7cd686ae33d406931faf76db98fc6cb9c06/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "sha256": "a9a7a9f782a7865bf7df063814d0c7914d4c726979c397f9bcad7bd8a79cc491",
+      "bytes": 614194208,
+      "target": "models/qwen4-35b-a3b/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "optional": true,
+      "commit": "3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/tree/3491e7cd686ae33d406931faf76db98fc6cb9c06",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/raw/3491e7cd686ae33d406931faf76db98fc6cb9c06/mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+      "license_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/LICENSE"
+    }
+  ]
+}

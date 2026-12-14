@@ -1,0 +1,77 @@
+{
+  "rescue": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b"
+  ],
+  "field": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b",
+    "llama-windows-x64-cuda",
+    "cudart-windows-x64",
+    "qwen-9b",
+    "qwen-9b-mmproj"
+  ],
+  "balanced": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b",
+    "llama-windows-x64-cuda",
+    "cudart-windows-x64",
+    "qwen-9b",
+    "qwen-9b-mmproj",
+    "spark-4b"
+  ],
+  "qwen4": [
+    "qwen4-llama-windows-x64-cpu",
+    "qwen4-llama-windows-x64-cuda",
+    "qwen4-cudart-windows-x64",
+    "qwen4-35b-a3b-q4_k_m-00001",
+    "qwen4-35b-a3b-q4_k_m-00002",
+    "qwen4-35b-a3b-q4_k_m-00003",
+    "qwen4-35b-a3b-mmproj"
+  ],
+  "community": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b",
+    "llama-windows-x64-cuda",
+    "cudart-windows-x64",
+    "qwen-9b",
+    "qwen-9b-mmproj",
+    "spark-4b",
+    "qwen4-llama-windows-x64-cpu",
+    "qwen4-llama-windows-x64-cuda",
+    "qwen4-cudart-windows-x64",
+    "qwen4-35b-a3b-q4_k_m-00001",
+    "qwen4-35b-a3b-q4_k_m-00002",
+    "qwen4-35b-a3b-q4_k_m-00003",
+    "qwen4-35b-a3b-mmproj"
+  ],
+  "archive": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b",
+    "llama-windows-x64-cuda",
+    "cudart-windows-x64",
+    "qwen-9b",
+    "qwen-9b-mmproj",
+    "spark-4b",
+    "qwen-27b",
+    "qwen-27b-mmproj",
+    "qwen4-llama-windows-x64-cpu",
+    "qwen4-llama-windows-x64-cuda",
+    "qwen4-cudart-windows-x64",
+    "qwen4-35b-a3b-q4_k_m-00001",
+    "qwen4-35b-a3b-q4_k_m-00002",
+    "qwen4-35b-a3b-q4_k_m-00003",
+    "qwen4-35b-a3b-mmproj"
+  ],
+  "legacy": [
+    "llama-windows-x64-cpu",
+    "spark-1.7b",
+    "llama-windows-x64-cuda",
+    "cudart-windows-x64",
+    "qwen-9b",
+    "qwen-9b-mmproj",
+    "spark-4b",
+    "qwen-27b",
+    "qwen-27b-mmproj"
+  ]
+}

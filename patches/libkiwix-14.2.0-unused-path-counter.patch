@@ -1,0 +1,13 @@
+diff --git a/src/tools/pathTools.cpp b/src/tools/pathTools.cpp
+--- a/src/tools/pathTools.cpp
++++ b/src/tools/pathTools.cpp
+@@ -134,9 +134,7 @@ std::vector<std::string> normalizeParts(std::vector<std::string>& parts, bool absolute)
+   }
+ #endif
+ 
+-  size_t index = 0;
+   for (auto& part: parts) {
+-    index++;
+     if (part == "..") {
+       if (absolute) {
+         // We try to remove as far as possible.

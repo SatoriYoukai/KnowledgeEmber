@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "eval-gemma4-12b",
+      "kind": "file",
+      "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf",
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296,
+      "target": "models/evaluation/gemma4-12b/gemma-4-12b-it-qat-q4_0.gguf",
+      "optional": true,
+      "commit": "29d097773436b69ff9feafd636ab4cf873786537",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/tree/29d097773436b69ff9feafd636ab4cf873786537",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/raw/29d097773436b69ff9feafd636ab4cf873786537/gemma-4-12b-it-qat-q4_0.gguf",
+      "license_url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/blob/29d097773436b69ff9feafd636ab4cf873786537/README.md"
+    },
+    {
+      "id": "eval-gemma4-12b-mmproj",
+      "kind": "file",
+      "url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/resolve/29d097773436b69ff9feafd636ab4cf873786537/mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+      "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+      "bytes": 175115616,
+      "target": "models/evaluation/gemma4-12b/mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+      "optional": true,
+      "commit": "29d097773436b69ff9feafd636ab4cf873786537",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/tree/29d097773436b69ff9feafd636ab4cf873786537",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/raw/29d097773436b69ff9feafd636ab4cf873786537/mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+      "license_url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/blob/29d097773436b69ff9feafd636ab4cf873786537/README.md"
+    }
+  ]
+}

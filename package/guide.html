@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开始使用 · 智识火种 KE</title>
+  <style>
+:root {
+  color-scheme: light;
+  color: #172f32;
+  background: #f5f3ec;
+  font: 16px/1.65 system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --paper: #fffdf7;
+  --line: #cbd1c8;
+  --muted: #506262;
+  --green: #174e4c;
+  --orange: #a13f1b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 72rem; margin: auto; padding: 1.6rem 1.2rem 4rem; }
+h1, h2, h3 { line-height: 1.25; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: .7rem; font-size: clamp(2.4rem, 6vw, 4.4rem); }
+h2 { margin-bottom: .8rem; font-size: 1.55rem; }
+h3 { margin-bottom: .5rem; font-size: 1.12rem; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--green); text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #cf6a24; outline-offset: 4px; }
+code { font: .94em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+code.filename { background: #eaece4; padding: .12em .35em; border-radius: .2rem; }
+.hero { border-radius: 1rem; padding: clamp(1.5rem, 4vw, 3rem); background: #163b3b; color: #fffdf4; }
+.hero p { max-width: 49rem; }
+.eyebrow { color: #ffd29f; margin-bottom: .8rem; font-size: .85rem; letter-spacing: .08em; font-weight: 750; }
+.topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; font-size: .9rem; }
+.brand { font-weight: 800; text-decoration: none; }
+.topline a { white-space: nowrap; }
+.tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.task { display: block; padding: 1.6rem; background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; text-decoration: none; }
+.task:hover { border-color: var(--green); }
+.task strong { display: block; font-size: 1.65rem; margin-bottom: .4rem; }
+.task span { display: block; color: var(--muted); }
+.task.primary { border-top: 5px solid var(--orange); }
+.section { margin-top: 1.5rem; padding: 1.6rem; background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; }
+.tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.tool { min-width: 0; padding: 1.2rem; border: 1px solid var(--line); border-radius: .6rem; background: #f9faf4; }
+.tool p { color: var(--muted); font-size: .94rem; }
+.tool a { font-weight: 700; }
+.kicker { display: block; margin-bottom: .5rem; color: #6c4928; font-size: .78rem; font-weight: 750; letter-spacing: .06em; }
+.muted, .note { color: var(--muted); }
+.note { font-size: .92rem; }
+.manual-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem 1.3rem; padding: 0; list-style: none; }
+.manual-list li { border-top: 1px solid var(--line); padding-top: .75rem; }
+.manual-list a { font-weight: 750; }
+.manual-list small { display: block; color: var(--muted); margin-top: .2rem; }
+.steps { padding-left: 1.5rem; }
+.steps li { padding: .2rem 0 .5rem .25rem; }
+.platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.platform { padding: 1.1rem; background: #f0f2e9; border-radius: .5rem; }
+.callout { border-left: 4px solid var(--orange); background: #faf2df; padding: .9rem 1.1rem; margin: 1rem 0; }
+.address { margin: .5rem 0 0; font-size: .85rem; overflow-wrap: anywhere; color: var(--muted); }
+details { margin-top: .9rem; }
+summary { cursor: pointer; font-weight: 700; width: fit-content; }
+details p { margin-top: .7rem; }
+.record { width: 100%; border-collapse: collapse; }
+.record th, .record td { padding: .7rem; border: 1px solid var(--line); text-align: left; }
+.record td { min-width: 9rem; height: 3rem; }
+.footer { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }
+[hidden] { display: none !important; }
+@media (max-width: 850px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  main { padding: 1rem .8rem 2rem; }
+  .tasks, .tools, .manual-list, .platforms { grid-template-columns: 1fr; }
+  .section, .task { padding: 1.2rem; }
+  .topline { align-items: start; }
+}
+@media print {
+  :root, body, .hero, .task, .section, .platform { color: #000; background: #fff; }
+  main { max-width: none; padding: 0; }
+  .topline, .tasks, .no-print { display: none; }
+  .eyebrow, .note, .muted, .footer, .kicker { color: #000; }
+  .hero { padding: 0 0 1rem; }
+  .section { margin-top: 1rem; padding: 1rem 0; border-width: 1px 0 0; border-radius: 0; }
+  .tools, .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool, .platform, .record tr { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">KE / KNOWLEDGE EMBER</p>
+    <h1>智识火种</h1>
+    <p>插上移动硬盘，从这页开始。应急原文可以直接打开，地图、百科、图片文字和本地助手通过盘内启动器展开。</p>
+  </header>
+  <p class="callout">v0.2 私有工程候选。各模块按需安装，实际内容以本盘清单为准。当前发行状态为 <code>distribution_blocked</code>，第三方脚本授权及整盘发行验收仍待完成。对外分发包括私发第三方及共享链接，详见盘根目录 <code>THIRD-PARTY.md</code> 与发布清单。</p>
+  <div class="tasks" aria-label="主要任务">
+    <a class="task primary" href="core/index.html"><strong>打开随身小册</strong><span>家庭联络、物资台账、纸笔教学。无需启动助手，可直接打印。</span></a>
+    <a class="task" href="#start"><strong>问离线助手与编程工具</strong><span>运行 <code class="filename">Start-KE.exe</code>，支持聊天、编程工作台及随盘 Codex CLI。</span></a>
+  </div>
+  <p class="note"><a href="find.html">按问题查资料</a> · <a href="core/KE.txt">纯文本版</a> · 若本盘含原文包，可在 <code>resources/manuals/index.html</code> 查看来源、适用地区和使用限制。</p>
+  <section class="section" id="start" aria-labelledby="start-title">
+    <h2 id="start-title">先打开启动器</h2>
+    <div class="platforms">
+      <article class="platform"><h3>Windows x64</h3><p>双击本页同目录的 <code class="filename">Start-KE.exe</code>。</p><p>点击「开始使用」打开助手。点击「查应急资料」直接读小册，点击「百科与工具」打开资料服务。</p></article>
+      <article class="platform"><h3>macOS 候选入口</h3><p><code class="filename">Start-KE.command</code> 的支持状态以盘内验收清单为准。制作者须配齐对应的原生运行器并完成该平台实测。</p></article>
+      <article class="platform"><h3>Ubuntu 候选入口</h3><p><code class="filename">Start-KE.command</code> 的支持状态以盘内验收清单为准。制作者须配齐对应的原生运行器并完成该平台实测。</p></article>
+    </div>
+    <ol class="steps"><li>启动器从当前硬盘读取运行器与模型，并检查可用资源。</li><li>加载期间保留窗口。硬盘读取可能需要数分钟，可用「停止助手」取消。</li><li>本机聊天页打开后，输入一句中文。结束使用时点击「停止助手」。</li></ol>
+    <details><summary>选择模型、图片与编程增强模式</summary><p>在「高级选项」中选择自动、1.7B、4B、9B、27B 或手动选择 35B-A3B 试验档，再选自动、CPU 或 CUDA 后端，并可勾选「编程增强上下文」以扩大上下文（8192–16384 token）并启用 q8_0 KV 缓存量化。9B、27B 和 35B-A3B 需对应视觉组件方可使用图片。</p><p>遇到 GPU 启动问题，查看中文原因，点击「CPU 保底」使用 1.7B 纯 CPU 档。</p></details>
+  </section>
+  <section class="section" id="coding" aria-labelledby="coding-title">
+    <h2 id="coding-title">离线编程双引擎（Web 工作台 + 终端 CLI）</h2>
+    <p>启动本地模型后，可在启动器直接点击 <strong>「编程工作台」</strong>（<code>/coding/</code>）或 <strong>「Codex 终端」</strong>，亦可在硬盘根目录手动运行命令行入口：</p>
+    <ul>
+      <li><strong>KE 内置编程工作台与 CLI</strong>（适配 1.7B / 4B / 9B / 27B 全档位及纯 CPU）：请仅在可信工作区运行命令。功能包括RepoMap 索引、四级容错文件补丁、自动执行测试验证闭环与单轮检查点一键回滚；命令行可运行 <code class="filename">Start-KE-Code.cmd</code>。</li>
+      <li><strong>选装 OpenAI Codex CLI <code>0.169.0</code></strong>（建议 9B / 27B 档位使用）：配置与临时目录全数留在盘内 <code class="filename">user\codex-home</code> 与 <code class="filename">work\codex-temp</code>，支持运行 <code class="filename">Start-KE-Codex.cmd</code> 连接本机模型 <code>/v1/responses</code>。</li>
+    </ul>
+  </section>
+  <section class="section" aria-labelledby="tools-title">
+    <h2 id="tools-title">展开盘内工具</h2>
+    <p>在启动器点击「百科与工具」或「编程工作台」，从本机首页选择下列入口。运行期间保持启动器打开。</p>
+    <div class="tools">
+      <article class="tool"><h3>浙江地图</h3><p>平移缩放查看道路、水系与居民点，按中文地名辨认位置。资料日期和覆盖范围显示在地图页。</p></article>
+      <article class="tool"><h3>中文维基</h3><p>通过本机 Kiwix 服务检索条目，打开正文与图片。每条资料保留来源和许可说明。</p></article>
+      <article class="tool"><h3>图片文字</h3><p>选择 PNG 或 JPEG，识别简体中文与英文，再导出文字。图片在本机浏览器处理。</p></article>
+      <article class="tool"><h3>录音转写</h3><p>在启动器点击「转写录音」，选择普通话 WAV，完成后保存 UTF-8 文本。</p></article>
+    </div>
+    <p class="note">不能启动应用时，请打开根目录的 <a href="core/index.html">随身小册</a> 或 <a href="core/KE.txt">纯文本版</a>。</p>
+  </section>
+  <section class="section" id="recover" aria-labelledby="recover-title">
+    <h2 id="recover-title">遇到问题时</h2>
+    <h3>模型加载或 GPU 启动失败</h3><p>查看启动器「运行详情」中的具体原因。可点击「CPU 保底」重试，或直接打开上方应急资料目录。可用内存不足时，先保存工作并关闭暂时不用的程序。</p>
+    <h3>浏览器没有自动打开</h3><p>若启动器已显示本机地址，将 <code>http://127.0.0.1:端口/</code> 地址复制到浏览器。地址随本次启动生成，以窗口中显示的值为准。</p>
+    <h3>提示缺少文件或资料</h3><p>保留提示中的文件名，按发布清单检查该盘是否复制完整。查阅 盘根目录的 <code class="filename">THIRD-PARTY.md</code> 上游来源与条款说明及盘内资产清单。</p>
+    <h3>准备拔出硬盘</h3><p>先停止正在运行的助手、转写和资料服务，关闭启动器，再使用系统的安全弹出功能。</p>
+  </section>
+  <section class="section" aria-labelledby="record-title">
+    <h2 id="record-title">可打印的联络记录</h2>
+    <table class="record"><tbody><tr><th>联系人与方式</th><td></td></tr><tr><th>约定汇合地点</th><td></td></tr><tr><th>备用汇合地点</th><td></td></tr><tr><th>现场消息与来源</th><td></td></tr><tr><th>记录时间</th><td></td></tr></tbody></table>
+  </section>
+  <p class="footer">各模块的发布版本、支持系统及实测结果以该盘发布清单为准。资料快照与现场状况分别核实，记录时间和来源。</p>
+</main>
+</body>
+</html>

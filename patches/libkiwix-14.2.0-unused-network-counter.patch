@@ -1,0 +1,17 @@
+diff --git a/src/tools/networkTools.cpp b/src/tools/networkTools.cpp
+--- a/src/tools/networkTools.cpp
++++ b/src/tools/networkTools.cpp
+@@ -133,12 +133,11 @@ std::map<std::string, IpAddress> getNetworkInterfacesWin()
+ 
+   if (dwRetVal == NO_ERROR) {
+     PIP_ADAPTER_UNICAST_ADDRESS pUnicast = NULL;
+-    unsigned int i = 0;
+     for (PIP_ADAPTER_ADDRESSES temp = interfacesHead; temp != NULL;
+     temp = temp->Next) {
+       pUnicast = temp->FirstUnicastAddress;
+             if (pUnicast != NULL) {
+-                for (i = 0; pUnicast != NULL; i++){
++                for (; pUnicast != NULL; ){
+                   if (pUnicast->Address.lpSockaddr->sa_family == AF_INET)
+                   {
+                       sockaddr_in *si = (sockaddr_in *)(pUnicast->Address.lpSockaddr);

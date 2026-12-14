@@ -1,0 +1,4211 @@
+{
+  "schema": 2,
+  "components": [
+    {
+      "id": "ke-web",
+      "module": "web",
+      "source": "staging/publish/ke-web",
+      "receipt": "ke-publish-manifest.json",
+      "receipt_target": "runtimes/windows-x64-ke-web/ke-publish-manifest.json",
+      "fixed": {
+        "aspnetcorev2_inprocess.dll": [
+          392488,
+          "6d67d9b52a02cdce5b6ee3f6e9e022891e474ee554b168943ee9c14512b1feaf"
+        ],
+        "clretwrc.dll": [
+          317776,
+          "4b848b0ed6ad94a455a85e93cd0c10faef62f349c7ce6f39415ae55af72655d0"
+        ],
+        "clrgc.dll": [
+          674088,
+          "ebfb09f29cfdc3cd269a4a5bccc0bc6e4e7afce9a7d263e43cb52bdec98e9e43"
+        ],
+        "clrgcexp.dll": [
+          711464,
+          "936c6122bb95df8bb6c7552e93ac01e426bfa5a5081dd7fc774703e05edb2d04"
+        ],
+        "clrjit.dll": [
+          2095912,
+          "e33038c23f32074683e170b0ea74dae6ee74a05bb5e8ef6c9fd4cc43771b34cf"
+        ],
+        "coreclr.dll": [
+          4613456,
+          "1bc65b8d45474b19adf3ca85ce881087aff599ffc72b2c1a323e878227757b65"
+        ],
+        "createdump.exe": [
+          71552,
+          "da50d230f70332385b86c44f9dc3f571b60340f8b603bc0e2f201b5a19240acd"
+        ],
+        "hostfxr.dll": [
+          379728,
+          "5b9358572daa76176f97f1bb80fe764b24ee1bc2cce0579230e7f9a28e3fbbed"
+        ],
+        "hostpolicy.dll": [
+          378664,
+          "84275dc570382246b4b36ebb3094c2b38190c2fd80998d1da20b95dfcae1c546"
+        ],
+        "Microsoft.AspNetCore.Antiforgery.dll": [
+          120616,
+          "a7bdc4eb53b2624b6b7c1866f699fae022bf5721f4df05661ee36b2fb5193a91"
+        ],
+        "Microsoft.AspNetCore.Authentication.Abstractions.dll": [
+          67408,
+          "a2fa6ffad1b42507f28e7e7e27e109fb39d9725b961a837f3ef4fe70c6cd3e32"
+        ],
+        "Microsoft.AspNetCore.Authentication.BearerToken.dll": [
+          71504,
+          "8610b42bb97e9df002694aafe2364ecd21810bc2d0652cb0cbf267628d06ce7d"
+        ],
+        "Microsoft.AspNetCore.Authentication.Cookies.dll": [
+          116560,
+          "ff0384f6d48c401f45e5d9ce01380b3fedd55b60ed7cc7f8b950dd6c9b503378"
+        ],
+        "Microsoft.AspNetCore.Authentication.Core.dll": [
+          116560,
+          "cbbda890ca18b6409d97d0ca17656b13b81f6ff64b7ecda611deb65fe54e38ed"
+        ],
+        "Microsoft.AspNetCore.Authentication.dll": [
+          153384,
+          "520b945fab76627ac14d0c56b9dca7143ce8af4f834cbc9293d9763b1d61f4bd"
+        ],
+        "Microsoft.AspNetCore.Authentication.OAuth.dll": [
+          100136,
+          "940517756b22eba81236e0254a22277a9023980743fa3bd588f92ffb3764cbbd"
+        ],
+        "Microsoft.AspNetCore.Authorization.dll": [
+          120616,
+          "fcbc2e383c0872b86f65e400d1908033e75fcb71ab9639020948714b00a46471"
+        ],
+        "Microsoft.AspNetCore.Authorization.Policy.dll": [
+          75600,
+          "a775777fc9f32a6a1f94ad5717a3eec1a62c46da616daca7f16edcd94a1979f3"
+        ],
+        "Microsoft.AspNetCore.Components.Authorization.dll": [
+          63272,
+          "24325590bad0ac98957fbff079e9cb99f3457310477a1963cd8106b07b30f1cb"
+        ],
+        "Microsoft.AspNetCore.Components.dll": [
+          952144,
+          "ceb7044730ebc47cd2e4baea58496766fcd60f818051cabc129f3443449572b8"
+        ],
+        "Microsoft.AspNetCore.Components.Endpoints.dll": [
+          706384,
+          "ee8799cdb15efd895f115612398da3e9b0bc4362093a705719b5b90a843d6e82"
+        ],
+        "Microsoft.AspNetCore.Components.Forms.dll": [
+          104272,
+          "fd0a374194741b6cab6b135d2be774b0ae61df4b3adbdff6512cbb379a203275"
+        ],
+        "Microsoft.AspNetCore.Components.Server.dll": [
+          927528,
+          "e53474a4d5cfc86a2bdedd6abaa12b91733ae392c3a54a59bd4824fa2192a458"
+        ],
+        "Microsoft.AspNetCore.Components.Web.dll": [
+          423720,
+          "c49a5e8f0f9fb885c219a1a0092146c452bea5b1cf83aa268c45347805a09249"
+        ],
+        "Microsoft.AspNetCore.Connections.Abstractions.dll": [
+          71464,
+          "ad385e36719c3bcacf65420c2f0e9567297392e5adbd139aa5ad0154daf75751"
+        ],
+        "Microsoft.AspNetCore.CookiePolicy.dll": [
+          55080,
+          "ce01a9c1aae1e9821c18751648fa67d57e54032ac9bbe47d0d69e1153d0c14e8"
+        ],
+        "Microsoft.AspNetCore.Cors.dll": [
+          91944,
+          "939325be39a49da69866f1064b2460f64ae3e0b6b75c56043decbf92dab6b4bc"
+        ],
+        "Microsoft.AspNetCore.Cryptography.Internal.dll": [
+          108328,
+          "32a50f21a75753c1c29a235a66ec2f91c177cce1c533cde9c0f2f13366bce0bc"
+        ],
+        "Microsoft.AspNetCore.Cryptography.KeyDerivation.dll": [
+          46888,
+          "80c78724218f97f99521c1fb144950dd30781af75ef6478fbfc9266e9a7bb8e1"
+        ],
+        "Microsoft.AspNetCore.DataProtection.Abstractions.dll": [
+          50984,
+          "3e7a8f2cb1b3b5b751a4641a915c9cc6b328d00fa4ced5d25e537df1aef12991"
+        ],
+        "Microsoft.AspNetCore.DataProtection.dll": [
+          456528,
+          "67b90a80e779c84acd8a4679f9943e39d70f7330b71d8da170f87bb2f3bb0f34"
+        ],
+        "Microsoft.AspNetCore.DataProtection.Extensions.dll": [
+          46928,
+          "61688e3a81496ad7139bd7959f5bbf1e210d30f832fe7689379d06084d912dc8"
+        ],
+        "Microsoft.AspNetCore.Diagnostics.Abstractions.dll": [
+          34600,
+          "2f5c4602e37141655ac12ab841c0c0f43899270a2ace80b59198ed54fcac72c3"
+        ],
+        "Microsoft.AspNetCore.Diagnostics.dll": [
+          464720,
+          "c18afc7b5a88afe392d417a86567aeb9bafebac6b9009b26018247bf54ad51ba"
+        ],
+        "Microsoft.AspNetCore.Diagnostics.HealthChecks.dll": [
+          51024,
+          "c77e40c062e6847d2093e3fad7eb77eeb8ab30d6a5f88f261156277bb54785df"
+        ],
+        "Microsoft.AspNetCore.dll": [
+          116520,
+          "cb1983016ff03e79bd3911b50589a1a21e918369a3c07f564862cc6be594d8cc"
+        ],
+        "Microsoft.AspNetCore.HostFiltering.dll": [
+          50984,
+          "a693e3b6499fa9b53f745f80f236db995519390d7e79581b0611daf146e676e4"
+        ],
+        "Microsoft.AspNetCore.Hosting.Abstractions.dll": [
+          46888,
+          "df46890f76b25e06217965b632c4a7535c9daa9f64afd810c07dcea5e186def0"
+        ],
+        "Microsoft.AspNetCore.Hosting.dll": [
+          477008,
+          "65cbef67078d0b2669271c9cf87846c18042022c56097e806efcba7316be941a"
+        ],
+        "Microsoft.AspNetCore.Hosting.Server.Abstractions.dll": [
+          26408,
+          "5e9c0d07939180645e359cd2fb81356f7acd08eec8d7b1df3d31737ec0072c26"
+        ],
+        "Microsoft.AspNetCore.Html.Abstractions.dll": [
+          42832,
+          "0db132a5efd76d3cb45782981b64c555b0173e735575f00c83e990cfc029a659"
+        ],
+        "Microsoft.AspNetCore.Http.Abstractions.dll": [
+          325416,
+          "df12658cdff315c80ab5b84b8e788ecfd33278aafd8b767ecbbebd2754cfc19e"
+        ],
+        "Microsoft.AspNetCore.Http.Connections.Common.dll": [
+          55080,
+          "d7c1222fad0feeba0ff5a547c2f48271037e38e51faf31097e2945556278a340"
+        ],
+        "Microsoft.AspNetCore.Http.Connections.dll": [
+          321320,
+          "d22627a86bb5e7ad239fccf2b90158997c1d258335ef7b70daf8469616490b6d"
+        ],
+        "Microsoft.AspNetCore.Http.dll": [
+          300840,
+          "0338ab42438ad1240a018bfb971819599b54f47dcd114fdf7a9355663ff3ee51"
+        ],
+        "Microsoft.AspNetCore.Http.Extensions.dll": [
+          739112,
+          "739eb1bf45a01febec386c4ac1185f100060f3e7dbebbec688eacd61609761f6"
+        ],
+        "Microsoft.AspNetCore.Http.Features.dll": [
+          71464,
+          "5b8881267d6fcc47a91dbd3b10ad21b027809b0920268bd729354d6bdc9024c9"
+        ],
+        "Microsoft.AspNetCore.Http.Results.dll": [
+          280400,
+          "155aa1fd96b936badecb64a5d06b3d69e3ffa94cd414ff44d4d29ead4607cae8"
+        ],
+        "Microsoft.AspNetCore.HttpLogging.dll": [
+          202536,
+          "b10362c7aff83b68f2c4494033c9e1b24038291f869783e9d7fe594db1e7a34a"
+        ],
+        "Microsoft.AspNetCore.HttpOverrides.dll": [
+          87848,
+          "e02e8482c7f2f8392945031f5b0627c4819fb912521438b020db02ac72fdb7cc"
+        ],
+        "Microsoft.AspNetCore.HttpsPolicy.dll": [
+          50984,
+          "afc5bfe82c8c4d102c96d75a30cd3fe6d5379a9af43acbc54123b5bb6c92f36b"
+        ],
+        "Microsoft.AspNetCore.Identity.dll": [
+          1001256,
+          "e5555799f26d87f33ac3e59454f054ca8bef04dce71ce909524a99939648f6e4"
+        ],
+        "Microsoft.AspNetCore.Localization.dll": [
+          67408,
+          "7a4604d10a3f00ed142e059c0e82663492d4f8cf722685a21dabf5b33c36b202"
+        ],
+        "Microsoft.AspNetCore.Localization.Routing.dll": [
+          30504,
+          "5b85a118ff9626dd8cc2420c7f6738931338ff613a30430ecfdf3299b07bab0d"
+        ],
+        "Microsoft.AspNetCore.Metadata.dll": [
+          16208,
+          "e92d223d967d9e53163cdc73c838d2339251947fd152e06e80595d8a0ce150a6"
+        ],
+        "Microsoft.AspNetCore.Mvc.Abstractions.dll": [
+          268112,
+          "eda84ba5c3db1d3c1671a332ec5b82525fe1f1467b2567f0d11fc9b7f280d505"
+        ],
+        "Microsoft.AspNetCore.Mvc.ApiExplorer.dll": [
+          137000,
+          "7caa17c0f57999796b95d346374ccab11914f3bdeddf4a0512e98df38b1b87d4"
+        ],
+        "Microsoft.AspNetCore.Mvc.Core.dll": [
+          1931088,
+          "e6813b51b8cf5659980a8916c86f4f89da0dcd5e1a36df64eb834dad6d46d072"
+        ],
+        "Microsoft.AspNetCore.Mvc.Cors.dll": [
+          50984,
+          "29278f812fbbe115e9f724421fb1c55ad91a303b9abc4713fadadc76ed263082"
+        ],
+        "Microsoft.AspNetCore.Mvc.DataAnnotations.dll": [
+          104272,
+          "2705530bfa22f466306a0973e69da534212cdd788f160bd0f27402fc2e8303eb"
+        ],
+        "Microsoft.AspNetCore.Mvc.dll": [
+          42792,
+          "3bd174741ec0c37c05e712cc47b72f5b40acc01864d1548e2745de953e9cdef7"
+        ],
+        "Microsoft.AspNetCore.Mvc.Formatters.Json.dll": [
+          15656,
+          "449d6a96c56dc2d0d53163f53c84a94e0ef11a4a29cb567993a60a0d50b2384f"
+        ],
+        "Microsoft.AspNetCore.Mvc.Formatters.Xml.dll": [
+          116560,
+          "ca2bf3f122a27314c6214225f5b7363780317848d09a088b6d0d801107a0e772"
+        ],
+        "Microsoft.AspNetCore.Mvc.Localization.dll": [
+          51024,
+          "4ecc388b8da7838832846f14afa2703b7c62b52e396bffc764a4572fbe4ace68"
+        ],
+        "Microsoft.AspNetCore.Mvc.Razor.dll": [
+          239400,
+          "624b81b4a276f394b60160250551e7950b0d00bfcdc1f88778e067e602ca970b"
+        ],
+        "Microsoft.AspNetCore.Mvc.RazorPages.dll": [
+          448296,
+          "c921044db2ed3aecd29cf3cd1ebe3cb2830501e320bb014f58555fa20e2ceb68"
+        ],
+        "Microsoft.AspNetCore.Mvc.TagHelpers.dll": [
+          284456,
+          "198fa7cd6458ff90b337230760532ec4278e2250267a962b8391d90993eba873"
+        ],
+        "Microsoft.AspNetCore.Mvc.ViewFeatures.dll": [
+          726864,
+          "9b52c1320f066f29423c2fdfab067a38a9ec21327f4ceb4dd64d23ea9adac62d"
+        ],
+        "Microsoft.AspNetCore.OutputCaching.dll": [
+          255784,
+          "59a4d4a463857f78cec9c1ba9e3d5d5928958e583f2bcbd554d80cf6ca54bfa5"
+        ],
+        "Microsoft.AspNetCore.RateLimiting.dll": [
+          108328,
+          "35d2bdcf6c6fb32d36059c31bce146b7c0d5889df44c2698acece8f42847400c"
+        ],
+        "Microsoft.AspNetCore.Razor.dll": [
+          67368,
+          "c467034b3df55862751e6cd950beac77a919dd4d7fe6a16fa83cb93bc35540a9"
+        ],
+        "Microsoft.AspNetCore.Razor.Runtime.dll": [
+          75560,
+          "9dcca6da3a80c71be5c98ec5ae478860fd2a46c7bcfebdede857c8aa6fc866ae"
+        ],
+        "Microsoft.AspNetCore.RequestDecompression.dll": [
+          50984,
+          "030912427772e13a4c6a250feedc16a76a612fd60a6ad6aaf24324a418d64a33"
+        ],
+        "Microsoft.AspNetCore.ResponseCaching.Abstractions.dll": [
+          16208,
+          "b22437df843e957c90b8b2358c2bd776a0ce66560f875733c7f4843660829edf"
+        ],
+        "Microsoft.AspNetCore.ResponseCaching.dll": [
+          149288,
+          "cb8126396433480c0c3d51d2f470138d99420c5910f09865d16604d86296282b"
+        ],
+        "Microsoft.AspNetCore.ResponseCompression.dll": [
+          79656,
+          "bde5e978d5b3fa8627909c3e7fdb98578bbad42ca3344ac7c91c468300ad243d"
+        ],
+        "Microsoft.AspNetCore.Rewrite.dll": [
+          214824,
+          "0d907ee727ba84131b6e6fe0ab320b707bd3ce8a45d2f18152710a1559f975bd"
+        ],
+        "Microsoft.AspNetCore.Routing.Abstractions.dll": [
+          59216,
+          "e6bc64e8c7339f118539c1adda815415888b2777d3b0e27facaaabd7ce5ddd8d"
+        ],
+        "Microsoft.AspNetCore.Routing.dll": [
+          861992,
+          "f9e0e1b5555d1c2502dca3aa0cc53647575efb608456792459319e8efff4cdda"
+        ],
+        "Microsoft.AspNetCore.Server.HttpSys.dll": [
+          816936,
+          "ae130c42a9a4c9124151b781aae9cf072de349dfed7a59cc70f8dc06a7b67efc"
+        ],
+        "Microsoft.AspNetCore.Server.IIS.dll": [
+          673576,
+          "aaf69b4e5825b5ece0fa4f021bf15d1d4fa5e4e1231f7ccc42c8e64997a915c6"
+        ],
+        "Microsoft.AspNetCore.Server.IISIntegration.dll": [
+          50984,
+          "885b5f767f623ca9086f0da57ae17fcaaadf220d9d84fff05a42c3f0f4540b45"
+        ],
+        "Microsoft.AspNetCore.Server.Kestrel.Core.dll": [
+          2352936,
+          "cfe387dcfa847eb6c289dd6ce952ae9db8c499e41167cd48f60a7feb4c429543"
+        ],
+        "Microsoft.AspNetCore.Server.Kestrel.dll": [
+          34600,
+          "0663d49b30465198d43502c127867fcef3e4d1244256402d0c98c0a9cdb3e610"
+        ],
+        "Microsoft.AspNetCore.Server.Kestrel.Transport.NamedPipes.dll": [
+          157520,
+          "be32067b86f23b2f80776b6ebdbe953cf3a90035ff313c82d60819c6b25944a8"
+        ],
+        "Microsoft.AspNetCore.Server.Kestrel.Transport.Quic.dll": [
+          247632,
+          "bfeb47f6f83a1e19600b1060e8be7ec47a7154a56f40fb4c78fe300217ff438e"
+        ],
+        "Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.dll": [
+          137000,
+          "eac5c63e8512e0fcddfb0422430f6f38856c4385fa8123d09a9131fe8a92c1c4"
+        ],
+        "Microsoft.AspNetCore.Session.dll": [
+          87848,
+          "fabdbf2e902659b1b390c66db969711ddd58004b75a6283cdec2e41c07d3b1ef"
+        ],
+        "Microsoft.AspNetCore.SignalR.Common.dll": [
+          87848,
+          "bc2ffbd0437b1fddfa42aa211238fb5457fbba0ac4d7144876ac980015507460"
+        ],
+        "Microsoft.AspNetCore.SignalR.Core.dll": [
+          530216,
+          "0f3e12c10433fba404c93ab87ee58608faf4a0759f585e414a201998fcfbc5c0"
+        ],
+        "Microsoft.AspNetCore.SignalR.dll": [
+          38736,
+          "1bd00be9f6aa16d01a0dd25b99fdea26ce1d5ef203cf9cd17ca8b8b02ce45d0d"
+        ],
+        "Microsoft.AspNetCore.SignalR.Protocols.Json.dll": [
+          83792,
+          "a07923a8fdf73ede1b47c44e2cdd590c231e1501c62b52b5c76f084fa7b13d05"
+        ],
+        "Microsoft.AspNetCore.StaticAssets.dll": [
+          194384,
+          "39078a68782e7facd57b31da16c4cde68ed86a4945c173c321e0bbd8da6391e2"
+        ],
+        "Microsoft.AspNetCore.StaticFiles.dll": [
+          161576,
+          "2fb0e88c0929757c0f6aa9021f82610b5b78319b1fd424040dd79c4cc9739dfa"
+        ],
+        "Microsoft.AspNetCore.WebSockets.dll": [
+          79656,
+          "83935d54c0315f14ad392186257e4ad7132560e2b16422790183fdf1a4853f4c"
+        ],
+        "Microsoft.AspNetCore.WebUtilities.dll": [
+          259920,
+          "98928acce48bcb9d5d766bac8f588de34c8e3f43bcd41e3e187fbe994dec47ee"
+        ],
+        "Microsoft.CSharp.dll": [
+          980816,
+          "d8ea1fbbaafdc9734420131c5d1f4624826e411bad3e51d3eb4fb95ab154f66f"
+        ],
+        "Microsoft.DiaSymReader.Native.amd64.dll": [
+          2377016,
+          "70e4b89978ce57ef87b28f4921f3140c383b04aa96e7f3bdb3c4ebb898fd8a72"
+        ],
+        "Microsoft.Extensions.Caching.Abstractions.dll": [
+          75600,
+          "2f050e2f67ebc15292fb9262f0d486512a450c26e6ced787dc2ea6f58617caf4"
+        ],
+        "Microsoft.Extensions.Caching.Memory.dll": [
+          100136,
+          "74146a6717f20fa26597bf0c1d86903d78b9f8ffc69368423fd2fd3203a805d1"
+        ],
+        "Microsoft.Extensions.Configuration.Abstractions.dll": [
+          46888,
+          "0e628de3e542dcbe45a6014e3e8255b80217920a3fc2ebc50a1ec3887c5f332d"
+        ],
+        "Microsoft.Extensions.Configuration.Binder.dll": [
+          87848,
+          "a4af92e4be071e27bf94c9b4108bbed87cccf4399986013ad7f08469f1fc7b94"
+        ],
+        "Microsoft.Extensions.Configuration.CommandLine.dll": [
+          46888,
+          "5e8001932d2be4941e0992d78b5c5aaffe1d8bca9b7cd73919653b2f723bff87"
+        ],
+        "Microsoft.Extensions.Configuration.dll": [
+          91944,
+          "0171015f04e6556fbbe3a82cd226b4259a8285349b672d803323f6146659a011"
+        ],
+        "Microsoft.Extensions.Configuration.EnvironmentVariables.dll": [
+          42792,
+          "03cc329bf483adbf11fa33bd3bd8f22daa3456d87221c345a40d6a3991027ce0"
+        ],
+        "Microsoft.Extensions.Configuration.FileExtensions.dll": [
+          51024,
+          "80632f0e4f1e0371d8c385117c6d114a4c8d53cb3a827670123d651644007366"
+        ],
+        "Microsoft.Extensions.Configuration.Ini.dll": [
+          46888,
+          "61a18d20bca630af8bb6fc4835dc4bc889ecc28d4275bef5556f42be3277d8aa"
+        ],
+        "Microsoft.Extensions.Configuration.Json.dll": [
+          50984,
+          "a381c7f17c8ff6d5c3839aabe132566449aad811d907b0b869e016a1c633fb5f"
+        ],
+        "Microsoft.Extensions.Configuration.KeyPerFile.dll": [
+          38696,
+          "acbd9247f7a1d679bb97b2b0b65471e1a57c6cda023c2702e712bab68b2e161b"
+        ],
+        "Microsoft.Extensions.Configuration.UserSecrets.dll": [
+          46888,
+          "9b8e836f6fe0db69b4c5b7bbfab5445e886560099000e625078dfa9ac271f0f1"
+        ],
+        "Microsoft.Extensions.Configuration.Xml.dll": [
+          63312,
+          "f4a928f86751d0427b11baf7336551c787ffb930afb5aa20a23a7e1b1ab32259"
+        ],
+        "Microsoft.Extensions.DependencyInjection.Abstractions.dll": [
+          141136,
+          "b38c55bba63432a148d556160d45455548c73f76bcfab4772a1c4455e259b4f2"
+        ],
+        "Microsoft.Extensions.DependencyInjection.dll": [
+          227112,
+          "f6ca3dbb4087f078bded41f80eb3b2cd67823444884d97a3fef55d24bc5de599"
+        ],
+        "Microsoft.Extensions.Diagnostics.Abstractions.dll": [
+          50984,
+          "5b19abb23a7b5fb8e4a83943267960bbc9a0405fc830a2f6f4965c223f35b915"
+        ],
+        "Microsoft.Extensions.Diagnostics.dll": [
+          71464,
+          "e1a036090ab6aed5238eafc0d697ced73b8b55b688f8c429861162474724148e"
+        ],
+        "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll": [
+          42792,
+          "35c924789a3891538c753b48005958f3f86a5a9088aa013d58ce78a3d74c7d60"
+        ],
+        "Microsoft.Extensions.Diagnostics.HealthChecks.dll": [
+          108328,
+          "381b7b5051ee64f820002a1a199bb93bc36766cd178fbb23fb5aff95f512c52c"
+        ],
+        "Microsoft.Extensions.Features.dll": [
+          46928,
+          "03dfb285add3508e241128830c4c7802d8425e12b32c6d25b3b6ab0c784dae8c"
+        ],
+        "Microsoft.Extensions.FileProviders.Abstractions.dll": [
+          38696,
+          "75e8b11e5d3f6f3e365b3082122ebba73cdfa19f82031529030a7f7182919c2b"
+        ],
+        "Microsoft.Extensions.FileProviders.Composite.dll": [
+          34600,
+          "c472aa93b80cfea1fdf66f6212a54e9033374fe64de06c26dac455005fac2728"
+        ],
+        "Microsoft.Extensions.FileProviders.Embedded.dll": [
+          71464,
+          "7b845a117e715a1f634c2b8ca939b57ddc53e88f5baa0d88b3aa6739af7d0389"
+        ],
+        "Microsoft.Extensions.FileProviders.Physical.dll": [
+          91984,
+          "168e508741b5f26460bc142b9f69b631aa533f109eb242e5acc8325c6ddba01b"
+        ],
+        "Microsoft.Extensions.FileSystemGlobbing.dll": [
+          100136,
+          "4f64c6eaf7b9e35ffb2f113dc3fd7dcabebf993965bbd6e5d2a76fab324eed32"
+        ],
+        "Microsoft.Extensions.Hosting.Abstractions.dll": [
+          79696,
+          "bf6310b64033855d05516640982545b737cd927b6251abc551f92e034eaecb18"
+        ],
+        "Microsoft.Extensions.Hosting.dll": [
+          149288,
+          "b94863ed7f34abf2f956bee6477cba28ae6196f9c2768925c7e7c2f9f035fb5c"
+        ],
+        "Microsoft.Extensions.Http.dll": [
+          198440,
+          "e593906149fe16d5580218a5c9f4ad8ecd18a778d1610f8fe7ceb0039dcd076f"
+        ],
+        "Microsoft.Extensions.Identity.Core.dll": [
+          538408,
+          "1d94f7e3f0f02025aba89408370de0f5d28ac9e1b9189c825ccb983c0534bacb"
+        ],
+        "Microsoft.Extensions.Identity.Stores.dll": [
+          87888,
+          "cf815a30ab75646bc114145099ab84ab3e9d4311902e8d4111d01d51a08ea42a"
+        ],
+        "Microsoft.Extensions.Localization.Abstractions.dll": [
+          34600,
+          "02835e777dabfa61c634d5f8d7560bd39f2b6f633a04b8fa37b9c6808d6cc238"
+        ],
+        "Microsoft.Extensions.Localization.dll": [
+          59176,
+          "b459201f9162e52d37f6a4aafe9b3730c8d6721b848056bb2c2762d721812ed0"
+        ],
+        "Microsoft.Extensions.Logging.Abstractions.dll": [
+          153384,
+          "ef6e65beb5bc55581ab7c8c1ff29553d06308734ff6912ebcf8b66ef7d026105"
+        ],
+        "Microsoft.Extensions.Logging.Configuration.dll": [
+          46888,
+          "a99201097540a3afcc1689101ff4979016df607db13dd80558479212acd647b9"
+        ],
+        "Microsoft.Extensions.Logging.Console.dll": [
+          165672,
+          "6f80e78ac00632bc6a586fad6cc112a7bd0f223e918f317d8f9e4503f5662250"
+        ],
+        "Microsoft.Extensions.Logging.Debug.dll": [
+          34600,
+          "b5dd107f1cf719392a58bdc007e1eb9fd4d9de5e7cd02e17261650bd3bddc0ad"
+        ],
+        "Microsoft.Extensions.Logging.dll": [
+          100136,
+          "046ba5af3ed56b6349fbc4d40f2004bba0df0ca6d9746e0fe100402e0f1c540c"
+        ],
+        "Microsoft.Extensions.Logging.EventLog.dll": [
+          46888,
+          "64bd03bf370171a6c5e244b8c5c153e3542fc15fb6965677465196021cbe06ba"
+        ],
+        "Microsoft.Extensions.Logging.EventSource.dll": [
+          63272,
+          "d23c1a667d1f733aca500b9125d70004ea300e2abe2826e48ffc194f752ffdbf"
+        ],
+        "Microsoft.Extensions.Logging.TraceSource.dll": [
+          38696,
+          "c53bb3db9c0eefd9a55923e28f50cad57631eed3dbb952f3a8f10aa82fcd5071"
+        ],
+        "Microsoft.Extensions.ObjectPool.dll": [
+          42792,
+          "b4483d9222a234e6fd676ddb57862db8359d060c09700a0423840ab459238fcb"
+        ],
+        "Microsoft.Extensions.Options.ConfigurationExtensions.dll": [
+          38696,
+          "64589a558b1c50b5a56bf841b3e898f6d03671a7f5fe440d72082b5d80effae3"
+        ],
+        "Microsoft.Extensions.Options.DataAnnotations.dll": [
+          38696,
+          "48ab84339d15b5daddf084e8b4141c5d18f7fa1d18586f7a212c40e76775b805"
+        ],
+        "Microsoft.Extensions.Options.dll": [
+          141096,
+          "1997b5de5a6d80e7b1524b618f9d1b3374fc4e576dd936ff02195f93c1ababd0"
+        ],
+        "Microsoft.Extensions.Primitives.dll": [
+          83752,
+          "247be292bfc1e9ed5cce87badd4f46783b893a94d6bc85fc06aff61a312c56df"
+        ],
+        "Microsoft.Extensions.Validation.dll": [
+          87888,
+          "d5b3f230c7f3a8cdae1e46f6b7eac2802b5b9f5bbdd8b9fa63c3ecafd02541a0"
+        ],
+        "Microsoft.Extensions.WebEncoders.dll": [
+          38696,
+          "d481d85d90edee6a2b48f28bdb4f143e2c7ee9294b3449356697d390281d8208"
+        ],
+        "Microsoft.JSInterop.dll": [
+          169808,
+          "bbd49ca514ade5f46f75cb3c8293f62a19d093ad7eab76d8966495741cc560f5"
+        ],
+        "Microsoft.Net.Http.Headers.dll": [
+          218960,
+          "7dd14d659e373fad6ad073f19291a436456cab0c01a145a798c906afff9b65af"
+        ],
+        "Microsoft.VisualBasic.Core.dll": [
+          1193768,
+          "578203d4915aa43283a3d6fa1083f4b80f333ef544e39ff0fcfdada1b7499a7d"
+        ],
+        "Microsoft.VisualBasic.dll": [
+          17192,
+          "95aa41f885965447a62b59f1b3ce1677300c51c009048c8c677b961e98e99a72"
+        ],
+        "Microsoft.Win32.Primitives.dll": [
+          15656,
+          "637adb956e9e80549239f1707db3885683504efbfc2ed8ea93a3d187ef53789c"
+        ],
+        "Microsoft.Win32.Registry.dll": [
+          116560,
+          "143a613fc7c87e09c02cac0cc1469f850120bed98c5a1602ad84fc42b6c1ae63"
+        ],
+        "mscordaccore.dll": [
+          1356120,
+          "4a9b277d882a52f19b89047748e6ab1043c1582f834b20423c8c7f16a76b6ea3"
+        ],
+        "mscordaccore_amd64_amd64_10.0.1426.52326.dll": [
+          1356120,
+          "4a9b277d882a52f19b89047748e6ab1043c1582f834b20423c8c7f16a76b6ea3"
+        ],
+        "mscordbi.dll": [
+          1237336,
+          "31081748cdac21d8734422cb3188070c4f49cb9fd85051a7605bbb7337a7331f"
+        ],
+        "mscorlib.dll": [
+          59688,
+          "5ff7b9c14324371cab67e190165015103701045ebc36edcb8a829e5505c2c765"
+        ],
+        "mscorrc.dll": [
+          133928,
+          "9eb4ec98c78e698e0c25e9088a5670eaad1e12ab4df066eb3803c495dc0031ce"
+        ],
+        "msquic.dll": [
+          537400,
+          "7b32a336b638570bff7b2f4782ebdc05b8c70fac76fdb412f3e8a3c181c32a61"
+        ],
+        "netstandard.dll": [
+          100648,
+          "2844417955d5b11f8434fcc969f52bc09104f438ae2f4d5595c36c355d06e270"
+        ],
+        "System.AppContext.dll": [
+          15184,
+          "b03e016fa01d7cc9723044c7020940779e4af59e29bdf47f72bc6ed9d9b1d257"
+        ],
+        "System.Buffers.dll": [
+          15184,
+          "9bd4590fa18b9a6509efb5147158a6abbe4799e82e0efa9fa240102b6084872a"
+        ],
+        "System.Collections.Concurrent.dll": [
+          231248,
+          "7f2ac0ec3bb9425017006cc750dc94a3c37ed175ba2f4eaa3f8f8e5cf35472e0"
+        ],
+        "System.Collections.dll": [
+          296744,
+          "78d429a901a73a09cda6037befaa56b79bfa557000b2a69ba1c1210253c0b21d"
+        ],
+        "System.Collections.Immutable.dll": [
+          976680,
+          "ce2385891f525991c59d99a86cfaf8d5a81c56f24b01a433f42eb85071832121"
+        ],
+        "System.Collections.NonGeneric.dll": [
+          104272,
+          "82ab716ab740669598d8cda36a92690bcc4b01ebba8b21c0c4f0a7a8ee1d9248"
+        ],
+        "System.Collections.Specialized.dll": [
+          104232,
+          "d9ed158ef29df6146151d13260ddbb2310da7150eb98c2637ce91d057f7786cb"
+        ],
+        "System.ComponentModel.Annotations.dll": [
+          198480,
+          "f2c3fda351505065effbb42e175e50b4c9bcb4c4f560ebacc868d50d29252eab"
+        ],
+        "System.ComponentModel.DataAnnotations.dll": [
+          16680,
+          "f7675a194e2f444670b94d3d3866dd3dd16b48b332cc5811268ff903e6c17a65"
+        ],
+        "System.ComponentModel.dll": [
+          30504,
+          "72b3608363e47f2cf3cf3fc9fe2fcefb760e5292ebb9d650fa4ced3896dab5f9"
+        ],
+        "System.ComponentModel.EventBasedAsync.dll": [
+          46888,
+          "d060e7f58feb609db4f47e2a6da25c4a9b406b97589004d4022d31d673aacc52"
+        ],
+        "System.ComponentModel.Primitives.dll": [
+          79656,
+          "953db884b5edfc396ed4036413240e538cdbb858c06354d976d7b2e6ccce7167"
+        ],
+        "System.ComponentModel.TypeConverter.dll": [
+          767824,
+          "8faabcf0ea88a11425d247b19d9cc8a64a78a7c07ff977854cf4a9166e0415b7"
+        ],
+        "System.Configuration.dll": [
+          19240,
+          "c53f9278c6889d8562d616106413bf50198f452316b4c5002100c568d541428c"
+        ],
+        "System.Console.dll": [
+          169808,
+          "8be68e4cb2f0b64b5f37f7a7aa82db2ae1648115a9b7b9381a3cfac7cdb4aeb5"
+        ],
+        "System.Core.dll": [
+          23376,
+          "f1dcf1577c6a675f1c85ee9f13d103495ce123ed232001646f4132d76c1480cb"
+        ],
+        "System.Data.Common.dll": [
+          2770768,
+          "e6be5f74d117b7300523041ec239d2c7b64fc495ef954f48f81ca71507e510c6"
+        ],
+        "System.Data.DataSetExtensions.dll": [
+          15696,
+          "65bd4ccac3f6f062a68d2ff797bb3908b7f21f908c95a1e85729b8c5bbcb3b87"
+        ],
+        "System.Data.dll": [
+          25384,
+          "dc01c232769d86816af9d67e492902487bfc87f787f811ca098f42f4988ad789"
+        ],
+        "System.Diagnostics.Contracts.dll": [
+          16168,
+          "baeabf6461eb78165280fe2a0fca951146de0d8f672ec20a159aa1f431bb409a"
+        ],
+        "System.Diagnostics.Debug.dll": [
+          15656,
+          "ba04477089ee6fc9ae8c2a8e711905fe1d7a113c785cb168d28eccaed435400b"
+        ],
+        "System.Diagnostics.DiagnosticSource.dll": [
+          501584,
+          "c84547ea80b944c4683901e03c2e0c00e462a7b12a3657f5f3e1474a5d52edaf"
+        ],
+        "System.Diagnostics.EventLog.dll": [
+          366376,
+          "9951419c914ddf0744240bc75355f026a8fbfda9d94343476d140a97bc1dc985"
+        ],
+        "System.Diagnostics.EventLog.Messages.dll": [
+          800552,
+          "403a772d71ed4a5f537bac3e02746f5acc4a13d73bd895fc564af4866cb0e7b6"
+        ],
+        "System.Diagnostics.FileVersionInfo.dll": [
+          46888,
+          "b86967674838e9e7465e171d334f6b970720ebcf005326e45c1c08e5720a0054"
+        ],
+        "System.Diagnostics.Process.dll": [
+          329552,
+          "1acaee1d612a45f2f287675b5b84defed1b34a90cc659641f97043f45076fbe7"
+        ],
+        "System.Diagnostics.StackTrace.dll": [
+          46928,
+          "c464ff65bb7a1ef7e70b0c610aea951e8f71045cfde50602832969aa02253b6e"
+        ],
+        "System.Diagnostics.TextWriterTraceListener.dll": [
+          67368,
+          "a1656873dae8b3f2a56714f5a9bcf179e8064a992943cd0b275e83310fd4edff"
+        ],
+        "System.Diagnostics.Tools.dll": [
+          15184,
+          "dade40a11c2594fc03c84d119050f8b4281077bbc28298e3c2f6d96673cb0667"
+        ],
+        "System.Diagnostics.TraceSource.dll": [
+          141136,
+          "248c392f7df6bd5de9be9411dfbbd61fd6ae9ea6f896eb8a9dd6445cb54af2f2"
+        ],
+        "System.Diagnostics.Tracing.dll": [
+          16168,
+          "b8274d672ee21b7ab2b579aec0c55795cb9fb3e1f15e9b3c2ee07d90260a3fa2"
+        ],
+        "System.dll": [
+          50512,
+          "ea77299c8ae8751e2868343efc838167b2612c58863690b83692de4d66a34578"
+        ],
+        "System.Drawing.dll": [
+          20264,
+          "86fe6479c86f0f99358adcb89ecba5d3fb91a30d333545a17c00ef67d86a29f1"
+        ],
+        "System.Drawing.Primitives.dll": [
+          132944,
+          "5f04571de46d5defec5e946b618b7b1b10b9c613492a8089ba926d3dad0c6916"
+        ],
+        "System.Dynamic.Runtime.dll": [
+          16168,
+          "3d645a280ed6d073664f229842847d8af2dc2a7126ccf27c5eeba2c55c08286d"
+        ],
+        "System.Formats.Asn1.dll": [
+          239440,
+          "614c4e1729c2011b1e40424d7b00b3dd2b76ca7abb438c62d93048c97d9ad44a"
+        ],
+        "System.Formats.Cbor.dll": [
+          173904,
+          "aa4c247c1e39dadba384b607cd4236255ea69e55101780a683f493741506c356"
+        ],
+        "System.Formats.Tar.dll": [
+          288552,
+          "d8552ece59785ee1790ed8d2bdad03c0059c26a461f19c76d215c24aff8af190"
+        ],
+        "System.Globalization.Calendars.dll": [
+          15656,
+          "cb2a60039ed7a7a797d133ecee1755185305632b8c78d62dcaf0d2ccb4e15ed6"
+        ],
+        "System.Globalization.dll": [
+          15656,
+          "e374eb513cb207833143ac4967155589087e4fb71a8ae9108ee1d64596b67484"
+        ],
+        "System.Globalization.Extensions.dll": [
+          15144,
+          "7d27ac98541e7e6e72dab31aed4055fc9435b777bfce0f50722440601efd77bc"
+        ],
+        "System.IO.Compression.Brotli.dll": [
+          83792,
+          "b3525059b5751482765b660d86d90de7e9728707c65d9cc5a63f1152ec43a952"
+        ],
+        "System.IO.Compression.dll": [
+          419624,
+          "5f7c0695725d3485c86d0bf445c99be1fd320f17b11048a905041ff187dd4cbc"
+        ],
+        "System.IO.Compression.FileSystem.dll": [
+          15144,
+          "3fab44511b3e88c31430c987223f46c71dda6f890a2d6ecb7b29031ccc4b6b5e"
+        ],
+        "System.IO.Compression.Native.dll": [
+          937296,
+          "ce43bb776a6df4abe190d0e77096046475709f8e8b0c823e10cb7b39099c32a4"
+        ],
+        "System.IO.Compression.ZipFile.dll": [
+          100136,
+          "02096ce99b1fef365d4ba9c03edf0e18f7981dac6943ab56676ad66d0bb2c9ff"
+        ],
+        "System.IO.dll": [
+          15656,
+          "7696915987cd96348e15e6b230394a9042e278baf26d07d2414b99e8a66ce969"
+        ],
+        "System.IO.FileSystem.AccessControl.dll": [
+          104232,
+          "b14b8ee22bd83e07c6a004179b70aa7b2958791aef5e834c5de72c49308419fd"
+        ],
+        "System.IO.FileSystem.dll": [
+          15656,
+          "1fdccf62b58857da2d75f26f0fa31ce342e035e08b61f08a439088834c25a650"
+        ],
+        "System.IO.FileSystem.DriveInfo.dll": [
+          55120,
+          "1dc8cf48e1bf26700064f54e510fab4ad0f5482ad113261a71807f9c194180dd"
+        ],
+        "System.IO.FileSystem.Primitives.dll": [
+          15144,
+          "a72218414270188a3d11fd291ff63c407f65f0a4ff8ebaa8351990649fdaa9c5"
+        ],
+        "System.IO.FileSystem.Watcher.dll": [
+          87848,
+          "c60472fbd6ff9bb4a909605ab9fd08462eeb1cb058cec3deb49a21f84e4ab602"
+        ],
+        "System.IO.IsolatedStorage.dll": [
+          87888,
+          "be0350b4aa7e08c5a88a0d887aeee22e11144dc73f10805e36b2bb21440a6298"
+        ],
+        "System.IO.MemoryMappedFiles.dll": [
+          83792,
+          "1c60d7b873037f161663cc1f98ccadad1493195952b3f8dd318468ac451ac4ae"
+        ],
+        "System.IO.Pipelines.dll": [
+          190248,
+          "0306263c46f0fe7ebe87f4427d3365a23e92faed787b81c54337349688662629"
+        ],
+        "System.IO.Pipes.AccessControl.dll": [
+          15656,
+          "e7af8e95bc18598a4cf42daae14d61518bc9944ed68c11a0742765419f04f2c8"
+        ],
+        "System.IO.Pipes.dll": [
+          165672,
+          "e631dad2c1c1657f40b512d15ed4a636d20341e8a0c6df34f2cd7d9b20848836"
+        ],
+        "System.IO.UnmanagedMemoryStream.dll": [
+          15696,
+          "ee80874913ba2b3dc55f05ed18043ef40a42cec0c2095a68a2825ec66e069c25"
+        ],
+        "System.Linq.AsyncEnumerable.dll": [
+          1292112,
+          "2d74c61b46462f83d17c46fbda7087977d293bd0f6808742910d0f6a29d5f5e8"
+        ],
+        "System.Linq.dll": [
+          698152,
+          "1c6886fb239a6af59da0dc1561d9f010e2e983a1e826d6e8f8a61f7ea42a3af1"
+        ],
+        "System.Linq.Expressions.dll": [
+          3639080,
+          "eb9139d158b544c11b65cd32c6bfbbc2a11bfe5e9ec61ecc94999843afd5cd2c"
+        ],
+        "System.Linq.Parallel.dll": [
+          775976,
+          "162297aa003a7a0951b3333418584f2de68d9a31146e0c4ebbf3a275ef250ee4"
+        ],
+        "System.Linq.Queryable.dll": [
+          182056,
+          "03fd086266f5ed63a077df4fdb5c69ce08799484aed94485965604148fc44461"
+        ],
+        "System.Memory.dll": [
+          161576,
+          "5bbec55d9b01c664055180840b651b1b1f01c15f7f45ee84192b95a09f2c355b"
+        ],
+        "System.Net.dll": [
+          17232,
+          "1bb00c4e169c0a20ad8763f4105204c221b97e037464b5bacb6ec4b9d40e0ad7"
+        ],
+        "System.Net.Http.dll": [
+          1746728,
+          "fc7ad004bdaca8763dcb23ab3a5fb01c9aed9735f678563f4f03254c9c956f8f"
+        ],
+        "System.Net.Http.Json.dll": [
+          128808,
+          "651a91c2658632929ba7f50d415b2db6151fd96969be0b47e4f9672d648ec86f"
+        ],
+        "System.Net.HttpListener.dll": [
+          534312,
+          "5e514d43d23325ceaeeabc00906f6f782424e8b2b01fc050ede60559a8202851"
+        ],
+        "System.Net.Mail.dll": [
+          481064,
+          "b65a90cdfdc51ee4a5c2cd4e0764ec42b46c8e098aaa6d4f57e8e8c3fb3560aa"
+        ],
+        "System.Net.NameResolution.dll": [
+          124752,
+          "cc5b82c8101e3af2ab05dea804d333109f954f32ec49a9e4e71e3679ef4d7d58"
+        ],
+        "System.Net.NetworkInformation.dll": [
+          157480,
+          "3b97a77bab7f4a5215b12b7d0f16d47d6a617bcafa59d6e4b9efd3b695bbe0f7"
+        ],
+        "System.Net.Ping.dll": [
+          91984,
+          "2b91becc5ea71a9b91f544df76ad0c5a29a87798484b37b9c2f05a8a598f1ae3"
+        ],
+        "System.Net.Primitives.dll": [
+          210768,
+          "01d8bef670ac4265708686d37076d8d21daf3152cd0e7b2aa264302c369f70be"
+        ],
+        "System.Net.Quic.dll": [
+          358184,
+          "ae641f56bcad5c06551f90b855d7a61c9bd401d0c0a9985ccd662da860c3d5bb"
+        ],
+        "System.Net.Requests.dll": [
+          374568,
+          "5e462536c5b743dbef0522174a576ecb7be0dd52c5074e64b7ca73bc7dc570d0"
+        ],
+        "System.Net.Security.dll": [
+          665424,
+          "c03a6cba2d1e841f78293188b8356e0890a03ad9860eb5f602e69ac8ddd253c4"
+        ],
+        "System.Net.ServerSentEvents.dll": [
+          83752,
+          "d39e3896fa6e4b42dcb6aabace1e9d2f8c15c6ecfe10868668dd9de119aa675b"
+        ],
+        "System.Net.ServicePoint.dll": [
+          15144,
+          "dc7433871738ffb8ce7f7963cee7fadc2103ab4b61e461a70e60d848625ae297"
+        ],
+        "System.Net.Sockets.dll": [
+          530216,
+          "7e8787c401641f3d749847c552ad8c8c600896e1aaead24c93440039801dc98f"
+        ],
+        "System.Net.WebClient.dll": [
+          165672,
+          "8cd16344c501ab69ee11eb1108efb37d4c789de9bf421bb3e8703800ca1a8b1d"
+        ],
+        "System.Net.WebHeaderCollection.dll": [
+          63312,
+          "f5973c353b9204e5c1cceec843707c7be368293428d52f62bc746400346103b3"
+        ],
+        "System.Net.WebProxy.dll": [
+          42792,
+          "9bb235262aa0f2530fe8cadf095432438746dc3bf5d1090caa7d0eb4ee2dca7f"
+        ],
+        "System.Net.WebSockets.Client.dll": [
+          104272,
+          "9ae53fe2d695d041d834fe741c52a60d77031667dde8078281cf56904aa65fb3"
+        ],
+        "System.Net.WebSockets.dll": [
+          243536,
+          "dc3632ff6a2f4118904eb64edc433c0d79c497b3ad2c01e1287cc86da14de612"
+        ],
+        "System.Numerics.dll": [
+          15144,
+          "c39d8710b4aba77631159b90e04abd81b58ff3cc9fc8433621b76683cd6aec9a"
+        ],
+        "System.Numerics.Vectors.dll": [
+          15656,
+          "2025fbc96c75d61d82cee26ccacb100d773a4e393630e2697a5c7bc6c4ee5a8e"
+        ],
+        "System.ObjectModel.dll": [
+          79696,
+          "16f21d6da2db3ce7a1c0b904bc2f3658685156a2155e5aaba8a3d45f4bc06c74"
+        ],
+        "System.Private.CoreLib.dll": [
+          16033616,
+          "69d56e12535d3a8f2f8f89ac8f97577e6dc788d26f2e7b69be8fb5f6ff17ff28"
+        ],
+        "System.Private.DataContractSerialization.dll": [
+          2062120,
+          "4e329edac8f17617d2d46d2d472e21c48614276a9879f3f7b4be2cb2841ed3f6"
+        ],
+        "System.Private.Uri.dll": [
+          255784,
+          "eb07de9b8f80dbc1c2cad80598e184a8369f6cbd9d105d50bcc6cd3428e61ce8"
+        ],
+        "System.Private.Xml.dll": [
+          7788328,
+          "3467185933c682c10a67eb6b4eb78df5a1debc63d4def7708d23db9fb79780fc"
+        ],
+        "System.Private.Xml.Linq.dll": [
+          390992,
+          "3c2edaf8c5fafb005e25631b8ed48a64050bd126a8a5cba2f84b6869d6a6df47"
+        ],
+        "System.Reflection.DispatchProxy.dll": [
+          75560,
+          "93b0f758fac7aef8eb3256174fe621ac9de7db98e044e22d4b6cdbf7b462c5a7"
+        ],
+        "System.Reflection.dll": [
+          16168,
+          "d3d7fa31b89606d7a5c10a26ced05a29d32ab2fb87a54f10c82cd74e8e19725d"
+        ],
+        "System.Reflection.Emit.dll": [
+          309032,
+          "f0c3777ec9c76eeb3198de980054247fda2d184e8dd3d3693bc433613a6df364"
+        ],
+        "System.Reflection.Emit.ILGeneration.dll": [
+          15656,
+          "3f8d14d45f250218d9c66f158b7a218ac73d1f2df75dbcf71a09f12f1711bf5f"
+        ],
+        "System.Reflection.Emit.Lightweight.dll": [
+          15656,
+          "f43856d942af20cd256a7358afad7fdb50df4e9e307e29beb34dff8dbd094b6c"
+        ],
+        "System.Reflection.Extensions.dll": [
+          15184,
+          "8ccbd7bd124cbfaa1cfd9315d922dd693ad7ade5d0436d246b188e02b40919df"
+        ],
+        "System.Reflection.Metadata.dll": [
+          1156904,
+          "5af6e802d91f1e404a95c55e23310185e7de09adac62ffd6fd56b98a6b31b15d"
+        ],
+        "System.Reflection.Primitives.dll": [
+          15656,
+          "9cc0088b3e2d6a0771063dafd2c924538dff5087c20610f7826a088a38c27ae0"
+        ],
+        "System.Reflection.TypeExtensions.dll": [
+          42832,
+          "479a0a76d0360120f262ca9d501637916382a5d162f10c29d37b01888f5fd00d"
+        ],
+        "System.Resources.Reader.dll": [
+          15144,
+          "181cf4b3b528f7e2a3316fb792339320a1c40c96c7b45b726ff16257097276e3"
+        ],
+        "System.Resources.ResourceManager.dll": [
+          15656,
+          "06fbffe507abc62101f0466d1570cecb074ec6a432a1ba058d4b9360ea13764f"
+        ],
+        "System.Resources.Writer.dll": [
+          50984,
+          "1dd70e4933c113a2a9963f79068a1e0fe52bcbb5dfaf54255dd41af5b4e05d35"
+        ],
+        "System.Runtime.CompilerServices.Unsafe.dll": [
+          15144,
+          "bb342e1fbacfe7589b71936fb000c36b54ddc96d578bc0888623e19549c1e6f3"
+        ],
+        "System.Runtime.CompilerServices.VisualC.dll": [
+          30544,
+          "657abf22f77265e6e111fa0c6f55fa176373dd447fcc0f0c4145da91fcdda047"
+        ],
+        "System.Runtime.dll": [
+          44840,
+          "d6b4189c8e9afce3629b27c902c198a54ad3a355ec8409d3880b3b68fb1cf445"
+        ],
+        "System.Runtime.Extensions.dll": [
+          17704,
+          "f7e44a3f016421af7130ccdd913c57419d3cd2a0f48e34bdd1295797f2535cf8"
+        ],
+        "System.Runtime.Handles.dll": [
+          15656,
+          "b21415740db52c068dddeb4dc61e95a41ec23b1a4c1b1623ff6b65399c7c0fdd"
+        ],
+        "System.Runtime.InteropServices.dll": [
+          112424,
+          "bde2bb33524a73e2964cd47ddf753150d685b31ebb1c4779e66ca426b2b419bf"
+        ],
+        "System.Runtime.InteropServices.JavaScript.dll": [
+          51024,
+          "1c91d7b7dd6da38c6426a4be35b3458ef3d127ea84533941528694e9db1a145c"
+        ],
+        "System.Runtime.InteropServices.RuntimeInformation.dll": [
+          15696,
+          "f0b683af8a5db0f4cbaa2119f66ba93a01ee0db8ba1079acd01f01d247c111a6"
+        ],
+        "System.Runtime.Intrinsics.dll": [
+          17192,
+          "61cedf60e24e672bbde2869ceaee84342d22823315aae7fb7b768e9a6e6893a2"
+        ],
+        "System.Runtime.Loader.dll": [
+          15696,
+          "b55e68bf26539914d8eb80718dc5b183f36d53c7fa20103f52c06796d33aa0c6"
+        ],
+        "System.Runtime.Numerics.dll": [
+          354128,
+          "46b0e0c9b0198446a5d4ae8579433a038d7f1199e0378ee6213a0390bdd9a99c"
+        ],
+        "System.Runtime.Serialization.dll": [
+          17192,
+          "39da6e91e025583c2d51a5180614cf278bdf7f6d850c4c011422869efca625ce"
+        ],
+        "System.Runtime.Serialization.Formatters.dll": [
+          124752,
+          "18e20e41f0d87206ff1fbede425b7737be7c554c1704af3c684e83bbdec63157"
+        ],
+        "System.Runtime.Serialization.Json.dll": [
+          15656,
+          "87249d372d73fc7fcdc057be0efba1c36fe7318af832463dcfbf55fd067bfa97"
+        ],
+        "System.Runtime.Serialization.Primitives.dll": [
+          38696,
+          "5981ef301f6a849ae73bfa0eeb4956992fc15b00f705c35f208eaf6793a37ab3"
+        ],
+        "System.Runtime.Serialization.Xml.dll": [
+          16680,
+          "ab0c54734d37e5aac3f726fe7806ff8de5c5bce757f7993135540154a72ade79"
+        ],
+        "System.Security.AccessControl.dll": [
+          227112,
+          "c83dce7b6b0737d14771c9ad38a8726787a91472be503d8f911bfe91668efadb"
+        ],
+        "System.Security.Claims.dll": [
+          100136,
+          "77c7616c8f073677f8a057ef032b21d8f6dfeb19179b936bd54bab268e71cbf5"
+        ],
+        "System.Security.Cryptography.Algorithms.dll": [
+          17232,
+          "0e5de3978293221c0e36bf52786abea8f7b74ebf06de58c9717db4507e59ac10"
+        ],
+        "System.Security.Cryptography.Cng.dll": [
+          16208,
+          "9198b7e57489278215a2489d66d9d52c7a9d65ae7abe399cc9d27d1b23debbf6"
+        ],
+        "System.Security.Cryptography.Csp.dll": [
+          16168,
+          "2774b21002a29479de3523f8781d1411e4990575b50f1316d6a9cd490980c2db"
+        ],
+        "System.Security.Cryptography.dll": [
+          2549544,
+          "b043b1ed136164fd69606a9e7f26f1fc05d0c7cb888c0c00e3b58544623cc7e5"
+        ],
+        "System.Security.Cryptography.Encoding.dll": [
+          15656,
+          "070abb893bb963b2a846ad8b8c1354563c7b362d1c492eec53538fc28a871001"
+        ],
+        "System.Security.Cryptography.OpenSsl.dll": [
+          15656,
+          "e2a8cba098ec00d19d043750e8a19374cc65d1a498b9eb15dbffe0eecc579b32"
+        ],
+        "System.Security.Cryptography.Pkcs.dll": [
+          775976,
+          "1ef36ea7cf94604119c1ce1aeaa0b698288079b6d46ed6432124a13baba8a46b"
+        ],
+        "System.Security.Cryptography.Primitives.dll": [
+          15656,
+          "89e9947ee1e7839eeac2c9c0b37a2b0c0433ff338dadec6380fac1eae375ffd3"
+        ],
+        "System.Security.Cryptography.X509Certificates.dll": [
+          16680,
+          "398e55927b3cfd070bc8d204740e50d012cb78f7a2dcb968a33869b4aa54e067"
+        ],
+        "System.Security.Cryptography.Xml.dll": [
+          472912,
+          "850bd054df5487ce692ceeaec3a81758bc086409cc6b131a9d6fed7cd9b03321"
+        ],
+        "System.Security.dll": [
+          18216,
+          "e81926edd150a900fa0d6832aa813b2c3dfb156e7116a7cca2d96640ff24e438"
+        ],
+        "System.Security.Principal.dll": [
+          15144,
+          "d1cdbae10415e4f384ecdf34cd6e427f7c1d67bb6549b7e15193006428734bb4"
+        ],
+        "System.Security.Principal.Windows.dll": [
+          177960,
+          "25f1d31f27d8e9a97fa203160dbf9a8a7be8188328ac74516002d0ac071961d9"
+        ],
+        "System.Security.SecureString.dll": [
+          15656,
+          "3347281129d6cfc4a5c912dbb9f803878c99cc60d125ca5f2adbc4718ccf348a"
+        ],
+        "System.ServiceModel.Web.dll": [
+          16680,
+          "9537a9d13c43511fb95b6d30dda7817851b23e864503fa336626522499b51d24"
+        ],
+        "System.ServiceProcess.dll": [
+          15656,
+          "13fb65e12deec9ac60a8342dec6caeff8d35b56dc142cdabfab2745620d46fd0"
+        ],
+        "System.Text.Encoding.CodePages.dll": [
+          861992,
+          "e3f7a38a01cd863716d83ae322a007a2d052044cd8bfc2b5b1c268ac05c9d931"
+        ],
+        "System.Text.Encoding.dll": [
+          15656,
+          "f1531dcab1fe59529829a1a241953a5e55ef8340c8cf1a21c053eeb7c48e2a84"
+        ],
+        "System.Text.Encoding.Extensions.dll": [
+          15656,
+          "fbbc0dde38272605b8b95271cca7202ca04d5fa115acbcee936e1bed611fd23c"
+        ],
+        "System.Text.Encodings.Web.dll": [
+          124752,
+          "319eb068c30ae985653a31911086141f5ba26b99e0ce7ff083f455ad42d4c584"
+        ],
+        "System.Text.Json.dll": [
+          1890088,
+          "ff440fd7d4ae3d5a6d080c1ebaaae7d5f4145ea162ab12bf8931e92b4311f469"
+        ],
+        "System.Text.RegularExpressions.dll": [
+          1034024,
+          "244be34f8333ff60b1fa87f54feea7e8338e2ff96fdb148a4d4bf12b7c981c86"
+        ],
+        "System.Threading.AccessControl.dll": [
+          75560,
+          "6f4b852763d9bdf83013893f294cd021a0efd84243374e52e148d8b665ebc8ec"
+        ],
+        "System.Threading.Channels.dll": [
+          157480,
+          "26f3f523ae3a685b462c1b192ac752cfa8da5db5ba4e2714b2e64635e717a4d6"
+        ],
+        "System.Threading.dll": [
+          83792,
+          "6c2137fb877e647a6c0f8909db8ca7af1e6fe95f19c6e531f6a74539fabcc6ad"
+        ],
+        "System.Threading.Overlapped.dll": [
+          15656,
+          "9442e2b745620403121ff4868fd430a2178029c22ae6a8dcac77d957ada4be42"
+        ],
+        "System.Threading.RateLimiting.dll": [
+          165672,
+          "e791781ea857a11af490f5c6ea31e9c3d0f7ba67ed8d898ff4862ce603d6a844"
+        ],
+        "System.Threading.Tasks.Dataflow.dll": [
+          472872,
+          "bbf7de8812c20b8e61f9833d72814dd858c4781fa35500b2374c7e5f19d3a246"
+        ],
+        "System.Threading.Tasks.dll": [
+          16680,
+          "a908649b99249e9533d674ed8838f2cace1f6a4071d848bf9edf7b96dc4ebc5f"
+        ],
+        "System.Threading.Tasks.Extensions.dll": [
+          15656,
+          "b35a1faeecc0fb706b06f470a13fb3b1d2addfef1cd5a81fb1bdbd75ad6c8fdd"
+        ],
+        "System.Threading.Tasks.Parallel.dll": [
+          132904,
+          "2853f090ef0c1bd47f91800ef71b0b44084b1f703b3b699919466e065ba2fee2"
+        ],
+        "System.Threading.Thread.dll": [
+          15656,
+          "5e1c4834abd41d88f79872557c69d20502e2d220bde333870e31d1a1eb4eacd2"
+        ],
+        "System.Threading.ThreadPool.dll": [
+          15656,
+          "2135197f9cbc09004ca02055bf54b5e3d0e2d7a9d61c477e4ef129321eb0b4c2"
+        ],
+        "System.Threading.Timer.dll": [
+          15144,
+          "a7763eba808803faab8e904fd5b467d9c7dd5c18ddd9a584d7c686f08d27e10e"
+        ],
+        "System.Transactions.dll": [
+          16720,
+          "bfffd1196acf43fc9c88ebb561bb3a964ede3d8269bba09cf3258ead1ab4fcc4"
+        ],
+        "System.Transactions.Local.dll": [
+          640808,
+          "213df40904a1b088fce848eb34bbc91785cee298632e06670518d306536af23b"
+        ],
+        "System.ValueTuple.dll": [
+          15656,
+          "03a5049c71a54d9e8c2f2b9180529804d3e956ad6432a0668946115b29d3a830"
+        ],
+        "System.Web.dll": [
+          15144,
+          "5fc03752ad1c79c05bdf71cfc841f7c16cfcc4366365d8f7f31e22cff3cadd7f"
+        ],
+        "System.Web.HttpUtility.dll": [
+          63312,
+          "1097a135ce82145a8f7dbacc0b8a4d8951e067652814ff6d9fff0927b21706ce"
+        ],
+        "System.Windows.dll": [
+          15696,
+          "b2a12218c022eba72d8acbc36c012211f965bb49c2fe92c0aaf0964ee785c800"
+        ],
+        "System.Xml.dll": [
+          23336,
+          "8b35480d266706f1c8db8e70216a72ba26d3fb25725f8a1131731e4d380410ef"
+        ],
+        "System.Xml.Linq.dll": [
+          15656,
+          "f66daa73628bd932749377aa5094ebad056a63748223ed0dedb4b7dcd49e22b9"
+        ],
+        "System.Xml.ReaderWriter.dll": [
+          21800,
+          "496dc55783342234033fe7162f618938691f25dd818633cdd386dba6e4e1c271"
+        ],
+        "System.Xml.Serialization.dll": [
+          16168,
+          "4a38c5a78410d11d32df42565312306eefc1bee5c73a6c5c8c661b0cf1ac0717"
+        ],
+        "System.Xml.XDocument.dll": [
+          15696,
+          "fd3c02115f7ad89770a70f18f83c8e4cdf8c78bb4f88046923f3285fa853c7f4"
+        ],
+        "System.Xml.XmlDocument.dll": [
+          15656,
+          "fc671e921ca4cae98c3b1cd0ad0fdf1e75f115917c9fa0826f194efbd149c1ba"
+        ],
+        "System.Xml.XmlSerializer.dll": [
+          17704,
+          "8e9bd064b432d8617038f2100b8268b8f46e4c22a6c09395ad0519e657c8801b"
+        ],
+        "System.Xml.XPath.dll": [
+          15656,
+          "03c3c78e671c3abf1d10c830eb67b8761bec7b6dcc0ae74462736df3616434dd"
+        ],
+        "System.Xml.XPath.XDocument.dll": [
+          30504,
+          "d68c378b07f099610b2eda021a232499cac2d6b96fce72b20a4f0b07efc85513"
+        ],
+        "WindowsBase.dll": [
+          16208,
+          "a88115b54a4782631612f995f857624994143e783aca58dfe2fe0800417a49e6"
+        ],
+        "licenses/microsoft.aspnetcore.app.runtime.win-x64-LICENSE.TXT": [
+          1139,
+          "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        ],
+        "licenses/microsoft.aspnetcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT": [
+          56748,
+          "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9"
+        ],
+        "licenses/microsoft.netcore.app.runtime.win-x64-LICENSE.TXT": [
+          1139,
+          "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+        ],
+        "licenses/microsoft.netcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT": [
+          78041,
+          "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+        ]
+      },
+      "generated": [
+        "ke-web.deps.json",
+        "ke-web.dll",
+        "ke-web.exe",
+        "ke-web.runtimeconfig.json",
+        "ke-web.staticwebassets.endpoints.json",
+        "web.config",
+        "licenses/SOURCES.json"
+      ]
+    },
+    {
+      "id": "ocr",
+      "module": "ocr",
+      "source": "assets-derived/ocr-v3",
+      "receipt": "manifest.json",
+      "receipt_target": "resources/ocr/manifest.json",
+      "fixed": {
+        "lang/chi_sim.traineddata.gz": [
+          1718768,
+          "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c"
+        ],
+        "lang/eng.traineddata.gz": [
+          2952873,
+          "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+        ],
+        "licenses/base64-js-1.5.1-LICENSE.txt": [
+          1081,
+          "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+        ],
+        "licenses/bmp-js-0.1.0-LICENSE.txt": [
+          1077,
+          "9f165f5bd2b462122cacb8c6dc32028be1abb4d8ad0322e9a332f30b2ebdb833"
+        ],
+        "licenses/buffer-6.0.3-LICENSE.txt": [
+          1106,
+          "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+        ],
+        "licenses/core-giflib-fa37672085ce-LICENSE.txt": [
+          1088,
+          "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+        ],
+        "licenses/core-leptonica-4af068b56a96-LICENSE.txt": [
+          1521,
+          "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+        ],
+        "licenses/core-libjpeg-6c0fcb8ddee3-LICENSE.txt": [
+          19110,
+          "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1"
+        ],
+        "licenses/core-libpng-a37d48365195-LICENSE.txt": [
+          5345,
+          "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b"
+        ],
+        "licenses/core-libtiff-b51bb1571232-LICENSE.txt": [
+          1146,
+          "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+        ],
+        "licenses/core-libwebp-20ef03ee351d-LICENSE.txt": [
+          1496,
+          "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        ],
+        "licenses/core-libwebp-patents-20ef03ee351d-LICENSE.txt": [
+          1436,
+          "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+        ],
+        "licenses/core-openlibm-ae2d91698508-LICENSE.txt": [
+          5857,
+          "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17"
+        ],
+        "licenses/core-tesseract-2a9c1c49c360-LICENSE.txt": [
+          11358,
+          "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        ],
+        "licenses/core-zlib-21767c654d31-LICENSE.txt": [
+          5368,
+          "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd"
+        ],
+        "licenses/idb-keyval-6.2.1-LICENSE.txt": [
+          555,
+          "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565"
+        ],
+        "licenses/ieee754-1.2.1-LICENSE.txt": [
+          1465,
+          "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+        ],
+        "licenses/is-url-1.2.4-LICENSE.txt": [
+          1036,
+          "80957b522b0ea4ce24290953d74d818220c804d1f42cad02b8d7da1c12ce1fc1"
+        ],
+        "licenses/regenerator-runtime-0.13.11-LICENSE.txt": [
+          1080,
+          "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+        ],
+        "licenses/tessdata-LICENSE.txt": [
+          11357,
+          "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        ],
+        "licenses/tesseract-core-LICENSE.txt": [
+          11358,
+          "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+        ],
+        "licenses/tesseract-core-package.json": [
+          1784,
+          "554b867684677c81aa3ffab61f31e83618445fa09adee99e8fff3515cee6ca54"
+        ],
+        "licenses/tesseract-js-LICENSE.txt": [
+          11357,
+          "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        ],
+        "licenses/tesseract-js-package.json": [
+          2914,
+          "fa342f37afd665595eca66ee867197c47c9ac35a7967123d1132c39a40b3dfbd"
+        ],
+        "licenses/wasm-feature-detect-1.8.0-LICENSE.txt": [
+          11341,
+          "bcf29b4fd3ec2cb5f9d40a0866da446f6da62170d2ccedf4aeca9cf9406dd20c"
+        ],
+        "licenses/zlibjs-0.3.1-LICENSE.txt": [
+          1222,
+          "131afe3f7bdce1698beb292fb8de1a968de01bce876122a60ef5db230471c866"
+        ],
+        "vendor/core/tesseract-core-lstm.js": [
+          89261,
+          "6510efc4e8b45c5465df30679b9911ffe0071cd2ee982fa064e6f5136ef2de85"
+        ],
+        "vendor/core/tesseract-core-lstm.wasm": [
+          2855361,
+          "66b17df6e20c5329a17ffa9c202a47eaa3e32500b253d4c7f38e7f2bc01457c3"
+        ],
+        "vendor/core/tesseract-core-lstm.wasm.js": [
+          3896484,
+          "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd-lstm.js": [
+          89360,
+          "a37ac78b707e8d5d3d2e532cc3c4e69b04d127ea44a608f1e7de17640402aa5c"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd-lstm.wasm": [
+          2862266,
+          "7985c92d4c64e7267d24cadffe1b2a1da6bf8aa55fdcaf953fe94fe122a24545"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd-lstm.wasm.js": [
+          3905767,
+          "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd.js": [
+          89066,
+          "716be037611f21b568347421f582f1e1a6456b6d5c3a7c2406c8a2a6c0136427"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd.wasm": [
+          3456075,
+          "45f8c9b516df326b6ae6b493ed3a6289df5cbd10490e7b6ff8bf5b12ea42d1da"
+        ],
+        "vendor/core/tesseract-core-relaxedsimd.wasm.js": [
+          4697227,
+          "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535"
+        ],
+        "vendor/core/tesseract-core-simd-lstm.js": [
+          89271,
+          "e48e2f02ddae3716c8dd24bf41cd290d4efa96892d689cdc4013c2545d63f469"
+        ],
+        "vendor/core/tesseract-core-simd-lstm.wasm": [
+          2857601,
+          "34e8d50cac216427d86bf397d610fdd9f49492539bbcdfbfccc4eda20c810bea"
+        ],
+        "vendor/core/tesseract-core-simd-lstm.wasm.js": [
+          3899472,
+          "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+        ],
+        "vendor/core/tesseract-core-simd.js": [
+          88977,
+          "da428fd7989ba749855ea16718a83b23e7ce04016fe31866ad2735813efc7133"
+        ],
+        "vendor/core/tesseract-core-simd.wasm": [
+          3451410,
+          "7d237a13edfeb0fa2f104744fccde0a00e0c076c3e23b7a8fc7af75ec9af2c3e"
+        ],
+        "vendor/core/tesseract-core-simd.wasm.js": [
+          4690932,
+          "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d"
+        ],
+        "vendor/core/tesseract-core.js": [
+          88967,
+          "a824c1b99a19e122d87e4467fe16aabb56c495d6cc9a08bc58cb8a7342636b43"
+        ],
+        "vendor/core/tesseract-core.wasm": [
+          3449168,
+          "c7f5ace62ac0ad065e71e9c6725f1d7cdf82e7eda8fba532cbb9563964da7098"
+        ],
+        "vendor/core/tesseract-core.wasm.js": [
+          4687944,
+          "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286"
+        ],
+        "vendor/tesseract.min.js": [
+          62961,
+          "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e"
+        ],
+        "vendor/tesseract.min.js.LICENSE.txt": [
+          149,
+          "cdf963ced7d25a0f98901a547647b4d6e2dbe0197fd78c87a059a87b0e542fe2"
+        ],
+        "vendor/worker.min.js": [
+          111307,
+          "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+        ],
+        "vendor/worker.min.js.LICENSE.txt": [
+          466,
+          "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        ]
+      },
+      "generated": [],
+      "preview": [
+        "app.js",
+        "index.html",
+        "licenses/UPSTREAM_INPUTS.json",
+        "recognition.html",
+        "recognition.js",
+        "styles.css"
+      ]
+    },
+    {
+      "id": "map-ui",
+      "module": "maps",
+      "source": "assets-derived/map-ui",
+      "receipt": "vendor/map-ui-manifest.json",
+      "receipt_target": "resources/vendor/map-ui-manifest.json",
+      "fixed": {
+        "vendor/basemaps/LICENSE.md": [
+          3289,
+          "74f975cfedd168098c43b5cfd6e587e40604684c4ffcec3e90d24b3b09c061b0"
+        ],
+        "vendor/basemaps/UPSTREAM-README.md": [
+          4691,
+          "3c33200e82fbe2b2f64d2cfacd5001e0a56ece7f676972e692b600448ca80028"
+        ],
+        "vendor/basemaps/package.json": [
+          1520,
+          "00ae41b1463017fc6f6a78eec7489316edd60bb7cc81ed52e5342a18dec96a3d"
+        ],
+        "vendor/basemaps/style-light-zh.json": [
+          210335,
+          "8959a9dc467ccfc8e170c95417911618d454e6dd3779574d8ee30edd02f5c836"
+        ],
+        "vendor/maplibre/LICENSE.txt": [
+          5984,
+          "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+        ],
+        "vendor/maplibre/maplibre-gl-shared.mjs": [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "vendor/maplibre/maplibre-gl-worker.mjs": [
+          520114,
+          "73d7a024a4efe1a46e49db193e18cfe33271e3ecc652ec7542c281a4ef5f0f04"
+        ],
+        "vendor/maplibre/maplibre-gl.css": [
+          71596,
+          "a90798a1953017790e590f7e1bd35ff103a8a4263972cb47290b78adf86f8c20"
+        ],
+        "vendor/maplibre/maplibre-gl.mjs": [
+          1110272,
+          "e02cb08c572fd0950a75343cd558099c2a1dbbaf67f26b0c96f115431962d1ae"
+        ],
+        "vendor/maplibre/package.json": [
+          6659,
+          "07cc0063c2c78e58d6c635eeae138496669f953d2f10ef79dafdaf93d3af7fcf"
+        ],
+        "vendor/pmtiles/LICENSE": [
+          1713,
+          "0371c38f338835f7fc13ed71176f3d92144e22c8b736a31cced57adbbeb647b3"
+        ],
+        "vendor/pmtiles/UPSTREAM-package-lock.json": [
+          158922,
+          "bb4207f9ec841ed88ddf864abf17f4c9ff28862ff82fdeab959110b1ffa27ed4"
+        ],
+        "vendor/pmtiles/fflate-LICENSE": [
+          1069,
+          "805f6cb28bb8b6d3a0badd83c93bccd9671fa01a3b4b92b7042b0743325ac243"
+        ],
+        "vendor/pmtiles/package.json": [
+          1186,
+          "5c1f63156b0f76dcda943273176ebbd77ebef73b138602c53ddba22e06c708e4"
+        ],
+        "vendor/pmtiles/pmtiles.js": [
+          20229,
+          "caf981bc46f6327ee7e65d5dc964d89d38a69f60edca2bd4c5c890c21b554c6c"
+        ],
+        "vendor/sprites/LICENSE.md": [
+          1074,
+          "46d0ca73c10d7366ef7bf3932d8508267096393ccc9ef3a41d1b1d1fe37023f1"
+        ],
+        "vendor/sprites/UPSTREAM-README.md": [
+          1420,
+          "0642fa83cf4315e564439a3fc461ef21303d54ce1f981cbae71a90bd46cc1ce0"
+        ],
+        "vendor/sprites/light.json": [
+          3549,
+          "bfac76cf7ed5c2aa2992695904056a1c6b07785b7fd20e6c640cb44fd6244a2e"
+        ],
+        "vendor/sprites/light.png": [
+          16174,
+          "b6a34640917bdc57d0bd080836db33376371a3312ebe7b849045268015de3481"
+        ],
+        "vendor/sprites/light@2x.json": [
+          3579,
+          "1fb5b123fbe35d2e1f6ac171513ce01df89e671273a417ee89c44886a4c132f0"
+        ],
+        "vendor/sprites/light@2x.png": [
+          28852,
+          "23f6e9df27c2e9a14385763980a24e3608966bfc8192a106058bc2ca959ab563"
+        ]
+      },
+      "generated": []
+    },
+    {
+      "id": "maps",
+      "module": "maps",
+      "source": "assets-derived/maps",
+      "receipt": "map-manifest.json",
+      "receipt_target": "resources/maps/manifest.json",
+      "fixed": {
+        "zhejiang-region.geojson": [
+          472360,
+          "511dcd77251c13c1d3a9ffb98d3648ec5e9ff42c917d33b16f2041cd6c8f8936"
+        ],
+        "zhejiang-20261109-z0-15.pmtiles": [
+          231587611,
+          "a57886081be6cd1805c90145650a2d12b33ed9e01a127f5c0a282987f0a86ed9"
+        ],
+        "LICENSE-go-pmtiles.txt": [
+          1457,
+          "9500fb7d824af20acfb30e32e8350d98ba60525610a91008e91fd83e16da7bb5"
+        ],
+        "LICENSE-ODbL.txt": [
+          25788,
+          "76d9c2bec5f27eb60ab3247e876b311aa4871b7e982cc5e80c161d6ee0468a4c"
+        ],
+        "SOURCE-Protomaps.txt": [
+          1890,
+          "0fa278ebf3dfe0ea1bc96b5afe46fc91c219889eb5f0642a21490cf4c5b6c8cb"
+        ],
+        "SOURCE-OpenStreetMap-copyright.txt": [
+          5457,
+          "dbf3047fa9462b6eebba596b59b2ee31ac0dd6a9039920cb5b7bd71152f3d155"
+        ],
+        "LICENSE-NaturalEarth-terms.txt": [
+          4467,
+          "1cfbfdab4bf549003899b0244755dad96c8411442bdbfe30fb4425d74c2eb17b"
+        ],
+        "ATTRIBUTION.txt": [
+          1804,
+          "a7868ff9e082482017194ab4f0f6eae41ae8e991d1767e6b7e9320dcdb96a4a3"
+        ]
+      },
+      "generated": [
+        "range-proxy-audit.jsonl",
+        "range-budget-snapshot.json"
+      ]
+    },
+    {
+      "id": "glyphs",
+      "module": "maps",
+      "source": "assets-derived/glyphs",
+      "receipt": "glyph-manifest.json",
+      "receipt_target": "resources/glyphs/glyph-manifest.json",
+      "fixed": {
+        "NotoSansCJKsc-Regular/0-255.pbf": [
+          79001,
+          "7a00851e35d4fde28d8caa5e7711ca3dd532cc40e50a2078dd96f749c6da7cd4"
+        ],
+        "NotoSansCJKsc-Regular/256-511.pbf": [
+          27102,
+          "96abf4eac79754467ff730cf7c75d610343a9b1e89d66fd9a8a170442f6db37b"
+        ],
+        "NotoSansCJKsc-Regular/512-767.pbf": [
+          2641,
+          "077d3e4e2d7cbe623d92a5bab72b41694a5722d5f2db5e66cde8eec40d66eb7c"
+        ],
+        "NotoSansCJKsc-Regular/768-1023.pbf": [
+          23250,
+          "3ba2b07548ae4a5a66c7eff8f102742cfb75e46d5e50db3889c977fdf7c2330b"
+        ],
+        "NotoSansCJKsc-Regular/1024-1279.pbf": [
+          30500,
+          "7eab38a06aa914dc10c404dd515c72298fb86a9c9ced19fda75046fea90a2449"
+        ],
+        "NotoSansCJKsc-Regular/1280-1535.pbf": [
+          36,
+          "7f3e6696f69c2a278f6e97558711c3b6940e645adf37f83c919b65eb9b8977ba"
+        ],
+        "NotoSansCJKsc-Regular/1536-1791.pbf": [
+          36,
+          "477c86adcab7a39f33be2733d6e01fb23d4b398c2806ae4501a70bde8fd8a69e"
+        ],
+        "NotoSansCJKsc-Regular/1792-2047.pbf": [
+          36,
+          "59f9c4af29e8f99c5e9e56003033fc76c2e9514db9cae6e06c6bc61a745ccfe9"
+        ],
+        "NotoSansCJKsc-Regular/2048-2303.pbf": [
+          36,
+          "9ad7a409acba8a947ea35e6a6105f41aab1505a9bc8462393312ddffabd167ef"
+        ],
+        "NotoSansCJKsc-Regular/2304-2559.pbf": [
+          36,
+          "1bd2808930742bba9e48b76d4db0bd1136dcb1e75bdf5ca5607dc658a7f41193"
+        ],
+        "NotoSansCJKsc-Regular/2560-2815.pbf": [
+          36,
+          "689b8709e251964d315b0bd2cb8d91d8a31b4f958cda3b63a5b5918ae8500941"
+        ],
+        "NotoSansCJKsc-Regular/2816-3071.pbf": [
+          36,
+          "73d4876cb3f656b23640365b0d8ac95ee7305f004f2615225a0f8a86f767bfde"
+        ],
+        "NotoSansCJKsc-Regular/3072-3327.pbf": [
+          36,
+          "7749bfdf8cc2ff5d3b23bef585640be4c9e4f5e28690b8a9180e06444acf2add"
+        ],
+        "NotoSansCJKsc-Regular/3328-3583.pbf": [
+          36,
+          "837aaac3f8a98ae129d2ff40af093482c4add40609d5e55f0c58eb5dae3f005c"
+        ],
+        "NotoSansCJKsc-Regular/3584-3839.pbf": [
+          36,
+          "f507dea50b71901021ab1c2907b7ec8f56e1364bb598374d95b0184496fb32fd"
+        ],
+        "NotoSansCJKsc-Regular/3840-4095.pbf": [
+          36,
+          "3ae28d9616c3c168620f27b0383669531ec9772a7ed506ed1fa4d59ef7b115b9"
+        ],
+        "NotoSansCJKsc-Regular/4096-4351.pbf": [
+          36,
+          "22f5cfcc16e740ee9141583bd5225d5d5b9532a795c45e53e4fdb5594b5cda75"
+        ],
+        "NotoSansCJKsc-Regular/4352-4607.pbf": [
+          87212,
+          "e7fc7237fd74aff485acefc4b7d46c0c3cd216655d6497d1ac7f04d21b4212e6"
+        ],
+        "NotoSansCJKsc-Regular/4608-4863.pbf": [
+          36,
+          "31dc939b32cd8f7f9704af51dec30e348b8c63077105986ba12fb4d614702da9"
+        ],
+        "NotoSansCJKsc-Regular/4864-5119.pbf": [
+          36,
+          "c3d3cc555d768d41c966ee583b3fd77e32e58520d53a11f1f80d15ab65fba4d6"
+        ],
+        "NotoSansCJKsc-Regular/5120-5375.pbf": [
+          36,
+          "ad8383710a67860f09da4e41692439ad4c123edebde3dcd9666d37eccf2f8229"
+        ],
+        "NotoSansCJKsc-Regular/5376-5631.pbf": [
+          36,
+          "06afb966c63327ab04d9b30d5b26600512f0c1fe7b05824a35505aacd0794ca9"
+        ],
+        "NotoSansCJKsc-Regular/5632-5887.pbf": [
+          36,
+          "c9b41293aa6cafb197703959630e3b860e961ec904fb9c8dc8c3c2570dd79ea0"
+        ],
+        "NotoSansCJKsc-Regular/5888-6143.pbf": [
+          36,
+          "b55088b3ca8d61d1f734ab373aeb869b7b07e8476a4fc700cd1c3e0da34929f6"
+        ],
+        "NotoSansCJKsc-Regular/6144-6399.pbf": [
+          36,
+          "035d7545d2fde45bbf98aa383bec78430cba3b009d8070b35be0589821f4a598"
+        ],
+        "NotoSansCJKsc-Regular/6400-6655.pbf": [
+          36,
+          "d961f13f58336e48364b22025d1bc2e6f1d76d1a504aeb9d8f8d4f8254125962"
+        ],
+        "NotoSansCJKsc-Regular/6656-6911.pbf": [
+          36,
+          "ada8aedbf0e03619b2a18421c028ce9d58c44a10177c2980d2a0f763ebeacb3f"
+        ],
+        "NotoSansCJKsc-Regular/6912-7167.pbf": [
+          36,
+          "c92b0dfc508b22d32b1e7533bb7594eae0a1de68f9e8ca03c4da8465a3a833df"
+        ],
+        "NotoSansCJKsc-Regular/7168-7423.pbf": [
+          36,
+          "28186b9f3c372da382a663c73e8c4e63b044b2253620bc1a3e4be74687a4813f"
+        ],
+        "NotoSansCJKsc-Regular/7424-7679.pbf": [
+          36,
+          "40d00ef9d1fc888af37206866559caf025cdd429f2abf2e530bc376dcb4c7187"
+        ],
+        "NotoSansCJKsc-Regular/7680-7935.pbf": [
+          51781,
+          "2ff9b2573fef9b6fd9c0917621d6e37316b9678c56b851a113e84a612e57af1d"
+        ],
+        "NotoSansCJKsc-Regular/7936-8191.pbf": [
+          36,
+          "95966a34b9f7c12f59ad165fd33d5b91ea4e44c8dc6f71c9513fa9984c74cb09"
+        ],
+        "NotoSansCJKsc-Regular/8192-8447.pbf": [
+          12550,
+          "e8de3ce3634850c2ff3b2425e26eeb73298ba76c5d6d470b183b1245a7b514f0"
+        ],
+        "NotoSansCJKsc-Regular/8448-8703.pbf": [
+          38580,
+          "3aac5cfa4d5b86c110df98537c68e29c138b0f903480e38c07e5b29ea0337872"
+        ],
+        "NotoSansCJKsc-Regular/8704-8959.pbf": [
+          42231,
+          "df154afe231d282f25ccd0d471e339bdb7ca8a1d63497bf3d2296b84c7a91c7b"
+        ],
+        "NotoSansCJKsc-Regular/8960-9215.pbf": [
+          17876,
+          "363bf6dac99f91f9c4eae42adc4be441f6deb08e8351f62fb3f720dffd5b5e20"
+        ],
+        "NotoSansCJKsc-Regular/9216-9471.pbf": [
+          125303,
+          "eb4652b40f1d2ce503e30727ad90b5403459a5517dacf693acf0d80332ad017f"
+        ],
+        "NotoSansCJKsc-Regular/9472-9727.pbf": [
+          114293,
+          "1be1fbfdca2596878b28af9064112ef623d8b3658b4f7c39fd9a4cbc6c8bfc19"
+        ],
+        "NotoSansCJKsc-Regular/9728-9983.pbf": [
+          35313,
+          "b328e58b049cdb8f5ee51e680ec19e1739a9a356001d3d897d0d7667ec53958d"
+        ],
+        "NotoSansCJKsc-Regular/9984-10239.pbf": [
+          29928,
+          "7266c516c04a1ddf4b9214e4d159fb912f7496b17f2ede7ca7edd4dcde4f821b"
+        ],
+        "NotoSansCJKsc-Regular/10240-10495.pbf": [
+          38,
+          "924c95b28f5a1d6b1694cba034e2b01ac17e6b29b0990ed4e950777585321fe9"
+        ],
+        "NotoSansCJKsc-Regular/10496-10751.pbf": [
+          3694,
+          "74b19b0a99c3e2c53900868bc2c525a3752df67166b0a928ceb6b00a733d8671"
+        ],
+        "NotoSansCJKsc-Regular/10752-11007.pbf": [
+          38,
+          "f2a2272cfa39a487623d99c17cc556373f177d5b31f55e5648057b2db7b3b476"
+        ],
+        "NotoSansCJKsc-Regular/11008-11263.pbf": [
+          3382,
+          "8e86b9f65f19445612640bac2ef244346e3b1db8731f9a5809c64a0fdd44a279"
+        ],
+        "NotoSansCJKsc-Regular/11264-11519.pbf": [
+          38,
+          "4919b34f357b945f97ec7eb9bd1ba1086cf0e1972f720f1f67b0ac6a1dd2baeb"
+        ],
+        "NotoSansCJKsc-Regular/11520-11775.pbf": [
+          38,
+          "be524b9949b48ccc0913c04757b4c7c6b60f392c2e37d7e672b9f7fb4737d9e9"
+        ],
+        "NotoSansCJKsc-Regular/11776-12031.pbf": [
+          73894,
+          "f89dc543034d67528174432176d37ab8441d2c84cc6d5b1ecc893d102d7b2fd2"
+        ],
+        "NotoSansCJKsc-Regular/12032-12287.pbf": [
+          168898,
+          "9daf6efa41f5ed21a0de21cf61e99f368321015afb36a80a47ce202a3c42d6bb"
+        ],
+        "NotoSansCJKsc-Regular/12288-12543.pbf": [
+          148911,
+          "908c5c60ad8c7552d577e396b55db95122fe241c7905c8e3614fc4268eb3715f"
+        ],
+        "NotoSansCJKsc-Regular/12544-12799.pbf": [
+          119246,
+          "2763706de1c73d093b62b447f0ccb19ca5615272564243ceadf835acabec8ce0"
+        ],
+        "NotoSansCJKsc-Regular/12800-13055.pbf": [
+          202996,
+          "0f1e5dbf20256adc5346830ec32ef3a9d21986bb751ac5029d6840add4177aed"
+        ],
+        "NotoSansCJKsc-Regular/13056-13311.pbf": [
+          190577,
+          "3515febd9230303da08bd0b565ccb0bd4b3513f20eb7fb1b1301277eed5b709c"
+        ],
+        "NotoSansCJKsc-Regular/13312-13567.pbf": [
+          202476,
+          "1ef988e7e5f322b04dfd45dee3e29ea20716168e40662dcc7d5db587b6c134f7"
+        ],
+        "NotoSansCJKsc-Regular/13568-13823.pbf": [
+          197198,
+          "f53f756ce4d1243068f78a4a689f3ce6bb1cf8b3b62d901f691fb4d045fd2bf4"
+        ],
+        "NotoSansCJKsc-Regular/13824-14079.pbf": [
+          202780,
+          "4bb6c0fb4b1a3e6e35de7a9425c65f9c1e7cfb1f847a69989e60bb9ee99189c8"
+        ],
+        "NotoSansCJKsc-Regular/14080-14335.pbf": [
+          202007,
+          "7699c31901fb0b9649ef7ca94e45898ad4ee1c7979c7c020faa19c2187c9975c"
+        ],
+        "NotoSansCJKsc-Regular/14336-14591.pbf": [
+          202965,
+          "67b1fa68c49473cf67f2f027056ca017bbc8ab42177e1f1e582200b94e83b413"
+        ],
+        "NotoSansCJKsc-Regular/14592-14847.pbf": [
+          204263,
+          "80ac0f118cb9d685088b1693e3bc5e15a2287e7d9341b76fcce7314ff88099fd"
+        ],
+        "NotoSansCJKsc-Regular/14848-15103.pbf": [
+          203890,
+          "3fc698c3944d2541da3ff613198b1c3e3cf6d758ba9a12b9d59aeb9c93d3f1e9"
+        ],
+        "NotoSansCJKsc-Regular/15104-15359.pbf": [
+          203974,
+          "547f32a1a44d9c14f09cf6f592669d520d2160b4acc71c0716de2c1fa14e5575"
+        ],
+        "NotoSansCJKsc-Regular/15360-15615.pbf": [
+          205188,
+          "dfacb6246b584662d97615331d503b2e926680f48bc33845ce0674ecb15eb815"
+        ],
+        "NotoSansCJKsc-Regular/15616-15871.pbf": [
+          204741,
+          "b56e4677f96e0c4183eec4f08acb1dab1869168f8371f6c4c1de916e6dfc6285"
+        ],
+        "NotoSansCJKsc-Regular/15872-16127.pbf": [
+          203768,
+          "2310647dd18e100d1a918648e6c83a8fdb9c6146fdc594f90d1d377cd86046c3"
+        ],
+        "NotoSansCJKsc-Regular/16128-16383.pbf": [
+          203607,
+          "5571df68058ee3474b474abccd107c2dc4057975aebcba31c6d30cba7be38715"
+        ],
+        "NotoSansCJKsc-Regular/16384-16639.pbf": [
+          200114,
+          "2ae86d329e415976a75c2900febc51f1d34d44e4cb58c8a71bbdaaa114097cfc"
+        ],
+        "NotoSansCJKsc-Regular/16640-16895.pbf": [
+          204722,
+          "0e08195f976450d2569a6736188afeb051266c54a6b0dc3f4d81ae864b9d77fe"
+        ],
+        "NotoSansCJKsc-Regular/16896-17151.pbf": [
+          205527,
+          "5789a122014d848d73ce9593c3876c9abd340ad7bf9fd61cf172477649afd240"
+        ],
+        "NotoSansCJKsc-Regular/17152-17407.pbf": [
+          202862,
+          "b016ce96f7a86e23071d518d2182607fd6c8fad1c374d28c5077718a94028770"
+        ],
+        "NotoSansCJKsc-Regular/17408-17663.pbf": [
+          204049,
+          "c805dd36fec15758cdfa7ad947d02f060650a6a34ba4ae950a813312216cb7e9"
+        ],
+        "NotoSansCJKsc-Regular/17664-17919.pbf": [
+          205193,
+          "558bda045b2db258fd4e569b7ade824617d3b80716785ad5e343274b3965c0fd"
+        ],
+        "NotoSansCJKsc-Regular/17920-18175.pbf": [
+          206339,
+          "16d3922fb9219952cb7af5b516f27fdb5a59558f02037c310bec188766a5617c"
+        ],
+        "NotoSansCJKsc-Regular/18176-18431.pbf": [
+          205137,
+          "8e67e43541ef3c80b537f9a45229899b3c56a256dc2eaadabef56dd30e7b8a90"
+        ],
+        "NotoSansCJKsc-Regular/18432-18687.pbf": [
+          203908,
+          "b8e8d5ae25c96c1a659573ee938f1b9d512207640d5504484656160563abb71c"
+        ],
+        "NotoSansCJKsc-Regular/18688-18943.pbf": [
+          199410,
+          "8ad7c0c359f00bcb5ba89cf294e490fc3d82b2197a83a9bfc37491de6a5d9162"
+        ],
+        "NotoSansCJKsc-Regular/18944-19199.pbf": [
+          203307,
+          "d0ceddf10d2fc1e1fa2aa0848a053305836f8e72bb4cdca3b43672c5dd48425b"
+        ],
+        "NotoSansCJKsc-Regular/19200-19455.pbf": [
+          204801,
+          "3a4f6be56873926c4ff73f101d91dd193c69a86b836b41d7c25090c6c1aade86"
+        ],
+        "NotoSansCJKsc-Regular/19456-19711.pbf": [
+          205583,
+          "fe25bf6ce98cf5157cfaf9c8abe56fe80659152bb8d83e23f9afda37baa09a3e"
+        ],
+        "NotoSansCJKsc-Regular/19712-19967.pbf": [
+          146035,
+          "0e587d4a3b00b1ff0edd7d93a51b8a8a16cabeea25708631d12e9c8c799a8389"
+        ],
+        "NotoSansCJKsc-Regular/19968-20223.pbf": [
+          194793,
+          "7974f630d5f17a83d3b716f83272f12a23e6f89070477668774a159f1af3676b"
+        ],
+        "NotoSansCJKsc-Regular/20224-20479.pbf": [
+          208915,
+          "5820db9716875661b3fe426c0bc3617123756e26b0a558de82e3f53f329e4072"
+        ],
+        "NotoSansCJKsc-Regular/20480-20735.pbf": [
+          208973,
+          "3b32bd96c2a4b9e29a0b262ed92973d2c3fee144d21fc6a2a3b28fe7901e052f"
+        ],
+        "NotoSansCJKsc-Regular/20736-20991.pbf": [
+          201400,
+          "945ac4f4a23d66a3d8fc7606072786d65cdf74d7b86d40debfd327dc2e2c3b15"
+        ],
+        "NotoSansCJKsc-Regular/20992-21247.pbf": [
+          200139,
+          "5f2c15807d6b26220b55733a594ea028152fb11eb90a20f58e951b63d62e57ed"
+        ],
+        "NotoSansCJKsc-Regular/21248-21503.pbf": [
+          195649,
+          "f01f4f1eb020978401f5273e70d7751a9633a3e6aadb08c959c5db601a12217b"
+        ],
+        "NotoSansCJKsc-Regular/21504-21759.pbf": [
+          196013,
+          "048d7aebb9d410ed4839c028d71437c7def0119b4d9bc2e77dd54718c7fa7d36"
+        ],
+        "NotoSansCJKsc-Regular/21760-22015.pbf": [
+          197291,
+          "0fa0003cdfd5fc220d24afa9544717e140b3664b5a057d31ec51a2234fb09d25"
+        ],
+        "NotoSansCJKsc-Regular/22016-22271.pbf": [
+          195638,
+          "e3f36c303935d09f7b29041511ef1c1d7f1e9826c3cc418a421416f1cb6a5868"
+        ],
+        "NotoSansCJKsc-Regular/22272-22527.pbf": [
+          200943,
+          "5f7292feeb0d0926e57f031d66015f29c3f0dd4a684cb25377dfd9a90f6262a9"
+        ],
+        "NotoSansCJKsc-Regular/22528-22783.pbf": [
+          203122,
+          "f3720b24f8d6e2c162974f7beacaaea695e75927c243f6d125cb319882cadfa6"
+        ],
+        "NotoSansCJKsc-Regular/22784-23039.pbf": [
+          205024,
+          "f8920d853f7b0a663fa9f70bd6538e1d3a3a8a78d3f7e2866dfb852dbe4e7620"
+        ],
+        "NotoSansCJKsc-Regular/23040-23295.pbf": [
+          205668,
+          "6d904e70c2a7cb8f3d330dd3ccce2c5bd5ac657b9965ecfca120cd9fb340c7f6"
+        ],
+        "NotoSansCJKsc-Regular/23296-23551.pbf": [
+          203327,
+          "5ac08478cd2ae97b9f3d5055931f98d2f6a93e554013650841cbd6d7d1a213a9"
+        ],
+        "NotoSansCJKsc-Regular/23552-23807.pbf": [
+          198992,
+          "a81b8b0a1ef07b8ab4f3376d32f3f49c97f26828cb8aed8ce79ce2cbed942d46"
+        ],
+        "NotoSansCJKsc-Regular/23808-24063.pbf": [
+          200059,
+          "87801773c30201641db55150b53874c8e83a70ce64fae92b3f6a2aeac143523b"
+        ],
+        "NotoSansCJKsc-Regular/24064-24319.pbf": [
+          204249,
+          "ed4f0f236ff7e14f5d35b0640ad3d794d40ce94ace51e959b590c0872ed9f31a"
+        ],
+        "NotoSansCJKsc-Regular/24320-24575.pbf": [
+          203987,
+          "7f6472b7dc1b3883599d6e83f2b93a3c18f36845604c55d862c6c57f539adc83"
+        ],
+        "NotoSansCJKsc-Regular/24576-24831.pbf": [
+          204494,
+          "0bbc4cd5df46d456ad74060d3bf541586bf2b3576b0fb1966b7043242e835e07"
+        ],
+        "NotoSansCJKsc-Regular/24832-25087.pbf": [
+          205611,
+          "8e3f5a36ea54d83b6edc53a2172b8016563c6532a60a19a40ec27634ddd0fb61"
+        ],
+        "NotoSansCJKsc-Regular/25088-25343.pbf": [
+          204913,
+          "4b5a68f732ecbf6d54aa760580d4810c019e0e11fe79af4bd7855fac8e0414e9"
+        ],
+        "NotoSansCJKsc-Regular/25344-25599.pbf": [
+          205527,
+          "3d973571aaa6e7a0a6d158f9e64c61f792f39d2e9de816ae17abce868fc1e366"
+        ],
+        "NotoSansCJKsc-Regular/25600-25855.pbf": [
+          205752,
+          "c41250646b93ee2e3a909fd639cd1d4ce610e131b20703ebdac8fab48d154b0e"
+        ],
+        "NotoSansCJKsc-Regular/25856-26111.pbf": [
+          204767,
+          "3b4769899abe7944a904b6d75bd2f2416e9e07ea5984d6c14a5543bb2f45bf7e"
+        ],
+        "NotoSansCJKsc-Regular/26112-26367.pbf": [
+          196554,
+          "455343c2e6fba4c6b5a96ccc8b67916c6d90ffb8aa600bdec310a596f9e850fe"
+        ],
+        "NotoSansCJKsc-Regular/26368-26623.pbf": [
+          205113,
+          "82417c7ae15696be6f8d043f188c42db0eeeb206442c7b80b212fa0cd95f7b58"
+        ],
+        "NotoSansCJKsc-Regular/26624-26879.pbf": [
+          205976,
+          "a14e7036d56b3a10da336d2aa0c34355db10fc0e004bc2ba19b5f7a1d44c7e3e"
+        ],
+        "NotoSansCJKsc-Regular/26880-27135.pbf": [
+          206424,
+          "c4f464354dce017e1a2f7a50775f221a7844d58cabca5adb79fa6ae6a7e0af1a"
+        ],
+        "NotoSansCJKsc-Regular/27136-27391.pbf": [
+          206760,
+          "f500994c19c4dad0b562fa667ab680116713ed9f0e1567147ae4371e2f657f69"
+        ],
+        "NotoSansCJKsc-Regular/27392-27647.pbf": [
+          205137,
+          "4fc52616da2b9f097b292dfe4654b991efdc802c4955c625a3b34fa00f55ac44"
+        ],
+        "NotoSansCJKsc-Regular/27648-27903.pbf": [
+          204214,
+          "9e861b74559b62ddbec80bf2ade08d557ff123a7723ef190b5213352782015da"
+        ],
+        "NotoSansCJKsc-Regular/27904-28159.pbf": [
+          205220,
+          "ca09e1f1976c91e91b8c0385c75363587e753847ac8db043af68963eb3080929"
+        ],
+        "NotoSansCJKsc-Regular/28160-28415.pbf": [
+          205444,
+          "0bc5ee0dd2c1098cc2414526fd4a4cb7cce2123d4c505c2b165485fe13c3a13a"
+        ],
+        "NotoSansCJKsc-Regular/28416-28671.pbf": [
+          205584,
+          "7c20d00edf47a45c38d069eb71ce7f5ef5206d9d375082088ce080158575a933"
+        ],
+        "NotoSansCJKsc-Regular/28672-28927.pbf": [
+          205024,
+          "d36093c3e84b6e5b8e3f20ce9705a8b130d8010dea3fde13ae2cbf9a42bebe5b"
+        ],
+        "NotoSansCJKsc-Regular/28928-29183.pbf": [
+          205139,
+          "3874ab7750fa83e80a5138e5d4c187fd334da9b0c54ffd4d2dcdd200fcf0d8ce"
+        ],
+        "NotoSansCJKsc-Regular/29184-29439.pbf": [
+          204642,
+          "6f60c67bda056e81a8f517fdfdef235e423ab76984ea9f2f739604d00adb7eca"
+        ],
+        "NotoSansCJKsc-Regular/29440-29695.pbf": [
+          203993,
+          "6f4ca578bf4fcd65dfdd25b9c863636396c72a94b5444fda24aec8cac35f9d8b"
+        ],
+        "NotoSansCJKsc-Regular/29696-29951.pbf": [
+          203294,
+          "2a4ad51f5cf19834f0ac79d27c98c50131d26e29b00857ae08f2e8192ea1f48e"
+        ],
+        "NotoSansCJKsc-Regular/29952-30207.pbf": [
+          202154,
+          "466f4627a4297aad428c04163444708adfb109fb4b42ef38bbf138f822276e85"
+        ],
+        "NotoSansCJKsc-Regular/30208-30463.pbf": [
+          202939,
+          "8defff9b3ad0e3e52831b8b6e91a5ee8b38a6cb9a4c778142deb8754869bb6b3"
+        ],
+        "NotoSansCJKsc-Regular/30464-30719.pbf": [
+          197820,
+          "4ee55d4524dcc91f582d673da67ab52fc388b7c4bcf9fb826ef7693e9c342bf8"
+        ],
+        "NotoSansCJKsc-Regular/30720-30975.pbf": [
+          204011,
+          "e343094ad53e3891d92962411b9ca3eea797ffdec5576a17aa0c5f97d74e78a5"
+        ],
+        "NotoSansCJKsc-Regular/30976-31231.pbf": [
+          205355,
+          "50826748efb960c9da492808c024558eb04ec0d48176fc041b80cca669b82917"
+        ],
+        "NotoSansCJKsc-Regular/31232-31487.pbf": [
+          205279,
+          "55b762b3b68875db498f1788e6f107f2f28bd8af39f9fec705d45b11cca6871e"
+        ],
+        "NotoSansCJKsc-Regular/31488-31743.pbf": [
+          205248,
+          "f193c765f023fbc44323a53f06c63a175ce1bc66857e793f759e918c52e524f1"
+        ],
+        "NotoSansCJKsc-Regular/31744-31999.pbf": [
+          205333,
+          "0b0b4b2247278718254e72f68d7678221f450ce7d246a21e6bc3fce94e8afb48"
+        ],
+        "NotoSansCJKsc-Regular/32000-32255.pbf": [
+          204718,
+          "a5dfce10e1473010cbc6322603ea9d9398e7ef7e376d21401b0427e4c9396d1e"
+        ],
+        "NotoSansCJKsc-Regular/32256-32511.pbf": [
+          204813,
+          "92cac604d6cb137f79427b6bc2eab216476157e923b9b1e739021c3315e2e4ea"
+        ],
+        "NotoSansCJKsc-Regular/32512-32767.pbf": [
+          200870,
+          "689d5551d8923390fad15eccc0120e8cd0043633d9cb1f0def49ce2d4b1d46d5"
+        ],
+        "NotoSansCJKsc-Regular/32768-33023.pbf": [
+          203275,
+          "1c2bcc9ce23f0a51faef06dd6d6ca0c4120ed0ce9a05bce53154bec31eae4d8a"
+        ],
+        "NotoSansCJKsc-Regular/33024-33279.pbf": [
+          203970,
+          "eb7bbe1c0084a1a204a93402fdcefcfdf35899cbe79061811059fb5045569bbc"
+        ],
+        "NotoSansCJKsc-Regular/33280-33535.pbf": [
+          204551,
+          "37aae3f156c7b88a4d0e62ae2ceb634cc9564350e8d231fee55a683fa0d53679"
+        ],
+        "NotoSansCJKsc-Regular/33536-33791.pbf": [
+          205304,
+          "0ebe05cf34ed410c454dfda76fc722cf6974d99bdd2b2eb98b02f3cad1726fe0"
+        ],
+        "NotoSansCJKsc-Regular/33792-34047.pbf": [
+          205332,
+          "e60fb4a0dfef5e2e1af5f927bf0cf75523c5def444247c168b07d3b83db22dbc"
+        ],
+        "NotoSansCJKsc-Regular/34048-34303.pbf": [
+          205724,
+          "ab0d604f53a9db68b61d2448ddf90a2fbe3d02abd0d1c282a6923f0563104860"
+        ],
+        "NotoSansCJKsc-Regular/34304-34559.pbf": [
+          204827,
+          "4a0760b221c4c98ad000d7bca24ffa2e1c556be330288681ac3cd439e731dc65"
+        ],
+        "NotoSansCJKsc-Regular/34560-34815.pbf": [
+          204859,
+          "da8db2891c8bb361626ea44e16d2dbbe5a15d859e7cfb1c66383a6cec5f86ad5"
+        ],
+        "NotoSansCJKsc-Regular/34816-35071.pbf": [
+          206172,
+          "756333c05c3dd23439df275768428df1e25b05f3b38aa83be3e076ccecd2db0e"
+        ],
+        "NotoSansCJKsc-Regular/35072-35327.pbf": [
+          205749,
+          "525d608d348b0dc0c38cff24db8ee074cafa10cb1f9f050dde2010ce033dcbc8"
+        ],
+        "NotoSansCJKsc-Regular/35328-35583.pbf": [
+          205082,
+          "9b61e450cfd1277b703afdfea71a00265e89a724a753275638c4634a9da0ff02"
+        ],
+        "NotoSansCJKsc-Regular/35584-35839.pbf": [
+          204968,
+          "842723dac3be05fd8183312dade1c17a858c1a2dfd60522ba87b6cd8641cc72e"
+        ],
+        "NotoSansCJKsc-Regular/35840-36095.pbf": [
+          204322,
+          "20ec33c8b390afe19135ae21bbf19fbab99dc56488376d979072d91e1d318056"
+        ],
+        "NotoSansCJKsc-Regular/36096-36351.pbf": [
+          205053,
+          "489b5f8d2c2b1590af3cb051e0865eccc4e3deecbffc3909a751f173de523ff8"
+        ],
+        "NotoSansCJKsc-Regular/36352-36607.pbf": [
+          204633,
+          "a85859133e80f4b75f66e91cc1bd5e4040671a324c15ae5fdf063f5291b1279b"
+        ],
+        "NotoSansCJKsc-Regular/36608-36863.pbf": [
+          205920,
+          "a0aa0a9f9e851913bd1e1d21abb0ff269be241643ecbf96fb34a9d0999d07ed2"
+        ],
+        "NotoSansCJKsc-Regular/36864-37119.pbf": [
+          204917,
+          "a6114b10f9d2818d2936913dbd38548bf71de701ff255d07c4370a49110370b4"
+        ],
+        "NotoSansCJKsc-Regular/37120-37375.pbf": [
+          203778,
+          "3377707f534728c09bfd2f4fdcd2150fc8b63b6e72c9f4a99af2f8a12d43b75a"
+        ],
+        "NotoSansCJKsc-Regular/37376-37631.pbf": [
+          205163,
+          "1bd19feef3186fd7a19829a7613251c2a635db87f946c254537d04cc8ff815ea"
+        ],
+        "NotoSansCJKsc-Regular/37632-37887.pbf": [
+          205667,
+          "c8f47c9b490d42708ab62291e6b48fe005d2d837379bd9a36801e4ef33c0db27"
+        ],
+        "NotoSansCJKsc-Regular/37888-38143.pbf": [
+          205360,
+          "1446b37bee8875161f6ec1664aba14c6613329cfd5a23bd6725bf45e8f3f05f9"
+        ],
+        "NotoSansCJKsc-Regular/38144-38399.pbf": [
+          196295,
+          "4ed3c2fdf123beb9031aa25e65a52bec7ed4781de437ffb8c8734759d2db7fb0"
+        ],
+        "NotoSansCJKsc-Regular/38400-38655.pbf": [
+          197915,
+          "3cc79ab67bd4f31da22766b5ce622a2904f1078980d7aa9d256e0fd3e8d83ab6"
+        ],
+        "NotoSansCJKsc-Regular/38656-38911.pbf": [
+          202918,
+          "beccfcc53a83a37d222a3f85cab0d70554625effeba8585af14a043c5918c78c"
+        ],
+        "NotoSansCJKsc-Regular/38912-39167.pbf": [
+          204674,
+          "cd1e8af01134013de1b44325e3c70412585dc694679238270ce2a9a37fe21500"
+        ],
+        "NotoSansCJKsc-Regular/39168-39423.pbf": [
+          205591,
+          "03236cf70efd4f831f6df35e6ba055ba40f5f5b3bac12e5fda34e87acbad66d5"
+        ],
+        "NotoSansCJKsc-Regular/39424-39679.pbf": [
+          204220,
+          "29016761edb9d2ed44b9ecf983ff4c5ef9ef74503aef4569181f287f6cfb77c9"
+        ],
+        "NotoSansCJKsc-Regular/39680-39935.pbf": [
+          205111,
+          "0a843a3a6a58d15747dd832ad5f2a8304a81e57bbf15232371c30afe577bc9ab"
+        ],
+        "NotoSansCJKsc-Regular/39936-40191.pbf": [
+          205080,
+          "a20ffc4ce175782b88fe4c2e58629b786533c1c561450684161d823de43ca7e7"
+        ],
+        "NotoSansCJKsc-Regular/40192-40447.pbf": [
+          205808,
+          "bc2f88216d42dbf88b85d1cb7442229eb9b652675c27d6d7034906b03c1410b5"
+        ],
+        "NotoSansCJKsc-Regular/40448-40703.pbf": [
+          205340,
+          "2d2a412e04ad2bad81d13c27023f8bdaa28c79f79a98f7ec81f1a2e20f786e83"
+        ],
+        "NotoSansCJKsc-Regular/40704-40959.pbf": [
+          189830,
+          "0da2b4401f6a416adfb804e34a4b4ce563cf6298ebc7f86390ea23ba3fb42b9b"
+        ],
+        "NotoSansCJKsc-Regular/40960-41215.pbf": [
+          38,
+          "8665847ec16eb0055a0523535f740b72abb614e9be535be7a90ea1169c0e0724"
+        ],
+        "NotoSansCJKsc-Regular/41216-41471.pbf": [
+          38,
+          "18ae093d451339d2d62a7bd6b6bc83d3bc8831f75547e9a06f3fefc74fac6176"
+        ],
+        "NotoSansCJKsc-Regular/41472-41727.pbf": [
+          38,
+          "f6506ae44f6441f91312eb9928e7d4ec2843876c66ad64c7445f351955531c9e"
+        ],
+        "NotoSansCJKsc-Regular/41728-41983.pbf": [
+          38,
+          "ae940eaacc22593a15c5fdad6d0bff86df9310ffa12ee91e3d41e5b6f45420a6"
+        ],
+        "NotoSansCJKsc-Regular/41984-42239.pbf": [
+          38,
+          "522dffd8c83e45bd6aa29fbd886825c8897af93f0a0426c823ed73d4318bcf85"
+        ],
+        "NotoSansCJKsc-Regular/42240-42495.pbf": [
+          38,
+          "0dfb970cb2492e4c2cb2818630202cafde062f6ed5b35b5c9fccfcf71c2728e8"
+        ],
+        "NotoSansCJKsc-Regular/42496-42751.pbf": [
+          38,
+          "d7dc149d4cb878fcb03dcf0e7f1184bdc45c7d9e73ba0e3510657a5104c6be49"
+        ],
+        "NotoSansCJKsc-Regular/42752-43007.pbf": [
+          38,
+          "0c0db97afdc9b2dd6437ae907b674b174a82e7b8d8b264a8e4cc64b76bfc1f92"
+        ],
+        "NotoSansCJKsc-Regular/43008-43263.pbf": [
+          38,
+          "eec1366030b0c9b6f10e06db6ee915c892b2fd22326ea2a7d33b9c989cff1120"
+        ],
+        "NotoSansCJKsc-Regular/43264-43519.pbf": [
+          9662,
+          "2d100e7e4d9d84ea79b890ef90d25cc3d6fd0c89ecc1c1777fcff6c910acc1ac"
+        ],
+        "NotoSansCJKsc-Regular/43520-43775.pbf": [
+          38,
+          "43d6ef93fbca5b6902b9f36aed5df30e66ec83bee77d374bcd5e2def2391b47b"
+        ],
+        "NotoSansCJKsc-Regular/43776-44031.pbf": [
+          38,
+          "1bcf703034d73be3e93fb46b882ae63c0b7087fd79cf175531ad3433c7139acd"
+        ],
+        "NotoSansCJKsc-Regular/44032-44287.pbf": [
+          186471,
+          "c51c5ac9e2ea4c19a2ba21c9ae9803013cd5c060870dd37958f086629447227d"
+        ],
+        "NotoSansCJKsc-Regular/44288-44543.pbf": [
+          184589,
+          "bae890d0a5a8bd4b9d8d4ee206c831e3a4b1ac5ce59d92332d977b1e8af8144d"
+        ],
+        "NotoSansCJKsc-Regular/44544-44799.pbf": [
+          185825,
+          "8caf8c59ba77d1cf1df7f1a0fadfd5acd3c64051e5b9632e039c5ff384b7fe2f"
+        ],
+        "NotoSansCJKsc-Regular/44800-45055.pbf": [
+          185210,
+          "8134c8adf75b4c13fab33c1a93ea0df660ebeaf32031f570db3691505bf1a01d"
+        ],
+        "NotoSansCJKsc-Regular/45056-45311.pbf": [
+          182665,
+          "c4b9604c6a4ddbbfd505d6332ac3bae0a15f1accd0f041d71ef29591f65b2335"
+        ],
+        "NotoSansCJKsc-Regular/45312-45567.pbf": [
+          181838,
+          "d9d93aac4297e9eb8833c764bf84e71f5f7073144ed4f020ce376458e4bb267c"
+        ],
+        "NotoSansCJKsc-Regular/45568-45823.pbf": [
+          183619,
+          "a0ccb0a58e840de7fad3e0ed555b195670322c809f79ee373999f20f4659a401"
+        ],
+        "NotoSansCJKsc-Regular/45824-46079.pbf": [
+          180867,
+          "86b1c1b7b12c3bba54f476872d19add96f7797334b7064f6d673334ab1eab53a"
+        ],
+        "NotoSansCJKsc-Regular/46080-46335.pbf": [
+          183899,
+          "b7623ee87ddce735814c772ccfa924c1ddf6956da0cb067213c6077c66890955"
+        ],
+        "NotoSansCJKsc-Regular/46336-46591.pbf": [
+          180554,
+          "b1942fee0fcf1db0a1d73ed86702d7dd3851a97675898078bb7d412cd14a471c"
+        ],
+        "NotoSansCJKsc-Regular/46592-46847.pbf": [
+          184758,
+          "480c99bf8df83c51d8c9ab7c134b689873034362454a0e476472beb8beb87bcc"
+        ],
+        "NotoSansCJKsc-Regular/46848-47103.pbf": [
+          181009,
+          "123ab347623870a6d4675ee5094d26bb3f5fddb74c5e0ed904643508c40524ee"
+        ],
+        "NotoSansCJKsc-Regular/47104-47359.pbf": [
+          182544,
+          "1a6d298ee043f5d1049a2e302db41b6c12c20e15e17d074ff5ffdcb921e2376f"
+        ],
+        "NotoSansCJKsc-Regular/47360-47615.pbf": [
+          182276,
+          "d73d209937e25867295f0f43661cc225d72776bda8e2d1e5d97790f35a22172e"
+        ],
+        "NotoSansCJKsc-Regular/47616-47871.pbf": [
+          181482,
+          "5b45ad385887fff5050474bf8c32cc8b5d74e67969cfadbb41eed5417c47c1b6"
+        ],
+        "NotoSansCJKsc-Regular/47872-48127.pbf": [
+          183340,
+          "e230defb0fc7daee7d6213cd10365ad29d9ad34da0a112d3dddcfb5d3448c2dc"
+        ],
+        "NotoSansCJKsc-Regular/48128-48383.pbf": [
+          179290,
+          "bbe909139d425864b97c60fb3aecf1b762332c79cdd4c737f6b8302beb0a2945"
+        ],
+        "NotoSansCJKsc-Regular/48384-48639.pbf": [
+          186019,
+          "b099605162d6e0de041647e0cb8ef7f95426ea1299afe80417cc733277f4d75b"
+        ],
+        "NotoSansCJKsc-Regular/48640-48895.pbf": [
+          184973,
+          "bacec8a9af26b98ed7f783f35fd3006abbdb6a7c3e7d5f70f38095c9f08222c0"
+        ],
+        "NotoSansCJKsc-Regular/48896-49151.pbf": [
+          185269,
+          "3fee33f65f2509e0a0d333c5f6e1cce4ec600b57117222e131bcd361315bb8ee"
+        ],
+        "NotoSansCJKsc-Regular/49152-49407.pbf": [
+          185714,
+          "9b2448abab70af09aeb771fc7c678496f883c6191e0a2e55b36af56817c6774f"
+        ],
+        "NotoSansCJKsc-Regular/49408-49663.pbf": [
+          185687,
+          "3f22de2f853208ff94914cf2e9804f05c798b120faa97e9bd529d026972f205b"
+        ],
+        "NotoSansCJKsc-Regular/49664-49919.pbf": [
+          185598,
+          "3cfec493c051bd08b144a2fd223f2d9c48b8fdc0f7ba97fe9502158c78e2eed6"
+        ],
+        "NotoSansCJKsc-Regular/49920-50175.pbf": [
+          187449,
+          "544467854bfa18a23672870f7f08da8d98e8dc0af092f2a844f02abe3ffbd463"
+        ],
+        "NotoSansCJKsc-Regular/50176-50431.pbf": [
+          185369,
+          "f32e67f72e7e2ca98a07d09d55e792690a9dfef752489b87c70e3e2c786989f0"
+        ],
+        "NotoSansCJKsc-Regular/50432-50687.pbf": [
+          185890,
+          "0b58f5852b5347c200609bfccfbff7d6aaeb789fd63fc28db3c36862e2b69a95"
+        ],
+        "NotoSansCJKsc-Regular/50688-50943.pbf": [
+          186249,
+          "f50b5d56b7873a0b2d253f8ef5a53b6d285478941b9625a0482616913bc59f18"
+        ],
+        "NotoSansCJKsc-Regular/50944-51199.pbf": [
+          185330,
+          "b997d20af67e56c411e8d5ebf37b424620ca4b23eba48a908a0d122f914556c6"
+        ],
+        "NotoSansCJKsc-Regular/51200-51455.pbf": [
+          184886,
+          "a0c0e75f3eeeefacca6e4952915035662e4e74b82db0e627d93e068add2949ca"
+        ],
+        "NotoSansCJKsc-Regular/51456-51711.pbf": [
+          184444,
+          "6969b6c3e975a89ef174c385f9fb0a14aff92d00b34af951e29db1c2be1a82a2"
+        ],
+        "NotoSansCJKsc-Regular/51712-51967.pbf": [
+          186603,
+          "6d09c654a612ee55c2ae87d5283c42f16d32c946f046e0a5aaf25be5819c8168"
+        ],
+        "NotoSansCJKsc-Regular/51968-52223.pbf": [
+          183782,
+          "95e9f9a5f03350a6025a562300b57051f7484b13f278690005043cc747938b08"
+        ],
+        "NotoSansCJKsc-Regular/52224-52479.pbf": [
+          186040,
+          "84b0dfd503ad41be7d67f7187bce7b6d2fccd1c1b1ea9f7defc01092a064a289"
+        ],
+        "NotoSansCJKsc-Regular/52480-52735.pbf": [
+          187057,
+          "b23671efc2d29bd207f6e494010e103a9fe1bfd64f6005af9056397d3b121d69"
+        ],
+        "NotoSansCJKsc-Regular/52736-52991.pbf": [
+          185933,
+          "e232c961707f0cd9e89762ebf495aba08422ad47dc38a9b76756eda4ea3c1806"
+        ],
+        "NotoSansCJKsc-Regular/52992-53247.pbf": [
+          184933,
+          "bb1ee0eb78a6641e6e967c7bc8894e19a9414af11b9ea05c2bed6850d655c492"
+        ],
+        "NotoSansCJKsc-Regular/53248-53503.pbf": [
+          182685,
+          "b78ce8e3cda5391bc67b42ef8f0283abb3cfaa42d1b429e2f42c06b9f659ff00"
+        ],
+        "NotoSansCJKsc-Regular/53504-53759.pbf": [
+          181346,
+          "0c0b3253edecc6d761182d25ac35453d962112f711e7e4d443c30f29a730fcdb"
+        ],
+        "NotoSansCJKsc-Regular/53760-54015.pbf": [
+          183084,
+          "4ad9e67ac1128b440a17e54fb0bf45e5cd80af04da8ef36648efc9e037f89cd5"
+        ],
+        "NotoSansCJKsc-Regular/54016-54271.pbf": [
+          185720,
+          "71a15af83e01fc90e55f0addd5466ae827dfe2f9b65c60d52a3465ef909146a7"
+        ],
+        "NotoSansCJKsc-Regular/54272-54527.pbf": [
+          184901,
+          "cb4efe046af259a41913ba08a719ecdba20df89608ee0bb9a3b8b85d9980f420"
+        ],
+        "NotoSansCJKsc-Regular/54528-54783.pbf": [
+          185772,
+          "7a54992cec4bb07de1e829e555254ed7925c855c6a00317677e8425b0ec84b2b"
+        ],
+        "NotoSansCJKsc-Regular/54784-55039.pbf": [
+          186944,
+          "a4c246c2325e5555297f9f64bdd512eb9c2b84d8e0096112917faafe7817a023"
+        ],
+        "NotoSansCJKsc-Regular/55040-55295.pbf": [
+          143817,
+          "22a42b3a1421f241545ce8a2d3d6fdbffe2ace691a4b6101e4511338514fdb99"
+        ],
+        "NotoSansCJKsc-Regular/55296-55551.pbf": [
+          38,
+          "c94974b37f4c8ea5782999cd49faa0576df3488796808753d727fdad844aa90d"
+        ],
+        "NotoSansCJKsc-Regular/55552-55807.pbf": [
+          38,
+          "858b4f352ea9d6f4b3ca3b65713a9af330571f620a2e634bfda0931a44c3d2cc"
+        ],
+        "NotoSansCJKsc-Regular/55808-56063.pbf": [
+          38,
+          "7046c505c8695f72f4aa398f9d81aa7159d32436f3633097f89aeb6a2be2e153"
+        ],
+        "NotoSansCJKsc-Regular/56064-56319.pbf": [
+          38,
+          "3a5809f5c824bc844e7e4dbed8f8f40095719ae2c599b5e5ccc1e2f062fb3c5a"
+        ],
+        "NotoSansCJKsc-Regular/56320-56575.pbf": [
+          38,
+          "d7ec83dd98566c0eaf3155f4d3a29346a366bd23a5dd0823a13609ae387a4d1b"
+        ],
+        "NotoSansCJKsc-Regular/56576-56831.pbf": [
+          38,
+          "16fcef2227b11342416f49b09850c72d9f4a17d3a987632493d27f39edddf2e3"
+        ],
+        "NotoSansCJKsc-Regular/56832-57087.pbf": [
+          38,
+          "41a2562c5e581a0c2b64c655ccd6a3c1175a7b6cbd90d7762617c720ad7c1af2"
+        ],
+        "NotoSansCJKsc-Regular/57088-57343.pbf": [
+          38,
+          "ded813264471cdc123c63fdf085b6a863925e111e9c9e3f76e1bdae1d0098bae"
+        ],
+        "NotoSansCJKsc-Regular/57344-57599.pbf": [
+          38,
+          "fbe2301d11526f03fbd66e1df798eb5e804d4af9db0d1734bb01d2d9de453929"
+        ],
+        "NotoSansCJKsc-Regular/57600-57855.pbf": [
+          38,
+          "f7402dd62ebf1493b02364b4a35bc7d451c82e39071b121a4e338198069dd1da"
+        ],
+        "NotoSansCJKsc-Regular/57856-58111.pbf": [
+          38,
+          "6bbffcceae8c1d3ce3a8ee26ff4a3676da9dab05bce805b477ab962aff1db96d"
+        ],
+        "NotoSansCJKsc-Regular/58112-58367.pbf": [
+          38,
+          "f49b9067ca4f7be24c31eb9dd918ce70e39645b5a6ee4645f4846b526e43acb0"
+        ],
+        "NotoSansCJKsc-Regular/58368-58623.pbf": [
+          38,
+          "ac51b4f63e2bd5efad4d02aa9a80133a8d6df4edd6f751702ba21ffe62fb6fcd"
+        ],
+        "NotoSansCJKsc-Regular/58624-58879.pbf": [
+          38,
+          "2c682488449746c927842ba3910da3f9e839599bec29461061bfe8a3543b3333"
+        ],
+        "NotoSansCJKsc-Regular/58880-59135.pbf": [
+          38,
+          "bd636e01d2f946662243a646ead4a140f8d06ea77eb194f10526994b271f9869"
+        ],
+        "NotoSansCJKsc-Regular/59136-59391.pbf": [
+          38,
+          "f2589dc5c1e600d8346400ab2464997021aa0bd31c8a07670c68bf0c6b666c49"
+        ],
+        "NotoSansCJKsc-Regular/59392-59647.pbf": [
+          38,
+          "d4c961e4d414be8212bd4b937f7789fae4afdb97d12d2039493fc834a9180ebb"
+        ],
+        "NotoSansCJKsc-Regular/59648-59903.pbf": [
+          38,
+          "07c113a23337e3a9a4a4fea163ed924da9eb467a8efd54bb0dab59628da4dcc0"
+        ],
+        "NotoSansCJKsc-Regular/59904-60159.pbf": [
+          38,
+          "fbbfa3c4c4a711bdedc538edc6d52a0c03f54f795c45fbc16b83111c80bcb055"
+        ],
+        "NotoSansCJKsc-Regular/60160-60415.pbf": [
+          38,
+          "8114f707057e0612d0c63ea203e4bf48b55ead341a81163e48dfa1bc21aabcd9"
+        ],
+        "NotoSansCJKsc-Regular/60416-60671.pbf": [
+          38,
+          "4658a2a462ec9e2d94059799d201c36c911b25a98f090cbbbab66e8d257b7e78"
+        ],
+        "NotoSansCJKsc-Regular/60672-60927.pbf": [
+          38,
+          "de10b60d1d5f786e1613f9dbd10b7cac1c84af6270cd373e7bea2eb15642ad72"
+        ],
+        "NotoSansCJKsc-Regular/60928-61183.pbf": [
+          38,
+          "3eba1b1dc332593d3f5e7b0424c9b28ef822fe434e3fa6cb4f43578b00371556"
+        ],
+        "NotoSansCJKsc-Regular/61184-61439.pbf": [
+          38,
+          "a1ae4f2ce17a3309227cd6df78acbe3b4fcea2eff1c4a6c8381a7daf679b94df"
+        ],
+        "NotoSansCJKsc-Regular/61440-61695.pbf": [
+          38,
+          "6944cd458fd87f7cfa910a7fe67811222ff7c0cb91c9fcee612d2b2cb8831eea"
+        ],
+        "NotoSansCJKsc-Regular/61696-61951.pbf": [
+          38,
+          "0715b7dae261aced33318971e859a344558f382473fc4c2662592aab9a2dfc67"
+        ],
+        "NotoSansCJKsc-Regular/61952-62207.pbf": [
+          38,
+          "e6395aa8086837b8f9bf3ec7cf5010751f4f958d78e0214cda916101308ee34b"
+        ],
+        "NotoSansCJKsc-Regular/62208-62463.pbf": [
+          38,
+          "2cd5d5145e3fb8d8236a5ef8f0fcdacf8c8c59f973c14f00cb1e4b4b894bed37"
+        ],
+        "NotoSansCJKsc-Regular/62464-62719.pbf": [
+          38,
+          "dc34cbbe04e898f33ff21de0a1195e8505255dea11c9e6486cc80588bfb73b9d"
+        ],
+        "NotoSansCJKsc-Regular/62720-62975.pbf": [
+          38,
+          "2df09a8b34d731f1f4b98a0c8e544397ea4f6786aca42909a6b3458f93292fad"
+        ],
+        "NotoSansCJKsc-Regular/62976-63231.pbf": [
+          38,
+          "644258be6831966913926d5233b64426dda87a057ed5819e7f45748bf31d218e"
+        ],
+        "NotoSansCJKsc-Regular/63232-63487.pbf": [
+          38,
+          "46c9228f002ceaa6a2e19538d7dccdc6808f8cfbb5e90bd00ca6fd675c1351b7"
+        ],
+        "NotoSansCJKsc-Regular/63488-63743.pbf": [
+          38,
+          "138ce9ab6e0d457ea292a460fd2f734f7baede2cd93ab23e95868b5cbbad34eb"
+        ],
+        "NotoSansCJKsc-Regular/63744-63999.pbf": [
+          203980,
+          "8db9083a7d2ac5f8531af4168ea44cc3a9fedc1d163d2aa5af0897d6b2686be1"
+        ],
+        "NotoSansCJKsc-Regular/64000-64255.pbf": [
+          86839,
+          "da44ec67bf38c146943d35717dae4761b37e874ce34a063debbbfc5689d9e06f"
+        ],
+        "NotoSansCJKsc-Regular/64256-64511.pbf": [
+          2864,
+          "bd3adccb319c32df805f000fb73d19e06f0b68a40b3eb2d3992cd637095e55ee"
+        ],
+        "NotoSansCJKsc-Regular/64512-64767.pbf": [
+          38,
+          "ba26fd078ee25ba81bc0bc678a5d0197248eb582394950b448f65d5266bc3269"
+        ],
+        "NotoSansCJKsc-Regular/64768-65023.pbf": [
+          38,
+          "9a9aee7465b784c4d1d350ba0efdfeaa2bf309db2454afd46d9869ed174215dc"
+        ],
+        "NotoSansCJKsc-Regular/65024-65279.pbf": [
+          20364,
+          "9d0f2a2a0dbf8d924149979819615b99cb53f04b200225eff9ac4e615b245cd0"
+        ],
+        "NotoSansCJKsc-Regular/65280-65535.pbf": [
+          93521,
+          "ad9568e0569b3b684c919fef8a2b548cb55d3cbccc58c19d03c3b56a24765145"
+        ],
+        "NotoSansCJKsc-Regular/181248-181503.pbf": [
+          2453,
+          "246532718ef287d3ba6f5ecda112d28130fc6bdafe6cccb9c3a32c0bfad887fe"
+        ],
+        "licenses/FONT-COPYRIGHT.txt": [
+          44,
+          "6e90fd3d0d7833c890789675674ae9d5f0f135f2fc842247cccffa8f38abb0dd"
+        ],
+        "licenses/font-maker-LICENSE.txt": [
+          1552,
+          "faa89d5c4a6f17829fbd8be4e21a384ba18aeec795f2a6a2b1ceda7a1bf487ef"
+        ],
+        "licenses/OFL-1.1.txt": [
+          4301,
+          "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+        ]
+      },
+      "generated": [
+        "batches/nonbmp-181248-181503/batch.json"
+      ],
+      "historical_browser": {
+        "batches/nonbmp-181248-181503/glyph-nonbmp-browser-qa.json": [
+          2965,
+          "16bbacdcb42cebee48b95d528ceb70400a393be20140ab8125276a0f59518a4a"
+        ],
+        "batches/nonbmp-181248-181503/glyph-nonbmp-probe-evidence.json": [
+          1754,
+          "fcd20b5a619841abef8c1fcbe9f27566422ff6cd472872d0628aa89d8b19512c"
+        ],
+        "batches/nonbmp-181248-181503/glyph-nonbmp-probe.png": [
+          36100,
+          "540a0c93f19c18ce511a13baadd1d0851197edd6f91ea661a640e0d902fcd936"
+        ],
+        "batches/nonbmp-181248-181503/map-ganlan-nonbmp.png": [
+          77065,
+          "57757c0a138f54f0d000c6388359153a69bba3052c8df0a08847f2a2b8cea7d3"
+        ]
+      }
+    },
+    {
+      "id": "codex",
+      "module": "codex",
+      "source": "assets-derived/codex",
+      "receipt": "manifest.json",
+      "receipt_target": "codex-manifest.json",
+      "fixed": {
+        "licenses/LICENSE": [
+          10926,
+          "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+        ],
+        "licenses/NOTICE": [
+          242,
+          "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
+        ],
+        "runtimes/windows-x64-codex/codex-code-mode-host.exe": [
+          80460592,
+          "a8da671dfabef13a370e0a06864586f52932b477f462afa3f0c51ae30d9207a2"
+        ],
+        "runtimes/windows-x64-codex/codex-command-runner.exe": [
+          8932144,
+          "dbb8ac49c4b36d2de9977710b3400523f2336b7b326bcab7602108e88e0a69b0"
+        ],
+        "runtimes/windows-x64-codex/codex-exec-server.exe": [
+          82620208,
+          "a09038191aa34a9b2280e65ba90a82f29fc4e7257636b1143d71a4cb00103495"
+        ],
+        "runtimes/windows-x64-codex/codex-package.json": [
+          261,
+          "01f02805df006de85b2e8105ceec991bfc627942f8c3eb985c0593c577e904a2"
+        ],
+        "runtimes/windows-x64-codex/codex-voice-host.exe": [
+          9146672,
+          "218dd65dd1c8d413b92427eb02ae9940a24dcac7162c7289dce652a93af4b7dd"
+        ],
+        "runtimes/windows-x64-codex/codex-windows-sandbox-setup.exe": [
+          19557168,
+          "885a1eda0640970c5aa03be7f3c540dc6f406915f7df2e7fee4b6a5e0fe30765"
+        ],
+        "runtimes/windows-x64-codex/codex.exe": [
+          382529840,
+          "ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0"
+        ],
+        "runtimes/windows-x64-codex/gio-2.0-0.dll": [
+          1695536,
+          "a44e65c80f612422a70626977a9f7e93d4d90b29d03bfb35a48c1e87562c0a00"
+        ],
+        "runtimes/windows-x64-codex/glib-2.0-0.dll": [
+          1390896,
+          "086982d7793c602688a37ccc8d165d9b85cac14eb480d6f8665ce085585ec19b"
+        ],
+        "runtimes/windows-x64-codex/gmodule-2.0-0.dll": [
+          34608,
+          "e820883903ff003dd751ff97a61994c18afe12d2fd0c3ef28d1314fd24904338"
+        ],
+        "runtimes/windows-x64-codex/gobject-2.0-0.dll": [
+          348464,
+          "58bda502336491413736f2d4ded725a22eecfba470b22b673699cc366f21902f"
+        ],
+        "runtimes/windows-x64-codex/gstapp-1.0-0.dll": [
+          100144,
+          "295822f924d09117b36417aa282ba22deeca20fb4da64ca853c7eea045913350"
+        ],
+        "runtimes/windows-x64-codex/gstapp.dll": [
+          25392,
+          "5adf87ce2547487a576968326d5d4c198767b4caafab69d8393f72cb361145ac"
+        ],
+        "runtimes/windows-x64-codex/gstaudio-1.0-0.dll": [
+          512304,
+          "06d4169f88522e4407e482a46ec9917fad935fef290609b9fed3e11c42421924"
+        ],
+        "runtimes/windows-x64-codex/gstaudioconvert.dll": [
+          48432,
+          "1590c4a49b0764453906359ed87fdfb1a68d65444c21e9a83571873f16e4e8d1"
+        ],
+        "runtimes/windows-x64-codex/gstaudioresample.dll": [
+          45360,
+          "b921691a400086f2457a431afe215cfcb3f304b6b83371936a96352efbf42aae"
+        ],
+        "runtimes/windows-x64-codex/gstbase-1.0-0.dll": [
+          484144,
+          "4fad8531fbe0a1426c40bf8c72e0f4f3ee5fbb944ce0ce9d7c84b5ddaa627d62"
+        ],
+        "runtimes/windows-x64-codex/gstcoreelements.dll": [
+          409904,
+          "a13117d5c3fdb5fa60d071a59f5bc89aecf9701d5274d37cbb8c5feec0129754"
+        ],
+        "runtimes/windows-x64-codex/gstnet-1.0-0.dll": [
+          116528,
+          "4e26d8610cd2b7008d7e215170d03abb8eac6c23162eb91604bd568edc741cb5"
+        ],
+        "runtimes/windows-x64-codex/gstopus.dll": [
+          69424,
+          "e2520b7e86ad88e7c5692a8cb9689ce90fb9b1998940fd362aeb52bef33cc055"
+        ],
+        "runtimes/windows-x64-codex/gstpbutils-1.0-0.dll": [
+          262448,
+          "369a994ffe473565c0d8bfb711a4073f6f0a2112e00ac3882c6648daf5ceeeb3"
+        ],
+        "runtimes/windows-x64-codex/gstreamer-1.0-0.dll": [
+          1257264,
+          "38762aedeea144de0afe680cd6ab67ed3a200148eed1f79c9959c3f6f1772034"
+        ],
+        "runtimes/windows-x64-codex/gstrtp-1.0-0.dll": [
+          167216,
+          "013909581f8f7ce1dba53dbb8f0435cbdb574e7debc803f361cf4c4cc0c2b26e"
+        ],
+        "runtimes/windows-x64-codex/gstrtp.dll": [
+          607536,
+          "514975c07b215b819c87b9511d758c0442c4a684ed7f00f677266c70ac234a67"
+        ],
+        "runtimes/windows-x64-codex/gstrtpmanager.dll": [
+          501040,
+          "ecf5f5677d75b39baa42428f0c973672d62b23ec2fdc056645dc98d8008f6cd7"
+        ],
+        "runtimes/windows-x64-codex/gsttag-1.0-0.dll": [
+          254256,
+          "25a3943c71de8b56bfd5c67c5e8376e84ed90e717ecb04c543d24da485d47624"
+        ],
+        "runtimes/windows-x64-codex/gstvideo-1.0-0.dll": [
+          769840,
+          "f29fea45eb52637a38603cc3f4bf0d0f19a3da9e2910522bdb555063f1cb31a1"
+        ],
+        "runtimes/windows-x64-codex/intl-8.dll": [
+          25392,
+          "422393c5120457ed620baef5ec9ebfb93b69bf70e7584560c12afab811c10530"
+        ],
+        "runtimes/windows-x64-codex/LGPL-2.1.txt": [
+          26934,
+          "c7ce1276717604c29c5469179a2f368eac42846557be671bb52f4e16e884b2ad"
+        ],
+        "runtimes/windows-x64-codex/libffi-8.dll": [
+          43312,
+          "b9dfe44a7b4b51e3b33ab2258627c787b2c2919cc0933eb2e122693b743349e9"
+        ],
+        "runtimes/windows-x64-codex/libffi.txt": [
+          1153,
+          "e2a9b884b1c5d718efd6121457a1fbe7ece431352ca75c901260cef2e7d040e5"
+        ],
+        "runtimes/windows-x64-codex/manifest.json": [
+          4773,
+          "8cc1f53818689b399ae26b6ab61a435c6315005dcc28079ead68cd9580ab1bf6"
+        ],
+        "runtimes/windows-x64-codex/NOTICE.md": [
+          2439,
+          "473fcf8ccb68ce726111d016d133f0555adba730d057591512f3f71fb46aeb6e"
+        ],
+        "runtimes/windows-x64-codex/opus.dll": [
+          440112,
+          "1303a09d7ea7c2bbaf8402ea7a9f21a435eca4c2319e7f287ea4e6d255d5525b"
+        ],
+        "runtimes/windows-x64-codex/Opus.txt": [
+          1989,
+          "cbd8bd07329a234413710c02b19d22c0cf78fc451882593e817130779b5455e3"
+        ],
+        "runtimes/windows-x64-codex/pcre2-8.dll": [
+          397616,
+          "056973e1ec336cdb62d5f8288f9e4f132460b80ca84a3199b4c70bda5d98dbe4"
+        ],
+        "runtimes/windows-x64-codex/PCRE2.md": [
+          4115,
+          "4195c519dcfe4a4ffedc4b8ccc5d49e4dd02efd5ece6b69a4fba5d20080902a9"
+        ],
+        "runtimes/windows-x64-codex/proxy-libintl.txt": [
+          25774,
+          "aa092600e3f475f0a55821fb9c529583d8e23e41bf0461254f02fcf94d3a32c2"
+        ],
+        "runtimes/windows-x64-codex/rg.exe": [
+          4218880,
+          "14231169855ec5205cf5a1b6f1db358ff4aed4247c86b69ce8aae647c77f6680"
+        ],
+        "runtimes/windows-x64-codex/runtime.json": [
+          16894,
+          "fc5420f6bd7e9bd023c25789915d19c202a77478433f6c477db1bf2ace88321c"
+        ],
+        "runtimes/windows-x64-codex/sljit.txt": [
+          1469,
+          "37c7a090fc61388430d63fc97bf8a22ffce92d3ca2249aac572cfaf411d3070f"
+        ],
+        "runtimes/windows-x64-codex/sources.json": [
+          4911,
+          "5613f37012effc3e28cdad52a7c88b9098aaaf7aae43f3cb7199f55ffbb15908"
+        ],
+        "runtimes/windows-x64-codex/vcruntime140.dll": [
+          123472,
+          "184146852727a9db4eea06178716bec3cdbb1015c911f6b0f915b184ad7775b2"
+        ],
+        "runtimes/windows-x64-codex/windows-crt.json": [
+          1385,
+          "d16939bc85da395ded5411724fed84ffd36810b78d47c756cf094b0956bc3892"
+        ],
+        "runtimes/windows-x64-codex/z.dll": [
+          105264,
+          "938d5a34f491bc0480d7b69072f7bb4a9ab4fdbcd04b255ea3e2db6d74fe3301"
+        ],
+        "runtimes/windows-x64-codex/zlib.txt": [
+          1024,
+          "439c75ab12b340c5362b9d4b08ff05ec3a4d0eb7667a6fff49a9b16d8795c78e"
+        ],
+        "sources/codex-rust-v0.169.0.tar.gz": [
+          20106159,
+          "d9b6335151f66d1d4ae9123f55553164ff339f30b14f64a358ea78139c4c093e"
+        ]
+      },
+      "generated": []
+    },
+    {
+      "id": "whisper",
+      "module": "whisper",
+      "source": "assets-derived/whisper-static",
+      "receipt": "manifest.json",
+      "receipt_target": "licenses/whisper/manifest.json",
+      "fixed": {
+        "licenses/WHISPER-MIT.txt": [
+          1078,
+          "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        ],
+        "licenses/GGML-MIT.txt": [
+          1078,
+          "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        ],
+        "licenses/COPYING.GCC.txt": [
+          35147,
+          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        ],
+        "licenses/COPYING.RUNTIME": [
+          3324,
+          "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        ],
+        "licenses/COPYING.MinGW-w64-runtime.txt": [
+          15076,
+          "ecff91ddb5799c8b79a4bdb576921b9c3e2989783fd1944527e8eb9b41a5ff5f"
+        ],
+        "licenses/MODEL-CARD.md": [
+          1177,
+          "dfe40b857cc716bf9a7a834ec1a5c230c2dfa0e2074aa196767e7ef5e895047d"
+        ],
+        "licenses/MODEL-LFS.txt": [
+          134,
+          "011b03c941e2cc461d8abb811244ad4d912c47cf6f4aac11f0b1a2814a613731"
+        ],
+        "licenses/OPENAI-WHISPER-LICENSE.txt": [
+          1063,
+          "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+        ],
+        "licenses/third-party/miniaudio.h": [
+          4107565,
+          "c029554572ae71a94b7825ef1ab9bd7e646344a79e2e852a03f8b18e428c1443"
+        ],
+        "licenses/third-party/stb_vorbis.c": [
+          192790,
+          "4c7cb2ff1f7011e9d67950446b7eb9ca044f2e464d76bfbb0b84dd2e23e65636"
+        ]
+      },
+      "generated": [
+        "runtimes/windows-x64-whisper/whisper-cli.exe"
+      ]
+    },
+    {
+      "id": "kiwix",
+      "module": "wiki",
+      "source": "assets-derived/kiwix-ucrt64",
+      "receipt": "manifest.json",
+      "receipt_target": "kiwix-manifest.json",
+      "fixed": {
+        "runtimes/windows-x64-kiwix/libzstd.dll": [
+          1217412,
+          "48368ab0ca622d0ec12f41ce85d91f22866bf5da92c77a69a06483564c93816c"
+        ],
+        "runtimes/windows-x64-kiwix/libxapian-30.dll": [
+          2477435,
+          "d98a838253c81749854c0cd8d68da988a8a4897a5f1365819fc2efacb2ab6275"
+        ],
+        "runtimes/windows-x64-kiwix/zlib1.dll": [
+          190835,
+          "aa658771fb152b095eda1614d8bde798efb92324b6f4a0c99c743cd96b67ac90"
+        ],
+        "runtimes/windows-x64-kiwix/libwinpthread-1.dll": [
+          73308,
+          "94a9a4e2fe27b4bc827a4b209e9deb4cc3dc34bc025df06b849144f9d4c588f8"
+        ],
+        "runtimes/windows-x64-kiwix/libstdc++-6.dll": [
+          2659194,
+          "4e4822dc4aaa99383f581dae7ab9464ae89346c5ca742f7efbcdebe20b0fe7b5"
+        ],
+        "runtimes/windows-x64-kiwix/libgcc_s_seh-1.dll": [
+          150537,
+          "791ebf66e99c7c1b4ed3666468cec45a0172b4c8942ac6c84c3e9cab3e1b5270"
+        ],
+        "runtimes/windows-x64-kiwix/liblzma-5.dll": [
+          190872,
+          "d97a260b8bb4f6affc34ec47249429240068b94bb6f7dc30c4d64daaafb3ac69"
+        ],
+        "runtimes/windows-x64-kiwix/libicuuc78.dll": [
+          1995258,
+          "9d5fd51a4647f759067568ae82dc391b56af144966a588cd98aab77ef045835a"
+        ],
+        "runtimes/windows-x64-kiwix/libicudt78.dll": [
+          33121942,
+          "29b2f925adf4531d7b3ee0edc037f3559996de499dff663819f07000a79d72fa"
+        ],
+        "runtimes/windows-x64-kiwix/libicuin78.dll": [
+          3179936,
+          "cb87dfb05ae183ea96f2295174d993430094cc0f0d6ba99fd4f253d5079b0890"
+        ],
+        "runtimes/windows-x64-kiwix/libz-1.dll": [
+          148154,
+          "934103c50623302548a1cf66fbc22f0029e4eb4556343252a505e2fc005e835f"
+        ],
+        "runtimes/windows-x64-kiwix/libpugixml.dll": [
+          278323,
+          "0e21b769f88b76c1f2382dd3a83eb89221153a40d536ed6abbbc6229e25ee770"
+        ],
+        "runtimes/windows-x64-kiwix/libmicrohttpd-12.dll": [
+          256063,
+          "71b1eef8939f6ac609b7eec45890a2a78f2d1a77f633522d95d7a17dfcd863d1"
+        ],
+        "runtimes/windows-x64-kiwix/libgnutls-30.dll": [
+          2315149,
+          "f7f05c96572506c81f2ffa89b518234afa4af2603aad8903db257a4f1e97e9e6"
+        ],
+        "runtimes/windows-x64-kiwix/libunistring-5.dll": [
+          2256134,
+          "ee39258fa1086269674a8179d3cfaf7c4e380ada14441b5dd9ed53d82d15c4e3"
+        ],
+        "runtimes/windows-x64-kiwix/libiconv-2.dll": [
+          1139262,
+          "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab"
+        ],
+        "runtimes/windows-x64-kiwix/libtasn1-6.dll": [
+          111487,
+          "9793128fa5028fe8d8b49407a6ed900a2315444f9f7444a146f0b62f08c1c5bb"
+        ],
+        "runtimes/windows-x64-kiwix/libp11-kit-0.dll": [
+          1590616,
+          "c24fcbd4d67f6f837a1cc29bd37a2980670febfa64b1a424720e5768ff91cfa8"
+        ],
+        "runtimes/windows-x64-kiwix/libintl-8.dll": [
+          298164,
+          "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582"
+        ],
+        "runtimes/windows-x64-kiwix/libffi-8.dll": [
+          39826,
+          "f96cf79b75f33a10023d001673b564538023395c94b3c58e1db53114976a7c25"
+        ],
+        "runtimes/windows-x64-kiwix/libnettle-9.dll": [
+          359138,
+          "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134"
+        ],
+        "runtimes/windows-x64-kiwix/libidn2-0.dll": [
+          246525,
+          "a054a6bb69aaf4666157f968740412e9697085cbc1e48a78f8dd9622169c5aaf"
+        ],
+        "runtimes/windows-x64-kiwix/libhogweed-7.dll": [
+          276571,
+          "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498"
+        ],
+        "runtimes/windows-x64-kiwix/libgmp-10.dll": [
+          681231,
+          "c2567ccf3f410c3411ba7cd4b7ba14f393a0e70a1d0c0593297df6706b5fba96"
+        ],
+        "runtimes/windows-x64-kiwix/libbrotlienc.dll": [
+          786797,
+          "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934"
+        ],
+        "runtimes/windows-x64-kiwix/libbrotlicommon.dll": [
+          140697,
+          "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436"
+        ],
+        "runtimes/windows-x64-kiwix/libbrotlidec.dll": [
+          60224,
+          "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8"
+        ],
+        "runtimes/windows-x64-kiwix/libcurl-4.dll": [
+          1417088,
+          "529af2acc6ce7507dbc96fd96e196555bb9a38d9cbb47dee441ea2cce325428d"
+        ],
+        "runtimes/windows-x64-kiwix/libssl-3-x64.dll": [
+          998449,
+          "8b71cd694f8edfbddc76674111278db6bcdcde0dcd63b99238420193848e6dbf"
+        ],
+        "runtimes/windows-x64-kiwix/libcrypto-3-x64.dll": [
+          5501287,
+          "97308feea369b305e562c0098638a1b02a06f52ee9fcc4b8cf3da362ff563cf4"
+        ],
+        "runtimes/windows-x64-kiwix/libssh2-1.dll": [
+          311537,
+          "7c9b4edb678b738b919950492c4a390482fdd644d1276d4728990fdd3c3ea989"
+        ],
+        "runtimes/windows-x64-kiwix/libpsl-5.dll": [
+          105846,
+          "a531e72de3c64d43fb83cbfb6fa63e5ee982a970292ec51314e29d0acabf1dd5"
+        ],
+        "runtimes/windows-x64-kiwix/libngtcp2_crypto_ossl-0.dll": [
+          51580,
+          "89dd5b80f26ea3787e0a59fbd7fc851d6c9c99742131ebcac56b8ccb4df0012a"
+        ],
+        "runtimes/windows-x64-kiwix/libngtcp2-16.dll": [
+          391446,
+          "c58ebb08b5e0f5a56b63ff3d7d98a52eeace32ec6f11d721f010c0db6d231179"
+        ],
+        "runtimes/windows-x64-kiwix/libnghttp3-9.dll": [
+          203451,
+          "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e"
+        ],
+        "runtimes/windows-x64-kiwix/libnghttp2-14.dll": [
+          213153,
+          "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1"
+        ],
+        "sources/msys2/crt-headers-closure/mapping.json": [
+          29713,
+          "74f0f3f042c6886044084e97b112765ac4e53521ac1317067343ba2b73b0151c"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO": [
+          7459,
+          "f57791a3e52a9792da6581c9eede0958a90265dd6a97ad437bfbcc2c10606b1b"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO": [
+          722,
+          "bc58ea827c6590782ef40c632f6291a4fcfb2402765e81757828e3ed2eacc158"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING": [
+          2326,
+          "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt": [
+          12155,
+          "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt": [
+          5905,
+          "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD": [
+          3764,
+          "18a0d7c5e32a7a118f220c681f3acccc8210a77bc1a08b4ef0b823932c8b9422"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO": [
+          6773,
+          "0b4f700663391cfcc76791d180ea1a7acc0d8ce99e9d4438b150577f19e316f9"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO": [
+          690,
+          "9fdba12711cf5829a23271b6301fe77b86e725c53dec048434a3a32c26888c94"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING": [
+          2326,
+          "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt": [
+          12155,
+          "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt": [
+          5905,
+          "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt": [
+          650,
+          "8d8f9924e4ea5466932000bdb9a4104da1d8ca3e4c979bb8207225522ba63826"
+        ],
+        "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD": [
+          2565,
+          "fdd5817936b9736b36419f053034456d169ec0753c56ad532c556cf507344f76"
+        ],
+        "sources/msys2/crt-headers-closure/README.md": [
+          2200,
+          "7df13aace343dac54fb4783d724879e74d120e151df3798c621170e8e0c3c8c3"
+        ],
+        "sources/msys2/mingw-w64-brotli-1.2.1-1.src.tar.zst": [
+          645162,
+          "3dfc69b88a111ef4809928e81d4cb650ea9c7ba5da4ebd1bf28d6effdeeb6bd6"
+        ],
+        "sources/msys2/mingw-w64-brotli-1.2.1-1.src.tar.zst.sig": [
+          566,
+          "d0cd64eb605587c5350aa3b3e374107611f6fb7bf8a81e62fe16b63342eab3d6"
+        ],
+        "sources/msys2/mingw-w64-curl-8.23.0-1.src.tar.zst": [
+          3000806,
+          "85206b050a96ce7e78f25f15307bd1545472ceaaa834e00169573b0a61a5436b"
+        ],
+        "sources/msys2/mingw-w64-curl-8.23.0-1.src.tar.zst.sig": [
+          566,
+          "e486e2c59117be288dbb26cd9928e54b692b5a322f012e40e098c4611d630f26"
+        ],
+        "sources/msys2/mingw-w64-gcc-16.2.0-6.src.tar.zst": [
+          107229138,
+          "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8"
+        ],
+        "sources/msys2/mingw-w64-gcc-16.2.0-6.src.tar.zst.sig": [
+          566,
+          "4e6dcbe01d9b6072c7416a9e7d6d306f245a05e828e49d30a774d31de23badbf"
+        ],
+        "sources/msys2/mingw-w64-gettext-1.0-1.src.tar.zst": [
+          10267655,
+          "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e"
+        ],
+        "sources/msys2/mingw-w64-gettext-1.0-1.src.tar.zst.sig": [
+          566,
+          "daaa76ab77b852c1d62de5ab2338b026a5281e6d208a5f83e963f19c504baf95"
+        ],
+        "sources/msys2/mingw-w64-gmp-6.3.0-2.src.tar.zst": [
+          2097066,
+          "f288f944fd9609db220bcf6a8dd0703a5674eeb906ef35eb8485bb8192135994"
+        ],
+        "sources/msys2/mingw-w64-gmp-6.3.0-2.src.tar.zst.sig": [
+          566,
+          "e17278c63fedeb172553de510ef7b380df1efae2fc4f6e30c0e0ad27f5f40ce7"
+        ],
+        "sources/msys2/mingw-w64-gnutls-3.8.13-3.src.tar.zst": [
+          7280076,
+          "7889cd73810d909642c0f122b40cfe0eaec5b0d2985804f145cd90c6a51c0435"
+        ],
+        "sources/msys2/mingw-w64-gnutls-3.8.13-3.src.tar.zst.sig": [
+          566,
+          "140f5c16bbdf0dc5889c864ec4680cd5010342a6a1b0a03b12228041e0e31994"
+        ],
+        "sources/msys2/mingw-w64-icu-78.3-4.src.tar.zst": [
+          26077652,
+          "9e24bccf1f6e00658114e0a61aa14ed6742e29983dba3da8058e6d2c42366f9f"
+        ],
+        "sources/msys2/mingw-w64-icu-78.3-4.src.tar.zst.sig": [
+          566,
+          "1e39d90127e9235f70a8fa8fe4cac196ef589824eccee54facda43380cb3076f"
+        ],
+        "sources/msys2/mingw-w64-libffi-3.8.0-1.src.tar.zst": [
+          1582238,
+          "641ea78ce0333839eab5262656f03fdcfd8496d7388bd7b27e4f0638aeed9adf"
+        ],
+        "sources/msys2/mingw-w64-libffi-3.8.0-1.src.tar.zst.sig": [
+          566,
+          "0d301f47149d81169bd5e45b69151fd40bcb882d2bed129c9cbe3bf3f52d912a"
+        ],
+        "sources/msys2/mingw-w64-libiconv-1.19.1-1.src.tar.zst": [
+          5104269,
+          "ed46bb1b524ad9bd9d843091bf7b18ab23e5cd21fef6de743c8c943bdc11dabe"
+        ],
+        "sources/msys2/mingw-w64-libiconv-1.19.1-1.src.tar.zst.sig": [
+          566,
+          "094a812672283d4ae7dcf8a5256ec3510d7410233749510f17d4f336b70111c7"
+        ],
+        "sources/msys2/mingw-w64-libidn2-2.3.8-4.src.tar.zst": [
+          2147337,
+          "cd83e8514fbeb6a4499299b88691b9b9ecc3114cca1e2be4f6c54aab6ae9ddd0"
+        ],
+        "sources/msys2/mingw-w64-libidn2-2.3.8-4.src.tar.zst.sig": [
+          566,
+          "8d4be639ec1e269071788b2cfbb2a33355680be3db7c1c4859774ddea37c2f06"
+        ],
+        "sources/msys2/mingw-w64-libmicrohttpd-1.0.10-1.src.tar.zst": [
+          2609809,
+          "52007ec1d53f95de3bb1972565bb037a100f6eb2a343b7244d799ef14c202c7e"
+        ],
+        "sources/msys2/mingw-w64-libmicrohttpd-1.0.10-1.src.tar.zst.sig": [
+          566,
+          "a02d76822eda9c9a5ad4f627cad30bdb6d6c8756f535f818f61f46f8ca644f54"
+        ],
+        "sources/msys2/mingw-w64-libpsl-0.21.5-3.src.tar.zst": [
+          6829368,
+          "102b4ab4c60322162e808c5c81f545438c346c659e8fb63e0851066f07a0e76b"
+        ],
+        "sources/msys2/mingw-w64-libpsl-0.21.5-3.src.tar.zst.sig": [
+          566,
+          "8fb8339621386210c1b1cc75afa0745bebcfdf99abf1313490d85534da001702"
+        ],
+        "sources/msys2/mingw-w64-libssh2-1.11.1-2.src.tar.zst": [
+          1094498,
+          "bb78f8354441190221ece18a96c09f631fe02648f5dd7d1e247ae8d00a9fea5f"
+        ],
+        "sources/msys2/mingw-w64-libssh2-1.11.1-2.src.tar.zst.sig": [
+          566,
+          "6287690596a299a20c3b172cc9dca44fb47a885cebbf94d323e98736ee1634d1"
+        ],
+        "sources/msys2/mingw-w64-libtasn1-4.21.0-1.src.tar.zst": [
+          1732161,
+          "c626129c5131eef0a45c736274f0844747605a105161cc0f7d39f6e1c70ed0ff"
+        ],
+        "sources/msys2/mingw-w64-libtasn1-4.21.0-1.src.tar.zst.sig": [
+          566,
+          "6b0de550dde456add1799c4c8063d83141ec3ba6ecaab41da72b33821b8c3caa"
+        ],
+        "sources/msys2/mingw-w64-libunistring-1.4.2-1.src.tar.zst": [
+          4770800,
+          "a5bafb360d5c13c5c52ef071d5a8288ce2345346b902f20ed6e9322766ec60eb"
+        ],
+        "sources/msys2/mingw-w64-libunistring-1.4.2-1.src.tar.zst.sig": [
+          566,
+          "3e7cf2c316480c3a5d137294b0f841af61c7647f719cff885e7f90cb012d93ef"
+        ],
+        "sources/msys2/mingw-w64-nettle-4.0-1.src.tar.zst": [
+          2630115,
+          "453187e86139bce3c5b94542cc709ead7f523f0fc33ce4cc2b8fe9d5a9719cdd"
+        ],
+        "sources/msys2/mingw-w64-nettle-4.0-1.src.tar.zst.sig": [
+          566,
+          "8e4ca0e65db427c15e616c137f218c80d8eb3a0dda2205852fa5ce754237b682"
+        ],
+        "sources/msys2/mingw-w64-nghttp2-1.71.0-1.src.tar.zst": [
+          1998079,
+          "6a68db57bd52eb46c5710af2edf25fef301a8a5a8ce808347cc9d916012ed47f"
+        ],
+        "sources/msys2/mingw-w64-nghttp2-1.71.0-1.src.tar.zst.sig": [
+          566,
+          "87ef564e538826ee03d3af6aa4b36e5d442a47c3dbb4e92f628501a371901bd8"
+        ],
+        "sources/msys2/mingw-w64-nghttp3-1.19.0-1.src.tar.zst": [
+          421839,
+          "3520379c8c2a8c9a9414cfb6f857b50c0d5e0c8917745b5554f04db52da5ab93"
+        ],
+        "sources/msys2/mingw-w64-nghttp3-1.19.0-1.src.tar.zst.sig": [
+          566,
+          "71ffd695ba8f4948bd547f96881c971a7ef7ae048b17ae4c90609473d8c0ed2e"
+        ],
+        "sources/msys2/mingw-w64-ngtcp2-1.26.0-2.src.tar.zst": [
+          737190,
+          "c58ce5ae0a9e3a83e874a43ba8d5e1ab2c40863bd85f6996949652130cced1de"
+        ],
+        "sources/msys2/mingw-w64-ngtcp2-1.26.0-2.src.tar.zst.sig": [
+          566,
+          "d6b76ddda55e787cfe2eca269d78a107b428ce2224f60d3cd905da90b7d99d41"
+        ],
+        "sources/msys2/mingw-w64-openssl-3.6.5-1.src.tar.zst": [
+          54979777,
+          "997157ec74a6a722d7c8848605b1389a31a103d4b9f2aa6a40e179373a139cd1"
+        ],
+        "sources/msys2/mingw-w64-openssl-3.6.5-1.src.tar.zst.sig": [
+          566,
+          "1e3a7355b7c277f9b715fab83196b4818579c532a9aca2d77f1a1269c524372e"
+        ],
+        "sources/msys2/mingw-w64-p11-kit-0.26.5-1.src.tar.zst": [
+          1094024,
+          "1665c40c6237bbb9be868ecfc00ab65f9038047e4c608126de575ae4ecb5ca12"
+        ],
+        "sources/msys2/mingw-w64-p11-kit-0.26.5-1.src.tar.zst.sig": [
+          566,
+          "23be745ef31f9a709f15df65ccac1e3b6f79b83d35ab7fde9fe96b17b883df16"
+        ],
+        "sources/msys2/mingw-w64-pugixml-1.16-1.src.tar.zst": [
+          399698,
+          "2d99dc025184bbc22d52b144cf5282a9c9b3b9c5f7b4622120b983ee9b387c18"
+        ],
+        "sources/msys2/mingw-w64-pugixml-1.16-1.src.tar.zst.sig": [
+          566,
+          "1205582a73eeda4235f68f9f37cac3099e721b144a028c403b89ab07ccf6460b"
+        ],
+        "sources/msys2/mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst": [
+          59897216,
+          "1da3dad4f6916d0c23e8fe76c38ed79946fb32078f94047c0475229b8112a1db"
+        ],
+        "sources/msys2/mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst.sig": [
+          566,
+          "5b201422206762eea7cc9a39e667160c0093b69cb74d5a858b870de0fbea4365"
+        ],
+        "sources/msys2/mingw-w64-xapian-core-1~1.4.29-2.src.tar.zst": [
+          3253350,
+          "200eb1d93b979498fe1f456acc21c50f4ebe9c1e4c40d95b3290197d1ebd5238"
+        ],
+        "sources/msys2/mingw-w64-xapian-core-1~1.4.29-2.src.tar.zst.sig": [
+          566,
+          "9b1547fe15195ca6be488a3e397e79472847b8238e21aa440098f996ef87c88c"
+        ],
+        "sources/msys2/mingw-w64-xz-5.8.4-1.src.tar.zst": [
+          1569458,
+          "b8acbc56b2bfe08df7bffff423f3bf07ee85dbec4e07416017ab04c8afb9d13e"
+        ],
+        "sources/msys2/mingw-w64-xz-5.8.4-1.src.tar.zst.sig": [
+          566,
+          "6823143fb98f92033977214c2e5e80b2a0adbfa778cdd939749c079e5455ad9d"
+        ],
+        "sources/msys2/mingw-w64-zlib-1.4-2.src.tar.zst": [
+          1324155,
+          "28415621a0f6c16bc20b0ce50cd1ae3632dd9f27bdc5776ab3ec18e8d2f00dcd"
+        ],
+        "sources/msys2/mingw-w64-zlib-1.4-2.src.tar.zst.sig": [
+          566,
+          "d22a7234fbc828a2ce84519213380addd81a7444d1690e95b72bb319ea301585"
+        ],
+        "sources/msys2/mingw-w64-zstd-1.5.7-2.src.tar.zst": [
+          2402010,
+          "306797282df799e95d550e6d0bb4b0a7b848027b8e13893a24236e060837c217"
+        ],
+        "sources/msys2/mingw-w64-zstd-1.5.7-2.src.tar.zst.sig": [
+          566,
+          "aa19abc03ee473ece3f782d5207015e81a9e5203a05d61618ca3439749511ccd"
+        ],
+        "sources/msys2/mingw-w64-windows-default-manifest-20260815-1.src.tar.zst": [
+          1973,
+          "bed6d206e13c6ef0149f59fb7ed0a20c8665b8f39297247aded467860830f954"
+        ],
+        "sources/msys2/mingw-w64-windows-default-manifest-20260815-1.src.tar.zst.sig": [
+          566,
+          "91c02f120a4e199e014c36134737ae85e0928e6b36f28ec63c4ddc1c76336796"
+        ],
+        "sources/upstream/kiwix-tools-3.8.2.tar.gz": [
+          542325,
+          "4a0e715885d405a6faacf44bdf275adbad2cee61e17d811d4a03221a866667a4"
+        ],
+        "sources/upstream/libkiwix-14.2.0.tar.gz": [
+          1307257,
+          "f281b613e869d5c9ca8fa165a456d4ad3c92bce8478505888471a3552c50bac9"
+        ],
+        "sources/upstream/libzim-9.5.0.tar.gz": [
+          276486,
+          "068c420cedd8f94db18f0e21993bf5174c09d0fa143f0a754d9b174c2f893942"
+        ],
+        "sources/upstream/docopt-0.6.3.tar.gz": [
+          27598,
+          "28af5a0c482c6d508d22b14d588a3b0bd9ff97135f99c2814a5aa3cbff1d6632"
+        ],
+        "sources/upstream/docopt-meson-overlay.zip": [
+          1393,
+          "1f641187f9d3f35b0a5ebd2011876ef8e9b04b69b7b163095dd7dfa16219ad01"
+        ],
+        "sources/upstream/docopt-install-patch.patch": [
+          986,
+          "ef66a6d5b9178176e07cdfc8895881686313bad4e9bf4dd3b5771ca8c3744a78"
+        ],
+        "sources/upstream/mustache-4.1.tar.gz": [
+          98993,
+          "d6528d6a92c753dde0b1340ac46a6b451628d2558339e26610a60434cd1dadb1"
+        ],
+        "licenses/build-recipes/MSYS2-MINGW-PACKAGES-LICENSE.txt": [
+          1490,
+          "e08ac31ef517ea449b7f402ab7940c750127c1de0566458d8e80635be9fa4055"
+        ],
+        "licenses/build-recipes/KIWIX-BUILD-LICENSE.txt": [
+          35141,
+          "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-brotli/.PKGINFO": [
+          509,
+          "8f558ddc6599d7ca61f4848b2b5afd859a41558f8b172ba55e93a26605fe5089"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-brotli/.BUILDINFO": [
+          6841,
+          "0a239ac2f05ea5dfc599ce1a5c8e6eab2463bde66c58befa68245cf88fa2e510"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-crt/.PKGINFO": [
+          722,
+          "bc58ea827c6590782ef40c632f6291a4fcfb2402765e81757828e3ed2eacc158"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-crt/.BUILDINFO": [
+          7459,
+          "f57791a3e52a9792da6581c9eede0958a90265dd6a97ad437bfbcc2c10606b1b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-curl/.PKGINFO": [
+          1672,
+          "6e7736884a2f7e5254720f115f17376b378614d94f5302e9c305344c96866e46"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-curl/.BUILDINFO": [
+          6835,
+          "a42b318dec3760184a6a89f098bb888315449c4469b783bcbf61ac36f0441c87"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gcc/.PKGINFO": [
+          1972,
+          "781469630361665ce594c309c815b870039a0e04c0b307db538b1a23b1256a54"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gcc/.BUILDINFO": [
+          6993,
+          "92ac10612afc74418b98e4027baa3413d48485a21ed1f4a07e75025d6f38c911"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gettext-runtime/.PKGINFO": [
+          730,
+          "9f764c25d7ef78382dee1c4fe490c684a6afce481da84a44085b11bf90c0f8b4"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gettext-runtime/.BUILDINFO": [
+          6315,
+          "78e8996e85498fc8fbb6068b4902b8070c42f5943f8b09ee74d579283aa55dcb"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gmp/.PKGINFO": [
+          424,
+          "718a5adb829fb97ea376efe87f4321159c877f8872c842631f9e36043cd5092b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gmp/.BUILDINFO": [
+          5982,
+          "ac4a5faeb55fa4fb1a6bcb10773b60ab6fe7683f7707f2f05ecc76b9c8d06398"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gnutls/.PKGINFO": [
+          1121,
+          "f2f25881c5af1999858668bbf38bd2f990d540ead72df71c8a03f7c61ea43d59"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gnutls/.BUILDINFO": [
+          7696,
+          "97bf1ce881a73fb0dc56cce32b4a8045f0fc690e5335117969337f7fe62b17ad"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-headers/.PKGINFO": [
+          690,
+          "9fdba12711cf5829a23271b6301fe77b86e725c53dec048434a3a32c26888c94"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-headers/.BUILDINFO": [
+          6773,
+          "0b4f700663391cfcc76791d180ea1a7acc0d8ce99e9d4438b150577f19e316f9"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-icu/.PKGINFO": [
+          547,
+          "41d66d0291536cdc7358b8a622d14052c61f74924ea7b67ef3a23d4cfeb29d5f"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-icu/.BUILDINFO": [
+          6208,
+          "53591d2741c02d1422744a7ddbe479329a36b14fdb1f40e476e92086399ec508"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libffi/.PKGINFO": [
+          514,
+          "da25301bab8f5d1fa65b10486a5cbaf3e583789cddde0d4f8b0be516019d4fc9"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libffi/.BUILDINFO": [
+          6099,
+          "8a6301f2147473b5555e447329cb59ef6e2326936bc8ee7e20812dd67be74ef1"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libgcc/.PKGINFO": [
+          1267,
+          "4b05a2063f6f7be2cc1e0a5874dc04ca0d144ad366e75043c4fc10ea25f8544a"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libgcc/.BUILDINFO": [
+          6996,
+          "7fdf767ea43f83f4d49e9430342821c1d89f3a414a591ee74d46c7d5090dcfa9"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libiconv/.PKGINFO": [
+          644,
+          "31c955ea006bc7cc5def31bf8a7369335329639552ecdcbebc0f7d2609d81011"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libiconv/.BUILDINFO": [
+          6084,
+          "304a5fe7054ef4c92532b3b928e4c6f5f07ef5d85424bfc1f970d97e22e2c3ef"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libidn2/.PKGINFO": [
+          752,
+          "3e4b547e603380bd3a1aabcd6f945a94a36a64c8b949c7fcab2111016a3c447d"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libidn2/.BUILDINFO": [
+          7414,
+          "5201582eebb21661df720658a9051121080e6910e57a56024eeb93bcba30408e"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libmicrohttpd/.PKGINFO": [
+          728,
+          "33f354a77742d810cba316a4f9f6d4fd07c40c6de7d110290b3785da71515441"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libmicrohttpd/.BUILDINFO": [
+          6519,
+          "19a6174050efd10551a1f68757ea1fc912ede6670210e91726c5a297eabfdb4c"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libpsl/.PKGINFO": [
+          775,
+          "402e71e4e41c1ce40cce883e3ddd5a34fefb43cf59089c5cc1adb38af886242f"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libpsl/.BUILDINFO": [
+          6392,
+          "2ba45d43e30d8b5de39941d754cc45e419a0c9e8f1c845150889d63063d7cf5e"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libssh2/.PKGINFO": [
+          723,
+          "9ec8d1863927d4cdfb772f2e430a076aea58df148fb8338b7b3850babeb253ef"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libssh2/.BUILDINFO": [
+          6167,
+          "11b5a770035361c1a5343289afa8441afef0081dd49afda08ff5138e850de291"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libstdc++/.PKGINFO": [
+          1392,
+          "34829f9301bbd4505e1c021c50c233b89712cf11c419ed2e74a165b6684d01ab"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libstdc++/.BUILDINFO": [
+          6999,
+          "786a97598b4c47e40f4d8cd76ca06c1ab67f84ddb4ca767ac24aaed2ccac5eaa"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libtasn1/.PKGINFO": [
+          598,
+          "6ab92ba6f4501e907f91d8703f7ee33075d16b69607e2453fa2b9020f7fbe544"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libtasn1/.BUILDINFO": [
+          7310,
+          "cba74139aaf294c1a16d98aff8a973773ad4b926feed27e9a70e7a0129626878"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libunistring/.PKGINFO": [
+          574,
+          "4f38f44652f383cfde2907228fd795922d125b3fc7c0da081b635c6fe0174565"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libunistring/.BUILDINFO": [
+          6168,
+          "390a937180dcf75f3f87e4a7d44371f77bc1e10e650031719814bbcb4299e6d1"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libwinpthread/.PKGINFO": [
+          805,
+          "bb88f79d39d5ccfb12dde9bbb188f7a8aeb9598d4dce67f28bce394f5cf5fd00"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libwinpthread/.BUILDINFO": [
+          7477,
+          "3d922b5405153fd86e8378ae029bebd1aaf9094264a94783b07d7580c94f6156"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nettle/.PKGINFO": [
+          602,
+          "e670fec900a223bb7f195c2499c16a7cf1b7ad57a0a23f2f3b8da84d086d2da5"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nettle/.BUILDINFO": [
+          6170,
+          "5d7206508a58cb50ebf10a087c5eca55a10fb732e543a3cb8fd5a1e0aebb4ef6"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp2/.PKGINFO": [
+          575,
+          "a5a2a09c4fd1404492b573332f40158367bca8da6966d6aa7b58b7601df4a4d1"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp2/.BUILDINFO": [
+          6838,
+          "4bcffd23c3a16ed2b90eaaf7d2cac1c9a408822edb1612da2b0a614661e6f5e6"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp3/.PKGINFO": [
+          506,
+          "ed7757b1136b35eda200071a5b3e8dfc1d01e3d0d7ec39cfc254265a0738b15d"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp3/.BUILDINFO": [
+          6838,
+          "46435b7bfb608fa5e19dda22e3774e078e98f3909858c31d9e02841d0859dccf"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-ngtcp2/.PKGINFO": [
+          595,
+          "be556c209c134d8ffe30fb8a44f42ba2c9438e88339c82a48360ecaef4facdab"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-ngtcp2/.BUILDINFO": [
+          6843,
+          "7784b5f308ef1dfbbaf02ede1d8e3c8c31a50fddb176d1d2cc7d3ba1664dc821"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-openssl/.PKGINFO": [
+          576,
+          "744f33dfd611cc36c7613701e134988f52018a05bdff0460d484da0e7c303c5b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-openssl/.BUILDINFO": [
+          6296,
+          "b27230c80219d164ab93f15b6c8de9de2ac74a71f007a46e6e878c3a2525362e"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-p11-kit/.PKGINFO": [
+          758,
+          "8184fe38940b15c9462a54df8ef10cd8e49be9a186e9163a23581e1523d167f6"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-p11-kit/.BUILDINFO": [
+          6720,
+          "cb325bf3a5e1259b29cea6339897f6a2375a87ad77b1bd3d1f358f9bd2d6e5ed"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-pugixml/.PKGINFO": [
+          574,
+          "2fe3a6e890c5e12e825c5ac90486c5889ea3efae978a2c23fe91e81d3aa9315b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-pugixml/.BUILDINFO": [
+          6984,
+          "9836209e84676eef8bf7c76ea28146b14efcb0321f712df01e1633b122babbaf"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-windows-default-manifest/.PKGINFO": [
+          491,
+          "cdcb864b568dac1d05f99a102a8d22fae85bcaa8b9ef315681c133ca7011e618"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-windows-default-manifest/.BUILDINFO": [
+          6070,
+          "88fc62c3573e6029340faadb6b1a7a467671a89aa35f351274c542465eb01eef"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-winpthreads/.PKGINFO": [
+          901,
+          "d5b71fc3bea0f6f3ffd3d56397724fcf0db565b3ce7f929998cb7d4d1e7e0f7b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-winpthreads/.BUILDINFO": [
+          7475,
+          "71e91492822d26c04f095865a5e68ff62a737ff58c9f8ca9fdce218b2a366b9f"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xz/.PKGINFO": [
+          690,
+          "b379bdca74d8bd557144d83eac6c3c2e1e25e3ee4bbd7e0f7e1589b5d0708ab1"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xz/.BUILDINFO": [
+          7028,
+          "03875e085326a818ef7fc2f737f5da9b56a3116ab529220ce6fd0370a734f131"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zlib/.PKGINFO": [
+          595,
+          "1c291d7557a23e6a80d878a78c0ec11187003769684d9e54de67de441e12b94c"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zlib/.BUILDINFO": [
+          6836,
+          "8138929a36dd164d70986f5106fa2df4085d5aedbdee36c8f720074ab5d47833"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zstd/.PKGINFO": [
+          573,
+          "5ccf7351f501ab144aaa79b964862ce09331525119197e6467e25ec7cad01874"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zstd/.BUILDINFO": [
+          6964,
+          "af0d6ea9dc8918a589851970fd8e038669b541c4446c6749cd9d210ec0343113"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xapian-core/.PKGINFO": [
+          552,
+          "25198a9f846e44e375780d93c60fd5faf7c949d70f84a8bd7b47967702166d81"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xapian-core/.BUILDINFO": [
+          6167,
+          "cde0f0612cadbced7109e2963dcb014ea14399057f1fa9c06cbffe7045f1cffc"
+        ],
+        "licenses/msys2/brotli/LICENSE": [
+          1084,
+          "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+        ],
+        "licenses/msys2/crt/COPYING": [
+          2326,
+          "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        ],
+        "licenses/msys2/crt/COPYING.MinGW-w64-runtime.txt": [
+          12155,
+          "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        ],
+        "licenses/msys2/crt/COPYING.MinGW-w64.txt": [
+          5905,
+          "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        ],
+        "licenses/msys2/curl/LICENSE": [
+          1088,
+          "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+        ],
+        "licenses/msys2/gcc/COPYING.RUNTIME": [
+          3324,
+          "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        ],
+        "licenses/msys2/gcc/COPYING3": [
+          35147,
+          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        ],
+        "licenses/msys2/gettext-runtime/COPYING": [
+          495,
+          "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0"
+        ],
+        "licenses/msys2/gettext-runtime/intl/COPYING.LIB": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/gettext-runtime/libasprintf/COPYING": [
+          65,
+          "03133addae5b99a6148c538300e6d97074453089be1423b741bd081f18e2b298"
+        ],
+        "licenses/msys2/gettext-runtime/libasprintf/COPYING.LIB": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/headers/COPYING": [
+          2326,
+          "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        ],
+        "licenses/msys2/headers/COPYING.MinGW-w64-runtime.txt": [
+          12155,
+          "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        ],
+        "licenses/msys2/headers/COPYING.MinGW-w64.txt": [
+          5905,
+          "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        ],
+        "licenses/msys2/headers/ddk-readme.txt": [
+          650,
+          "8d8f9924e4ea5466932000bdb9a4104da1d8ca3e4c979bb8207225522ba63826"
+        ],
+        "licenses/msys2/libffi/LICENSE": [
+          1132,
+          "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c"
+        ],
+        "licenses/msys2/libgcc/COPYING.RUNTIME": [
+          3324,
+          "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        ],
+        "licenses/msys2/libgcc/COPYING3": [
+          35147,
+          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        ],
+        "licenses/msys2/libiconv/COPYING": [
+          35147,
+          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        ],
+        "licenses/msys2/libiconv/COPYING.LIB": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/libiconv/README": [
+          5743,
+          "ff0400ffb0c3dace1a64012f4125f292a3fef58c5b8486c7f9ba0c01a0637f3c"
+        ],
+        "licenses/msys2/libiconv/libcharset/COPYING.LIB": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/libmicrohttpd/LICENSE": [
+          24665,
+          "7399547209438c93f9b90297954698773d4846cea44cde5ca982c84c45952a3b"
+        ],
+        "licenses/msys2/libpsl/COPYING": [
+          1060,
+          "322392e6001b2b3b0fca705dc9f11f26e12441188ecde50eb1d22909980b2925"
+        ],
+        "licenses/msys2/libssh2/LICENSE": [
+          1959,
+          "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+        ],
+        "licenses/msys2/libstdc++/COPYING.RUNTIME": [
+          3324,
+          "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        ],
+        "licenses/msys2/libstdc++/COPYING3": [
+          35147,
+          "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        ],
+        "licenses/msys2/libtasn1/COPYING": [
+          35149,
+          "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        ],
+        "licenses/msys2/libtasn1/COPYING.LESSERv2": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/libunistring/LICENSE": [
+          35149,
+          "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        ],
+        "licenses/msys2/libunistring/LICENSE.LIB": [
+          7639,
+          "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+        ],
+        "licenses/msys2/libwinpthread/COPYING": [
+          2883,
+          "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        ],
+        "licenses/msys2/nghttp2/COPYING": [
+          1156,
+          "6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a"
+        ],
+        "licenses/msys2/nghttp3/COPYING": [
+          1081,
+          "58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd"
+        ],
+        "licenses/msys2/ngtcp2/COPYING": [
+          1080,
+          "542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513"
+        ],
+        "licenses/msys2/openssl/LICENSE": [
+          10175,
+          "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+        ],
+        "licenses/msys2/pugixml/LICENSE": [
+          1079,
+          "90974fbb120e966b452654eaae3ba6ee55f3647db3b28918a7649733ee99da97"
+        ],
+        "licenses/msys2/winpthreads/COPYING": [
+          2883,
+          "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        ],
+        "licenses/msys2/xz/COPYING": [
+          3119,
+          "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+        ],
+        "licenses/msys2/xz/COPYING.0BSD": [
+          607,
+          "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+        ],
+        "licenses/msys2/xz/COPYING.GPLv2": [
+          17984,
+          "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+        ],
+        "licenses/msys2/xz/COPYING.GPLv3": [
+          35149,
+          "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        ],
+        "licenses/msys2/xz/COPYING.LGPLv2.1": [
+          26419,
+          "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+        ],
+        "licenses/msys2/zlib/LICENSE": [
+          1002,
+          "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        ],
+        "licenses/msys2/zstd/LICENSE": [
+          1549,
+          "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+        ],
+        "licenses/msys2/xapian-core/COPYING": [
+          17989,
+          "c38aee9e3c8c4d5d594ff548a1be05453023016d6286931f6512db215ec1fd42"
+        ],
+        "licenses/upstream/docopt-prepared/LICENSE-Boost-1.0": [
+          1338,
+          "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+        ],
+        "licenses/upstream/docopt-prepared/LICENSE-MIT": [
+          1086,
+          "b2959a980bc25f5d5e020d7a31777b7184aace6eb160acc80619f85edf646f19"
+        ],
+        "licenses/upstream/docopt-prepared/LICENSE.build": [
+          1070,
+          "7939f4c45423cec4a18236ad0a88570e33508dd7462e07b1038001f90ece65fb"
+        ],
+        "licenses/upstream/libzim-9.5.0/AUTHORS": [
+          947,
+          "be674160b83ce87f45d884abbc8af010e67083666f499dfe57933f90334aea28"
+        ],
+        "licenses/upstream/libzim-9.5.0/COPYING": [
+          15132,
+          "86dfcf55c2b28fc143f89c5bf66ada6eec8a2d1c64ea1fdf557b708c16177f37"
+        ],
+        "licenses/upstream/libkiwix-windows/AUTHORS": [
+          610,
+          "af326dae1602e50b658a63428bab7ac8c64e5f536a41efb1bfc49e6e59f56d78"
+        ],
+        "licenses/upstream/libkiwix-windows/COPYING": [
+          35065,
+          "2170baac1a469f107cca076f1471e1cdddf858ff3407ece7a1bfee989c8674d7"
+        ],
+        "licenses/upstream/kiwix-tools-3.8.2/AUTHORS": [
+          550,
+          "b891b2702d81ba2ebca0b82d9213df381ffeb46d65e80b1f82725ae3af3a9a34"
+        ],
+        "licenses/upstream/kiwix-tools-3.8.2/COPYING": [
+          35068,
+          "fc82ca8b6fdb18d4e3e85cfd8ab58d1bcd3f1b29abe782895abd91d64763f8e7"
+        ],
+        "licenses/upstream/mustache-4.1/LICENSE": [
+          1353,
+          "03630faa63ff1049b2eaf1434f771817b7123afa2524568d57850529fae5189e"
+        ],
+        "build-records/signatures/msys2.gpg": [
+          54878,
+          "1257d4ccc536c53333445a618039af4c3ea3f56b96601de9af89151ea529c19a"
+        ],
+        "build-records/signatures/revoked.txt": [
+          164,
+          "62b67ba0217745c7df189092a70d6b7a5781577f6428a5391dccd897edb5756a"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-brotli/package.sig": [
+          566,
+          "5a70c7dcb2b050354fe9f9a8d6becd23808a9d1dc9771c068a49f61eb1d1948f"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-crt/package.sig": [
+          566,
+          "e07e780cc941d59e5be81fd4bdd16d52933c92018483611cbdb9996c6fd915b7"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-curl/package.sig": [
+          566,
+          "0877ea76d4d6e7906b0499aa7ac30383c2d8378f99aaec65cb126f48219b6c65"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gcc/package.sig": [
+          566,
+          "b5222c79f95692ab08aebda10781c01e2a1816d6a500eaa3ce0edd33721a4185"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gettext-runtime/package.sig": [
+          566,
+          "4754e870d55cacb5e7e3707313b68edb29d2598cc7a1ee399c74715007f38c4d"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gmp/package.sig": [
+          566,
+          "99d2b95269ef099bdc8f3dd0e3db8a9171346e4076bfe0c0c58855d7b97220ff"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-gnutls/package.sig": [
+          566,
+          "7c954bd756006c1f618282b906f12d808fa27547447a3764e1cc5fdf680a0103"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-headers/package.sig": [
+          566,
+          "33d47c93b1157c238fcae5789e78106d7199b94b1c9a4767ebfb3dd74b4757e0"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-icu/package.sig": [
+          566,
+          "468986abd678682c14ff6de77fc716a0a0176db9d39357a537f79b3ae5f774c3"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libffi/package.sig": [
+          566,
+          "a49e13cb3d5030cfcf47b3dc911f4a0937c1e2fb20ee9ec3244a8732047193a8"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libgcc/package.sig": [
+          566,
+          "47722822a5d94a7d2e5ec9daaa02dc1f6b7f420765efaa8fd8a86bd3012788db"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libiconv/package.sig": [
+          566,
+          "2090df1911c3adbe74fc01b5cb200c07c5fe44f14984450ced85f1dec84ad7fe"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libidn2/package.sig": [
+          566,
+          "46c5d4192a6494ea11a347d3e2ec265e7ff9024d309c8fe860820cb79708fd76"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libmicrohttpd/package.sig": [
+          566,
+          "3ff215088a6fc94ced30d000270ff7f615ecb1d46a94eaaeb5005acb2c0c6c19"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libpsl/package.sig": [
+          566,
+          "96c1b37b792714e6d4b3a8981b49c851b1f0a47227603eca1e63c7d3e971241b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libssh2/package.sig": [
+          566,
+          "900621b47c451e8d4607ecbdb34b7d963a79c927a5bb9b267533bee92fe48d29"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libstdc++/package.sig": [
+          566,
+          "f2855b4509de406b931fe69ddac645285824cb2330375843f504e97d0ce35848"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libtasn1/package.sig": [
+          566,
+          "9816772585dd35c1b2e272e1d868be44b4c51d82116f403b66525ef02ff79346"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libunistring/package.sig": [
+          566,
+          "3c900f4bbd203f5cc3af9e910e1848bfcb3680ea04b89f223bbab7fb4414c38a"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-libwinpthread/package.sig": [
+          566,
+          "2206794e8de4f33a271a0c3e78dac769f09e7093c23e0572dde317bcda6b62b9"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nettle/package.sig": [
+          566,
+          "f81831dfc9676e3810868c70af6f0349fac650733ca7d3123a578a93b7133661"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp2/package.sig": [
+          566,
+          "ede5243001b53c8ff7f05ef0f5a94d7b36943436420b10c741fa7defeaaccaf5"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-nghttp3/package.sig": [
+          566,
+          "0f9aacb287d3f1e66f4abea1a4656d0b73e23a227a3a02a3958f93ff9fa8f060"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-ngtcp2/package.sig": [
+          566,
+          "570c5b0a1248607667946530bc23ca6829f59813953b12833a153bd76544d37b"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-openssl/package.sig": [
+          566,
+          "77e1f439fbd7e0b6d8bdc372c12ec92d91f643a98393f5271b9b90692c819703"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-p11-kit/package.sig": [
+          566,
+          "f55114289b2e0ef0dc3b4edacc70462711addb3ef33aa404c3940a3788d60035"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-pugixml/package.sig": [
+          566,
+          "88b1fd6430613150a10493f2dad24e22c1a284493ab7bb7c8186c191cb5e8d93"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-windows-default-manifest/package.sig": [
+          566,
+          "e3d5eeee4fc45230c973bb8f08bd1fb3e0cd97846ffbe0a34c4ca54cc09a84fb"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-winpthreads/package.sig": [
+          566,
+          "d7e1bff1e9b6997fbeef324a8039a174d3cec5e21c5cf709c8e2d40b76021545"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xz/package.sig": [
+          566,
+          "eb53b483e5b52e605082196af6649f119f0193f82de724989da39fd429ca5bd2"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zlib/package.sig": [
+          566,
+          "b0567f5c3451e7bb855d385b18916d683f6f31e30f2821db6892211193644891"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-zstd/package.sig": [
+          566,
+          "97b4fe48e37ed32bc8a952c01737b6263dceb5a9c2c6f6b3a2def8e22f4e8b35"
+        ],
+        "build-records/msys2/mingw-w64-ucrt-x86_64-xapian-core/package.sig": [
+          566,
+          "16e5463ddcede051c2c8e817b80566db0ad07c8ca15c5e29f1fa1de2590ae6a8"
+        ]
+      },
+      "generated": [
+        "runtimes/windows-x64-kiwix/kiwix-serve.exe",
+        "runtimes/windows-x64-kiwix/libzim-9.dll",
+        "runtimes/windows-x64-kiwix/libkiwix-14.dll",
+        "runtimes/windows-x64-kiwix/libdocopt.dll",
+        "build-records/acquired-inputs.json",
+        "build-records/recursive-pe-imports.json",
+        "build-records/linker-input-packages.json",
+        "build-records/compiler-input-packages.json",
+        "build-records/corresponding-source-inspection.json",
+        "build-records/build-source-files.json",
+        "build-records/signatures/key-listing.log",
+        "build-records/signatures/repository-signature.log",
+        "build-records/signatures/5F944B027F7FE2091985AA2EFA11531AA0AA7F57-certifications.log",
+        "build-records/libkiwix-windows-source.json",
+        "build-records/resource-copy-byte-verification.json",
+        "build-records/linkmaps/docopt.map",
+        "build-records/projects/docopt-configure.log",
+        "build-records/projects/docopt-build.log",
+        "build-records/projects/docopt-install.log",
+        "build-records/projects/docopt-compiler-options.json",
+        "build-records/projects/docopt-build-command.json",
+        "build-records/projects/docopt-actual-header-dependencies.log",
+        "build-records/linkmaps/libzim.map",
+        "build-records/projects/libzim-configure.log",
+        "build-records/projects/libzim-build.log",
+        "build-records/projects/libzim-install.log",
+        "build-records/projects/libzim-compiler-options.json",
+        "build-records/projects/libzim-build-command.json",
+        "build-records/projects/libzim-actual-header-dependencies.log",
+        "build-records/linkmaps/libkiwix-windows.map",
+        "build-records/projects/libkiwix-windows-configure.log",
+        "build-records/projects/libkiwix-windows-build.log",
+        "build-records/projects/libkiwix-windows-install.log",
+        "build-records/projects/libkiwix-windows-compiler-options.json",
+        "build-records/projects/libkiwix-windows-build-command.json",
+        "build-records/projects/libkiwix-windows-actual-header-dependencies.log",
+        "build-records/linkmaps/kiwix-tools.map",
+        "build-records/projects/kiwix-tools-configure.log",
+        "build-records/projects/kiwix-tools-build.log",
+        "build-records/projects/kiwix-tools-compiler-options.json",
+        "build-records/projects/kiwix-tools-build-command.json",
+        "build-records/projects/kiwix-tools-actual-header-dependencies.log"
+      ],
+      "repo": [
+        "config/kiwix-ucrt64-inputs.json",
+        "config/kiwix-ucrt64-key-admission.json",
+        "config/kiwix-ucrt64-repository.db",
+        "config/kiwix-ucrt64-repository.db.sig",
+        "docs/KIWIX_UCRT64_BUILD.md",
+        "patches/libkiwix-14.2.0-unused-network-counter.patch",
+        "patches/libkiwix-14.2.0-unused-path-counter.patch",
+        "patches/libkiwix-14.2.0-windows-resource-copy.patch",
+        "patches/libkiwix-14.2.0-windows-winsock-link.patch",
+        "prepare-ke.py",
+        "scripts/prepare-kiwix-ucrt64.py",
+        "config/kiwix-crt-headers-closure/MSYS2-MINGW-PACKAGES-LICENSE.txt",
+        "config/kiwix-crt-headers-closure/README.md",
+        "config/kiwix-crt-headers-closure/mapping.json",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt",
+        "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt",
+        "config/kiwix-crt-headers-closure/publication-whitelist.json"
+      ]
+    }
+  ]
+}

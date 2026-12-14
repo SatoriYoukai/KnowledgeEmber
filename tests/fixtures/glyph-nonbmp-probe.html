@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; img-src 'self' data: blob:; font-src 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
+  <title>KE U+2C497 字形探针</title>
+  <style>
+    body { margin: 24px auto; padding: 0 20px; max-width: 900px; color: #132526; background: #f6f3eb; font: 16px/1.6 system-ui, sans-serif; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    #probe-status { display: block; padding: 10px; font-weight: 700; background: #e1e9e2; }
+    #map { width: 100%; height: 360px; margin-top: 16px; border: 1px solid #8b9995; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  </style>
+</head>
+<body data-probe-ready="false">
+  <h1>非 BMP 字形 U+2C497</h1>
+  <p>MapLibre GL JS 6.17.0 · NotoSansCJKsc-Regular · localIdeographFontFamily=false</p>
+  <output id="probe-status" role="status" data-state="loading">正在核对盘内字形</output>
+  <div id="map" aria-label="单字 U+2C497 的地图字形渲染探针"></div>
+  <pre id="probe-evidence"></pre>
+  <p>字体采用 OFL-1.1，© 2014–2021 Adobe。探针使用同源模块与字形。</p>
+  <script type="module">
+    const status = document.getElementById('probe-status');
+    const evidence = document.getElementById('probe-evidence');
+    const target = String.fromCodePoint(0x2C497);
+    const targetCodepoint = 181399;
+    const fontstack = 'NotoSansCJKsc-Regular';
+    const expectedSha = '246532718ef287d3ba6f5ecda112d28130fc6bdafe6cccb9c3a32c0bfad887fe';
+    const warnings = [];
+    const result = { state: 'loading', codepoint: 'U+2C497', inputCodepoint: targetCodepoint, inputLabelCodepoints: Array.from(target, character => `U+${character.codePointAt(0).toString(16).toUpperCase()}`), range: '181248-181503', expectedSha256: expectedSha, localIdeographFontFamily: false, visualCheck: 'manual-screenshot-required', warnings };
+    window.keGlyphProbe = result;
+    const originalWarn = console.warn.bind(console);
+    console.warn = (...values) => {
+      const message = values.map(String).join(' ');
+      if (/Unable to load glyph range|Rendering codepoint .* locally instead/i.test(message)) warnings.push(message);
+      originalWarn(...values);
+    };
+    let timer;
+    function fail(error) {
+      clearTimeout(timer);
+      result.state = 'error';
+      result.error = String(error.message ?? error);
+      status.dataset.state = 'error';
+      document.body.dataset.probeReady = 'false';
+      status.textContent = `ERROR · ${result.error}`;
+      evidence.textContent = JSON.stringify(result, null, 2);
+      console.error('KE non-BMP glyph probe', error);
+    }
+    try {
+      if (!/^http:$/.test(location.protocol) || location.hostname !== '127.0.0.1') throw new Error('请从盘内 127.0.0.1 网页服务打开探针。');
+      const glyphUrl = `${location.origin}/glyphs/${fontstack}/181248-181503.pbf`;
+      const response = await fetch(glyphUrl, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`字形 HTTP ${response.status}`);
+      const bytes = await response.arrayBuffer();
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      result.sha256 = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      result.bytes = bytes.byteLength;
+      result.glyphUrl = glyphUrl;
+      if (result.sha256 !== expectedSha || result.bytes !== 2453) throw new Error('字形摘要或字节数不符。');
+      const maplibregl = await import('/vendor/maplibre/maplibre-gl.mjs');
+      result.maplibreVersion = maplibregl.getVersion();
+      if (result.maplibreVersion !== '6.17.0') throw new Error('MapLibre 版本不符。');
+      maplibregl.setWorkerUrl(`${location.origin}/vendor/maplibre/maplibre-gl-worker.mjs`);
+      maplibregl.setWorkerCount(1);
+      const map = new maplibregl.Map({
+        container: 'map', center: [0, 0], zoom: 2, interactive: false,
+        attributionControl: false, localIdeographFontFamily: false,
+        style: {
+          version: 8, glyphs: `${location.origin}/glyphs/{fontstack}/{range}.pbf`,
+          sources: { probe: { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { label: target, codepoint: targetCodepoint }, geometry: { type: 'Point', coordinates: [0, 0] } }] } } },
+          layers: [
+            { id: 'background', type: 'background', paint: { 'background-color': '#ffffff' } },
+            { id: 'probe-label', type: 'symbol', source: 'probe', layout: { 'text-field': ['get', 'label'], 'text-font': [fontstack], 'text-size': 160, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': '#101f20' } },
+          ],
+        },
+        transformRequest(url) {
+          const local = new URL(url, location.href);
+          if (local.origin !== location.origin) throw new Error('资源请求超出本机服务。');
+          return { url: local.href };
+        },
+      });
+      map.on('error', event => fail(event.error));
+      map.on('idle', () => {
+        if (result.state === 'error') return;
+        if (warnings.length) { fail(new Error('发生字形本地回退。')); return; }
+        const features = map.queryRenderedFeatures({ layers: ['probe-label'] });
+        result.idleSeen = true;
+        result.mapLoaded = map.loaded();
+        result.sourceLoaded = map.isSourceLoaded('probe');
+        result.tilesLoaded = map.areTilesLoaded();
+        result.renderedFeatureCount = features.length;
+        result.renderedLabels = features.filter(feature => feature.properties.label === target).length;
+        const sourceFeatures = map.querySourceFeatures('probe');
+        result.sourceFeatureCount = sourceFeatures.length;
+        result.sourceFeatures = sourceFeatures.map(feature => ({
+          properties: feature.properties,
+          labelCodepoints: Array.from(feature.properties.label ?? '', character => `U+${character.codePointAt(0).toString(16).toUpperCase()}`),
+        }));
+        result.sourceTargetCount = sourceFeatures.filter(feature => feature.properties.label === target).length;
+        result.sourceIdentityCount = sourceFeatures.filter(feature => feature.properties.codepoint === targetCodepoint).length;
+        result.queriedLabelCodepoints = result.sourceFeatures.map(feature => feature.labelCodepoints);
+        result.queriedLabelMatchesInput = sourceFeatures.length > 0 && sourceFeatures.every(feature => feature.properties.label === target);
+        evidence.textContent = JSON.stringify(result, null, 2);
+        if (!result.sourceLoaded || result.sourceIdentityCount < 1) return;
+        clearTimeout(timer);
+        result.state = 'ready';
+        result.readyMeaning = 'HTTP 200, matching SHA-256, loaded source numeric identity, idle, and no glyph fallback warning. Queried label differences remain diagnostic.';
+        document.body.dataset.probeReady = 'true';
+        status.dataset.state = 'ready';
+        status.textContent = 'READY · HTTP/SHA/源数值身份/idle 通过 · 字形外观由截图单独核对';
+        evidence.textContent = JSON.stringify(result, null, 2);
+      });
+      timer = setTimeout(() => fail(new Error('等待字形渲染超时。')), 60000);
+    } catch (error) { fail(error); }
+  </script>
+</body>
+</html>

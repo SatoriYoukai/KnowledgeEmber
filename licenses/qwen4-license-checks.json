@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "method": "The original EULA article text and footer were kept. Site navigation and scripts were removed. Five links now use local anchors. The original file is identified by its SHA-256 below.",
+  "cuda_12_4_source": "https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html",
+  "cuda_12_4_original_sha256": "182734e0cee7c6217b911ef88fc92c4a1f487d1003c24dd9dab1597a399fb7c5",
+  "llvm_openmp_source": "The corresponding LICENSE-LLVM-OpenMP member from each b13267 archive. Verified using range reads, ZIP CRC32, file sizes and byte comparison.",
+  "files": [
+    {
+      "path": "licenses/cuda-12.4/EULA.html",
+      "bytes": 75737,
+      "sha256": "bf37c5fa726dbfc318e5b39618fb67c35c61462a49237a3b7f8d407705453643"
+    },
+    {
+      "path": "licenses/llama.cpp-b13267/LICENSE",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    {
+      "path": "licenses/llama.cpp-b13267/LICENSE-LLVM-OpenMP",
+      "bytes": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+    },
+    {
+      "path": "licenses/qwen4-35b-a3b/LICENSE",
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    }
+  ]
+}

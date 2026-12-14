@@ -1,0 +1,994 @@
+{
+  "schema": 1,
+  "scope": "KE first-batch models and llama.cpp b12211 Windows runtime license-source archive",
+  "files": [
+    {
+      "file": "llama.cpp-b12211/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b12211/LICENSE",
+      "kind": "license",
+      "asset_ids": [
+        "llama-windows-x64-cpu",
+        "llama-windows-x64-cuda",
+        "llama-windows-arm64-cpu",
+        "llama-macos-arm64",
+        "llama-macos-x64",
+        "llama-linux-x64-cpu",
+        "llama-linux-arm64-cpu"
+      ],
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"d2ae5dfcb1635c49b40e82832247729a197c33eb8595fef5a6c47486825c603a\"",
+      "retrieved_utc": "2026-11-10T02:46:31.324800+00:00"
+    },
+    {
+      "file": "spark-1.7b/LICENSE",
+      "source_url": "https://huggingface.co/XHToken/Spark-X2.6-1.7B/raw/0e60633b345b19ba9f56ed1fda197acd271e8546/LICENSE",
+      "kind": "license",
+      "asset_ids": [
+        "spark-1.7b"
+      ],
+      "bytes": 11338,
+      "sha256": "525c465ab952779d2d360a9ff36f7f49ae018a23d80302ff839a850a77784c36",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"b7456707c547e5df6a88ee0255ad9c422ac52f9b\"",
+      "retrieved_utc": "2026-11-10T02:46:31.362464+00:00"
+    },
+    {
+      "file": "spark-4b/LICENSE",
+      "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B/raw/64ca8f2a295b8ceb2757b9d4749a6558c4759e5b/LICENSE",
+      "kind": "license",
+      "asset_ids": [
+        "spark-4b"
+      ],
+      "bytes": 11338,
+      "sha256": "525c465ab952779d2d360a9ff36f7f49ae018a23d80302ff839a850a77784c36",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"b7456707c547e5df6a88ee0255ad9c422ac52f9b\"",
+      "retrieved_utc": "2026-11-10T02:46:31.388028+00:00"
+    },
+    {
+      "file": "qwen-9b/LICENSE",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B/raw/c202236235762e1c871ad0ccb60c8ee5ba337b9a/LICENSE",
+      "kind": "license",
+      "asset_ids": [
+        "qwen-9b",
+        "qwen-9b-mmproj"
+      ],
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"f938136e3adacfd92be087f6e113b5d6d97f678f\"",
+      "retrieved_utc": "2026-11-10T02:46:31.363465+00:00"
+    },
+    {
+      "file": "qwen-27b/LICENSE",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.8-27B/raw/37561816e66b5b9153b1b64c10968c18c1e6f4a0/LICENSE",
+      "kind": "license",
+      "asset_ids": [
+        "qwen-27b",
+        "qwen-27b-mmproj"
+      ],
+      "bytes": 11544,
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"f938136e3adacfd92be087f6e113b5d6d97f678f\"",
+      "retrieved_utc": "2026-11-10T02:46:31.377528+00:00"
+    },
+    {
+      "file": "cuda-12.4/EULA.html",
+      "source_url": "https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html",
+      "kind": "license",
+      "asset_ids": [
+        "cudart-windows-x64"
+      ],
+      "bytes": 82548,
+      "sha256": "182734e0cee7c6217b911ef88fc92c4a1f487d1003c24dd9dab1597a399fb7c5",
+      "content_type": "text/html; charset=utf-8",
+      "etag": "\"32791a76ee261a72e3313acc26e40a13\"",
+      "retrieved_utc": "2026-11-10T02:46:31.438974+00:00"
+    },
+    {
+      "file": "spark-4b/GGUF-README.md",
+      "source_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/raw/8ebe316282f2dad576398a5316814ae281885015/README.md",
+      "kind": "model-card",
+      "asset_ids": [
+        "spark-4b"
+      ],
+      "bytes": 14127,
+      "sha256": "c483630bf7e9c22a6583d127d74ecf0e3270aea0c358e770ac5b5f4dbb82bf39",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"a990cff99ef94e8323b88ea4427018a838b4c732\"",
+      "retrieved_utc": "2026-11-10T02:46:36.279620+00:00"
+    },
+    {
+      "file": "qwen-9b/GGUF-README.md",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/raw/3885219b6810b007914f3a7950a8d1b469d598a5/README.md",
+      "kind": "model-card",
+      "asset_ids": [
+        "qwen-9b",
+        "qwen-9b-mmproj"
+      ],
+      "bytes": 78888,
+      "sha256": "e50f8066e39c38cbc2da5dd94b9a9a2712b64c4921f107a5adb4b3ca5b6bbac0",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"b876513d670a4d8a0b63b2f3016dea1a5659b245\"",
+      "retrieved_utc": "2026-11-10T02:46:36.536936+00:00"
+    },
+    {
+      "file": "qwen-27b/GGUF-README.md",
+      "source_url": "https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/raw/71bc7b627595dc8a91039addd9c791ae548d6747/README.md",
+      "kind": "model-card",
+      "asset_ids": [
+        "qwen-27b",
+        "qwen-27b-mmproj"
+      ],
+      "bytes": 449,
+      "sha256": "4a1ddebc85fd59b14650bb04757dea42cfefa63b75173e15fd5bc919d2861adb",
+      "content_type": "text/plain; charset=utf-8",
+      "etag": "\"cf4a07100076330c72f136bf1587f35bcb510a05\"",
+      "retrieved_utc": "2026-11-10T02:46:36.331631+00:00"
+    },
+    {
+      "file": "spark-1.7b-repository.json",
+      "source_url": "https://huggingface.co/api/models/XHToken/Spark-X2.6-1.7B/revision/0e60633b345b19ba9f56ed1fda197acd271e8546",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "spark-1.7b"
+      ],
+      "bytes": 13710,
+      "sha256": "4240ea76d53a88aa185ce3609be1f64a2df587d270fa8d8c4b50d05c20dc1862",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"358e-95+XVRNDVrEiGkkMBpm+llFQSt0\"",
+      "retrieved_utc": "2026-11-10T02:46:36.351312+00:00",
+      "commit": "0e60633b345b19ba9f56ed1fda197acd271e8546",
+      "license_notice_entries": [
+        "LICENSE"
+      ]
+    },
+    {
+      "file": "spark-4b-repository.json",
+      "source_url": "https://huggingface.co/api/models/XHToken/Spark-X2.6-4B/revision/64ca8f2a295b8ceb2757b9d4749a6558c4759e5b",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "spark-4b"
+      ],
+      "bytes": 14276,
+      "sha256": "e0acd2c94a34a21ade4ce54d4792a726b33158cbf2d5789dc1d0f02f9eddf11b",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"37c4-zi9+OmWnCcYAva7PiUOVRFzYt3o\"",
+      "retrieved_utc": "2026-11-10T02:46:36.618643+00:00",
+      "commit": "64ca8f2a295b8ceb2757b9d4749a6558c4759e5b",
+      "license_notice_entries": [
+        "LICENSE"
+      ]
+    },
+    {
+      "file": "qwen-9b-repository.json",
+      "source_url": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B/revision/c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "qwen-9b",
+        "qwen-9b-mmproj"
+      ],
+      "bytes": 21283,
+      "sha256": "505144922adb0973b4e54463924a97350cfc3df821ac0a6908fd5054e869270e",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"5323-IL9tACgI47JVQyLnn1YJr5lFv00\"",
+      "retrieved_utc": "2026-11-10T02:46:36.360789+00:00",
+      "commit": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "license_notice_entries": [
+        "LICENSE"
+      ]
+    },
+    {
+      "file": "qwen-27b-repository.json",
+      "source_url": "https://huggingface.co/api/models/Qwen/Qwen3.8-27B/revision/37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "qwen-27b",
+        "qwen-27b-mmproj"
+      ],
+      "bytes": 14939,
+      "sha256": "2455d2415ce94f130ab8871979a65ebff0bbee42d06b82f645e0d839efd4e046",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"3a5b-1ODarCJsEi5f2OrkY8hLSKGrsCk\"",
+      "retrieved_utc": "2026-11-10T02:46:41.192746+00:00",
+      "commit": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "license_notice_entries": [
+        "LICENSE"
+      ]
+    },
+    {
+      "file": "spark-1.7b/GGUF-repository.json",
+      "source_url": "https://huggingface.co/api/models/XHToken/Spark-X2.6-1.7B-GGUF/revision/6173371e7265619b7728626fe2259f5d6f3a048d",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "spark-1.7b"
+      ],
+      "bytes": 5716,
+      "sha256": "6856e53f21e37e6afd6fcdc28524df1ce3bffd4683d59fa3be4f3bf9f49a02f8",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"1654-DaWRx9Q56GHK0XKyT5vT9uo0auE\"",
+      "retrieved_utc": "2026-11-10T02:46:41.259622+00:00",
+      "commit": "6173371e7265619b7728626fe2259f5d6f3a048d",
+      "license_notice_entries": []
+    },
+    {
+      "file": "spark-4b/GGUF-repository.json",
+      "source_url": "https://huggingface.co/api/models/XHToken/Spark-X2.6-4B-GGUF/revision/8ebe316282f2dad576398a5316814ae281885015",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "spark-4b"
+      ],
+      "bytes": 6951,
+      "sha256": "122facddd38b437d2ccb41e97236685183ae9ebb5e3fe8ad5b5b59d3fe21706b",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"1b27-8+ydk/W9ZFo74H3exA3FQWB3T2w\"",
+      "retrieved_utc": "2026-11-10T02:46:41.278221+00:00",
+      "commit": "8ebe316282f2dad576398a5316814ae281885015",
+      "license_notice_entries": []
+    },
+    {
+      "file": "qwen-9b/GGUF-repository.json",
+      "source_url": "https://huggingface.co/api/models/unsloth/Qwen3.5-9B-GGUF/revision/3885219b6810b007914f3a7950a8d1b469d598a5",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "qwen-9b",
+        "qwen-9b-mmproj"
+      ],
+      "bytes": 11212,
+      "sha256": "be219db4388a4886876cf4d5a7b674669733d50fb7e233a5af5c8e18ed99f9cd",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"2bcc-+3f4HrJ1jTup+O9msC8fwPuuq3E\"",
+      "retrieved_utc": "2026-11-10T02:46:41.263138+00:00",
+      "commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "license_notice_entries": []
+    },
+    {
+      "file": "qwen-27b/GGUF-repository.json",
+      "source_url": "https://huggingface.co/api/models/ggml-org/Qwen3.8-27B-GGUF/revision/71bc7b627595dc8a91039addd9c791ae548d6747",
+      "kind": "repository-inventory",
+      "asset_ids": [
+        "qwen-27b",
+        "qwen-27b-mmproj"
+      ],
+      "bytes": 11059,
+      "sha256": "d3ce517409c929b39bf5b4baf450bd229ae94dde1ca9a337543865f8890e0d73",
+      "content_type": "application/json; charset=utf-8",
+      "etag": "W/\"2b33-Z0g2Me/6TtceOAWKNSXogV8/jgw\"",
+      "retrieved_utc": "2026-11-10T02:46:41.436399+00:00",
+      "commit": "71bc7b627595dc8a91039addd9c791ae548d6747",
+      "license_notice_entries": []
+    },
+    {
+      "file": "llama.cpp-b12211/LICENSE-LLVM-OpenMP",
+      "kind": "bundled-license",
+      "asset_ids": [
+        "llama-windows-x64-cpu",
+        "llama-windows-x64-cuda"
+      ],
+      "bytes": 19741,
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "source_archives": [
+        {
+          "asset_id": "llama-windows-x64-cpu",
+          "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cpu-x64.zip",
+          "archive_sha256": "23729000408c6968faf5e322afc99319d3b8c576ba872ef7663d9b89810090f3",
+          "entry": "LICENSE-LLVM-OpenMP"
+        },
+        {
+          "asset_id": "llama-windows-x64-cuda",
+          "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cuda-12.4-x64.zip",
+          "archive_sha256": "e5914eb78199ee0874c4f2febc9fc45b9b3fafbbedd36663f203716b9289a83f",
+          "entry": "LICENSE-LLVM-OpenMP"
+        }
+      ],
+      "retrieved_utc": "2026-11-10T02:47:44.439573+00:00"
+    }
+  ],
+  "runtime_archive_observations": [
+    {
+      "asset_id": "llama-windows-x64-cpu",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cpu-x64.zip",
+      "local_archive": "E:\\KnowledgeEmber\\assets\\23729000408c6968faf5e322afc99319d3b8c576ba872ef7663d9b89810090f3.asset",
+      "archive_bytes": 24886431,
+      "archive_sha256": "23729000408c6968faf5e322afc99319d3b8c576ba872ef7663d9b89810090f3",
+      "sha256_matches_asset_manifest": true,
+      "entries": [
+        {
+          "path": "ggml-base.dll",
+          "bytes": 834048,
+          "compressed_bytes": 320654,
+          "crc32": "273eb1b1"
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "bytes": 1460736,
+          "compressed_bytes": 533541,
+          "crc32": "7e903779"
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "bytes": 1694208,
+          "compressed_bytes": 597580,
+          "crc32": "e863e551"
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "bytes": 1667072,
+          "compressed_bytes": 590122,
+          "crc32": "3875beb5"
+        },
+        {
+          "path": "ggml-cpu-cooperlake.dll",
+          "bytes": 1676800,
+          "compressed_bytes": 593705,
+          "crc32": "6b352a05"
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "bytes": 1465856,
+          "compressed_bytes": 535458,
+          "crc32": "b8ed6575"
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "bytes": 1673728,
+          "compressed_bytes": 593795,
+          "crc32": "ef3ae77e"
+        },
+        {
+          "path": "ggml-cpu-ivybridge.dll",
+          "bytes": 1347072,
+          "compressed_bytes": 470351,
+          "crc32": "13797084"
+        },
+        {
+          "path": "ggml-cpu-piledriver.dll",
+          "bytes": 1340416,
+          "compressed_bytes": 468680,
+          "crc32": "0c7057f9"
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "bytes": 1317376,
+          "compressed_bytes": 462445,
+          "crc32": "65779dff"
+        },
+        {
+          "path": "ggml-cpu-sapphirerapids.dll",
+          "bytes": 1953280,
+          "compressed_bytes": 679351,
+          "crc32": "745ce75b"
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "bytes": 1687552,
+          "compressed_bytes": 594254,
+          "crc32": "4d361e58"
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "bytes": 941568,
+          "compressed_bytes": 346488,
+          "crc32": "e519e7f4"
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "bytes": 932352,
+          "compressed_bytes": 341932,
+          "crc32": "a337211c"
+        },
+        {
+          "path": "ggml-cpu-zen4.dll",
+          "bytes": 1683456,
+          "compressed_bytes": 597423,
+          "crc32": "e66e45f0"
+        },
+        {
+          "path": "ggml-rpc-server.exe",
+          "bytes": 117248,
+          "compressed_bytes": 49108,
+          "crc32": "1cc6d1bc"
+        },
+        {
+          "path": "ggml-rpc.dll",
+          "bytes": 236032,
+          "compressed_bytes": 88112,
+          "crc32": "78def491"
+        },
+        {
+          "path": "ggml.dll",
+          "bytes": 78848,
+          "compressed_bytes": 30471,
+          "crc32": "e06eb980"
+        },
+        {
+          "path": "libomp.dll",
+          "bytes": 768000,
+          "compressed_bytes": 343771,
+          "crc32": "260566ba"
+        },
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "compressed_bytes": 5804,
+          "crc32": "4595d731"
+        },
+        {
+          "path": "llama-batched-bench-impl.dll",
+          "bytes": 61952,
+          "compressed_bytes": 20316,
+          "crc32": "72f22e2f"
+        },
+        {
+          "path": "llama-batched-bench.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3639,
+          "crc32": "f19fd47e"
+        },
+        {
+          "path": "llama-bench-impl.dll",
+          "bytes": 404480,
+          "compressed_bytes": 127666,
+          "crc32": "cfa0b6a1"
+        },
+        {
+          "path": "llama-bench.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3630,
+          "crc32": "23b92309"
+        },
+        {
+          "path": "llama-cli-impl.dll",
+          "bytes": 3396608,
+          "compressed_bytes": 1311797,
+          "crc32": "384d9d68"
+        },
+        {
+          "path": "llama-cli.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3627,
+          "crc32": "06e295fd"
+        },
+        {
+          "path": "llama-common.dll",
+          "bytes": 8385024,
+          "compressed_bytes": 2696571,
+          "crc32": "e5e32d2d"
+        },
+        {
+          "path": "llama-completion-impl.dll",
+          "bytes": 138752,
+          "compressed_bytes": 46744,
+          "crc32": "70680037"
+        },
+        {
+          "path": "llama-completion.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3632,
+          "crc32": "72adb567"
+        },
+        {
+          "path": "llama-connect.exe",
+          "bytes": 11473920,
+          "compressed_bytes": 4237199,
+          "crc32": "6df21caf"
+        },
+        {
+          "path": "llama-fit-params-impl.dll",
+          "bytes": 43520,
+          "compressed_bytes": 15004,
+          "crc32": "83d41050"
+        },
+        {
+          "path": "llama-fit-params.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3639,
+          "crc32": "14690b9d"
+        },
+        {
+          "path": "llama-gemma3-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9099,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-gguf-split.exe",
+          "bytes": 61952,
+          "compressed_bytes": 24087,
+          "crc32": "1b262f5f"
+        },
+        {
+          "path": "llama-imatrix.exe",
+          "bytes": 253952,
+          "compressed_bytes": 98160,
+          "crc32": "f1cc6084"
+        },
+        {
+          "path": "llama-llava-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9099,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-minicpmv-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9099,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-mtmd-cli.exe",
+          "bytes": 97280,
+          "compressed_bytes": 34127,
+          "crc32": "db840a4a"
+        },
+        {
+          "path": "llama-mtmd-debug.exe",
+          "bytes": 56832,
+          "compressed_bytes": 20459,
+          "crc32": "91be0233"
+        },
+        {
+          "path": "llama-perplexity-impl.dll",
+          "bytes": 198144,
+          "compressed_bytes": 73881,
+          "crc32": "a80bdbef"
+        },
+        {
+          "path": "llama-perplexity.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3637,
+          "crc32": "9c323a82"
+        },
+        {
+          "path": "llama-quantize-impl.dll",
+          "bytes": 137216,
+          "compressed_bytes": 48824,
+          "crc32": "61359199"
+        },
+        {
+          "path": "llama-quantize.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3634,
+          "crc32": "2ef1d21e"
+        },
+        {
+          "path": "llama-qwen2vl-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9099,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-results.exe",
+          "bytes": 47616,
+          "compressed_bytes": 17273,
+          "crc32": "d9ff21a8"
+        },
+        {
+          "path": "llama-server-impl.dll",
+          "bytes": 10124800,
+          "compressed_bytes": 5588061,
+          "crc32": "1af092d0"
+        },
+        {
+          "path": "llama-server.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3629,
+          "crc32": "f9b7081d"
+        },
+        {
+          "path": "llama-tokenize.exe",
+          "bytes": 59392,
+          "compressed_bytes": 22694,
+          "crc32": "8b4fa902"
+        },
+        {
+          "path": "llama-tts.exe",
+          "bytes": 46592,
+          "compressed_bytes": 16646,
+          "crc32": "1fffc365"
+        },
+        {
+          "path": "llama.dll",
+          "bytes": 3852800,
+          "compressed_bytes": 1388576,
+          "crc32": "c3406bba"
+        },
+        {
+          "path": "llama.exe",
+          "bytes": 105472,
+          "compressed_bytes": 34097,
+          "crc32": "ba6f63f4"
+        },
+        {
+          "path": "mtmd.dll",
+          "bytes": 2217472,
+          "compressed_bytes": 747945,
+          "crc32": "20be49ee"
+        }
+      ],
+      "license_notice_entries": [
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        }
+      ]
+    },
+    {
+      "asset_id": "llama-windows-x64-cuda",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/llama-b12211-bin-win-cuda-12.4-x64.zip",
+      "local_archive": "E:\\KnowledgeEmber\\assets\\e5914eb78199ee0874c4f2febc9fc45b9b3fafbbedd36663f203716b9289a83f.asset",
+      "archive_bytes": 288918486,
+      "archive_sha256": "e5914eb78199ee0874c4f2febc9fc45b9b3fafbbedd36663f203716b9289a83f",
+      "sha256_matches_asset_manifest": true,
+      "entries": [
+        {
+          "path": "ggml-cuda.dll",
+          "bytes": 614017024,
+          "compressed_bytes": 263279224,
+          "crc32": "2f8c2a0b"
+        },
+        {
+          "path": "llama-tts.exe",
+          "bytes": 46592,
+          "compressed_bytes": 17035,
+          "crc32": "1fffc365"
+        },
+        {
+          "path": "llama.exe",
+          "bytes": 105472,
+          "compressed_bytes": 35084,
+          "crc32": "ba6f63f4"
+        },
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "compressed_bytes": 5962,
+          "crc32": "4595d731"
+        },
+        {
+          "path": "ggml-rpc-server.exe",
+          "bytes": 117248,
+          "compressed_bytes": 50519,
+          "crc32": "1cc6d1bc"
+        },
+        {
+          "path": "ggml-cpu-skylakex.dll",
+          "bytes": 1687552,
+          "compressed_bytes": 617578,
+          "crc32": "4d361e58"
+        },
+        {
+          "path": "llama-cli.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3683,
+          "crc32": "06e295fd"
+        },
+        {
+          "path": "llama-mtmd-cli.exe",
+          "bytes": 97280,
+          "compressed_bytes": 35042,
+          "crc32": "db840a4a"
+        },
+        {
+          "path": "llama-mtmd-debug.exe",
+          "bytes": 56832,
+          "compressed_bytes": 21041,
+          "crc32": "91be0233"
+        },
+        {
+          "path": "llama-llava-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9337,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-batched-bench-impl.dll",
+          "bytes": 61952,
+          "compressed_bytes": 20902,
+          "crc32": "72f22e2f"
+        },
+        {
+          "path": "ggml-cpu-sapphirerapids.dll",
+          "bytes": 1953280,
+          "compressed_bytes": 704897,
+          "crc32": "745ce75b"
+        },
+        {
+          "path": "llama-gemma3-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9337,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-perplexity.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3689,
+          "crc32": "9c323a82"
+        },
+        {
+          "path": "llama-minicpmv-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9337,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "llama-connect.exe",
+          "bytes": 11473920,
+          "compressed_bytes": 4375251,
+          "crc32": "6df21caf"
+        },
+        {
+          "path": "ggml.dll",
+          "bytes": 78848,
+          "compressed_bytes": 31252,
+          "crc32": "e06eb980"
+        },
+        {
+          "path": "llama-completion-impl.dll",
+          "bytes": 138752,
+          "compressed_bytes": 48013,
+          "crc32": "70680037"
+        },
+        {
+          "path": "ggml-cpu-zen4.dll",
+          "bytes": 1683456,
+          "compressed_bytes": 620548,
+          "crc32": "e66e45f0"
+        },
+        {
+          "path": "llama-tokenize.exe",
+          "bytes": 59392,
+          "compressed_bytes": 23471,
+          "crc32": "8b4fa902"
+        },
+        {
+          "path": "ggml-cpu-ivybridge.dll",
+          "bytes": 1347072,
+          "compressed_bytes": 490057,
+          "crc32": "13797084"
+        },
+        {
+          "path": "ggml-cpu-alderlake.dll",
+          "bytes": 1460736,
+          "compressed_bytes": 556143,
+          "crc32": "7e903779"
+        },
+        {
+          "path": "ggml-cpu-x64.dll",
+          "bytes": 932352,
+          "compressed_bytes": 354319,
+          "crc32": "a337211c"
+        },
+        {
+          "path": "ggml-cpu-cannonlake.dll",
+          "bytes": 1694208,
+          "compressed_bytes": 620394,
+          "crc32": "e863e551"
+        },
+        {
+          "path": "llama-server.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3688,
+          "crc32": "f9b7081d"
+        },
+        {
+          "path": "ggml-cpu-piledriver.dll",
+          "bytes": 1340416,
+          "compressed_bytes": 487757,
+          "crc32": "0c7057f9"
+        },
+        {
+          "path": "llama-fit-params.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3690,
+          "crc32": "14690b9d"
+        },
+        {
+          "path": "ggml-cpu-cooperlake.dll",
+          "bytes": 1676800,
+          "compressed_bytes": 617215,
+          "crc32": "6b352a05"
+        },
+        {
+          "path": "llama.dll",
+          "bytes": 3852800,
+          "compressed_bytes": 1437127,
+          "crc32": "c3406bba"
+        },
+        {
+          "path": "llama-batched-bench.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3696,
+          "crc32": "f19fd47e"
+        },
+        {
+          "path": "llama-quantize-impl.dll",
+          "bytes": 137216,
+          "compressed_bytes": 50327,
+          "crc32": "61359199"
+        },
+        {
+          "path": "llama-server-impl.dll",
+          "bytes": 10124800,
+          "compressed_bytes": 5664750,
+          "crc32": "1af092d0"
+        },
+        {
+          "path": "llama-qwen2vl-cli.exe",
+          "bytes": 27648,
+          "compressed_bytes": 9337,
+          "crc32": "858b6385"
+        },
+        {
+          "path": "ggml-cpu-cascadelake.dll",
+          "bytes": 1667072,
+          "compressed_bytes": 613284,
+          "crc32": "3875beb5"
+        },
+        {
+          "path": "llama-gguf-split.exe",
+          "bytes": 61952,
+          "compressed_bytes": 24923,
+          "crc32": "1b262f5f"
+        },
+        {
+          "path": "mtmd.dll",
+          "bytes": 2217472,
+          "compressed_bytes": 769086,
+          "crc32": "20be49ee"
+        },
+        {
+          "path": "llama-bench-impl.dll",
+          "bytes": 404480,
+          "compressed_bytes": 131066,
+          "crc32": "cfa0b6a1"
+        },
+        {
+          "path": "ggml-base.dll",
+          "bytes": 834048,
+          "compressed_bytes": 330054,
+          "crc32": "273eb1b1"
+        },
+        {
+          "path": "llama-imatrix.exe",
+          "bytes": 253952,
+          "compressed_bytes": 101194,
+          "crc32": "f1cc6084"
+        },
+        {
+          "path": "ggml-cpu-haswell.dll",
+          "bytes": 1465856,
+          "compressed_bytes": 557763,
+          "crc32": "b8ed6575"
+        },
+        {
+          "path": "llama-cli-impl.dll",
+          "bytes": 3396608,
+          "compressed_bytes": 1352591,
+          "crc32": "384d9d68"
+        },
+        {
+          "path": "ggml-cpu-icelake.dll",
+          "bytes": 1673728,
+          "compressed_bytes": 616588,
+          "crc32": "ef3ae77e"
+        },
+        {
+          "path": "llama-results.exe",
+          "bytes": 47616,
+          "compressed_bytes": 17690,
+          "crc32": "d9ff21a8"
+        },
+        {
+          "path": "llama-quantize.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3687,
+          "crc32": "2ef1d21e"
+        },
+        {
+          "path": "ggml-rpc.dll",
+          "bytes": 236032,
+          "compressed_bytes": 91084,
+          "crc32": "78def491"
+        },
+        {
+          "path": "llama-completion.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3684,
+          "crc32": "72adb567"
+        },
+        {
+          "path": "llama-perplexity-impl.dll",
+          "bytes": 198144,
+          "compressed_bytes": 76109,
+          "crc32": "a80bdbef"
+        },
+        {
+          "path": "ggml-cpu-sandybridge.dll",
+          "bytes": 1317376,
+          "compressed_bytes": 481790,
+          "crc32": "65779dff"
+        },
+        {
+          "path": "libomp.dll",
+          "bytes": 768000,
+          "compressed_bytes": 351834,
+          "crc32": "260566ba"
+        },
+        {
+          "path": "llama-common.dll",
+          "bytes": 8385024,
+          "compressed_bytes": 2789287,
+          "crc32": "e5e32d2d"
+        },
+        {
+          "path": "ggml-cpu-sse42.dll",
+          "bytes": 941568,
+          "compressed_bytes": 359200,
+          "crc32": "e519e7f4"
+        },
+        {
+          "path": "llama-fit-params-impl.dll",
+          "bytes": 43520,
+          "compressed_bytes": 15416,
+          "crc32": "83d41050"
+        },
+        {
+          "path": "llama-bench.exe",
+          "bytes": 9728,
+          "compressed_bytes": 3688,
+          "crc32": "23b92309"
+        }
+      ],
+      "license_notice_entries": [
+        {
+          "path": "LICENSE-LLVM-OpenMP",
+          "bytes": 19741,
+          "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4"
+        }
+      ]
+    },
+    {
+      "asset_id": "cudart-windows-x64",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12211/cudart-llama-bin-win-cuda-12.4-x64.zip",
+      "local_archive": "E:\\KnowledgeEmber\\assets\\8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6.asset",
+      "archive_bytes": 391443627,
+      "archive_sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+      "sha256_matches_asset_manifest": true,
+      "entries": [
+        {
+          "path": "cublas64_12.dll",
+          "bytes": 100033536,
+          "compressed_bytes": 68715763,
+          "crc32": "ddfc1372"
+        },
+        {
+          "path": "cublasLt64_12.dll",
+          "bytes": 473551360,
+          "compressed_bytes": 322560341,
+          "crc32": "11c40a81"
+        },
+        {
+          "path": "cudart64_12.dll",
+          "bytes": 553984,
+          "compressed_bytes": 167071,
+          "crc32": "ad01f4fe"
+        }
+      ],
+      "license_notice_entries": []
+    }
+  ],
+  "notes": [
+    "Downloaded documents are preserved as received. Repository API inventories record the files exposed at each fixed revision.",
+    "The original-model license revisions were resolved while archiving. GGUF model assets retain their separate commits recorded in assets.json.",
+    "This manifest records source and file evidence.",
+    "Windows CPU and CUDA runtime ZIP inventories contain LICENSE-LLVM-OpenMP. That file was archived byte-for-byte. No other ZIP entry names matched license, notice, copying, copyright, eula or redistrib.",
+    "The cudart Windows x64 ZIP contains cublas64_12.dll, cublasLt64_12.dll and cudart64_12.dll. It contains no bundled text license or notice file.",
+    "The llama.cpp MIT license was therefore obtained directly from the fixed b12211 source revision. The CUDA 12.4 EULA was obtained directly from the official versioned NVIDIA documentation.",
+    "Fixed original-model and GGUF repository inventories list no NOTICE file. No substitute NOTICE text was generated."
+  ]
+}

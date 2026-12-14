@@ -1,0 +1,39 @@
+Knowledge Ember 浙江省离线地图
+
+© OpenStreetMap contributors
+Protomaps Basemap
+Made with Natural Earth.
+
+数据与来源
+
+地图由 Protomaps 20261109 PMTiles 固定源按浙江省行政边界提取，缩放级别为 0–15。
+源地图描述其数据来自 OpenStreetMap 和 Natural Earth。
+OpenStreetMap 数据快照时间为 2026-11-09T04:00:00Z。
+Protomaps 将其底图作为 Open Database License 1.0 的 Produced Work 分发，并要求 OpenStreetMap 署名。
+随盘 LICENSE-ODbL.txt 保存 ODbL 1.0 许可原文，SOURCE-Protomaps.txt 和 SOURCE-OpenStreetMap-copyright.txt 保存来源与署名说明原文。
+纯文本保留原文字符及顺序，仅解码 HTML 实体并整理空白，完整网页快照留存于制作端归档。
+
+https://build.protomaps.com/20261109.pmtiles
+https://docs.protomaps.com/basemaps/downloads
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1.0/
+
+省界来自 OpenStreetMap 浙江省关系 553302，观测关系版本 229。
+Nominatim 边界快照取于 2026-11-10，按原始点和环完整转换为 WGS84 MultiPolygon。
+zhejiang-region.geojson 与 manifest 中的来源快照哈希锁定实际使用的边界。
+该边界数据采用 ODbL 1.0，署名为 © OpenStreetMap contributors。
+
+https://www.openstreetmap.org/relation/553302
+
+Natural Earth 将其栅格和矢量地图数据发布为公有领域。
+随盘 LICENSE-NaturalEarth-terms.txt 保存其使用条款原文。
+
+https://www.naturalearthdata.com/about/terms-of-use/
+
+制作工具
+
+go-pmtiles 1.31.2 采用 BSD 3-Clause，许可原文保存为 LICENSE-go-pmtiles.txt。
+
+https://github.com/protomaps/go-pmtiles/releases/tag/v1.31.2
+
+完整来源、固定源标识、边界、缩放级别、成品字节数及 SHA-256 记录于随盘地图 manifest。

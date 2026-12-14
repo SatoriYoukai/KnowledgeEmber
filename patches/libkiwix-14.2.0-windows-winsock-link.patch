@@ -1,0 +1,12 @@
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -85,7 +85,7 @@ endif
+ 
+ if host_machine.system() == 'windows'
+   add_project_arguments('-DNOMINMAX', language: 'cpp')
+-  extra_libs += ['-liphlpapi']
++  extra_libs += ['-liphlpapi', '-lws2_32']
+ endif
+ 
+ if build_machine.system() == 'windows'

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>图片转文字 · 智识火种 KE</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">返回资料首页</a>
+    <header>
+      <p class="eyebrow">KNOWLEDGE EMBER / OCR</p>
+      <h1>图片转文字</h1>
+      <p>选择一张 PNG 或 JPEG 图片，提取其中的简体中文和英文。识别在这台电脑的浏览器中进行，结果可保存为 UTF-8 文本。</p>
+    </header>
+
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">选择图片</h2>
+      <div class="fields">
+        <label>图片文件
+          <input id="image-file" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg">
+        </label>
+        <label>识别语言
+          <select id="language">
+            <option value="chi_sim+eng">简体中文和英文</option>
+            <option value="eng">英文</option>
+          </select>
+        </label>
+      </div>
+      <p id="file-info" class="muted">支持 PNG、JPG、JPEG，单个文件最大 50 MB。</p>
+      <img id="preview" alt="待识别的图片预览" hidden>
+      <div class="actions">
+        <button id="recognize" class="primary" disabled>开始识别</button>
+        <button id="cancel" disabled>取消</button>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="识别进度"></progress>
+      <p id="status" role="status" aria-live="polite">选择图片后即可开始。</p>
+    </section>
+
+    <section aria-labelledby="result-title">
+      <div class="result-heading">
+        <h2 id="result-title">识别结果</h2>
+        <button id="save" disabled>保存文本</button>
+      </div>
+      <label class="sr-only" for="result">可编辑的识别文字</label>
+      <textarea id="result" rows="12" spellcheck="false" placeholder="识别后的文字会显示在这里，您可以核对和修改。"></textarea>
+      <p class="muted">保存前请对照图片核对日期、数字、地名和姓名。模糊、倾斜或手写文字可能需要重新拍摄。</p>
+    </section>
+
+    <footer>识别引擎 Tesseract.js 7.0.0 · <a href="./manifest.json">版本与文件校验清单</a> · <a href="./licenses/tesseract-js-LICENSE.txt">许可证</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+diff --git a/scripts/kiwix-resources b/scripts/kiwix-resources
+--- a/scripts/kiwix-resources
++++ b/scripts/kiwix-resources
+@@ -24,6 +24,7 @@ import argparse
+ import hashlib
+ import os.path
+ import re
++import shutil
+ 
+ def read_resource_file(resource_file_path):
+     with open(resource_file_path, 'r') as f:
+@@ -93,7 +94,10 @@ def preprocess_resource(resource_path):
+         os.remove(outpath)
+     preprocessed_content = get_preprocessed_resource(srcpath)
+     if preprocessed_content is None:
+-        symlink_resource(srcpath, outpath)
++        if os.name == 'nt':
++            shutil.copyfile(srcpath, outpath)
++        else:
++            symlink_resource(srcpath, outpath)
+     else:
+         with open(outpath, 'w') as target:
+             print(preprocessed_content, end='', file=target)

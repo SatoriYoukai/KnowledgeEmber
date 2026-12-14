@@ -1,0 +1,2397 @@
+{
+  "schema": 1,
+  "basis": {
+    "release_manifest_sha256": "8a0b2ff65c13cffa565b2118aa028c6f67b49aee5dcc358973acd99abbf58598",
+    "status": "distribution_blocked",
+    "platform": "windows-x64"
+  },
+  "modules": {
+    "wiki": {
+      "label": "中文维基带图快照 2026-08",
+      "mode": "copy",
+      "builder": null,
+      "runtime": [
+        "kiwix"
+      ],
+      "note": "ZIM 内容直接按原名保存。Windows 内置入口另需 Kiwix。正文和媒体署名另审。",
+      "inputs": [
+        {
+          "id": "wikipedia-zh-maxi",
+          "kind": "download",
+          "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim",
+          "bytes": 26601056121,
+          "sha256": "704b43f43d2e8026990cc5577cf7571c25ab2ca5d4e4f2624a182b5f0fe57c10",
+          "seed": "assets-derived/wiki/wikipedia_zh_all_maxi_2026-08.zim"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/wiki/wikipedia_zh_all_maxi_2026-08.zim",
+          "bytes": 26601056121,
+          "sha256": "704b43f43d2e8026990cc5577cf7571c25ab2ca5d4e4f2624a182b5f0fe57c10"
+        }
+      ]
+    },
+    "kiwix": {
+      "label": "Kiwix 3.8.2 / UCRT64",
+      "mode": "build",
+      "builder": "scripts/prepare-kiwix-ucrt64.py",
+      "runtime": [],
+      "note": "Windows x64。需 Git、GnuPG、系统 tar。仓库快照按历史摘要校验，拒绝滚动数据库。原生构建仍需验签。cellsByRow 等许可复核前不分发。",
+      "inputs": [
+        {
+          "id": "msys2-keyring",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/msys2/MSYS2-keyring/5d249077a0cfeec9dbf51515e5e01da413d28859/msys2.gpg",
+          "bytes": 54878,
+          "sha256": "1257d4ccc536c53333445a618039af4c3ea3f56b96601de9af89151ea529c19a"
+        },
+        {
+          "id": "msys2-revocations",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/msys2/MSYS2-keyring/5d249077a0cfeec9dbf51515e5e01da413d28859/msys2-revoked",
+          "bytes": 164,
+          "sha256": "62b67ba0217745c7df189092a70d6b7a5781577f6428a5391dccd897edb5756a"
+        },
+        {
+          "id": "msys2-repository-database",
+          "kind": "repo",
+          "url": "https://repo.msys2.org/mingw/ucrt64/ucrt64.db",
+          "bytes": 594990,
+          "sha256": "54566efef64f0ad1e7e4166daf8c9383193f3df85c44058ea9cdd50eb489baed",
+          "path": "config/kiwix-ucrt64-repository.db"
+        },
+        {
+          "id": "msys2-repository-signature",
+          "kind": "repo",
+          "url": "https://repo.msys2.org/mingw/ucrt64/ucrt64.db.sig",
+          "bytes": 566,
+          "sha256": "86ceb134775a5d8398fbfda04a10e20a91dedd8d4076e99f22335ad35e5dfc19",
+          "path": "config/kiwix-ucrt64-repository.db.sig"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-binutils",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-binutils-2.47-4-any.pkg.tar.zst",
+          "bytes": 6625838,
+          "sha256": "c18a40b871bfddb5da030f015003479ca85625afde1cb89f7313945e6151397d"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-binutils.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-binutils-2.47-4-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "36326260428a8567fcb936b3c3fa80c6cd5e59083c8a34f9464718b5b0f586dd",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-binutils.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-brotli",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-brotli-1.2.1-1-any.pkg.tar.zst",
+          "bytes": 448753,
+          "sha256": "e3257d4303fc0aca4c64f702d4c8cd766a321351c5e61927631c30bfdf2e7536"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-brotli.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-brotli-1.2.1-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "5a70c7dcb2b050354fe9f9a8d6becd23808a9d1dc9771c068a49f61eb1d1948f",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-brotli.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-bzip2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+          "bytes": 94396,
+          "sha256": "f03a2174034ddd2d96cecd34f617c5f8e2ef86c812b8d2bb3b8875257f2c8bfa"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-bzip2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "fa2198d8b839edad658a38a364a90036439ccade817f450085be2a65c0f7fe5b",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-bzip2.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-c-ares",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-c-ares-1.34.9-1-any.pkg.tar.zst",
+          "bytes": 325022,
+          "sha256": "a95c349e1a838a825d4c6723c0fc497ae62d7ca9fe68b517552fd80afa5cd5f1"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-c-ares.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-c-ares-1.34.9-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8c62252c9d9ce0739bb351e753886e6d7b07f3029d55cdd084596a1599e28019",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-c-ares.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ca-certificates",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ca-certificates-20260816-3-any.pkg.tar.zst",
+          "bytes": 399948,
+          "sha256": "037d3bf0b4eb004e2b3586baa29e526db70013dfe3118a2a86748acb46ee07b4"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ca-certificates.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ca-certificates-20260816-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8d2d70ee2af05b9b8125ed9a82d08a9a54cd7c3c0b52b228c25f92a4369866b4",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-ca-certificates.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-cc-libs",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-6-any.pkg.tar.zst",
+          "bytes": 2343,
+          "sha256": "d8fff9e62443168bcda8ce746697243519c4f090ea607357ce94feac0bd10a50"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-cc-libs.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-6-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "7a166a9b5ecc5cee55f113637abf554686cfa6cc796d2b462758c98bdb6a1e97",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-cc-libs.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-crt",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-crt-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+          "bytes": 4097457,
+          "sha256": "e863d0d1c5cef1269738f23dcc155b9b0d161d198b93d9d5aa481cb3a2f2cf53"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-crt.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-crt-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "e07e780cc941d59e5be81fd4bdd16d52933c92018483611cbdb9996c6fd915b7",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-crt.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-curl",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-curl-8.23.0-1-any.pkg.tar.zst",
+          "bytes": 1787789,
+          "sha256": "cb1b4e7c0aa8e6e39ac88af83f083d36fb9ea4c50377e795fdb7c3e97ac9fda5"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-curl.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-curl-8.23.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "0877ea76d4d6e7906b0499aa7ac30383c2d8378f99aaec65cb126f48219b6c65",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-curl.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-expat",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-expat-2.10.0-1-any.pkg.tar.zst",
+          "bytes": 197733,
+          "sha256": "6e6c3e6d748ef546cd7e691637fb1cdade6183bbccab85056dc04f1f9237009f"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-expat.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-expat-2.10.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "92b46672ec99d1376154e3cbf2c8c657434060dbf77047ccc35235c53381069c",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-expat.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gcc",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gcc-16.2.0-6-any.pkg.tar.zst",
+          "bytes": 48529712,
+          "sha256": "0290e91f5a9a8a3699bcea6221a899403bb9bd5d6f7dbd98c883d74e2ef36338"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gcc.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gcc-16.2.0-6-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "b5222c79f95692ab08aebda10781c01e2a1816d6a500eaa3ce0edd33721a4185",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-gcc.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gettext-runtime",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+          "bytes": 417977,
+          "sha256": "ba693dda4ac375af76ce481ff3a6e7481286546cc7dc6d56c7021dae34084157"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gettext-runtime.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "4754e870d55cacb5e7e3707313b68edb29d2598cc7a1ee399c74715007f38c4d",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-gettext-runtime.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gmp",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any.pkg.tar.zst",
+          "bytes": 592359,
+          "sha256": "e82a75968a556484a50084578238a84eb60fb93e34986fd6695c537975bd39ea"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gmp.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gmp-6.3.0-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "99d2b95269ef099bdc8f3dd0e3db8a9171346e4076bfe0c0c58855d7b97220ff",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-gmp.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gnutls",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gnutls-3.8.13-3-any.pkg.tar.zst",
+          "bytes": 2400784,
+          "sha256": "303da3babd11f545fcac647439298e8559951ce6a1086666faf8ad2a1f708be6"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-gnutls.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gnutls-3.8.13-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "7c954bd756006c1f618282b906f12d808fa27547447a3764e1cc5fdf680a0103",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-gnutls.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-headers",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-headers-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+          "bytes": 6896905,
+          "sha256": "b3cec87298555a7c6694bd4d421d586d08a1cb47bc5bc76e79602cbf4421d3c9"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-headers.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-headers-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "33d47c93b1157c238fcae5789e78106d7199b94b1c9a4767ebfb3dd74b4757e0",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-headers.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-icu",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-icu-78.3-4-any.pkg.tar.zst",
+          "bytes": 23972050,
+          "sha256": "db9282bbd0a2e74c31d66af6bd89eb68d647a09f721eef4c661768588dca4324"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-icu.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-icu-78.3-4-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "468986abd678682c14ff6de77fc716a0a0176db9d39357a537f79b3ae5f774c3",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-icu.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-isl",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-isl-0.28-1-any.pkg.tar.zst",
+          "bytes": 1540719,
+          "sha256": "8594e01a253d5a72646c586cf5a1626c1b1c2be7c30060fe67abd9bebe3fe223"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-isl.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-isl-0.28-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "7154a96c9936f5d00504ae012c74a82cd15f094d925e0cf1a17b7a2bf1be11a6",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-isl.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libb2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libb2-0.98.1-3-any.pkg.tar.zst",
+          "bytes": 24592,
+          "sha256": "dfb554635119d3c46adb00c9d0c589bb38d1cb0781b10ecf31de07ce388bd0c0"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libb2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libb2-0.98.1-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "fc45f4e1186cc9be0f83faa6310e6f22424e5eb68da8f38247d8c978b0818790",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libb2.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libffi",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libffi-3.8.0-1-any.pkg.tar.zst",
+          "bytes": 51576,
+          "sha256": "99ad12f4ecfa00a889ef9c5c0188592368a5bac109d0c508ce4e04f29ea95a76"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libffi.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libffi-3.8.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "a49e13cb3d5030cfcf47b3dc911f4a0937c1e2fb20ee9ec3244a8732047193a8",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libffi.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libgcc",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-6-any.pkg.tar.zst",
+          "bytes": 77191,
+          "sha256": "80b2497f019977dd9528b1abc8621b1328a0115ab1f724047ccbb56bf323f11d"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libgcc.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-6-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "47722822a5d94a7d2e5ec9daaa02dc1f6b7f420765efaa8fd8a86bd3012788db",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libgcc.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libiconv",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst",
+          "bytes": 742799,
+          "sha256": "8a45dc317a285a036bddd79e01505d67b79e44ff49fc3f6e7177a5ea98d098cf"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libiconv.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "2090df1911c3adbe74fc01b5cb200c07c5fe44f14984450ced85f1dec84ad7fe",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libiconv.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libidn2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libidn2-2.3.8-4-any.pkg.tar.zst",
+          "bytes": 175129,
+          "sha256": "d5f4b5e9d99ff7b2a986d1dc0c73da2bcd93ba68462be7b1debbd6ef76371f57"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libidn2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libidn2-2.3.8-4-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "46c5d4192a6494ea11a347d3e2ec265e7ff9024d309c8fe860820cb79708fd76",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libidn2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libmicrohttpd",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libmicrohttpd-1.0.10-1-any.pkg.tar.zst",
+          "bytes": 349513,
+          "sha256": "306d11dd2758290f4d0dbc66837a230308056acbc63b1b8fb1d7f66de2a21060"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libmicrohttpd.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libmicrohttpd-1.0.10-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "3ff215088a6fc94ced30d000270ff7f615ecb1d46a94eaaeb5005acb2c0c6c19",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libmicrohttpd.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libpsl",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpsl-0.21.5-3-any.pkg.tar.zst",
+          "bytes": 95717,
+          "sha256": "d96e0bb50ac3f8b6e44a39ea8de8d186f7b08f6938b0676eb69a7ba1f127bcf4"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libpsl.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpsl-0.21.5-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "96c1b37b792714e6d4b3a8981b49c851b1f0a47227603eca1e63c7d3e971241b",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libpsl.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libssh2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libssh2-1.11.1-2-any.pkg.tar.zst",
+          "bytes": 317737,
+          "sha256": "0e91316dfa4979dcabbfa9e71528ec9882ece619ce549cb25312089b4754fa65"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libssh2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libssh2-1.11.1-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "900621b47c451e8d4607ecbdb34b7d963a79c927a5bb9b267533bee92fe48d29",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libssh2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libstdc++",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc++-16.2.0-6-any.pkg.tar.zst",
+          "bytes": 795910,
+          "sha256": "33c5e58a85a538cf843a8672991cce591f0231d66da3b66a57629712d64be17f"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libstdc++.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc++-16.2.0-6-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "f2855b4509de406b931fe69ddac645285824cb2330375843f504e97d0ce35848",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libstdc++.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libsystre",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsystre-1.0.2-3-any.pkg.tar.zst",
+          "bytes": 8603,
+          "sha256": "62f564b1395d4862db1599b77f6588c32de5c80936845751cf369b31eee1560b"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libsystre.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libsystre-1.0.2-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "309e932a109cf308d03005f82c91786714e222904c499c6d164d0f1456de513f",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libsystre.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libtasn1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtasn1-4.21.0-1-any.pkg.tar.zst",
+          "bytes": 203077,
+          "sha256": "d098b27834c3b25142b6f5aa9a0ca5731a8e4334c232786406cb149dd8bde2ba"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libtasn1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtasn1-4.21.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "9816772585dd35c1b2e272e1d868be44b4c51d82116f403b66525ef02ff79346",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libtasn1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libtre",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtre-0.9.0-2-any.pkg.tar.zst",
+          "bytes": 82227,
+          "sha256": "d50f22545c50d7c0cd584474bba83f0c7a2cd8aab1aed1ad6c1f9c6452f3c4fc"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libtre.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtre-0.9.0-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "35f28b414e9c1b0ee8c30d0736c0914a17c691317a358b3f9db62b0041bc8e9a",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libtre.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libunistring",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libunistring-1.4.2-1-any.pkg.tar.zst",
+          "bytes": 867265,
+          "sha256": "e784273da19bbdcc91cbb510b5e27c3ac021b026140734eefcce5ccbd878bd97"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libunistring.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libunistring-1.4.2-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "3c900f4bbd203f5cc3af9e910e1848bfcb3680ea04b89f223bbab7fb4414c38a",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libunistring.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libwinpthread",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+          "bytes": 34470,
+          "sha256": "c35d6be83d141c8cfbb61f1637dd4b53aac8f5562d766aa26d0741c40bad4e4d"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-libwinpthread.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "2206794e8de4f33a271a0c3e78dac769f09e7093c23e0572dde317bcda6b62b9",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-libwinpthread.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-meson",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-meson-1.12.1-2-any.pkg.tar.zst",
+          "bytes": 2540769,
+          "sha256": "4a822c2a247cb98e915f5e926c2a2df73a97d9fa346fe427eaffc23943c71552"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-meson.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-meson-1.12.1-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "a5c16378cdad31b9ea14f0b6cf08eaed58df1fb4985a79b239e0e0ff1ff2c8f2",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-meson.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpc",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpc-1.4.1-1-any.pkg.tar.zst",
+          "bytes": 139585,
+          "sha256": "f06556e811c711ce91609484e31d358e4f495811ba29813bf2284a3b236d82ce"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpc.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpc-1.4.1-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "c6816cce004dfe57f976a60bdac037a52c7dbf29a4ee0f8085acca13b26cb5a0",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-mpc.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpdecimal",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpdecimal-4.0.1-3-any.pkg.tar.zst",
+          "bytes": 158639,
+          "sha256": "abf25c3869ba5e5bc3b69fdeb6cd49b060fc1a64d0d2de10918adeae9630a68d"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpdecimal.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpdecimal-4.0.1-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "57bacb0a38597c8973b6fb3592b8e7ebc6a1b7751a474f366de1337763ece710",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-mpdecimal.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpfr",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpfr-4.2.2-3-any.pkg.tar.zst",
+          "bytes": 553765,
+          "sha256": "6b70a275d2ec75c70aa50a236c218e6b7ee9a5ab4c6d52cb0b580267b7d200fe"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-mpfr.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpfr-4.2.2-3-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "6eb04885039d85bbf17a932840fc54aca8b871545711347c04309dcc840e11cd",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-mpfr.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ncurses",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ncurses-6.6-4-any.pkg.tar.zst",
+          "bytes": 1605818,
+          "sha256": "88331fe78470ef2c5e0280652fee5e10b6dcaa35f8037725c359407f2702309c"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ncurses.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ncurses-6.6-4-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "c33a9dd72c3aabe13b327231c0abad5ae530931d8e32d855771ed69095ea1f38",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-ncurses.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nettle",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nettle-4.0-1-any.pkg.tar.zst",
+          "bytes": 576939,
+          "sha256": "47b49f1723ef2c75ff3042b6e463910c47cdffa3342e175b6409fb9d630e64ed"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nettle.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nettle-4.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "f81831dfc9676e3810868c70af6f0349fac650733ca7d3123a578a93b7133661",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-nettle.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nghttp2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nghttp2-1.71.0-1-any.pkg.tar.zst",
+          "bytes": 204020,
+          "sha256": "ce394855ca96785b75ec9b8bf03de29cded23770228131c1dc459f96a2ff087e"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nghttp2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nghttp2-1.71.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "ede5243001b53c8ff7f05ef0f5a94d7b36943436420b10c741fa7defeaaccaf5",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-nghttp2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nghttp3",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nghttp3-1.19.0-1-any.pkg.tar.zst",
+          "bytes": 139567,
+          "sha256": "d2917a08bea179c0de58023d57fe8572f905b90f5d2f8d8798789bedfbbe5634"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-nghttp3.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-nghttp3-1.19.0-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "0f9aacb287d3f1e66f4abea1a4656d0b73e23a227a3a02a3958f93ff9fa8f060",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-nghttp3.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ngtcp2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ngtcp2-1.26.0-2-any.pkg.tar.zst",
+          "bytes": 315623,
+          "sha256": "6aed53d19c0b5893908e0d1028a286490a767fc340fa4e34e3611e47e11a43fb"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ngtcp2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ngtcp2-1.26.0-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "570c5b0a1248607667946530bc23ca6829f59813953b12833a153bd76544d37b",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-ngtcp2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ninja",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ninja-1.13.2-1-any.pkg.tar.zst",
+          "bytes": 190474,
+          "sha256": "514685563a84a6ebddbbeee7bbafae5f3994e363c49364fc4507fabcaa049f2b"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-ninja.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-ninja-1.13.2-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "9f3d4a41aa2d51569cdebb38561aa80976d72434f79d4872b86f5ad95cc4dace",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-ninja.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-openssl",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openssl-3.6.5-1-any.pkg.tar.zst",
+          "bytes": 8297898,
+          "sha256": "773e021ebad83f14b5c103db467411e8ff064663e1c7e7f730e2be72f4117064"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-openssl.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openssl-3.6.5-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "77e1f439fbd7e0b6d8bdc372c12ec92d91f643a98393f5271b9b90692c819703",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-openssl.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-p11-kit",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-p11-kit-0.26.5-1-any.pkg.tar.zst",
+          "bytes": 648133,
+          "sha256": "6e1645f0afa669f3e3325abb891d79c58dacf0bb5f9bb1ea719d22da1d754e62"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-p11-kit.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-p11-kit-0.26.5-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "f55114289b2e0ef0dc3b4edacc70462711addb3ef33aa404c3940a3788d60035",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-p11-kit.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pcre2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pcre2-10.49-1-any.pkg.tar.zst",
+          "bytes": 1445467,
+          "sha256": "63172179db724ac71e2439a7981134c1bcab8049bdddfd349b32b8f76ed52d1e"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pcre2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pcre2-10.49-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "929b46a140c6a9c4459f14c476a071aa2225ae4e8c7d32be80c5c14163a9ac5f",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-pcre2.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pkgconf",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pkgconf-1~3.0.10-1-any.pkg.tar.zst",
+          "bytes": 149203,
+          "sha256": "c234b9f8280f1e931efe8e4350085f544e4a6081ffcbd2caa3e81834e72e4688"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pkgconf.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pkgconf-1~3.0.10-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "70641da78e2a18a7c278b206dfa2acf47794589bba7679a4d49905c44256d86c",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-pkgconf.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pugixml",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pugixml-1.16-1-any.pkg.tar.zst",
+          "bytes": 162372,
+          "sha256": "3b9460d0f25c5858ddcedb8aafdd28b9fddcf3499ca677b3b5329cd00d311660"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-pugixml.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pugixml-1.16-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "88b1fd6430613150a10493f2dad24e22c1a284493ab7bb7c8186c191cb5e8d93",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-pugixml.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-python",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-python-3.14.10-1-any.pkg.tar.zst",
+          "bytes": 27925832,
+          "sha256": "d9dc11d87d83749a9c02c84cc092503cc04556f6a8e5b21aae60affdee7af7a8"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-python.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-python-3.14.10-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "2ba73138795145570307633daac65d7408ba9d5a444e05d44ad39c1195134e33",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-python.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-sqlite",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-sqlite-3.54.1-2-any.pkg.tar.zst",
+          "bytes": 2482863,
+          "sha256": "be8941784d708ddd25b8702b32b194704233edb859ba4e6e6e109a51a3836c10"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-sqlite.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-sqlite-3.54.1-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "9f8c11938b929becbd8612e5d02252d8c2fd2b1fc1e0999c9933c6e1da99d8f7",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-sqlite.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tcl",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tcl-8.6.18-1-any.pkg.tar.zst",
+          "bytes": 2805892,
+          "sha256": "0c3a50ea5be8c5190e58a1fdc46c09f8113ad1b855745875646b7a78a02215df"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tcl.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tcl-8.6.18-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8371e770940696421ba337a12a409e31f811a8a3503556a87969c7b42687ada6",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-tcl.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tk",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tk-8.6.18-1-any.pkg.tar.zst",
+          "bytes": 2122449,
+          "sha256": "bfa011886032962833ddc93ae9b508798ec56625b9093cc6d0ff5c95507c79c6"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tk.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tk-8.6.18-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "0d0ceada83de2ae3efd4cc000dae537b476648496fff9d5ae9737a3e4526dfa8",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-tk.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tzdata",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tzdata-2026f-1-any.pkg.tar.zst",
+          "bytes": 225917,
+          "sha256": "dd8af2f770b3241d8c299343c12cd4d7e3b94c47195608158d28788a01575323"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-tzdata.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tzdata-2026f-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "bb37a04bfccf491f157a3d3e5a80f16347d79cf95a54781c27f1dc89f6b729f9",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-tzdata.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-windows-default-manifest",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-windows-default-manifest-20260815-1-any.pkg.tar.zst",
+          "bytes": 2652,
+          "sha256": "b39039f754a600cc0dec49df7d675a59a3cb2b63691d91b4ae60735ee7075eca"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-windows-default-manifest.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-windows-default-manifest-20260815-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "e3d5eeee4fc45230c973bb8f08bd1fb3e0cd97846ffbe0a34c4ca54cc09a84fb",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-windows-default-manifest.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-wineditline",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-wineditline-2.208-1-any.pkg.tar.zst",
+          "bytes": 61123,
+          "sha256": "b07b34de1669e16cfd6743691914f5a66ad4013500bbf0e4c7a7644046ae7b1c"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-wineditline.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-wineditline-2.208-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "cc5cf21469088fd975b540e0c66db5eb46d96d012a90998caf27dcee8d700d1f",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-wineditline.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-winpthreads",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst",
+          "bytes": 46453,
+          "sha256": "282485a1e453e972b86639cedcf43686e0000dfe5eff0421e47a4405ecdd85ce"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-winpthreads.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "d7e1bff1e9b6997fbeef324a8039a174d3cec5e21c5cf709c8e2d40b76021545",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-winpthreads.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-xz",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xz-5.8.4-1-any.pkg.tar.zst",
+          "bytes": 905211,
+          "sha256": "a9d771f816d8c0c5bde152ffb27a687ede91079b8e77e5b8297efa3b5a835934"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-xz.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xz-5.8.4-1-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "eb53b483e5b52e605082196af6649f119f0193f82de724989da39fd429ca5bd2",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-xz.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zlib",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.4-2-any.pkg.tar.zst",
+          "bytes": 889083,
+          "sha256": "172541cf5e2391a402f092104988699b0163129d22be1d6b4b201bfb84af6fcf"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zlib.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.4-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "b0567f5c3451e7bb855d385b18916d683f6f31e30f2821db6892211193644891",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-zlib.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zstd",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zstd-1.5.7-2-any.pkg.tar.zst",
+          "bytes": 668277,
+          "sha256": "dbdb8427280046a2b41697780aa4c52983b708082b0da4755951dc3bea96ca89"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-zstd.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zstd-1.5.7-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "97b4fe48e37ed32bc8a952c01737b6263dceb5a9c2c6f6b3a2def8e22f4e8b35",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-zstd.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-xapian-core",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xapian-core-1~1.4.29-2-any.pkg.tar.zst",
+          "bytes": 1583197,
+          "sha256": "675d06166ac3a5dd28a4b9848fb0db1fa61304a450df4e120be9913085982115"
+        },
+        {
+          "id": "mingw-w64-ucrt-x86_64-xapian-core.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xapian-core-1~1.4.29-2-any.pkg.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "16e5463ddcede051c2c8e817b80566db0ad07c8ca15c5e29f1fa1de2590ae6a8",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ucrt-x86_64-xapian-core.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-brotli-1.2.1-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-brotli-1.2.1-1.src.tar.zst",
+          "bytes": 645162,
+          "sha256": "3dfc69b88a111ef4809928e81d4cb650ea9c7ba5da4ebd1bf28d6effdeeb6bd6",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-brotli-1.2.1-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-brotli-1.2.1-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "d0cd64eb605587c5350aa3b3e374107611f6fb7bf8a81e62fe16b63342eab3d6",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-brotli-1.2.1-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-c-ares-1.34.9-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-c-ares-1.34.9-1.src.tar.zst",
+          "bytes": 1084716,
+          "sha256": "c595d023af3c6ded8108d388390b87629afcfebe60491d41a5536fc3aa9a43aa",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-c-ares-1.34.9-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-c-ares-1.34.9-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "6a5c751afe03606664ab7e7de7bb465b55f1004b5c393aa681a7590bda495104",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-c-ares-1.34.9-1.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-ca-certificates-20260816-3",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-ca-certificates-20260816-3.src.tar.zst",
+          "bytes": 282907,
+          "sha256": "fe6b17eea64afccd14e0f70f5e45742374934f646fc9f7a5a175595a1ef88d5a",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-ca-certificates-20260816-3.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-ca-certificates-20260816-3.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "5b482e635d67a58c13b21de6eae3851e168911f36e30db52da030281b614b87d",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ca-certificates-20260816-3.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-curl-8.23.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-curl-8.23.0-1.src.tar.zst",
+          "bytes": 3000806,
+          "sha256": "85206b050a96ce7e78f25f15307bd1545472ceaaa834e00169573b0a61a5436b",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-curl-8.23.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-curl-8.23.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "e486e2c59117be288dbb26cd9928e54b692b5a322f012e40e098c4611d630f26",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-curl-8.23.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-gcc-16.2.0-6",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst",
+          "bytes": 107229138,
+          "sha256": "a901d8afb78438abcff9ed020cd9aa9431db76de1992171c2454c3c07ad289e8",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-gcc-16.2.0-6.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-6.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "4e6dcbe01d9b6072c7416a9e7d6d306f245a05e828e49d30a774d31de23badbf",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-gcc-16.2.0-6.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-gettext-1.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+          "bytes": 10267655,
+          "sha256": "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-gettext-1.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "daaa76ab77b852c1d62de5ab2338b026a5281e6d208a5f83e963f19c504baf95",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-gettext-1.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-gmp-6.3.0-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gmp-6.3.0-2.src.tar.zst",
+          "bytes": 2097066,
+          "sha256": "f288f944fd9609db220bcf6a8dd0703a5674eeb906ef35eb8485bb8192135994",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-gmp-6.3.0-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gmp-6.3.0-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "e17278c63fedeb172553de510ef7b380df1efae2fc4f6e30c0e0ad27f5f40ce7",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-gmp-6.3.0-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-gnutls-3.8.13-3",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gnutls-3.8.13-3.src.tar.zst",
+          "bytes": 7280076,
+          "sha256": "7889cd73810d909642c0f122b40cfe0eaec5b0d2985804f145cd90c6a51c0435",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-gnutls-3.8.13-3.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gnutls-3.8.13-3.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "140f5c16bbdf0dc5889c864ec4680cd5010342a6a1b0a03b12228041e0e31994",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-gnutls-3.8.13-3.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-icu-78.3-4",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-icu-78.3-4.src.tar.zst",
+          "bytes": 26077652,
+          "sha256": "9e24bccf1f6e00658114e0a61aa14ed6742e29983dba3da8058e6d2c42366f9f",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-icu-78.3-4.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-icu-78.3-4.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "1e39d90127e9235f70a8fa8fe4cac196ef589824eccee54facda43380cb3076f",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-icu-78.3-4.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libffi-3.8.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libffi-3.8.0-1.src.tar.zst",
+          "bytes": 1582238,
+          "sha256": "641ea78ce0333839eab5262656f03fdcfd8496d7388bd7b27e4f0638aeed9adf",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libffi-3.8.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libffi-3.8.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "0d301f47149d81169bd5e45b69151fd40bcb882d2bed129c9cbe3bf3f52d912a",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libffi-3.8.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libiconv-1.19.1-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19.1-1.src.tar.zst",
+          "bytes": 5104269,
+          "sha256": "ed46bb1b524ad9bd9d843091bf7b18ab23e5cd21fef6de743c8c943bdc11dabe",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libiconv-1.19.1-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19.1-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "094a812672283d4ae7dcf8a5256ec3510d7410233749510f17d4f336b70111c7",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libiconv-1.19.1-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libidn2-2.3.8-4",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-4.src.tar.zst",
+          "bytes": 2147337,
+          "sha256": "cd83e8514fbeb6a4499299b88691b9b9ecc3114cca1e2be4f6c54aab6ae9ddd0",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libidn2-2.3.8-4.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-4.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8d4be639ec1e269071788b2cfbb2a33355680be3db7c1c4859774ddea37c2f06",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libidn2-2.3.8-4.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libmicrohttpd-1.0.10-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libmicrohttpd-1.0.10-1.src.tar.zst",
+          "bytes": 2609809,
+          "sha256": "52007ec1d53f95de3bb1972565bb037a100f6eb2a343b7244d799ef14c202c7e",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libmicrohttpd-1.0.10-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libmicrohttpd-1.0.10-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "a02d76822eda9c9a5ad4f627cad30bdb6d6c8756f535f818f61f46f8ca644f54",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libmicrohttpd-1.0.10-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libpsl-0.21.5-3",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libpsl-0.21.5-3.src.tar.zst",
+          "bytes": 6829368,
+          "sha256": "102b4ab4c60322162e808c5c81f545438c346c659e8fb63e0851066f07a0e76b",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libpsl-0.21.5-3.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libpsl-0.21.5-3.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8fb8339621386210c1b1cc75afa0745bebcfdf99abf1313490d85534da001702",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libpsl-0.21.5-3.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libssh2-1.11.1-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libssh2-1.11.1-2.src.tar.zst",
+          "bytes": 1094498,
+          "sha256": "bb78f8354441190221ece18a96c09f631fe02648f5dd7d1e247ae8d00a9fea5f",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libssh2-1.11.1-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libssh2-1.11.1-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "6287690596a299a20c3b172cc9dca44fb47a885cebbf94d323e98736ee1634d1",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libssh2-1.11.1-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libtasn1-4.21.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libtasn1-4.21.0-1.src.tar.zst",
+          "bytes": 1732161,
+          "sha256": "c626129c5131eef0a45c736274f0844747605a105161cc0f7d39f6e1c70ed0ff",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libtasn1-4.21.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libtasn1-4.21.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "6b0de550dde456add1799c4c8063d83141ec3ba6ecaab41da72b33821b8c3caa",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libtasn1-4.21.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-libunistring-1.4.2-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.4.2-1.src.tar.zst",
+          "bytes": 4770800,
+          "sha256": "a5bafb360d5c13c5c52ef071d5a8288ce2345346b902f20ed6e9322766ec60eb",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-libunistring-1.4.2-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.4.2-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "3e7cf2c316480c3a5d137294b0f841af61c7647f719cff885e7f90cb012d93ef",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-libunistring-1.4.2-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-nettle-4.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nettle-4.0-1.src.tar.zst",
+          "bytes": 2630115,
+          "sha256": "453187e86139bce3c5b94542cc709ead7f523f0fc33ce4cc2b8fe9d5a9719cdd",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-nettle-4.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nettle-4.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "8e4ca0e65db427c15e616c137f218c80d8eb3a0dda2205852fa5ce754237b682",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-nettle-4.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-nghttp2-1.71.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nghttp2-1.71.0-1.src.tar.zst",
+          "bytes": 1998079,
+          "sha256": "6a68db57bd52eb46c5710af2edf25fef301a8a5a8ce808347cc9d916012ed47f",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-nghttp2-1.71.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nghttp2-1.71.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "87ef564e538826ee03d3af6aa4b36e5d442a47c3dbb4e92f628501a371901bd8",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-nghttp2-1.71.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-nghttp3-1.19.0-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nghttp3-1.19.0-1.src.tar.zst",
+          "bytes": 421839,
+          "sha256": "3520379c8c2a8c9a9414cfb6f857b50c0d5e0c8917745b5554f04db52da5ab93",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-nghttp3-1.19.0-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-nghttp3-1.19.0-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "71ffd695ba8f4948bd547f96881c971a7ef7ae048b17ae4c90609473d8c0ed2e",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-nghttp3-1.19.0-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-ngtcp2-1.26.0-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-ngtcp2-1.26.0-2.src.tar.zst",
+          "bytes": 737190,
+          "sha256": "c58ce5ae0a9e3a83e874a43ba8d5e1ab2c40863bd85f6996949652130cced1de",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-ngtcp2-1.26.0-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-ngtcp2-1.26.0-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "d6b76ddda55e787cfe2eca269d78a107b428ce2224f60d3cd905da90b7d99d41",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-ngtcp2-1.26.0-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-openssl-3.6.5-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-openssl-3.6.5-1.src.tar.zst",
+          "bytes": 54979777,
+          "sha256": "997157ec74a6a722d7c8848605b1389a31a103d4b9f2aa6a40e179373a139cd1",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-openssl-3.6.5-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-openssl-3.6.5-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "1e3a7355b7c277f9b715fab83196b4818579c532a9aca2d77f1a1269c524372e",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-openssl-3.6.5-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-p11-kit-0.26.5-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-p11-kit-0.26.5-1.src.tar.zst",
+          "bytes": 1094024,
+          "sha256": "1665c40c6237bbb9be868ecfc00ab65f9038047e4c608126de575ae4ecb5ca12",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-p11-kit-0.26.5-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-p11-kit-0.26.5-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "23be745ef31f9a709f15df65ccac1e3b6f79b83d35ab7fde9fe96b17b883df16",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-p11-kit-0.26.5-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-pugixml-1.16-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-pugixml-1.16-1.src.tar.zst",
+          "bytes": 399698,
+          "sha256": "2d99dc025184bbc22d52b144cf5282a9c9b3b9c5f7b4622120b983ee9b387c18",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-pugixml-1.16-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-pugixml-1.16-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "1205582a73eeda4235f68f9f37cac3099e721b144a028c403b89ab07ccf6460b",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-pugixml-1.16-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-tzdata-2026f-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-tzdata-2026f-1.src.tar.zst",
+          "bytes": 695541,
+          "sha256": "755bf5b647580917d6b0ea72e56b1009fee7d4c1609d46667852cc4e8226913f",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-tzdata-2026f-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-tzdata-2026f-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "c17c9bd5f96d3de0c03e1625b3d2df5e08bfeed335d46d08968578d661b11c39",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-tzdata-2026f-1.sig",
+          "receipt": "retrieved"
+        },
+        {
+          "id": "mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst",
+          "bytes": 59897216,
+          "sha256": "1da3dad4f6916d0c23e8fe76c38ed79946fb32078f94047c0475229b8112a1db",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "5b201422206762eea7cc9a39e667160c0093b69cb74d5a858b870de0fbea4365",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-winpthreads-14.0.0.r598.ge3d18511f-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-xapian-core-1~1.4.29-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-xapian-core-1~1.4.29-2.src.tar.zst",
+          "bytes": 3253350,
+          "sha256": "200eb1d93b979498fe1f456acc21c50f4ebe9c1e4c40d95b3290197d1ebd5238",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-xapian-core-1~1.4.29-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-xapian-core-1~1.4.29-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "9b1547fe15195ca6be488a3e397e79472847b8238e21aa440098f996ef87c88c",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-xapian-core-1~1.4.29-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-xz-5.8.4-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-xz-5.8.4-1.src.tar.zst",
+          "bytes": 1569458,
+          "sha256": "b8acbc56b2bfe08df7bffff423f3bf07ee85dbec4e07416017ab04c8afb9d13e",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-xz-5.8.4-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-xz-5.8.4-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "6823143fb98f92033977214c2e5e80b2a0adbfa778cdd939749c079e5455ad9d",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-xz-5.8.4-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-zlib-1.4-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.4-2.src.tar.zst",
+          "bytes": 1324155,
+          "sha256": "28415621a0f6c16bc20b0ce50cd1ae3632dd9f27bdc5776ab3ec18e8d2f00dcd",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-zlib-1.4-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.4-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "d22a7234fbc828a2ce84519213380addd81a7444d1690e95b72bb319ea301585",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-zlib-1.4-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-zstd-1.5.7-2",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zstd-1.5.7-2.src.tar.zst",
+          "bytes": 2402010,
+          "sha256": "306797282df799e95d550e6d0bb4b0a7b848027b8e13893a24236e060837c217",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-zstd-1.5.7-2.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-zstd-1.5.7-2.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "aa19abc03ee473ece3f782d5207015e81a9e5203a05d61618ca3439749511ccd",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-zstd-1.5.7-2.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "mingw-w64-windows-default-manifest-20260815-1",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-windows-default-manifest-20260815-1.src.tar.zst",
+          "bytes": 1973,
+          "sha256": "bed6d206e13c6ef0149f59fb7ed0a20c8665b8f39297247aded467860830f954",
+          "kiwix_source": true
+        },
+        {
+          "id": "mingw-w64-windows-default-manifest-20260815-1.sig",
+          "kind": "download",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-windows-default-manifest-20260815-1.src.tar.zst.sig",
+          "bytes": 566,
+          "sha256": "91c02f120a4e199e014c36134737ae85e0928e6b36f28ec63c4ddc1c76336796",
+          "seed": "staging/kiwix-ucrt64/downloads/mingw-w64-windows-default-manifest-20260815-1.sig",
+          "receipt": "release"
+        },
+        {
+          "id": "kiwix-tools-3.8.2",
+          "kind": "download",
+          "url": "https://codeload.github.com/kiwix/kiwix-tools/tar.gz/f76e38bdc06b86b73ba8e84a5de234a0d6c3fa3d",
+          "bytes": 542325,
+          "sha256": "4a0e715885d405a6faacf44bdf275adbad2cee61e17d811d4a03221a866667a4"
+        },
+        {
+          "id": "libkiwix-14.2.0",
+          "kind": "download",
+          "url": "https://codeload.github.com/kiwix/libkiwix/tar.gz/30adab733771835f25697e4f2ea18dc2eec4e92d",
+          "bytes": 1307257,
+          "sha256": "f281b613e869d5c9ca8fa165a456d4ad3c92bce8478505888471a3552c50bac9"
+        },
+        {
+          "id": "libzim-9.5.0",
+          "kind": "download",
+          "url": "https://codeload.github.com/openzim/libzim/tar.gz/0e95c45ec5ebd758784060111ea5a80a08c3f9c7",
+          "bytes": 276486,
+          "sha256": "068c420cedd8f94db18f0e21993bf5174c09d0fa143f0a754d9b174c2f893942"
+        },
+        {
+          "id": "docopt-0.6.3",
+          "kind": "download",
+          "url": "https://codeload.github.com/docopt/docopt.cpp/tar.gz/refs/tags/v0.6.3",
+          "bytes": 27598,
+          "sha256": "28af5a0c482c6d508d22b14d588a3b0bd9ff97135f99c2814a5aa3cbff1d6632"
+        },
+        {
+          "id": "docopt-meson-overlay",
+          "kind": "download",
+          "url": "https://wrapdb.mesonbuild.com/v2/docopt_0.6.3-3/get_patch",
+          "bytes": 1393,
+          "sha256": "1f641187f9d3f35b0a5ebd2011876ef8e9b04b69b7b163095dd7dfa16219ad01"
+        },
+        {
+          "id": "docopt-install-patch",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/kiwix/kiwix-build/8062f23fb42454c9e6db319abe71d2add7263de7/kiwixbuild/patches/docopt_meson_install_pkgconfig.patch",
+          "bytes": 986,
+          "sha256": "ef66a6d5b9178176e07cdfc8895881686313bad4e9bf4dd3b5771ca8c3744a78"
+        },
+        {
+          "id": "mustache-4.1",
+          "kind": "download",
+          "url": "https://codeload.github.com/kainjow/Mustache/tar.gz/c66fdd87f01f0b2d1ba704192f27355b77746a5b",
+          "bytes": 98993,
+          "sha256": "d6528d6a92c753dde0b1340ac46a6b451628d2558339e26610a60434cd1dadb1"
+        },
+        {
+          "id": "msys2-mingw-recipe-license",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/msys2/MINGW-packages/d5117673530326a3879e1f5095b3ad81696b56f2/LICENSE",
+          "bytes": 1490,
+          "sha256": "e08ac31ef517ea449b7f402ab7940c750127c1de0566458d8e80635be9fa4055"
+        },
+        {
+          "id": "kiwix-build-license",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/kiwix/kiwix-build/8062f23fb42454c9e6db319abe71d2add7263de7/LICENSE",
+          "bytes": 35141,
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "runtimes/windows-x64-kiwix/kiwix-serve.exe",
+          "bytes": 102680,
+          "sha256": "cfc2556a00f938fbb64471cbf1e0d35b204888950ed324ca31b07cd26c75c546"
+        }
+      ],
+      "review_files": [
+        {
+          "path": "config/kiwix-crt-headers-closure/publication-whitelist.json",
+          "bytes": 4364,
+          "sha256": "76929559c8b148f6213910f7aca89f787e6f155312b665ed2322528dab8103e1"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/MSYS2-MINGW-PACKAGES-LICENSE.txt",
+          "bytes": 1490,
+          "sha256": "e08ac31ef517ea449b7f402ab7940c750127c1de0566458d8e80635be9fa4055",
+          "url": "https://raw.githubusercontent.com/msys2/MINGW-packages/07f00a4d37082cdeaeefc366ff939b9975cf83fd/LICENSE"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/mapping.json",
+          "bytes": 29713,
+          "sha256": "74f0f3f042c6886044084e97b112765ac4e53521ac1317067343ba2b73b0151c"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO",
+          "bytes": 7459,
+          "sha256": "f57791a3e52a9792da6581c9eede0958a90265dd6a97ad437bfbcc2c10606b1b"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO",
+          "bytes": 722,
+          "sha256": "bc58ea827c6590782ef40c632f6291a4fcfb2402765e81757828e3ed2eacc158"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING",
+          "bytes": 2326,
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt",
+          "bytes": 12155,
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt",
+          "bytes": 5905,
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD",
+          "bytes": 3764,
+          "sha256": "18a0d7c5e32a7a118f220c681f3acccc8210a77bc1a08b4ef0b823932c8b9422",
+          "url": "https://raw.githubusercontent.com/msys2/MINGW-packages/07f00a4d37082cdeaeefc366ff939b9975cf83fd/mingw-w64-crt/PKGBUILD"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO",
+          "bytes": 6773,
+          "sha256": "0b4f700663391cfcc76791d180ea1a7acc0d8ce99e9d4438b150577f19e316f9"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO",
+          "bytes": 690,
+          "sha256": "9fdba12711cf5829a23271b6301fe77b86e725c53dec048434a3a32c26888c94"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING",
+          "bytes": 2326,
+          "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt",
+          "bytes": 12155,
+          "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt",
+          "bytes": 5905,
+          "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt",
+          "bytes": 650,
+          "sha256": "8d8f9924e4ea5466932000bdb9a4104da1d8ca3e4c979bb8207225522ba63826"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD",
+          "bytes": 2565,
+          "sha256": "fdd5817936b9736b36419f053034456d169ec0753c56ad532c556cf507344f76",
+          "url": "https://raw.githubusercontent.com/msys2/MINGW-packages/07f00a4d37082cdeaeefc366ff939b9975cf83fd/mingw-w64-headers/PKGBUILD"
+        },
+        {
+          "path": "config/kiwix-crt-headers-closure/README.md",
+          "bytes": 2200,
+          "sha256": "7df13aace343dac54fb4783d724879e74d120e151df3798c621170e8e0c3c8c3"
+        }
+      ]
+    },
+    "maps": {
+      "label": "浙江 PMTiles z0–15 / 2026-11-09",
+      "mode": "range",
+      "builder": "scripts/prepare-zhejiang-map.py",
+      "runtime": [
+        "glyphs",
+        "map-ui",
+        "ke-web"
+      ],
+      "note": "只允许裁切。全球底图不可整包下载。累计请求体上限 1 GiB，日期失效则更换快照并重新审核边界、权利与预算。",
+      "inputs": [
+        {
+          "id": "go-pmtiles-1.31.2",
+          "kind": "download",
+          "url": "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip",
+          "bytes": 17842310,
+          "sha256": "a658baa4d7e55020aef6ca17bd9ff9faa1582671266b36f58c52db0ac8e785a1",
+          "seed": "staging/maps/go-pmtiles-1.31.2.zip"
+        },
+        {
+          "id": "zhejiang-boundary",
+          "kind": "repo",
+          "url": "https://nominatim.openstreetmap.org/search?q=Zhejiang%2CChina&format=jsonv2&polygon_geojson=1&limit=1",
+          "bytes": 472360,
+          "sha256": "511dcd77251c13c1d3a9ffb98d3648ec5e9ff42c917d33b16f2041cd6c8f8936",
+          "path": "config/maps/zhejiang-region.geojson"
+        },
+        {
+          "id": "protomaps-20261109",
+          "kind": "range",
+          "url": "https://build.protomaps.com/20261109.pmtiles",
+          "bytes": 139407008771,
+          "blake3": "486b01339886dc58b27f2ee70ee74badece550a8a0f4da980a67e9a9252d84a7",
+          "limit_bytes": 1073741824,
+          "whole_hash_verified": false
+        },
+        {
+          "id": "LICENSE-go-pmtiles.txt",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/go-pmtiles/v1.31.2/LICENSE",
+          "bytes": 1457,
+          "sha256": "9500fb7d824af20acfb30e32e8350d98ba60525610a91008e91fd83e16da7bb5",
+          "seed": "staging/maps/LICENSE-go-pmtiles.txt"
+        },
+        {
+          "id": "LICENSE-ODbL.html",
+          "kind": "download",
+          "url": "https://opendatacommons.org/licenses/odbl/1.0/index.html",
+          "bytes": 51176,
+          "sha256": "b8d8aebb21bf405f93f6e21bbf0d8f0a749844f9812ec58692f189add6402b47",
+          "seed": "staging/maps/LICENSE-ODbL.html"
+        },
+        {
+          "id": "SOURCE-Protomaps.html",
+          "kind": "download",
+          "url": "https://docs.protomaps.com/basemaps/downloads",
+          "bytes": 28534,
+          "sha256": "b39402026bb93df4921e2c4a243598238838dfded9e350630a3e3a518a3a7c01",
+          "seed": "staging/maps/SOURCE-Protomaps.html"
+        },
+        {
+          "id": "SOURCE-OpenStreetMap-copyright.html",
+          "kind": "download",
+          "url": "https://www.openstreetmap.org/copyright",
+          "bytes": 21314,
+          "sha256": "6d4bdaf1f27ff1f25fa5527bde785049c2f1db1aabd4fcab08f338d874df28cd",
+          "seed": "staging/maps/SOURCE-OpenStreetMap-copyright.html"
+        },
+        {
+          "id": "LICENSE-NaturalEarth-terms.html",
+          "kind": "download",
+          "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "bytes": 38013,
+          "sha256": "a4168336d2d6961c89cbf2e341cec26d729008c030b324e01ded1b4ccb86533f",
+          "seed": "staging/maps/LICENSE-NaturalEarth-terms.html"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/maps/zhejiang.pmtiles",
+          "bytes": 231587611,
+          "sha256": "a57886081be6cd1805c90145650a2d12b33ed9e01a127f5c0a282987f0a86ed9"
+        }
+      ]
+    },
+    "glyphs": {
+      "label": "Noto Sans CJK SC 字形",
+      "mode": "build",
+      "builder": "scripts/prepare-map-glyphs.mjs",
+      "runtime": [],
+      "note": "Node 24 生成 BMP 与额外 U+2C400–U+2C4FF 区段，浏览器渲染须另验。",
+      "inputs": [
+        {
+          "id": "NotoSansCJKsc-Regular.otf",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+          "bytes": 16437364,
+          "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+          "seed": "staging/glyphs/inputs/NotoSansCJKsc-Regular.otf"
+        },
+        {
+          "id": "sdfglyph.js",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/maplibre/font-maker/bab9b243413cb17b66b158d629a4bac2d7299786/sdfglyph.js",
+          "bytes": 220444,
+          "sha256": "2d5cce9e20511e3e1798a696b496cfb4fb9c55cd9cceaa73fd77849e1c3d7a64",
+          "seed": "staging/glyphs/inputs/sdfglyph.js"
+        },
+        {
+          "id": "sdfglyph.wasm",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/maplibre/font-maker/bab9b243413cb17b66b158d629a4bac2d7299786/sdfglyph.wasm",
+          "bytes": 893164,
+          "sha256": "de2986e66201499de76f21bb3a649e1f27d7d68af21cb2616dc3a7b25bade691",
+          "seed": "staging/glyphs/inputs/sdfglyph.wasm"
+        },
+        {
+          "id": "OFL-1.1.txt",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE",
+          "bytes": 4301,
+          "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+          "seed": "staging/glyphs/inputs/OFL-1.1.txt"
+        },
+        {
+          "id": "font-maker-LICENSE.txt",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/maplibre/font-maker/714ccaea67d384717890a3c2c27143dfdd4189b7/LICENSE.txt",
+          "bytes": 1552,
+          "sha256": "faa89d5c4a6f17829fbd8be4e21a384ba18aeec795f2a6a2b1ceda7a1bf487ef",
+          "seed": "staging/glyphs/inputs/font-maker-LICENSE.txt"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/glyphs/NotoSansCJKsc-Regular/0-255.pbf",
+          "bytes": 79001,
+          "sha256": "7a00851e35d4fde28d8caa5e7711ca3dd532cc40e50a2078dd96f749c6da7cd4"
+        },
+        {
+          "path": "resources/glyphs/NotoSansCJKsc-Regular/181248-181503.pbf",
+          "bytes": 2453,
+          "sha256": "246532718ef287d3ba6f5ecda112d28130fc6bdafe6cccb9c3a32c0bfad887fe"
+        }
+      ]
+    },
+    "map-ui": {
+      "label": "MapLibre GL JS 6.17.0 / PMTiles 4.5.0",
+      "mode": "build",
+      "builder": "scripts/prepare-map-ui.py",
+      "runtime": [
+        "glyphs",
+        "ke-web"
+      ],
+      "note": "使用 Node 24 和 Python 构建样式、图标及浏览器运行文件。",
+      "inputs": [
+        {
+          "id": "maplibre-gl-6.17.0.tgz",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.17.0.tgz",
+          "bytes": 6234685,
+          "sha256": "587807d8d6c99349022e027fa310c16cfaa55392131f6263df080306db6809b0",
+          "seed": "staging/map-ui/maplibre-gl-6.17.0.tgz"
+        },
+        {
+          "id": "pmtiles-4.5.0.tgz",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/pmtiles/-/pmtiles-4.5.0.tgz",
+          "bytes": 96124,
+          "sha256": "23ae7c575578ad24cd579377d69c46550631da219e6f179997ec2cf3b8c937e5",
+          "seed": "staging/map-ui/pmtiles-4.5.0.tgz"
+        },
+        {
+          "id": "basemaps-5.7.2.tgz",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/@protomaps/basemaps/-/basemaps-5.7.2.tgz",
+          "bytes": 59103,
+          "sha256": "2d5d41b29cdd2364f7092ad439bd9d170b4f38cbec8858cefbe84d0f98125ce6",
+          "seed": "staging/map-ui/basemaps-5.7.2.tgz"
+        },
+        {
+          "id": "fflate-0.8.2.tgz",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/fflate/-/fflate-0.8.2.tgz",
+          "bytes": 168507,
+          "sha256": "61fd5061e2fc8e5e3e3129f7f2fec7bd78a313e1bf4becbf1cc1cc9998d141dc",
+          "seed": "staging/map-ui/fflate-0.8.2.tgz"
+        },
+        {
+          "id": "pmtiles-LICENSE",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/PMTiles/3b10e67edb65c6b04549f74c0279cef8328d859c/LICENSE",
+          "bytes": 1713,
+          "sha256": "0371c38f338835f7fc13ed71176f3d92144e22c8b736a31cced57adbbeb647b3",
+          "seed": "staging/map-ui/pmtiles-LICENSE"
+        },
+        {
+          "id": "basemaps-LICENSE.md",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps/3ea8293a28131c3dc63f1bb20827bdb8a76df06f/LICENSE.md",
+          "bytes": 3289,
+          "sha256": "74f975cfedd168098c43b5cfd6e587e40604684c4ffcec3e90d24b3b09c061b0",
+          "seed": "staging/map-ui/basemaps-LICENSE.md"
+        },
+        {
+          "id": "basemaps-readme.md",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps/3ea8293a28131c3dc63f1bb20827bdb8a76df06f/README.md",
+          "bytes": 4691,
+          "sha256": "3c33200e82fbe2b2f64d2cfacd5001e0a56ece7f676972e692b600448ca80028",
+          "seed": "staging/map-ui/basemaps-readme.md"
+        },
+        {
+          "id": "sprites-LICENSE.md",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/tangrams/icons/92510779634f4a006c61ea70e50cb8c52c765a81/LICENSE.md",
+          "bytes": 1074,
+          "sha256": "46d0ca73c10d7366ef7bf3932d8508267096393ccc9ef3a41d1b1d1fe37023f1",
+          "seed": "staging/map-ui/sprites-LICENSE.md"
+        },
+        {
+          "id": "assets-readme.md",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps-assets/028c18f713baecad011301ff7a69acc39bcc2ae7/README.md",
+          "bytes": 1420,
+          "sha256": "0642fa83cf4315e564439a3fc461ef21303d54ce1f981cbae71a90bd46cc1ce0",
+          "seed": "staging/map-ui/assets-readme.md"
+        },
+        {
+          "id": "pmtiles-package-lock.json",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/PMTiles/3b10e67edb65c6b04549f74c0279cef8328d859c/js/package-lock.json",
+          "bytes": 158922,
+          "sha256": "bb4207f9ec841ed88ddf864abf17f4c9ff28862ff82fdeab959110b1ffa27ed4",
+          "seed": "staging/map-ui/pmtiles-package-lock.json"
+        },
+        {
+          "id": "light.json",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps-assets/028c18f713baecad011301ff7a69acc39bcc2ae7/sprites/v4/light.json",
+          "bytes": 3549,
+          "sha256": "bfac76cf7ed5c2aa2992695904056a1c6b07785b7fd20e6c640cb44fd6244a2e",
+          "seed": "staging/map-ui/light.json"
+        },
+        {
+          "id": "light.png",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps-assets/028c18f713baecad011301ff7a69acc39bcc2ae7/sprites/v4/light.png",
+          "bytes": 16174,
+          "sha256": "b6a34640917bdc57d0bd080836db33376371a3312ebe7b849045268015de3481",
+          "seed": "staging/map-ui/light.png"
+        },
+        {
+          "id": "light@2x.json",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps-assets/028c18f713baecad011301ff7a69acc39bcc2ae7/sprites/v4/light@2x.json",
+          "bytes": 3579,
+          "sha256": "1fb5b123fbe35d2e1f6ac171513ce01df89e671273a417ee89c44886a4c132f0",
+          "seed": "staging/map-ui/light@2x.json"
+        },
+        {
+          "id": "light@2x.png",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/protomaps/basemaps-assets/028c18f713baecad011301ff7a69acc39bcc2ae7/sprites/v4/light@2x.png",
+          "bytes": 28852,
+          "sha256": "23f6e9df27c2e9a14385763980a24e3608966bfc8192a106058bc2ca959ab563",
+          "seed": "staging/map-ui/light@2x.png"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/vendor/basemaps/style-light-zh.json",
+          "bytes": 210335,
+          "sha256": "8959a9dc467ccfc8e170c95417911618d454e6dd3779574d8ee30edd02f5c836"
+        },
+        {
+          "path": "resources/vendor/pmtiles/pmtiles.js",
+          "bytes": 20229,
+          "sha256": "caf981bc46f6327ee7e65d5dc964d89d38a69f60edca2bd4c5c890c21b554c6c"
+        }
+      ]
+    },
+    "ocr": {
+      "label": "Tesseract.js 7.0.0 中英文字识别",
+      "mode": "build",
+      "builder": "scripts/prepare-ocr.py",
+      "runtime": [
+        "ke-web"
+      ],
+      "note": "核对 npm 包的完整性及所有语言、许可输入。",
+      "inputs": [
+        {
+          "id": "ocr-tesseract-js-7.0.0",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+          "bytes": 616435,
+          "sha256": "9a93bf51c3387f945d10a24bf8b3a4bf2e45c7c7161b8242aafbaf9d3c4b606a"
+        },
+        {
+          "id": "ocr-tesseract-core-7.0.0",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+          "bytes": 16935308,
+          "sha256": "ba584355515eaff877552022853c0e71f2cb70466e759d1d6940484929718ee0"
+        },
+        {
+          "id": "ocr-eng-best-int",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0_best_int/eng.traineddata.gz",
+          "bytes": 2952873,
+          "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+        },
+        {
+          "id": "ocr-chi-sim-best-int",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0_best_int/chi_sim.traineddata.gz",
+          "bytes": 1718768,
+          "sha256": "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c"
+        },
+        {
+          "id": "ocr-tessdata-license",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "id": "base64-js-1.5.1",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+          "bytes": 4109,
+          "sha256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85"
+        },
+        {
+          "id": "bmp-js-0.1.0",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz",
+          "bytes": 43502,
+          "sha256": "2fcd95c52df269b230ee622cbae00ed1d576b6bbc15af7042ce7ca7600efdd89"
+        },
+        {
+          "id": "buffer-6.0.3",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz",
+          "bytes": 23108,
+          "sha256": "555b6f49224afcf6b2c5a9aea7cd34a7f443f395b10532bc5580022d57aa51f5"
+        },
+        {
+          "id": "idb-keyval-6.2.1",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.2.1.tgz",
+          "bytes": 7989,
+          "sha256": "f429459ea71232e2661f1620268f787e0ae57231f87d4c5d54d855cc6549ce30"
+        },
+        {
+          "id": "ieee754-1.2.1",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+          "bytes": 2886,
+          "sha256": "8ef14b9b397e339db89db97881fb714f49319d8f0eb1275901f45567b28f9dac"
+        },
+        {
+          "id": "is-url-1.2.4",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz",
+          "bytes": 2466,
+          "sha256": "405c35f4f482de299df33c8d0169f454f77e92be69cd8a6521c64977bf2398f9"
+        },
+        {
+          "id": "regenerator-runtime-0.13.11",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+          "bytes": 8520,
+          "sha256": "96a0a849ceb83d2cd717d775dc60ddb7c2384564f76a75d0d1e6849af04c2b8c"
+        },
+        {
+          "id": "wasm-feature-detect-1.8.0",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.8.0.tgz",
+          "bytes": 8174,
+          "sha256": "38f4cfa553680956123a8c0e5a586d54087e932d65a9c649953a0b1b83026bbc"
+        },
+        {
+          "id": "zlibjs-0.3.1",
+          "kind": "download",
+          "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz",
+          "bytes": 1119325,
+          "sha256": "f0f47a703ce0ec4f254c1ae5da122cb02cc8048088d8064eb793a1c60d78521b"
+        },
+        {
+          "id": "core-giflib-fa37672085ce",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING",
+          "bytes": 1088,
+          "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+        },
+        {
+          "id": "core-leptonica-4af068b56a96",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt",
+          "bytes": 1521,
+          "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+        },
+        {
+          "id": "core-libjpeg-6c0fcb8ddee3",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README",
+          "bytes": 19110,
+          "sha256": "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1"
+        },
+        {
+          "id": "core-libpng-a37d48365195",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/glennrp/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE",
+          "bytes": 5345,
+          "sha256": "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b"
+        },
+        {
+          "id": "core-libtiff-b51bb1571232",
+          "kind": "download",
+          "url": "https://gitlab.com/libtiff/libtiff/-/raw/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT",
+          "bytes": 1146,
+          "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7"
+        },
+        {
+          "id": "core-libwebp-20ef03ee351d",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING",
+          "bytes": 1496,
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+        },
+        {
+          "id": "core-libwebp-patents-20ef03ee351d",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS",
+          "bytes": 1436,
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+        },
+        {
+          "id": "core-openlibm-ae2d91698508",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md",
+          "bytes": 5857,
+          "sha256": "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17"
+        },
+        {
+          "id": "core-tesseract-2a9c1c49c360",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "id": "core-zlib-21767c654d31",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README",
+          "bytes": 5368,
+          "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/ocr/vendor/tesseract.min.js",
+          "bytes": 62961,
+          "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e"
+        },
+        {
+          "path": "resources/ocr/vendor/worker.min.js",
+          "bytes": 111307,
+          "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+        }
+      ]
+    },
+    "manuals": {
+      "label": "审核范围内的应急原文",
+      "mode": "subset",
+      "builder": "scripts/prepare-manuals.py",
+      "runtime": [],
+      "note": "4 个固定 PDF 可尝试重取。另 5 件须有已验证的历史 HTML，实时 URL 仅供溯源。排除速查卡和待审资料。",
+      "inputs": [
+        {
+          "id": "cdc-132189",
+          "kind": "download",
+          "url": "https://stacks.cdc.gov/view/cdc/132189/cdc_132189_DS1.pdf",
+          "bytes": 211905,
+          "sha256": "fdeda7ace436dfbc734631af89065d44ff1138f71ca4f402bba0689a6afe612f"
+        },
+        {
+          "id": "cdc-104068",
+          "kind": "download",
+          "url": "https://stacks.cdc.gov/view/cdc/104068/cdc_104068_DS1.pdf",
+          "bytes": 1706337,
+          "sha256": "bfc251d8bab3a81439c4ddffe7a8d2fc5d335fd6933b98b2ac4f7090cf6ec7ae"
+        },
+        {
+          "id": "cdc-140835",
+          "kind": "download",
+          "url": "https://stacks.cdc.gov/view/cdc/140835/cdc_140835_DS1.pdf",
+          "bytes": 668432,
+          "sha256": "5d895ccbdf350996f6d844cf8691be862f296c649e4d755086c34f70649211c3"
+        },
+        {
+          "id": "cdc-158986",
+          "kind": "download",
+          "url": "https://stacks.cdc.gov/view/cdc/158986/cdc_158986_DS1.pdf",
+          "bytes": 652451,
+          "sha256": "c6120aec3967f380f25fa677509014e359ac158b1955724cec821046c822f03f"
+        },
+        {
+          "id": "government-flood-drought-plan-2022",
+          "kind": "archive",
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202207/t20220707_987881.shtml",
+          "bytes": 86984,
+          "sha256": "afc11926a66828db05d2007b81ed90f2299dcbfd6b0e17cd20d2c56aeb39ddf3",
+          "path": "resources/manuals/originals/government-flood-drought-plan-2022.html"
+        },
+        {
+          "id": "prc-emergency-response-law-2024",
+          "kind": "archive",
+          "url": "https://www.gov.cn/yaowen/liebiao/202406/content_6960130.htm",
+          "bytes": 50168,
+          "sha256": "fd2dd4c598cf22cb1ad7888191a7919b991d97b3bd00cbb788278ebadce90db8",
+          "path": "resources/manuals/originals/prc-emergency-response-law-2024.html"
+        },
+        {
+          "id": "nema-evacuate",
+          "kind": "archive",
+          "url": "https://zh-hans.getready.govt.nz/prepared/household/impacts/have-to-evacuate",
+          "bytes": 4930,
+          "sha256": "cb5045ea3b77048c0ab8582113abf6c892b760d5a2e3d0a8bd60d06f1641b3f9",
+          "path": "resources/manuals/originals/nema-evacuate.html"
+        },
+        {
+          "id": "nema-supplies",
+          "kind": "archive",
+          "url": "https://zh-hans.getready.govt.nz/prepared/household/supplies",
+          "bytes": 7944,
+          "sha256": "d42a44d70e020d070a0e7a52d0a207ee44073274d05ee8811939ad694965e0c6",
+          "path": "resources/manuals/originals/nema-supplies.html"
+        },
+        {
+          "id": "moenv-14042",
+          "kind": "archive",
+          "url": "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14042",
+          "bytes": 4320,
+          "sha256": "57b0ce3af76a344016fa217bcb195866401860ba089ccd3c3593c1291969fbd2",
+          "path": "resources/manuals/originals/moenv-14042.html"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "resources/manuals/originals/cdc-132189.pdf",
+          "bytes": 211905,
+          "sha256": "fdeda7ace436dfbc734631af89065d44ff1138f71ca4f402bba0689a6afe612f"
+        },
+        {
+          "path": "resources/manuals/originals/cdc-104068.pdf",
+          "bytes": 1706337,
+          "sha256": "bfc251d8bab3a81439c4ddffe7a8d2fc5d335fd6933b98b2ac4f7090cf6ec7ae"
+        },
+        {
+          "path": "resources/manuals/originals/cdc-140835.pdf",
+          "bytes": 668432,
+          "sha256": "5d895ccbdf350996f6d844cf8691be862f296c649e4d755086c34f70649211c3"
+        },
+        {
+          "path": "resources/manuals/originals/cdc-158986.pdf",
+          "bytes": 652451,
+          "sha256": "c6120aec3967f380f25fa677509014e359ac158b1955724cec821046c822f03f"
+        }
+      ]
+    },
+    "whisper": {
+      "label": "whisper.cpp 1.9.5 CPU 静态转写和 small 多语言模型",
+      "mode": "build",
+      "builder": "scripts/prepare-whisper-static.py",
+      "runtime": [],
+      "note": "需 Windows x64、系统 tar。包含构建工具、工具源码、许可和模型。",
+      "inputs": [
+        {
+          "id": "whisper-v1.9.5-source",
+          "kind": "download",
+          "url": "https://codeload.github.com/ggml-org/whisper.cpp/zip/d1be6fde11ac6e0407606b4e42fe72d34add8037",
+          "bytes": 10802365,
+          "sha256": "6be93b881acb415c5a25d0ef85bb6a488099de0296e072e22a66d50f20ec40b9"
+        },
+        {
+          "id": "w64devkit-2.11.0-x64",
+          "kind": "download",
+          "url": "https://github.com/skeeto/w64devkit/releases/download/v2.11.0/w64devkit-x64-2.11.0.7z.exe",
+          "bytes": 68801240,
+          "sha256": "54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b"
+        },
+        {
+          "id": "w64devkit-2.11.0-source",
+          "kind": "download",
+          "url": "https://github.com/skeeto/w64devkit/releases/download/v2.11.0/source.tar",
+          "bytes": 237045760,
+          "sha256": "50ee43ca02b9ca49e0e16da7eaf9701c9a396a019ebb2416a93d16769d53e5ff"
+        },
+        {
+          "id": "gcc-16.2-runtime-exception",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-16.2.0/COPYING.RUNTIME",
+          "bytes": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        },
+        {
+          "id": "gcc-16.2-license",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-16.2.0/COPYING3",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+        },
+        {
+          "id": "ggml-0.26.0-mit",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/ggml-org/ggml/v0.26.0/LICENSE",
+          "bytes": 1078,
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "id": "whisper-model-MODEL-CARD.md",
+          "kind": "download",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/raw/90a64d80ea254cf67575b41a5971f972c79f7b45/README.md",
+          "bytes": 1177,
+          "sha256": "dfe40b857cc716bf9a7a834ec1a5c230c2dfa0e2074aa196767e7ef5e895047d"
+        },
+        {
+          "id": "whisper-model-MODEL-LFS.txt",
+          "kind": "download",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/raw/90a64d80ea254cf67575b41a5971f972c79f7b45/ggml-small.bin",
+          "bytes": 134,
+          "sha256": "011b03c941e2cc461d8abb811244ad4d912c47cf6f4aac11f0b1a2814a613731"
+        },
+        {
+          "id": "whisper-model-OPENAI-WHISPER-LICENSE.txt",
+          "kind": "download",
+          "url": "https://raw.githubusercontent.com/openai/whisper/v20231117/LICENSE",
+          "bytes": 1063,
+          "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+        },
+        {
+          "id": "whisper-small-multilingual",
+          "kind": "download",
+          "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/90a64d80ea254cf67575b41a5971f972c79f7b45/ggml-small.bin",
+          "bytes": 487601967,
+          "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "runtimes/windows-x64-whisper/whisper-cli.exe",
+          "bytes": 5431243,
+          "sha256": "7f4dbe800f3b2677681ed189596904b839296adde11458eb86fd5e843080aea6"
+        },
+        {
+          "path": "models/ggml-small.bin",
+          "bytes": 487601967,
+          "sha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b"
+        }
+      ]
+    },
+    "codex": {
+      "label": "OpenAI Codex CLI 0.169.0 Windows x64",
+      "mode": "build",
+      "builder": "scripts/prepare-codex.py",
+      "runtime": [],
+      "note": "将固定源码包预置到新目录，保留 Apache-2.0 及 NOTICE。该模块能运行代码，禁止公开网络共享。",
+      "inputs": [
+        {
+          "id": "codex-windows-x64-package",
+          "kind": "download",
+          "url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-package-x86_64-pc-windows-msvc.tar.gz",
+          "bytes": 208476260,
+          "sha256": "456db280d16f4393cd99a398f11b4a14a3ede68b6bd31610ce41fb10d6b65737"
+        },
+        {
+          "id": "codex-source",
+          "kind": "download",
+          "url": "https://github.com/openai/codex/archive/refs/tags/rust-v0.169.0.tar.gz",
+          "bytes": 20106159,
+          "sha256": "d9b6335151f66d1d4ae9123f55553164ff339f30b14f64a358ea78139c4c093e",
+          "seed": "assets-derived/codex/sources/codex-rust-v0.169.0.tar.gz"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "runtimes/windows-x64-codex/codex.exe",
+          "bytes": 382529840,
+          "sha256": "ce1945eb440b5481ed1233ebaf32b7056ee7e4e452fa62ffe1cbfb26103cdee0"
+        },
+        {
+          "path": "sources/codex/codex-rust-v0.169.0.tar.gz",
+          "bytes": 20106159,
+          "sha256": "d9b6335151f66d1d4ae9123f55553164ff339f30b14f64a358ea78139c4c093e"
+        }
+      ]
+    },
+    "ke-web": {
+      "label": "资料服务 Windows x64 / .NET SDK 10.0.403",
+      "mode": "build",
+      "builder": "scripts/build-ke-web.ps1",
+      "runtime": [],
+      "note": "按原脚本锁定 SHA-512，字节数来自上游响应头。NuGet 恢复依赖可能另需联网，构建后检查新版本适用性。",
+      "inputs": [
+        {
+          "id": "dotnet-sdk-10.0.403-win-x64",
+          "kind": "download",
+          "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.403/dotnet-sdk-10.0.403-win-x64.zip",
+          "bytes": 300745255,
+          "sha512": "7a114c318fa7f1d9822991b534b2814d0e78386ceda816b371f5141acefe741d87ccb606ede06cadac8f9ac5070e32b708a67bbd1619ff5e5a7858a27874ef48",
+          "seed": "staging/toolchain/dotnet-sdk-10.0.403-win-x64.zip"
+        }
+      ],
+      "reference_files": [
+        {
+          "path": "runtimes/windows-x64-ke-web/ke-web.exe",
+          "bytes": 162304,
+          "sha256": "549fe06529b564d82c59bec1ef526c610ef26bf909568aff1906cef3b437acaa"
+        }
+      ]
+    }
+  }
+}

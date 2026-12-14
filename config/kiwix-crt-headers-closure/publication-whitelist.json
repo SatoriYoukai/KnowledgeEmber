@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "file": "mapping.json",
+      "target": "sources/msys2/crt-headers-closure/mapping.json",
+      "bytes": 29713,
+      "sha256": "74f0f3f042c6886044084e97b112765ac4e53521ac1317067343ba2b73b0151c"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.BUILDINFO",
+      "bytes": 7459,
+      "sha256": "f57791a3e52a9792da6581c9eede0958a90265dd6a97ad437bfbcc2c10606b1b"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/.PKGINFO",
+      "bytes": 722,
+      "sha256": "bc58ea827c6590782ef40c632f6291a4fcfb2402765e81757828e3ed2eacc158"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/licenses/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-crt/PKGBUILD",
+      "bytes": 3764,
+      "sha256": "18a0d7c5e32a7a118f220c681f3acccc8210a77bc1a08b4ef0b823932c8b9422"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.BUILDINFO",
+      "bytes": 6773,
+      "sha256": "0b4f700663391cfcc76791d180ea1a7acc0d8ce99e9d4438b150577f19e316f9"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/.PKGINFO",
+      "bytes": 690,
+      "sha256": "9fdba12711cf5829a23271b6301fe77b86e725c53dec048434a3a32c26888c94"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING",
+      "bytes": 2326,
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64-runtime.txt",
+      "bytes": 12155,
+      "sha256": "1db8da07b436c68833c0673ffee3d9fcb2526047f3820b81661865dfedc79a1f"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/COPYING.MinGW-w64.txt",
+      "bytes": 5905,
+      "sha256": "f38e6194bd3bfa1b654f118e5acefe0aead437bbe669eee43957ccc65a7127f1"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/licenses/ddk-readme.txt",
+      "bytes": 650,
+      "sha256": "8d8f9924e4ea5466932000bdb9a4104da1d8ca3e4c979bb8207225522ba63826"
+    },
+    {
+      "file": "packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD",
+      "target": "sources/msys2/crt-headers-closure/packages/mingw-w64-ucrt-x86_64-headers/PKGBUILD",
+      "bytes": 2565,
+      "sha256": "fdd5817936b9736b36419f053034456d169ec0753c56ad532c556cf507344f76"
+    },
+    {
+      "file": "README.md",
+      "target": "sources/msys2/crt-headers-closure/README.md",
+      "bytes": 2200,
+      "sha256": "7df13aace343dac54fb4783d724879e74d120e151df3798c621170e8e0c3c8c3"
+    }
+  ]
+}

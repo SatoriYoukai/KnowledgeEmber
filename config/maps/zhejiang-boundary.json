@@ -1,0 +1,45 @@
+{
+  "file": "zhejiang-region.geojson",
+  "bytes": 472360,
+  "sha256": "511dcd77251c13c1d3a9ffb98d3648ec5e9ff42c917d33b16f2041cd6c8f8936",
+  "crs": "WGS84 longitude/latitude (OGC:CRS84)",
+  "geometry": "MultiPolygon",
+  "transformation": "Polygon coordinates wrapped once as MultiPolygon without changing points or rings",
+  "outer_vertices": 18951,
+  "inner_ring_vertices": [
+    115
+  ],
+  "bounds": [
+    118.022407,
+    27.0449372,
+    123.3936224,
+    31.1825784
+  ],
+  "source": {
+    "provider": "OpenStreetMap / Nominatim",
+    "url": "https://nominatim.openstreetmap.org/search?q=Zhejiang%2CChina&format=jsonv2&polygon_geojson=1&limit=1",
+    "snapshot_file": "nominatim-zhejiang.json",
+    "snapshot_bytes": 472786,
+    "snapshot_sha256": "b3d056c3b4ac98784324e1c61a088b1caf6e0f6a17b5073421717e14bd423d4e",
+    "retrieved_date": "2026-11-10",
+    "osm_relation": 553302,
+    "relation_version_observed": 229,
+    "relation_timestamp_observed": "2026-10-14T21:38:39Z",
+    "relation_metadata_sha256": "a097f2e642f1e0d9e1938ff31b7cdbc35e0282e0401564cd18e25d1b83d4d352",
+    "snapshot_pinning": "The archived response and derived geometry hashes freeze this boundary snapshot. The relation version alone does not freeze member ways."
+  },
+  "license": "ODbL-1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "attribution": "© OpenStreetMap contributors",
+  "coordinate_reference": "https://wiki.openstreetmap.org/wiki/Converting_to_WGS84",
+  "usage_policy": "https://operations.osmfoundation.org/policies/nominatim/",
+  "coverage": "Administrative province boundary includes marine areas and Zhoushan islands",
+  "coverage_probes": [
+    "杭州",
+    "金华",
+    "舟山定海",
+    "舟山普陀",
+    "嵊泗",
+    "东极"
+  ]
+}

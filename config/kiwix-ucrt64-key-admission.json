@@ -1,0 +1,93 @@
+{
+  "keyring_commit": "5d249077a0cfeec9dbf51515e5e01da413d28859",
+  "keyring_sha256": "1257d4ccc536c53333445a618039af4c3ea3f56b96601de9af89151ea529c19a",
+  "verification_time_utc": "2026-11-10T05:27:24.498548+00:00",
+  "gpg": "C:\\Program Files\\Git\\usr\\bin\\gpg.exe",
+  "weak_key_signatures_enabled": false,
+  "master_fingerprints": [
+    "69985C5EB351011C78DF7F6D755B8182ACD22879",
+    "6E8FEAFF9644F54EED90EEA0790AE56A1D3CFDDC",
+    "9DD0D4217D75A33B896159E6DA7EF2ABAEEA755C",
+    "B91BCF3303284BF90CC043CA9F418C233E652008",
+    "D55E7A6D7CE9BA1587C0ACACF40D263ECA25678A"
+  ],
+  "packagers": [
+    {
+      "fingerprint": "AD351C50AE085775EB59333B5F92EFC1A47D45A1",
+      "primary": {
+        "created_epoch": 1384151202,
+        "expiry_epoch": null
+      },
+      "subkeys": [
+        {
+          "created_epoch": 1384151202,
+          "expiry_epoch": null,
+          "usage": "e",
+          "fingerprint": "87915DFAD60E0AA3A2145297CAA06E8731CF7700"
+        }
+      ],
+      "valid_master_certifiers": [
+        "69985C5EB351011C78DF7F6D755B8182ACD22879"
+      ],
+      "valid_master_certifiers_count": 1,
+      "three_master_threshold": false,
+      "colon_output": "tru::1:1794288445:0:3:1:5\npub:-:2048:17:5F92EFC1A47D45A1:1384151202:::-:::scESC::::::23::0:\nfpr:::::::::AD351C50AE085775EB59333B5F92EFC1A47D45A1:\nuid:-::::1384151202::50FC6240D461ED5CDC5C2779559AFAD9D2F86047::Alexey Pavlov (Alexpux) <alexpux@gmail.com>::::::::::0:\nsig:!::17:5F92EFC1A47D45A1:1384151202::::Alexey Pavlov (Alexpux) <alexpux@gmail.com>:13x:::::8:\nsig:!::1:755B8182ACD22879:1592855965::::Christoph Reiter (MSYS2 master key) <reiter.christoph@gmail.com>:10x::69985C5EB351011C78DF7F6D755B8182ACD22879:::8:\nsig:%::1:BBE514E53E0D0813:1411922751::::[Invalid digest algorithm] :10x:::::2:\nsig:%::1:F40D263ECA25678A:1411928539::::[Invalid digest algorithm] :10x:::::2:\nsig:%::1:9F418C233E652008:1411983368::::[Invalid digest algorithm] :10x:::::2:\nsig:%::1:DA7EF2ABAEEA755C:1412450524::::[Invalid digest algorithm] :10x:::::2:\nsub:-:2048:16:CAA06E8731CF7700:1384151202::::::e:::::::\nfpr:::::::::87915DFAD60E0AA3A2145297CAA06E8731CF7700:\nsig:!::17:5F92EFC1A47D45A1:1384151202::::Alexey Pavlov (Alexpux) <alexpux@gmail.com>:18x:::::8:\n",
+      "stderr": "gpg: Note: third-party key signatures using the SHA1 algorithm are rejected\ngpg: (use option \"--allow-weak-key-signatures\" to override)\n"
+    },
+    {
+      "fingerprint": "87771331B3F1FF5263856A6D974C8BE49078F532",
+      "primary": {
+        "created_epoch": 1515928394,
+        "expiry_epoch": 1802248502
+      },
+      "subkeys": [
+        {
+          "created_epoch": 1515928481,
+          "expiry_epoch": 1802248536,
+          "usage": "s",
+          "fingerprint": "4A6129F4E4B84AE46ED7F635628F528CF3053E04"
+        },
+        {
+          "created_epoch": 1515928394,
+          "expiry_epoch": 1802248536,
+          "usage": "e",
+          "fingerprint": "618F5BA688A6DC871435702CF93596F27AEDD2B7"
+        }
+      ],
+      "valid_master_certifiers": [
+        "69985C5EB351011C78DF7F6D755B8182ACD22879",
+        "6E8FEAFF9644F54EED90EEA0790AE56A1D3CFDDC",
+        "D55E7A6D7CE9BA1587C0ACACF40D263ECA25678A"
+      ],
+      "valid_master_certifiers_count": 3,
+      "three_master_threshold": true,
+      "colon_output": "tru::1:1794288445:0:3:1:5\npub:-:4096:1:974C8BE49078F532:1515928394:1802248502::-:::scESC::::::23::0:\nfpr:::::::::87771331B3F1FF5263856A6D974C8BE49078F532:\nuid:-::::1786696502::E5A0967060678370243CCABF0720C3551761CEE2::David Macek <david.macek.0@gmail.com>::::::::::0:\nsig:!::1:790AE56A1D3CFDDC:1592581020::::David Macek (MSYS2 master key) <david.macek.0@gmail.com>:10x::6E8FEAFF9644F54EED90EEA0790AE56A1D3CFDDC:::10:\nsig:!::17:5F92EFC1A47D45A1:1592888489::::Alexey Pavlov (Alexpux) <alexpux@gmail.com>:10x::AD351C50AE085775EB59333B5F92EFC1A47D45A1:::8:\nsig:!::1:F40D263ECA25678A:1593083337::::Alexey Pavlov (Alexpux) <alexey.pawlow@gmail.com>:10x::D55E7A6D7CE9BA1587C0ACACF40D263ECA25678A:::8:\nsig:!::1:755B8182ACD22879:1593069760::::Christoph Reiter (MSYS2 master key) <reiter.christoph@gmail.com>:10x::69985C5EB351011C78DF7F6D755B8182ACD22879:::8:\nsig:!::1:974C8BE49078F532:1786696502::::David Macek <david.macek.0@gmail.com>:13x::87771331B3F1FF5263856A6D974C8BE49078F532:::10:\nsub:-:3072:1:628F528CF3053E04:1515928481:1802248536:::::s::::::23:\nfpr:::::::::4A6129F4E4B84AE46ED7F635628F528CF3053E04:\nsig:!::1:974C8BE49078F532:1786696536::::David Macek <david.macek.0@gmail.com>:18x::87771331B3F1FF5263856A6D974C8BE49078F532:::10:\nsub:-:4096:1:F93596F27AEDD2B7:1515928394:1802248536:::::e::::::23:\nfpr:::::::::618F5BA688A6DC871435702CF93596F27AEDD2B7:\nsig:!::1:974C8BE49078F532:1786696536::::David Macek <david.macek.0@gmail.com>:18x::87771331B3F1FF5263856A6D974C8BE49078F532:::10:\n",
+      "stderr": ""
+    },
+    {
+      "fingerprint": "5F944B027F7FE2091985AA2EFA11531AA0AA7F57",
+      "primary": {
+        "created_epoch": 1592842492,
+        "expiry_epoch": null
+      },
+      "subkeys": [
+        {
+          "created_epoch": 1592842492,
+          "expiry_epoch": null,
+          "usage": "e",
+          "fingerprint": "7CF03FCE95CBA5DEC5D6B6430917DE1948910B4A"
+        }
+      ],
+      "valid_master_certifiers": [
+        "69985C5EB351011C78DF7F6D755B8182ACD22879",
+        "6E8FEAFF9644F54EED90EEA0790AE56A1D3CFDDC",
+        "D55E7A6D7CE9BA1587C0ACACF40D263ECA25678A"
+      ],
+      "valid_master_certifiers_count": 3,
+      "three_master_threshold": true,
+      "colon_output": "tru::1:1794288445:0:3:1:5\npub:-:4096:1:FA11531AA0AA7F57:1592842492:::-:::scESC::::::23::0:\nfpr:::::::::5F944B027F7FE2091985AA2EFA11531AA0AA7F57:\nuid:-::::1592842492::835F980A9036E2381C8BD5B4F666B444A8ED4625::Christoph Reiter (MSYS2 development key) <reiter.christoph@gmail.com>::::::::::0:\nsig:!::1:FA11531AA0AA7F57:1592842492::::Christoph Reiter (MSYS2 development key) <reiter.christoph@gmail.com>:13x::5F944B027F7FE2091985AA2EFA11531AA0AA7F57:::8:\nsig:!::17:5F92EFC1A47D45A1:1593063451::::Alexey Pavlov (Alexpux) <alexpux@gmail.com>:10x::AD351C50AE085775EB59333B5F92EFC1A47D45A1:::8:\nsig:!::1:F40D263ECA25678A:1593083451::::Alexey Pavlov (Alexpux) <alexey.pawlow@gmail.com>:10x::D55E7A6D7CE9BA1587C0ACACF40D263ECA25678A:::8:\nsig:!::1:755B8182ACD22879:1593025680::::Christoph Reiter (MSYS2 master key) <reiter.christoph@gmail.com>:10x::69985C5EB351011C78DF7F6D755B8182ACD22879:::8:\nsig:!::1:790AE56A1D3CFDDC:1593035669::::David Macek (MSYS2 master key) <david.macek.0@gmail.com>:10x::6E8FEAFF9644F54EED90EEA0790AE56A1D3CFDDC:::10:\nsub:-:4096:1:0917DE1948910B4A:1592842492::::::e::::::23:\nfpr:::::::::7CF03FCE95CBA5DEC5D6B6430917DE1948910B4A:\nsig:!::1:FA11531AA0AA7F57:1592842492::::Christoph Reiter (MSYS2 development key) <reiter.christoph@gmail.com>:18x::5F944B027F7FE2091985AA2EFA11531AA0AA7F57:::8:\n",
+      "stderr": ""
+    }
+  ],
+  "import_stderr": "gpg: keybox '/tmp/ks-ufl53_ty/pubring.kbx' created\ngpg: key F40D263ECA25678A: 3 signatures not checked due to missing keys\ngpg: /tmp/ks-ufl53_ty/trustdb.gpg: trustdb created\ngpg: key F40D263ECA25678A: public key \"Alexey Pavlov (Alexpux) <alexey.pawlow@gmail.com>\" imported\ngpg: key 790AE56A1D3CFDDC: 1 signature not checked due to a missing key\ngpg: key 790AE56A1D3CFDDC: public key \"David Macek (MSYS2 master key) <david.macek.0@gmail.com>\" imported\ngpg: Note: third-party key signatures using the SHA1 algorithm are rejected\ngpg: (use option \"--allow-weak-key-signatures\" to override)\ngpg: key DA7EF2ABAEEA755C: 2 signatures not checked due to missing keys\ngpg: key DA7EF2ABAEEA755C: 1 bad signature\ngpg: key DA7EF2ABAEEA755C: public key \"Martell Malone (martell) <martellmalone@gmail.com>\" imported\ngpg: key 755B8182ACD22879: 1 signature not checked due to a missing key\ngpg: key 755B8182ACD22879: public key \"Christoph Reiter (MSYS2 master key) <reiter.christoph@gmail.com>\" imported\ngpg: key 9F418C233E652008: 1 signature not checked due to a missing key\ngpg: key 9F418C233E652008: 1 bad signature\ngpg: key 9F418C233E652008: public key \"Ignacio Casal Quinteiro <icquinteiro@gmail.com>\" imported\ngpg: key BBE514E53E0D0813: 2 bad signatures\ngpg: key BBE514E53E0D0813: public key \"Ray Donnelly (MSYS2 Developer - master key) <mingw.android@gmail.com>\" imported\ngpg: key 5F92EFC1A47D45A1: 4 bad signatures\ngpg: key 5F92EFC1A47D45A1: public key \"Alexey Pavlov (Alexpux) <alexpux@gmail.com>\" imported\ngpg: key 974C8BE49078F532: public key \"David Macek <david.macek.0@gmail.com>\" imported\ngpg: key FA11531AA0AA7F57: public key \"Christoph Reiter (MSYS2 development key) <reiter.christoph@gmail.com>\" imported\ngpg: key 794DCF97F93FC717: 1 signature not checked due to a missing key\ngpg: key 794DCF97F93FC717: 3 bad signatures\ngpg: key 794DCF97F93FC717: public key \"Martell Malone (martell) <me@martellmalone.com>\" imported\ngpg: key D595C9AB2C51581E: 3 bad signatures\ngpg: key D595C9AB2C51581E: public key \"Martell Malone (MSYS2 Developer) <martellmalone@gmail.com>\" imported\ngpg: key 4DF3B7664CA56930: 3 bad signatures\ngpg: key 4DF3B7664CA56930: public key \"Ray Donnelly (MSYS2 Developer) <mingw.android@gmail.com>\" imported\ngpg: Total number processed: 12\ngpg:               imported: 12\ngpg: no ultimately trusted keys found\n"
+}

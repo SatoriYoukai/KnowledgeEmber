@@ -1,0 +1,62 @@
+# 智识火种 · Knowledge Ember
+
+**让普通人失去网络服务后，仍能用手边的设备查阅、理解、传授知识，继续解决现实问题。** KE 把可直接读的中文资料、本地模型和校验恢复工具分开保存。每一层都应有独立的用处。
+
+v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · `distribution_blocked`
+
+## 立即打开
+
+下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
+
+## 给制盘 Agent
+
+本仓库保存源代码、小册、测试、许可、版本锁和配方。权重、百科、地图、第三方原件和编译产物从上游单独取得。请先阅读 [AGENTS.md](AGENTS.md)，下列命令在克隆根目录执行。PowerShell 需要 Python 3.10+、curl 和 Windows 的 .NET Framework C# 编译器。
+
+```powershell
+$env:PYTHONUTF8 = "1"
+python -B scripts/ke_frontier.py
+python -B scripts/ke_catalog.py check
+python -B prepare-ke.py --profile rescue --plan
+```
+
+上述步骤不下载。以下是从空目录制作轻量版的最短路径。每步检查退出码，失败就停止。可选原文包需在制盘前生成，示例下载四份已经锁定的中文 PDF。纯小册和本地助手方案可跳过这一行。
+
+```powershell
+.\scripts\build-launcher.ps1 -Test
+python -B scripts/prepare-manuals.py --pdf-only --destination package/resources/manuals
+python -B prepare-ke.py --profile rescue --budget-bytes 1800000000
+python -B scripts/ke_release.py --profile rescue --destination .ke/release-rescue --out .ke/rescue.json --limit-gb 7
+python -B scripts/assemble-release.py --config .ke/rescue.json --plan
+```
+
+确认计划内 `ready` 为 true、未混入个人资料、缓存和制盘峰值均有空间后执行以下操作。
+
+```powershell
+python -B scripts/assemble-release.py --config .ke/rescue.json
+python -B scripts/assemble-release.py --config .ke/rescue.json --verify
+```
+
+产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。对接收者而言，运行助手无需部署 Python。制作、分块验盘和恢复工具目前需要 Python。
+
+## 如何选盘
+
+| 标称介质 | 模型档位 | 估算基础占用 | 适用场景 |
+|---|---|---:|---|
+| 8 GB | rescue | 1.93 GB | 小册与 1.7B 纯 CPU 保底 |
+| 32 GB | field | 10.71 GB | 再加 9B 看图、区域地图、OCR、转写和资料服务 |
+| 64 GB | balanced | 41.87 GB | 增加 4B、带图中文维基与编程工具 |
+| **128 GB** | **community** | **76.98 GB** | 保留 1.7B、4B、9B，加手选 Qwen4 35B-A3B 和独立运行器 |
+| 256 / 512 GB | archive | 96.88 GB | 保留上一代 27B，扩充专业资料和独立恢复空间 |
+
+基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。预算中的新资料与恢复空间尚未填入。多一份独立副本往往比同一介质内重复文件更有用。
+
+- [模型清单](assets.json) · [按档组合](config/profiles.json) · [新模型来源与限制](docs/MODELS.md) · [小模型评测组](config/evaluation/README.md)
+- [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [Windows 构建与组装](docs/BUILD.md)
+- [原文筛选与隔离规则](docs/CONTENT.md) · [分块校验和恢复](docs/INTEGRITY.md) · [第三方组件](THIRD-PARTY.md)
+
+## 当前限制
+
+- 旧版六章自编手册已退出制作流程。请停用旧版危险速查条目，勿把历史手册树原样并入新盘。来源、地域、时效与复核状态需要分别判断。
+- 资料服务和模型只面向本机。编程工具可能执行本地命令，仅在可信工作区使用。Python、Node、编译器等开发依赖需另备。不要将本机编程接口开放到局域网。
+- 新模型兼容、内存需求、冷启动时间、离线能力以目标设备实测为准。macOS 与 Linux 入口暂属候选。模型生成内容可能有误，首先核对来源。
+- 文件可下载与允许再分发分别判断。历史 Kiwix 组件、字体与百科媒体等仍有授权问题。仓库没有授予第三方模型、资料和依赖的额外许可。

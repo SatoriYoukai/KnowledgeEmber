@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智识火种 KE · 离线工具与资料</title>
+  <link rel="stylesheet" href="vendor/ke-home.css">
+  <script src="vendor/ke-home.js" defer></script>
+</head>
+<body>
+<main>
+  <nav class="topline" aria-label="主导航">
+    <a class="brand" href="index.html">智识火种 KE</a>
+    <a href="../guide.html">开始使用与故障说明</a>
+  </nav>
+  <header class="hero">
+    <p class="eyebrow">KNOWLEDGE EMBER / 随盘离线使用</p>
+    <h1>离线工具与资料</h1>
+    <p>查阅盘内原文，使用本机助手处理文字与图片。使用期间保持硬盘连接。</p>
+  </header>
+  <div class="tasks" aria-label="主要任务">
+    <a class="task primary" href="#manual-list"><strong>查原文</strong><span>按当地适用范围与发布日期核对。可用条目取决于本盘安装的原文包。</span></a>
+    <a class="task" id="chat-link" href="#assistant"><strong>问离线助手</strong><span id="chat-description">在启动器里点「开始使用」，打开本机聊天页。</span></a>
+  </div>
+  <section class="section" aria-labelledby="tools-title">
+    <h2 id="tools-title">盘内工具</h2>
+    <div class="tools">
+      <article class="tool"><span class="kicker">编程引擎</span><h3>离线编程工作台</h3><p>本地模型驱动的多步 Agent、工作区、四级容错补丁、自动验证与单步回滚；可另选装 OpenAI Codex CLI <code>0.169.0</code>。</p><a id="coding-link" href="coding/">打开编程工作台</a></article>
+      <article class="tool"><span class="kicker">独立阅读</span><h3>随身小册</h3><p>无需启动本机服务。从盘根目录打开 core/index.html 或 core/KE.txt。</p></article>
+      <article class="tool"><span class="kicker">地区地图</span><h3>浙江离线地图</h3><p>查看道路、河流与居民点，平移缩放并辨认中文地名。</p><a href="maps/">打开地图</a></article>
+      <article class="tool"><span class="kicker">带图百科</span><h3>中文维基</h3><p>通过盘内 Kiwix 阅读器检索条目、查看正文与图片。</p><a id="wiki-link" href="#encyclopedia">查看百科入口</a></article>
+      <article class="tool"><span class="kicker">图片文字</span><h3>离线 OCR</h3><p>读取 PNG 或 JPEG 中的中文和英文，导出文字文件。</p><a href="ocr/">读取图片文字</a></article>
+      <article class="tool"><span class="kicker">录音文字</span><h3>普通话转写</h3><p>在启动器选择 WAV 录音，将识别结果保存为 UTF-8 文本。</p><a href="#speech">查看转写操作</a></article>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="manual-title">
+    <h2 id="manual-title">应急原文</h2>
+    <p class="note">每份资料保留发布机构、日期、适用读者和许可信息。按原文的地区、单位与适用范围使用。</p>
+    <ul id="manual-list" class="manual-list" aria-live="polite"></ul>
+    <p id="manual-status" class="note">打开资料目录可查看本盘实际收录的原文。</p>
+    <a href="manuals/index.html">查看完整资料目录</a>
+  </section>
+  <section class="section" id="assistant" aria-labelledby="assistant-title">
+    <h2 id="assistant-title">启动离线助手</h2>
+    <ol class="steps"><li>在硬盘根目录双击 <code class="filename">Start-KE.exe</code>。</li><li>点击「开始使用」，保留启动器窗口，等待模型加载。</li><li>浏览器打开聊天页后输入中文。想看图时，在已启用视觉的 9B 或 27B 档位添加图片。</li></ol>
+    <p>遇到 GPU 启动问题，查看启动器里的原因，点击「CPU 保底」重试。结束时点击「停止助手」。</p>
+    <p class="address" id="chat-address" hidden></p>
+  </section>
+  <section class="section" id="encyclopedia" aria-labelledby="encyclopedia-title">
+    <h2 id="encyclopedia-title">打开中文维基</h2>
+    <p id="wiki-description">在盘内启动器点击「查应急资料」。启动器会为已配齐的百科模块启动本机 Kiwix 服务，并把入口交给本页。</p>
+    <p class="address" id="wiki-address" hidden></p>
+    <p class="note">条目与图片保留各自的来源及许可说明。快照日期以盘内清单为准。</p>
+  </section>
+  <section class="section" id="speech" aria-labelledby="speech-title">
+    <h2 id="speech-title">把录音转成文字</h2>
+    <p>回到盘内启动器，点击「转写录音」，选择普通话 WAV 文件。识别完成后，将文本保存到硬盘。运行期间可在启动器取消任务。</p>
+  </section>
+  <p class="footer">KE 的原文、百科和地图记录各自的资料快照。现场状况请另行核实并记录时间与来源。关闭启动器后，先使用系统的安全弹出功能再拔盘。</p>
+</main>
+</body>
+</html>

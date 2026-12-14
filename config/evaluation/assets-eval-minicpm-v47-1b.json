@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "id": "eval-minicpm-v47-1b",
+      "kind": "file",
+      "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/resolve/e81247fa2eac0d99e43aeac55da199221959af15/MiniCPM-V-4_7-1B-Q4_K_M.gguf",
+      "sha256": "f18f594747e5317ab490cff9c06339c9cfb89acbe2f02ebc48a4e167bc23576d",
+      "bytes": 672003680,
+      "target": "models/evaluation/minicpm-v47-1b/MiniCPM-V-4_7-1B-Q4_K_M.gguf",
+      "optional": true,
+      "commit": "e81247fa2eac0d99e43aeac55da199221959af15",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/tree/e81247fa2eac0d99e43aeac55da199221959af15",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/raw/e81247fa2eac0d99e43aeac55da199221959af15/MiniCPM-V-4_7-1B-Q4_K_M.gguf",
+      "license_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/blob/e81247fa2eac0d99e43aeac55da199221959af15/README.md"
+    },
+    {
+      "id": "eval-minicpm-v47-1b-mmproj",
+      "kind": "file",
+      "url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/resolve/e81247fa2eac0d99e43aeac55da199221959af15/mmproj-model-f16.gguf",
+      "sha256": "fb9cc047a3cdad5317fd8433a4aeda2d22f00f02ca4bd93b34ad84165b25a900",
+      "bytes": 1110117984,
+      "target": "models/evaluation/minicpm-v47-1b/mmproj-model-f16.gguf",
+      "optional": true,
+      "commit": "e81247fa2eac0d99e43aeac55da199221959af15",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/tree/e81247fa2eac0d99e43aeac55da199221959af15",
+      "platforms": [
+        "windows-x64"
+      ],
+      "checksum_source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/raw/e81247fa2eac0d99e43aeac55da199221959af15/mmproj-model-f16.gguf",
+      "license_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/blob/e81247fa2eac0d99e43aeac55da199221959af15/README.md"
+    }
+  ]
+}

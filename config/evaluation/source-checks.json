@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "checked_utc": "2026-12-14T16:46:39.710937+00:00",
+  "evaluation_only": true,
+  "weights_downloaded": false,
+  "local_model_tests_performed": false,
+  "approved_for_distribution": false,
+  "limitations": [
+    "Publisher and model card claims only. No local benchmark, measured memory, CPU/GPU results or validated replacement.",
+    "Runtime checks confirm architecture registration or source files only.",
+    "Payload hashes are upstream metadata. Recheck full bytes upon acquisition. No automatically selected default candidate.",
+    "Upstream release reference is not proof of the exact source conversion commit unless marked true."
+  ],
+  "runtime": {
+    "release": "b13267",
+    "commit": "fe1563f36b91a9c99b99e1a347e43edde8e5f880",
+    "references": {
+      "src/llama-arch.cpp": {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/fe1563f36b91a9c99b99e1a347e43edde8e5f880/src/llama-arch.cpp",
+        "sha256": "f07b0f35afee7694a9ba4e18633cc6333b823c0c93732c1cb4216a80029b7245"
+      },
+      "tools/mtmd/CMakeLists.txt": {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/fe1563f36b91a9c99b99e1a347e43edde8e5f880/tools/mtmd/CMakeLists.txt",
+        "sha256": "479e2a0e9cf025fc6f7415312fb91e10954f6e386c022a0c81fb54ee1820d9da"
+      },
+      "docs/multimodal/minicpmv4.7.md": {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/fe1563f36b91a9c99b99e1a347e43edde8e5f880/docs/multimodal/minicpmv4.7.md",
+        "sha256": "28a669aac866a2c5b578f67adc2fb97a575b2dbebb3d643297b779ea1317e691"
+      },
+      "src/llama-vocab.cpp": {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/fe1563f36b91a9c99b99e1a347e43edde8e5f880/src/llama-vocab.cpp",
+        "sha256": "71d9c99571e4004dadd5c2aa732470e93c03f56d78ec75dc0904ae12df066655"
+      },
+      "conversion/qwen.py": {
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/fe1563f36b91a9c99b99e1a347e43edde8e5f880/conversion/qwen.py",
+        "sha256": "60078647b1b6b501d3c7783f90a87f3fd0c605c9dd490966aa2c497df5aed199"
+      }
+    }
+  },
+  "baseline_manifest_sha256": "ee024ed84bffe7a86850c6a20ceffb91b70a0d76df3576704e3d353028937aff",
+  "baselines": {
+    "spark-1.7b": {
+      "bytes": 1768720512,
+      "unchanged": true,
+      "comparison": [
+        {
+          "asset": "spark-1.7b",
+          "project_commit": "6173371e7265619b7728626fe2259f5d6f3a048d",
+          "current_repo_commit": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+          "current_metadata": "https://huggingface.co/api/models/XHToken/Spark-X2.6-1.7B-GGUF/revision/547ea7e236a6021ff027eab8e393f1bc38b6de81?blobs=true",
+          "filename": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+          "current_sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+          "same_payload": true
+        }
+      ]
+    },
+    "spark-4b": {
+      "bytes": 3543441312,
+      "unchanged": true,
+      "comparison": [
+        {
+          "asset": "spark-4b",
+          "project_commit": "8ebe316282f2dad576398a5316814ae281885015",
+          "current_repo_commit": "fc9cb07234fcc5d61d7c8335571e45136cc6b48e",
+          "current_metadata": "https://huggingface.co/api/models/XHToken/Spark-X2.6-4B-GGUF/revision/fc9cb07234fcc5d61d7c8335571e45136cc6b48e?blobs=true",
+          "filename": "Spark-X2.6-4B-Q4_K_M.gguf",
+          "current_sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+          "same_payload": true
+        }
+      ]
+    },
+    "qwen-9b": {
+      "bytes": 6598688544,
+      "unchanged": true,
+      "comparison": [
+        {
+          "asset": "qwen-9b",
+          "project_commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+          "current_repo_commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+          "current_metadata": "https://huggingface.co/api/models/unsloth/Qwen3.5-9B-GGUF/revision/3885219b6810b007914f3a7950a8d1b469d598a5?blobs=true",
+          "filename": "Qwen3.5-9B-Q4_K_M.gguf",
+          "current_sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+          "same_payload": true
+        },
+        {
+          "asset": "qwen-9b-mmproj",
+          "project_commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+          "current_repo_commit": "3885219b6810b007914f3a7950a8d1b469d598a5",
+          "current_metadata": "https://huggingface.co/api/models/unsloth/Qwen3.5-9B-GGUF/revision/3885219b6810b007914f3a7950a8d1b469d598a5?blobs=true",
+          "filename": "mmproj-F16.gguf",
+          "current_sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f",
+          "same_payload": true
+        }
+      ]
+    }
+  },
+  "groups": [
+    {
+      "name": "minicpm-v47-1b",
+      "baseline": "spark-1.7b",
+      "issuer_class": "model_publisher",
+      "repository": "openbmb/MiniCPM-V-4.7-1B-gguf",
+      "revision": "e81247fa2eac0d99e43aeac55da199221959af15",
+      "created_utc": "2026-10-06T18:05:12.000Z",
+      "revision_utc": "2026-11-11T03:36:07.000Z",
+      "metadata": "https://huggingface.co/api/models/openbmb/MiniCPM-V-4.7-1B-gguf/revision/e81247fa2eac0d99e43aeac55da199221959af15?blobs=true",
+      "model_card_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/blob/e81247fa2eac0d99e43aeac55da199221959af15/README.md",
+      "model_card_sha256": "26d0209c07043b8515c33908fd84e70ab1fbf0fd5154ea92bb6427678c2c8219",
+      "upstream_reference": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B/tree/ad9bf379feb71204c888b22923d63322452407f9",
+      "upstream_is_proven_conversion_commit": false,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-gguf/blob/e81247fa2eac0d99e43aeac55da199221959af15/README.md",
+      "license_evidence": "repo_card_only",
+      "architecture": "qwen35",
+      "vision_source": "models/minicpmv.cpp",
+      "checks": [
+        {
+          "file": "MiniCPM-V-4_7-1B-Q4_K_M.gguf",
+          "sha256": "f18f594747e5317ab490cff9c06339c9cfb89acbe2f02ebc48a4e167bc23576d",
+          "bytes": 672003680,
+          "pointer_sha256": "ff183e70659b67fa258498c4a09e44df8185b96abdb23c9a854870536e39a1db",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        },
+        {
+          "file": "mmproj-model-f16.gguf",
+          "sha256": "fb9cc047a3cdad5317fd8433a4aeda2d22f00f02ca4bd93b34ad84165b25a900",
+          "bytes": 1110117984,
+          "pointer_sha256": "83e2b226446a542df44dc319db8c55a71c49b8792d8d2b4d20d6daa0f86af8ce",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "bytes": 1782121664,
+      "delta_bytes": 13401152,
+      "manifest": "assets-eval-minicpm-v47-1b.json",
+      "manifest_sha256": "7673a132c3527481921a059e12d38943bb0da5bc88ef0e62eca0f33339f9af59"
+    },
+    {
+      "name": "minicpm5-2b",
+      "baseline": "spark-1.7b",
+      "issuer_class": "model_publisher",
+      "repository": "openbmb/MiniCPM5-2B-GGUF",
+      "revision": "8ad02b786ab81e33d465e1c80562640c55ab2877",
+      "created_utc": "2026-09-05T01:44:34.000Z",
+      "revision_utc": "2026-11-11T03:36:23.000Z",
+      "metadata": "https://huggingface.co/api/models/openbmb/MiniCPM5-2B-GGUF/revision/8ad02b786ab81e33d465e1c80562640c55ab2877?blobs=true",
+      "model_card_url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/blob/8ad02b786ab81e33d465e1c80562640c55ab2877/README.md",
+      "model_card_sha256": "aa1c0fac166d44aaf0d0529731137028252ff8207eb51e795aeca96195283879",
+      "upstream_reference": "https://huggingface.co/openbmb/MiniCPM5-2B/tree/42433e90dad95123ab87729fd7011e7110629556",
+      "upstream_is_proven_conversion_commit": false,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/blob/8ad02b786ab81e33d465e1c80562640c55ab2877/README.md",
+      "license_evidence": "repo_card_only",
+      "architecture": "llama",
+      "vision_source": null,
+      "checks": [
+        {
+          "file": "MiniCPM5-2B-Q4_K_M.gguf",
+          "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "bytes": 1561318368,
+          "pointer_sha256": "94156fe7763fbcfa551c502d2aae4db391c651ada1f92e0c8f616493419530c0",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "bytes": 1561318368,
+      "delta_bytes": -207402144,
+      "manifest": "assets-eval-minicpm5-2b.json",
+      "manifest_sha256": "f457e277f0b7e959971bf0788549a63615f10d33a2f86f619087526b66e9ab52"
+    },
+    {
+      "name": "lfm3-vl-2b",
+      "baseline": "spark-1.7b",
+      "issuer_class": "model_publisher",
+      "repository": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "created_utc": "2026-10-19T20:29:48.000Z",
+      "revision_utc": "2026-11-03T14:49:00.000Z",
+      "metadata": "https://huggingface.co/api/models/LiquidAI/LFM3-VL-2B-GGUF/revision/1add221a5ea6c047fcf1eaaf2d247939d7cf8849?blobs=true",
+      "model_card_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/README.md",
+      "model_card_sha256": "8e818fcacd9bc0d99eda8fa66a928a69c4a41fe1b077a19ec7bc19f40afcb877",
+      "upstream_reference": "https://huggingface.co/LiquidAI/LFM3-VL-2B/tree/2c4698d322e04fd09df81e41d9a21dbe88b438ea",
+      "upstream_is_proven_conversion_commit": false,
+      "license": "LicenseRef-Liquid-LFM-1.0",
+      "license_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LICENSE",
+      "license_evidence": "license_file_and_repo_card",
+      "architecture": "lfm3",
+      "vision_source": "models/lfm3vl.cpp",
+      "checks": [
+        {
+          "file": "LFM3-VL-2B-Q4_K_M.gguf",
+          "sha256": "56dac2e192ff0d9ab8507f4f1aeb4aed0463449bbbefaac79497f041c95f21eb",
+          "bytes": 1099627808,
+          "pointer_sha256": "5a8fc9de1c484e103b309f5799c852cc8092073b117689faa4baaaf207a379bd",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        },
+        {
+          "file": "mmproj-LFM3-VL-2B-Q8_0.gguf",
+          "sha256": "c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab",
+          "bytes": 203031872,
+          "pointer_sha256": "65db94614f8c7a1222d3423832194e0d020d3f1d667612bffb26ad4630b87d4e",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "bytes": 1302659680,
+      "delta_bytes": -466060832,
+      "manifest": "assets-eval-lfm3-vl-2b.json",
+      "manifest_sha256": "0c26f60cf7407d97adf153dc2a9a9c1164b8d5c267ca670ade67906fef82765e"
+    },
+    {
+      "name": "qwen35-4b",
+      "baseline": "spark-4b",
+      "issuer_class": "runtime_vendor_conversion",
+      "repository": "ggml-org/Qwen3.5-4B-GGUF",
+      "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+      "created_utc": "2026-11-12T09:06:12.000Z",
+      "revision_utc": "2026-11-12T09:06:25.000Z",
+      "metadata": "https://huggingface.co/api/models/ggml-org/Qwen3.5-4B-GGUF/revision/8d43d974efc48399cb58957ad49c8b26bf5a109c?blobs=true",
+      "model_card_url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/blob/8d43d974efc48399cb58957ad49c8b26bf5a109c/README.md",
+      "model_card_sha256": "975c81bf70bf63b0a506fe1b88d8598a2248cb235d7b0e156fd5158978e2eaa9",
+      "upstream_reference": "https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "upstream_is_proven_conversion_commit": true,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+      "license_evidence": "license_file_and_repo_card",
+      "architecture": "qwen35",
+      "vision_source": "models/qwen3vl.cpp",
+      "checks": [
+        {
+          "file": "Qwen3.5-4B-Q4_K_M.gguf",
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+          "bytes": 3032091584,
+          "pointer_sha256": "1509d6133a4e807f7cdb43d2df36e6e6ddfc0776809c5eaeb2b24716865e8c2a",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        },
+        {
+          "file": "mmproj-Qwen3.5-4B-Q8_0.gguf",
+          "sha256": "5a5ba634d46f9888599963bfc52194eadf099e1efdbee46d71957d911cf62654",
+          "bytes": 366894560,
+          "pointer_sha256": "a3a738f45c11544510cfb1a4eec29fdc9b43163767f4a7c53eb93dca71bf6a72",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "source_commit_url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/raw/8d43d974efc48399cb58957ad49c8b26bf5a109c/.src_sha",
+      "bytes": 3398986144,
+      "delta_bytes": -144455168,
+      "manifest": "assets-eval-qwen35-4b.json",
+      "manifest_sha256": "2d37780f51e1191dc05640945db8294285ce42c41a2ca80d2ec371c6cb62ab92"
+    },
+    {
+      "name": "nanbeige43-3b",
+      "baseline": "spark-4b",
+      "issuer_class": "model_publisher",
+      "repository": "Nanbeige/Nanbeige4.3-3B-GGUF",
+      "revision": "fe50591c889c2beeb957f0bc39a9bec23783846f",
+      "created_utc": "2026-12-08T01:37:23.000Z",
+      "revision_utc": "2026-12-09T08:27:21.000Z",
+      "metadata": "https://huggingface.co/api/models/Nanbeige/Nanbeige4.3-3B-GGUF/revision/fe50591c889c2beeb957f0bc39a9bec23783846f?blobs=true",
+      "model_card_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/blob/fe50591c889c2beeb957f0bc39a9bec23783846f/README.md",
+      "model_card_sha256": "e1b92c23a16aea1c3378c2b50762f6879dc49bd71a4005eb06796267c06721fa",
+      "upstream_reference": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B/tree/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "upstream_is_proven_conversion_commit": false,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF/blob/fe50591c889c2beeb957f0bc39a9bec23783846f/README.md",
+      "license_evidence": "repo_card_only",
+      "architecture": "nanbeige",
+      "vision_source": null,
+      "checks": [
+        {
+          "file": "Nanbeige4.3-3B-Q4_K_M.gguf",
+          "sha256": "13e6af49c47760a4f05cb438ca6d0828ff351f937e9f3fd78ae87a54b23c67d8",
+          "bytes": 2793675360,
+          "pointer_sha256": "6261ffccf27b13a58d2de9442160be29d94c8ea4d6f21b7e0bc206171d9f69fd",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "bytes": 2793675360,
+      "delta_bytes": -749765952,
+      "manifest": "assets-eval-nanbeige43-3b.json",
+      "manifest_sha256": "b7dec8f3f8e9e90a229950212bfa30eef4936feaff08891b7559d30fe5b4d7f4"
+    },
+    {
+      "name": "gemma4-12b",
+      "baseline": "qwen-9b",
+      "issuer_class": "model_publisher",
+      "repository": "google/gemma-4-12B-it-qat-q4_0-gguf",
+      "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+      "created_utc": "2026-06-05T00:28:47.000Z",
+      "revision_utc": "2026-07-17T21:24:41.000Z",
+      "metadata": "https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf/revision/29d097773436b69ff9feafd636ab4cf873786537?blobs=true",
+      "model_card_url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/blob/29d097773436b69ff9feafd636ab4cf873786537/README.md",
+      "model_card_sha256": "eb6a50bb1c78dcbf501b039a9b0793f732909bc7a093d9812ff03f5be2da84ce",
+      "upstream_reference": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-unquantized/tree/b6ed86275a6a5735884e208bfed95b445a684ca2",
+      "upstream_is_proven_conversion_commit": false,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/blob/29d097773436b69ff9feafd636ab4cf873786537/README.md",
+      "license_evidence": "repo_card_only",
+      "architecture": "gemma4",
+      "vision_source": "models/gemma4uv.cpp",
+      "checks": [
+        {
+          "file": "gemma-4-12b-it-qat-q4_0.gguf",
+          "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+          "bytes": 6975879296,
+          "pointer_sha256": "88e200bce628602bfa3ebca6ee5c820b186df1cf176c8445fa9c4376f2cc7c35",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        },
+        {
+          "file": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+          "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+          "bytes": 175115616,
+          "pointer_sha256": "5a90bbe585882462e6c44da6a1617c1d0fad2e0ab8a9bd4f244d9eaeb0052b82",
+          "lfs_api_matches_pointer": true,
+          "head_sha256_bytes_revision_match": true
+        }
+      ],
+      "bytes": 7150994912,
+      "delta_bytes": 552306368,
+      "manifest": "assets-eval-gemma4-12b.json",
+      "parent_model_reference": "https://huggingface.co/google/gemma-4-12B-it/tree/43c9d014b231474fa7212dbb48a762566c2b255d",
+      "publisher_license_page": "https://ai.google.dev/gemma/docs/gemma_4_license",
+      "manifest_sha256": "92ca56b054ba5bf68e8ec14f6c680690116069d60076912196fa14401fa9a3ce"
+    }
+  ]
+}
