@@ -282,10 +282,12 @@ def incremental_space_budget(plan, manifest_size):
         if existing_entry is None:
             bytes_needed += record["bytes"]
             continue
+        # An unmanaged file can only be reused byte-for-byte or rejected, never
+        # replaced. The full preflight below still hashes it before any writes.
+        if previous_entry is None or previous_entry.get("managed") is not True:
+            continue
         matches_previous = (
             existing_entry["bytes"] == record["bytes"]
-            and previous_entry is not None
-            and previous_entry.get("managed") is True
             and previous_entry.get("bytes") == record["bytes"]
             and (not record["expected"] or previous_entry.get("sha256") == record["sha256"])
         )

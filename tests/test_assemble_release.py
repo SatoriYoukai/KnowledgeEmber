@@ -542,6 +542,22 @@ class AssembleTests(unittest.TestCase):
             with self.subTest(relative=relative), self.assertRaises(ValueError):
                 release.verify_release(self.destination)
 
+    def test_staged_unmanaged_file_is_reused_or_rejected_without_replacement(self):
+        data = b"A" * 65536
+        (self.package / "staged.bin").write_bytes(data)
+        self.destination.mkdir()
+        output = self.destination / "staged.bin"
+        output.write_bytes(b"B" * len(data))
+        plan = release.describe_plan(release.load_plan(self.config))
+        self.assertLess(plan["additional_space_budget_bytes"], len(data))
+        with self.assertRaisesRegex(ValueError, "ownership"):
+            self.assemble()
+        self.assertEqual(output.read_bytes(), b"B" * len(data))
+        self.assertFalse((self.destination / release.MANIFEST).exists())
+        output.write_bytes(data)
+        self.assemble()
+        self.assertTrue(release.verify_release(self.destination)["ok"])
+
     def test_incremental_update_space_budget_excludes_existing_matching_files(self):
         big_data = b"X" * 1024 * 1024
         big_sha = hashlib.sha256(big_data).hexdigest()

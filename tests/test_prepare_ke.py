@@ -42,6 +42,10 @@ class PrepareTests(unittest.TestCase):
         (self.project / "package" / "Start-KE.exe").write_bytes(b"test launcher")
         (self.project / "package" / "guide.html").write_text("指南", encoding="utf-8")
         (self.project / "THIRD-PARTY.md").write_text("许可证", encoding="utf-8")
+        (self.project / "config").mkdir()
+        (self.project / "config/package-files.json").write_text(json.dumps({
+            "schema": 1, "files": ["package/guide.html", "THIRD-PARTY.md"]
+        }), encoding="utf-8")
         self.destination = self.root / "发布 中文 空格"
         self.store = self.root / "已校验 资产"
         self.staging = self.root / "下载 暂存"
@@ -71,6 +75,20 @@ class PrepareTests(unittest.TestCase):
     def main_args(self, *extra):
         return [str(SOURCE), "--destination", str(self.destination), "--asset-store", str(self.store),
                 "--staging", str(self.staging), *extra]
+
+    def test_preview_ignores_private_files_inside_package_source(self):
+        unexpected = self.project / "package" / "resources" / "private"
+        unexpected.mkdir(parents=True)
+        (unexpected / "notes.txt").write_bytes(b"private")
+        ke.publish_package(self.destination, [self.asset])
+        self.assertFalse((self.destination / "resources").exists())
+        self.assertEqual((self.destination / "Start-KE.exe").read_bytes(), b"test launcher")
+
+    def test_pinned_package_input_cannot_be_missing(self):
+        (self.project / "package/guide.html").unlink()
+        with self.assertRaises(OSError):
+            ke.publish_package(self.destination, [self.asset])
+        self.assertFalse(self.destination.exists())
 
     def test_valid_chinese_and_middle_spaces(self):
         self.assertEqual(ke.safe_path("models/中文 模型.gguf"), Path("models") / "中文 模型.gguf")

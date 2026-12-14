@@ -54,8 +54,8 @@ def check_preview(preview, profile):
     prep.verify_manuals(preview)
     if (preview / "find.html").read_bytes() != prep.search_bytes(preview):
         raise ValueError("Stale offline index. Regenerate the preview in a new directory.")
-    allowed = {"find.html", "THIRD-PARTY.md", "assets.json", "core", "models", "runtimes", "licenses"}
-    allowed.update(p.name for p in (ROOT / "package").iterdir())
+    allowed = {"find.html", "assets.json", "models", "runtimes", "resources"}
+    allowed.update(name.split("/", 1)[0] for _, name in prep.package_list())
     for path in preview.iterdir():
         if path.name not in allowed:
             raise ValueError(f"Use an unused, dedicated preview. Unexpected item {path.name}")
@@ -78,20 +78,14 @@ def locked_files(preview, assets):
         else:
             for row in runtimes[asset["sha256"]]:
                 add(dict(row, path=asset["target"] + "/" + row["path"]))
-    notice = ROOT / "THIRD-PARTY.md"
-    add(dict(path=notice.name, bytes=notice.stat().st_size, sha256=prep.digest(notice)))
-    for folder in ("package", "core", "licenses"):
-        base = ROOT / folder
-        for source in asm.tree_files(base, []):
-            name = source.relative_to(base if folder=="package" else ROOT).as_posix()
-            if name.startswith("resources/manuals/") or name == "Start-KE.exe":
-                continue
-            add(dict(path=name, bytes=source.stat().st_size, sha256=prep.digest(source)))
-    # The launcher is stamped by the local compiler. The manuals and index have
-    # already passed the independent catalogue and renderer checks.
+    for source, name in prep.package_list():
+        prep.plain_source(source)
+        add(dict(path=name, bytes=source.stat().st_size, sha256=prep.digest(source)))
+    # The locally built launcher must match the one used to prepare this preview.
+    # The manuals and index have already passed the catalogue and renderer checks.
     for item in asm.tree_files(preview):
         name = item.relative_to(preview).as_posix()
-        if name in ("find.html", "assets.json", "Start-KE.exe") or name.startswith("resources/manuals/"):
+        if name in ("find.html", "assets.json") or name.startswith("resources/manuals/"):
             add(dict(path=name, bytes=item.stat().st_size, sha256=prep.digest(item)))
         elif name.casefold() not in expected:
             raise ValueError(f"Unexpected preview input: {name}")

@@ -269,15 +269,49 @@ def search_bytes(root):
     return search.render(root).encode("utf-8")
 
 
+def package_list():
+    """The source checkout may contain additional local files. Do not distribute them."""
+    spec = json.loads((HERE / "config" / "package-files.json").read_bytes())
+    if spec.get("schema") != 1 or not isinstance(spec.get("files"), list) or not spec["files"]:
+        raise ValueError("Invalid package file list")
+    seen = set()
+    for item in [*spec["files"], "package/Start-KE.exe"]:
+        rel = safe_path(item)
+        if item != "THIRD-PARTY.md" and rel.parts[0] not in {"package", "core", "licenses"}:
+            raise ValueError(f"Unrecognized package source {item}")
+        name = rel.relative_to("package").as_posix() if rel.parts[0] == "package" else item
+        if name.casefold() in seen or name.casefold().startswith("resources/manuals/"):
+            raise ValueError(f"Duplicate or reserved package path {name}")
+        seen.add(name.casefold())
+        yield HERE / rel, name
+
+
+def plain_source(path):
+    folder = HERE
+    for part in path.relative_to(HERE).parts:
+        folder /= part
+        info = folder.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            raise ValueError(f"Package source is a link or reparse point {folder}")
+    if not path.is_file():
+        raise ValueError(f"Package source missing {path}")
+    return path
+
+
+def package_sources():
+    files = [(plain_source(path), name) for path, name in package_list()]
+    package = HERE / "package"
+    verify_manuals(package)
+    manuals = package / "resources" / "manuals"
+    if manuals.exists():
+        files.extend((plain_source(path), path.relative_to(package).as_posix())
+                     for path in sorted(manuals.rglob("*")) if path.is_file())
+    return files
+
+
 def publish_package(destination, assets):
-    verify_manuals(HERE / "package")
     verify_manuals(destination)
-    files = [(path, output_path(destination, path.relative_to(HERE / "package").as_posix()))
-             for path in (HERE / "package").rglob("*") if path.is_file()]
-    for module in ("core", "licenses"):
-        files.extend((item, output_path(destination, item.relative_to(HERE).as_posix()))
-                     for item in (HERE / module).rglob("*") if item.is_file())
-    files.append((HERE / "THIRD-PARTY.md", output_path(destination, "THIRD-PARTY.md")))
+    files = [(path, output_path(destination, name)) for path, name in package_sources()]
     for source, output in files:
         existing_matches(output, digest(source), source.stat().st_size)
     receipt = output_path(destination, "assets.json")
@@ -404,6 +438,8 @@ def main():
         raise OSError("制盘电脑需要 curl。启动离线助手时无需 curl。")
     if not args.evaluate and not (HERE / "package" / "Start-KE.exe").is_file():
         raise OSError("预览包缺少 Windows 启动器，请先构建启动器。")
+    if not args.evaluate:
+        package_sources()  # Check the complete source set before downloading large inputs.
     for path in paths:
         check_space(path, 0)
     with prepare_locks(destination, asset_store, staging):

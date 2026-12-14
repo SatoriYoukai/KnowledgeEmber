@@ -17,7 +17,7 @@ node --test tests/test_ocr_history_state.cjs
 
 ## Windows 启动器
 
-系统需提供 .NET Framework 4.x 的 64 位 C# 编译器。构建命令会运行模拟测试并产生 `package\Start-KE.exe`。用 `-OutputDirectory` 可改到独立的构建目录。
+系统需提供 .NET Framework 4.x 的 64 位 C# 编译器。构建命令会运行模拟测试并产生 `package\Start-KE.exe`。用 `-OutputDirectory` 可改到独立的测试目录。正式制盘用默认目录。编译产生的时间戳可能变化，准备预览后请保留这次编译的文件，直至整盘校验完成。
 
 ```powershell
 .\scripts\build-launcher.ps1 -Test
@@ -50,6 +50,8 @@ python -B tests/test_ke_web.py
 ## 组装与校验
 
 组装配置仅在本地生成。配置文件本身可用相对路径，内部的 `destination`、`asset_store`、`staging`、`package_source` 及组件来源必须是绝对路径。使用各自独立的专用目录。手册随 `package_source/resources/manuals` 供给，审核规则见[内容说明](CONTENT.md)。旧手册和未经审核的同路径组件会阻止组装。整盘组装保留 5 GiB 空闲余量，项目上限 460,000,000,000 字节，可通过配置进一步收紧。
+
+[随盘文件名单](../config/package-files.json)列出源码中允许复制的页面、脚本和许可。加入文件时同时更新名单。预览另包括本机生成的启动器、经过校验的原文、检索页、所选模型与运行器及其收据。生成配方时会从制作端重新锁定启动器和名单内文件。文件夹中自行放入的笔记不会自动随盘复制。组装器在写入前验证输入和目标。专用目标中预先复制的大文件只有逐字节摘要相同时才会复用，无对应管理记录的其他版本会保留并报错。
 
 这组例子使用 `rescue` 模型和本地资料服务。先构建上面的启动器与 ke-web，在没有个人资料的专用预览目录中操作。先看下载计划，再运行第二条命令获取模型和运行器。
 
