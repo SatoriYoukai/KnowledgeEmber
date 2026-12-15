@@ -51,13 +51,13 @@ class VerifyWindowsTests(unittest.TestCase):
         (self.root / "binary.exe").write_bytes(b"synthetic placeholder")
         self.index("blocks.json")
 
-    def index(self, name):
+    def index(self, name, extra=()):
         self.manifest = self.base / name
         receipt = self.root / "release-manifest.json"
         rows = [
             dict(path=p.relative_to(self.root).as_posix(), bytes=p.stat().st_size,
                  sha256=digest(p), managed=True)
-            for p in [self.asset, self.html, self.book, self.root / "empty", self.root / "binary.exe"]
+            for p in [self.asset, self.html, self.book, self.root / "empty", self.root / "binary.exe", *extra]
         ]
         receipt.write_text(json.dumps({"schema": 1, "generator": "KE assemble-release", "files": rows,
                                       "payload_bytes": sum(r["bytes"] for r in rows)}), encoding="utf-8")
@@ -97,7 +97,97 @@ class VerifyWindowsTests(unittest.TestCase):
         output = self.invoke(0, [], f'"{self.root}"\n"{self.manifest}"\n{self.pin}\n1\n')
         self.assertIn("通过  core  已检查 2 项", output)
         self.assertIn("其他文件未检查", output)
+        full = self.invoke(0, [], f'"{self.root}"\n"{self.manifest}"\n{self.pin}\n2\n')
+        self.assertIn("通过  all  已检查 6 项", full)
         self.assertEqual(snapshot(), original)
+
+    def manuals(self):
+        paths = [
+            self.root / "resources/manuals/index.html",
+            self.root / "resources/manuals/中文 资料/cafe\u0301.txt",
+            self.root / "resources/manuals-old/index.html",
+            self.root / "resources/manuals2/index.html",
+        ]
+        for n, path in enumerate(paths):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(bytes([n]) * (n + 3))
+        self.index("modules.json", paths)
+        return paths
+
+    def test_path_uses_only_component_matches_and_authenticated_names(self):
+        index, nested, sibling, similar = self.manuals()
+        sibling.write_bytes(b"corrupt")
+        similar.unlink()
+        self.asset.unlink()
+        # Reading this unselected link would be fatal, even if its contents matched.
+        os.link(self.book, self.base / "unselected-link")
+        output = self.check(0, scope="path:resources/manuals")
+        self.assertIn("范围 path:resources/manuals", output)
+        self.assertIn("共 2 项，7 字节", output)
+        self.assertIn("通过  path:resources/manuals  已检查 2 项", output)
+        self.assertIn("其他文件未检查", output)
+        self.assertIn("不保证模块依赖齐全或能运行", output)
+        self.assertNotIn("manuals-old", output)
+        self.assertIn("硬链接", self.check(2, scope="path:core/KE.txt"))
+        index.unlink()
+        # The disk name uses decomposed Unicode. The query uses NFC and case changes.
+        # Only the exact inventory name can open the real file on NTFS.
+        self.assertEqual(nested.name, "cafe\u0301.txt")
+        file_output = self.check(0, scope="path:RESOURCES/manuals/中文 资料/café.txt")
+        self.assertIn("共 1 项，4 字节", file_output)
+        self.assertIn("共 1 项，0 字节", self.check(0, scope="path:empty"))
+
+    def test_path_reports_selected_absence_and_corruption_only(self):
+        index, nested, sibling, _ = self.manuals()
+        index.unlink()
+        nested.write_bytes(b"oops")
+        sibling.unlink()
+        output = self.check(1, scope="path:resources/manuals")
+        self.assertIn("缺件  resources/manuals/index.html", output)
+        self.assertIn("坏块  resources/manuals/中文 资料/", output)
+        self.assertIn("已检查 2 项，异常 2 项", output)
+        self.assertNotIn("manuals-old", output)
+        self.assertIn("共 1 项，3 字节", self.check(1, scope="path:resources/manuals/index.html"))
+        self.assertIn("共 1 项，4 字节", self.check(1, scope="path:resources/manuals/中文 资料"))
+
+    def test_path_interactive_directory_and_file(self):
+        self.manuals()
+        prompts = f'"{self.root}"\n"{self.manifest}"\n{self.pin}\n3\n'
+        out = self.invoke(0, [], prompts + "resources/manuals\n")
+        self.assertIn("子目录", out)
+        self.assertIn("通过  path:resources/manuals  已检查 2 项", out)
+        out = self.invoke(0, [], prompts + '"core/KE.txt"\n')
+        self.assertIn("通过  path:core/KE.txt  已检查 1 项", out)
+        self.invoke(2, [], prompts + "\n")
+        self.assertIn("path:resources/manuals", self.invoke(0, ["--help"]))
+
+    def test_path_rejects_invalid_syntax_and_unlisted_files(self):
+        (self.core / "unlisted").write_bytes(b"not in the inventory")
+        self.asset.unlink()
+        for name in ("", " ", ".", "..", "/core", "core/", "//server/share", "C:/core", "C:core",
+                     r"core\KE.txt", r"..\core", "core/../core", "core/./index.html", "core//KE.txt",
+                     "core/*", "core:stream", "CON.txt", "logs/a", "user/a"):
+            with self.subTest(name=name):
+                out = self.check(2, scope="path:" + name)
+                self.assertIn("相对路径", out)
+                self.assertNotIn("缺件", out)
+        for name in ("cor", "core/KE", "core/unlisted", "missing"):
+            with self.subTest(name=name):
+                self.assertIn("没有匹配项", self.check(2, scope="path:" + name))
+
+    def test_path_checks_pin_and_all_inventory_records_before_payloads(self):
+        self.book.unlink()
+        self.assertIn("SHA-256 不符", self.check(2, scope="path:core", pin="f" * 64))
+        other = next(row for row in self.value["files"] if row["path"] == self.asset.name)
+        other["chunks"] = []
+        self.change_inventory()
+        output = self.check(2, scope="path:core")
+        self.assertNotIn("缺件", output)
+        self.assertIn("清单格式", output)
+        other["chunks"] = ["1" * 64]
+        other["path"] = "../outside"
+        self.change_inventory()
+        self.assertNotIn("缺件", self.check(2, scope="path:core"))
 
     def test_core_does_not_claim_full_coverage(self):
         self.asset.unlink()
@@ -194,9 +284,12 @@ class VerifyWindowsTests(unittest.TestCase):
         model["chunks"] = ["f" * 64] * ((model["bytes"] + ke.CHUNK_BYTES - 1) // ke.CHUNK_BYTES)
         self.change_inventory()
         self.check(0, scope="core")
+        self.check(0, scope="path:core")
+        self.assertIn(f"共 1 项，{model['bytes']} 字节", self.check(1, scope="path:" + self.asset.name))
         model["bytes"] += 1
         self.change_inventory()
         self.assertIn("容量上限", self.check(2, scope="core"))
+        self.assertIn("容量上限", self.check(2, scope="path:core"))
 
 
 if __name__ == "__main__":

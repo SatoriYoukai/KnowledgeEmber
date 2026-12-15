@@ -7,6 +7,45 @@ using System.Text;
 
 namespace KnowledgeEmber.Verify
 {
+    // This is an inventory filter, never a filesystem path. Only an Entry read
+    // from the authenticated inventory may supply a filename to CheckFile.
+    internal sealed class Selection
+    {
+        internal readonly string Label;
+        private readonly string key, children;
+        internal bool Core { get { return Label == "core"; } }
+        internal bool ByPath { get { return key != null; } }
+
+        internal Selection(string scope)
+        {
+            Label = scope;
+            if (Core || scope == "all") return;
+            if (scope == null || !scope.StartsWith("path:", StringComparison.Ordinal))
+                throw new ArgumentException("检查范围应为 core、all 或 path:资源相对路径。");
+            string relative = scope.Substring(5);
+            try
+            {
+                if (String.IsNullOrWhiteSpace(relative) || relative.Length > 32760 ||
+                    relative.IndexOf('\\') >= 0)
+                    throw new ArgumentException();
+                key = SafePath.EntryKey(relative);
+            }
+            catch (ArgumentException)
+            {
+                throw new ArgumentException("请使用清单中的相对路径，如 resources/manuals。用 / 分隔，不加盘符、首尾斜杠或 ..。");
+            }
+            children = key + "/";
+        }
+
+        internal bool Includes(Entry entry)
+        {
+            if (!ByPath) return !Core || entry.IsCore;
+            string candidate = SafePath.EntryKey(entry.Name);
+            return String.Equals(candidate, key, StringComparison.OrdinalIgnoreCase) ||
+                candidate.StartsWith(children, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
     internal sealed class Scanner
     {
         private readonly byte[] buffer = new byte[256 * 1024];
@@ -98,31 +137,53 @@ namespace KnowledgeEmber.Verify
             if (!ok) ++errors;
         }
 
-        internal int Check(string root, string inventory, byte[] pin, bool core)
+        internal int Check(string root, string inventory, byte[] pin, Selection scope)
         {
             SafePath.Separate(root, inventory);
             using (FileStream stream = SafePath.Read(inventory))
             {
                 long bytes;
-                int count = Inventory.Validate(stream, pin, core, out bytes);
+                int count = Inventory.Validate(stream, pin, scope.Core, out bytes);
+                if (scope.ByPath)
+                {
+                    // Count matches only after validating the entire manifest.
+                    // Do not retain a second list of selected entries in memory.
+                    count = 0;
+                    bytes = 0;
+                    Inventory.Read(stream, entry =>
+                    {
+                        if (scope.Includes(entry)) { count++; bytes += entry.Bytes; }
+                    });
+                    if (count == 0) throw new ArgumentException(
+                        "分块清单中没有匹配项。请核对相对路径及本版收录内容，未检查任何文件。");
+                }
                 SafePath.CheckDirectory(root);
-                Console.WriteLine(core
+                if (scope.ByPath)
+                {
+                    Console.WriteLine("范围 {0}  只检查清单中指定的文件或目录内各级文件，其他文件未检查。", scope.Label);
+                    Console.WriteLine("通过仅代表选中内容与清单一致，不保证模块依赖齐全或能运行。");
+                }
+                else Console.WriteLine(scope.Core
                     ? "范围 core  只检查小册 core/index.html 和 core/KE.txt，其他文件未检查。"
                     : "范围 all  检查分块清单内全部文件，清单外文件未检查。");
                 Console.WriteLine("清单摘要已核对。共 {0} 项，{1} 字节。分块从 0 开始编号。", count, bytes);
+                long selectedBytes = 0;
                 Inventory.Read(stream, entry =>
                 {
-                    if (!core || entry.IsCore) CheckFile(root, entry);
+                    if (!scope.Includes(entry)) return;
+                    selectedBytes += entry.Bytes;
+                    CheckFile(root, entry);
                 });
-                if (checkedFiles != count) throw new InvalidDataException("两次读取的清单内容不一致。");
+                if (checkedFiles != count || selectedBytes != bytes)
+                    throw new InvalidDataException("多次读取的清单内容不一致。");
             }
             if (errors == 0)
             {
-                Console.WriteLine("通过  {0}  已检查 {1} 项。", core ? "core" : "all", checkedFiles);
+                Console.WriteLine("通过  {0}  已检查 {1} 项。", scope.Label, checkedFiles);
                 return 0;
             }
-            Console.WriteLine("未通过  {0}  已检查 {1} 项，异常 {2} 项。", core ? "core" : "all", checkedFiles, errors);
-            Console.WriteLine("保留原件，可用同版第二副本和 ke_integrity.py recover 恢复到新目录。");
+            Console.WriteLine("未通过  {0}  已检查 {1} 项，异常 {2} 项。", scope.Label, checkedFiles, errors);
+            Console.WriteLine("保留原件，可用同版第二副本和 KE-Recover.exe 或 ke_integrity.py recover 恢复到新目录。");
             return 1;
         }
     }
@@ -130,7 +191,7 @@ namespace KnowledgeEmber.Verify
     internal static class Program
     {
         private const string Usage =
-            "用法  KE-Verify.exe \"KE 目录\" \"盘外分块清单\" --sha256 64位可信摘要 --scope core|all";
+            "用法  KE-Verify.exe \"KE 目录\" \"盘外分块清单\" --sha256 64位可信摘要 --scope core|all|path:相对路径";
 
         private static string Ask(string prompt)
         {
@@ -150,9 +211,15 @@ namespace KnowledgeEmber.Verify
             string root = Ask("1. 输入待验 KE 目录路径，可拖入文件夹。");
             string inventory = Ask("2. 输入独立保存的分块清单路径，例如 H:\\KE-check\\blocks.json。");
             string pin = Ask("3. 输入另存的分块清单 SHA-256，共 64 位。请核对纸质或可信记录。");
-            string scope = Ask("4. 输入 1 只查小册，输入 2 检查清单内全部文件。");
+            string scope = Ask("4. 输入 1 只查小册，2 查全部清单项，3 只查一个文件或子目录。");
             if (scope == "1") scope = "core";
-            if (scope == "2") scope = "all";
+            else if (scope == "2") scope = "all";
+            else if (scope == "3")
+            {
+                Console.WriteLine("例如输入 resources/manuals 检查手册及其子目录，或 core/KE.txt 只查一个文件。");
+                scope = Ask("5. 从 KE 目录开始写相对路径，用 / 分隔，不写盘符，末尾不加 /。");
+                if (!scope.StartsWith("path:", StringComparison.Ordinal)) scope = "path:" + scope;
+            }
             return new[] { root, inventory, "--sha256", pin, "--scope", scope };
         }
 
@@ -162,6 +229,7 @@ namespace KnowledgeEmber.Verify
             {
                 Console.WriteLine(Usage);
                 Console.WriteLine("core 只查两份小册文件，all 检查全部清单项。无参数进入中文交互。");
+                Console.WriteLine("path:resources/manuals 查手册及其子目录，path:core/KE.txt 只查一个文件。");
                 return 0;
             }
             if (args.Length != 6) throw new ArgumentException(Usage);
@@ -172,10 +240,10 @@ namespace KnowledgeEmber.Verify
                 else if (args[i] == "--scope" && scope == null) scope = args[i + 1];
                 else throw new ArgumentException(Usage);
             }
-            if (scope != "core" && scope != "all") throw new ArgumentException(Usage);
+            var selection = new Selection(scope);
             byte[] digest = Digest.Parse(pin);
             return new Scanner().Check(SafePath.Local(args[0], true),
-                SafePath.Local(args[1], false), digest, scope == "core");
+                SafePath.Local(args[1], false), digest, selection);
         }
 
         private static int Main(string[] args)

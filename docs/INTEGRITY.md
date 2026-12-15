@@ -16,6 +16,8 @@
 
 **已有可信分块清单时，跳过建清单。** 在包含 `check` 文件夹的交接包根目录打开 PowerShell。只想验盘，双击 `check\KE-Verify.exe`，按第 2 节的中文提示操作。要恢复，双击 `check\KE-Recover.exe`，找一份与待救目录属于同一封存版本的副本。两份来源允许有不同的损坏。新目标不得已存在，其父目录必须存在并能容纳完整副本。私人文件要另外保存。
 
+**只想先查手册时**，双击验盘器，按提示输入副本目录、分块清单和可信摘要。检查范围选 `3`，下一行只填 `resources/manuals`。程序会列出选中的文件数量和清单字节数。请先确认手里的验盘器提供第 3 项，旧版仅支持小册和全部文件。
+
 下例用于装有 Python 3.9+、随包带有 `check\ke_integrity.py` 的电脑。先从另一份可信记录核对脚本摘要。按提示输入完整本地路径，不加引号。轻量版清单如 `check\private-rescue-integrity.json`，社区版请选对应清单。两份来源均选原先放有 `release-manifest.json` 的目录。
 
 ```powershell
@@ -69,8 +71,11 @@ python scripts/ke_integrity.py create $first $inventory --release-sha256 $releas
 |---|---|---|
 | 1 | `core` | 只核对 `core/index.html` 和 `core/KE.txt` 两份小册。缺少任一清单条目就停止。其他文件的内容未查 |
 | 2 | `all` | 核对这份清单收录的所有文件。整包清单覆盖发布主清单和受控载荷。清单外文件及物理扇区未查 |
+| 3 | `path:相对路径` | 从清单中选出指定的一个文件，或指定目录及其所有子目录下的文件。不能判断模块依赖是否齐全或程序能否运行 |
 
-也可以在 PowerShell 中指定检查范围。请根据需要选用其中一条验盘命令。
+选 `3` 后，从副本根目录开始写相对路径。查一份文件可填 `core/KE.txt`。查整个手册目录可填 `resources/manuals`，不会误选 `resources/manuals-old`。用正斜杠 `/` 分隔，不写盘符、首尾斜杠、反斜杠、通配符或 `..`。匹配时忽略大小写，按清单记录的原始文件名读取。路径必须匹配至少一个清单条目，盘上存在的清单外文件也不能选。无匹配时程序停止并返回 2。
+
+也可以在 PowerShell 中指定检查范围。请根据需要选用其中一条验盘命令。以下从源码工程根目录运行，在离线交接包根目录请把程序路径换成 `.\check\KE-Verify.exe`。路径包含空格时将完整的 `path:相对路径` 用双引号括起。
 
 ```powershell
 $first = 'F:\KE'
@@ -78,9 +83,11 @@ $inventory = 'H:\KE-check\blocks.json'
 $pin = Read-Host '输入独立记录的分块清单 SHA-256'
 .\.ke\tools\KE-Verify.exe $first $inventory --sha256 $pin --scope core
 .\.ke\tools\KE-Verify.exe $first $inventory --sha256 $pin --scope all
+.\.ke\tools\KE-Verify.exe $first $inventory --sha256 $pin --scope path:resources/manuals
+.\.ke\tools\KE-Verify.exe $first $inventory --sha256 $pin --scope path:core/KE.txt
 ```
 
-两种范围都会先核对盘外摘要并检查整份 `ke-integrity-v1` 清单结构，再读取选中内容。程序只读打开文件，按 256 KiB 缓冲区顺序计算 8 MiB 分块和整文件 SHA-256。发现异常时列出相对路径、缺件或坏块，块编号从 0 开始。程序不执行被验文件，不在盘内写日志，不自动修复。
+三种范围都会先核对盘外摘要并检查整份 `ke-integrity-v1` 清单结构，再读取选中内容。范围外的文件内容不读，范围外的清单结构错误仍会阻止检查。显示的字节数是选中条目的预期总量，缺件时实际读到的字节数可能更少。程序只读打开文件，按 256 KiB 缓冲区顺序计算 8 MiB 分块和整文件 SHA-256。发现异常时列出相对路径、缺件或坏块，块编号从 0 开始。程序不执行被验文件，不在盘内写日志，不自动修复。
 
 只接受本地专用目录和目录之外的普通清单文件。程序按目录层级检查路径，拒绝网络路径、重解析点、硬链接、短路径别名、路径穿越和个人可变目录中的清单条目。请使用完整目录名。检查中途不要更换介质。
 
@@ -119,4 +126,4 @@ python -B -m unittest discover -s tests -p "test_ke_integrity.py" -v
 .\scripts\build-ke-verify.ps1 -Test
 ```
 
-`-Test` 在制作端用 Python 生成临时合成样本，串行运行刚编译的验盘程序。两组测试覆盖跨块损坏、两份互补、同块都坏、读错、目录联接、硬链接、拒绝覆盖、两种验盘范围和 460 GB 清单边界。容量测试只生成元数据。实际分发介质及完整候选盘仍需另验。
+`-Test` 在制作端用 Python 生成临时合成样本，串行运行刚编译的验盘程序。两组测试覆盖跨块损坏、两份互补、同块都坏、读错、目录联接、硬链接、拒绝覆盖、三种验盘范围和 460 GB 清单边界。路径范围测试包括相似目录、未选中损坏、非法输入和全清单结构错误。容量测试只生成元数据。实际分发介质及完整候选盘仍需另验。
