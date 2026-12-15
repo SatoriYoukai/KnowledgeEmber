@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-15",
+  "distribution": "blocked",
+  "sources": [
+    {
+      "id": "box",
+      "title": "纸盒到底能装多少",
+      "name": "探討長方體盒子邊長變化與容積的關係",
+      "by": "石玫芳 · 国立臺北教育大学",
+      "date": "2015",
+      "language": "繁体中文",
+      "pages": 7,
+      "bytes": 286533,
+      "sha256": "acf6b6b107fd6b6684732e112a20a6733f695b8fafcfc38ec642bc536f81b677",
+      "url": "https://mathseed.ntue.edu.tw/%E5%9C%8B%E5%B0%8F%E6%95%B8%E5%AD%B8%E6%8E%A2%E7%A9%B6%E6%95%99%E5%AD%B8%E4%B9%8B%E8%A8%AD%E8%A8%88%E8%88%87%E5%AF%A6%E8%B8%90/PDF%E5%85%A7%E9%A0%81/%E6%8E%A2%E8%A8%8E%E9%95%B7%E6%96%B9%E9%AB%94%E7%9B%92%E5%AD%90%E9%82%8A%E9%95%B7%E8%AE%8A%E5%8C%96%E8%88%87%E5%AE%B9%E7%A9%8D%E7%9A%84%E9%97%9C%E4%BF%82.pdf",
+      "source": "https://mathseed.ntue.edu.tw/website-3.htm",
+      "rights_url": "https://mathseed.ntue.edu.tw/%E5%9C%8B%E5%B0%8F%E6%95%B8%E5%AD%B8%E6%8E%A2%E7%A9%B6%E6%95%99%E5%AD%B8%E4%B9%8B%E8%A8%AD%E8%A8%88%E8%88%87%E5%AF%A6%E8%B8%90/%E5%9C%8B%E5%B0%8F%E6%95%B8%E5%AD%B8%E6%8E%A2%E7%A9%B6%E6%95%99%E5%AD%B8%E4%B9%8B%E8%A8%AD%E8%A8%88%E8%88%87%E5%AF%A6%E8%B8%90.pdf",
+      "rights": "见全书电子第 189 页的权利说明。未核准转发。",
+      "index": [
+        [
+          5,
+          "题面"
+        ],
+        [
+          6,
+          "解题提示"
+        ],
+        [
+          7,
+          "延伸练习"
+        ],
+        [
+          2,
+          "学生记录"
+        ]
+      ],
+      "note": "第 3 页的学生发言混淆底边与盒高。12 厘米的纸剪去 1 厘米的角，底边是 10 厘米，盒高是 1 厘米。请与第 6 页核对。",
+      "task": "拿边长 15 厘米的正方形纸，在四角各去掉一个同样的小正方形，折成无盖盒。小正方形边长选 2 或 3 厘米，哪种盒子容积更大？",
+      "solution": "先从两侧各扣掉一个角。剪 2 厘米，容积是 11 × 11 × 2 = 242 立方厘米。剪 3 厘米，容积是 9 × 9 × 3 = 243 立方厘米。后者仅多 1 立方厘米。未计纸厚。"
+    },
+    {
+      "id": "cup",
+      "title": "给一只透明瓶标刻度",
+      "name": "數學教育學習領域課程指引（小一至中六）",
+      "by": "香港课程发展议会 · 香港教育局",
+      "date": "2017",
+      "language": "繁体中文",
+      "pages": 246,
+      "bytes": 4216977,
+      "sha256": "eaaab836269aba54a803803bd02990f83598538d5c8cf95d830a3802c2e8377f",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/ME_KLACG_chi_2017_12_08.pdf",
+      "source": "https://www.edb.gov.hk/tc/curriculum-development/kla/ma/curr/index.html",
+      "rights_url": "https://www.edb.gov.hk/tc/important-notices/index.html",
+      "rights": "仅按公告范围作个人或非商业内部保存，须连同版权公告存放。第三方材料另核。",
+      "notice": {
+        "id": "cup-notice",
+        "url": "https://www.edb.gov.hk/tc/important-notices/index.html",
+        "bytes": 275646,
+        "sha256": "a4f567aae04c109c33f00cb5cf30747bc3de1d060d123bb5b0055537626a69c3"
+      },
+      "index": [
+        [
+          120,
+          "备齐材料"
+        ],
+        [
+          121,
+          "量杯图示"
+        ],
+        [
+          122,
+          "核对方法"
+        ],
+        [
+          126,
+          "比较面积"
+        ],
+        [
+          128,
+          "方格和点阵"
+        ]
+      ],
+      "note": "这两组练习见印刷页 93 至 95、99 至 101。用已有量具作基准。打印时方格可能缩放，别把格线直接当实物尺。只复核了所列课例。",
+      "task": "瓶子下窄上宽。你标出了 500 毫升和 1 升的水位。两条线的正中间，能直接标成 750 毫升吗？",
+      "solution": "不能。瓶身各处粗细不同，相同高度可容纳的水量可能不同。用有刻度的量具量出 750 毫升水，倒进空瓶后再标线。1 升等于 1,000 毫升。"
+    },
+    {
+      "id": "bike",
+      "title": "从图解里查齐补胎工具",
+      "name": "Patching a Bicycle Tire Inner Tube",
+      "by": "Brett Hartt 与其他 5 名贡献者 · iFixit",
+      "date": "2019-06-04",
+      "language": "英文",
+      "pages": 8,
+      "bytes": 2168694,
+      "sha256": "2af6993b84bbde754d1ae18a08aa3e6b4f535e22c11628fb475d0bffc4cc345a",
+      "url": "https://documents.cdn.ifixit.com/pdf/ifixit/guide_9862_en.pdf",
+      "source": "https://www.ifixit.com/Guide/Patching+a+Bicycle+Tire+Inner+Tube/9862",
+      "rights_url": "https://about.ifixit.com/Info/Licensing",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+      "rights": "© iFixit，原件未改。相关索引按 CC BY-NC-SA 3.0 署名、非商业、相同方式共享。",
+      "index": [
+        [
+          2,
+          "工具清单"
+        ],
+        [
+          3,
+          "第 1 步"
+        ],
+        [
+          4,
+          "第 2 步"
+        ],
+        [
+          5,
+          "第 3、4 步"
+        ],
+        [
+          6,
+          "第 5、6 步"
+        ],
+        [
+          7,
+          "第 7、8 步"
+        ],
+        [
+          8,
+          "第 9、10 步"
+        ]
+      ],
+      "note": "第 8 页末的跳转失效，网页上标着第 6 步的尾链也指错了地方。请按页码看。第 2 页的购物外链无需打开。仅做读图练习，未验证实操和复装。",
+      "task": "两人各看一处。一人查第 2 页列的两类工具，另一人从图片查出第 6 步在哪一页。只有一盒补胎贴片，能确认工具齐全吗？",
+      "solution": "还不能。工具清单列出补胎套件和撬胎棒。第 6 步在电子第 6 页。清单只是初筛，文中还提到记号笔等物品。"
+    }
+  ]
+}
