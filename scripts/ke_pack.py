@@ -1,4 +1,4 @@
-"""Export a deterministic fetch-only ZIP. This producer never downloads assets."""
+"""Export a deterministic download kit or a standalone reading and stockbook ZIP. No downloads."""
 
 import argparse
 import hashlib
@@ -108,10 +108,48 @@ def contents():
     return files
 
 
-def archive():
+POCKET = {
+    "core/index.html": "core/index.html",
+    "core/KE.txt": "core/KE.txt",
+    "stockbook/index.html": "examples/stockbook/index.html",
+    "stockbook/交接练习.txt": "examples/stockbook/README.md",
+}
+
+FIRST = """智识火种 · 随身版
+
+请先解压。能打开文本就能读，能打开本地网页还可以计算和打印。无需安装或登录。
+
+1　打开 core 里的 index.html。五页分别是家庭联络、物资交接、余量计算、消息核对、纸笔教学。
+   浏览器不方便时，改用文本阅读器打开 core 里的 KE.txt。需要纸质版时在浏览器中选 A4 打印。
+2　只想估算能用几天，在第 3 页填前五项。没有收发时填 0。数字还不清楚时先查账。
+3　要逐笔登记，在自己的工作目录复制 stockbook，打开其中的 index.html。
+   先按同目录的交接练习.txt 试一次。脚本不能用时可以抄写或打印纸笔交接单。
+
+小册和台账都能单独复制。把空白原件留好。台账不自动存档，请导出、读回核对后再关闭。
+填写过的卡片、印件和导出的明文记录请另行保管。不要把私人记录装回给下一位的空白包。
+本包只含本地阅读和计算材料，不含 AI、百科、机构原件或下载程序。SHA256SUMS 用于检查解压结果。
+用另一份可信记录核对 ZIP 的 SHA-256，避免把被换过的包当作原件。
+"""
+
+
+def pocket_contents():
+    # Fixed paths only. Never walk a directory that could contain a person's completed ledgers.
+    files = {"先读我.txt": FIRST.encode("utf-8")}
+    for target, relative in POCKET.items():
+        path = HERE.parent / relative
+        catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked pocket input")
+        files[target] = path.read_bytes().replace(b"\r\n", b"\n")
+    files["SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items())
+    ).encode("utf-8")
+    return files
+
+
+def archive(*, pocket=False):
+    files = pocket_contents() if pocket else contents()
     out = io.BytesIO()
     with ZipFile(out, mode="w", compression=ZIP_STORED) as kit:
-        for name, data in sorted(contents().items()):
+        for name, data in sorted(files.items()):
             info = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
@@ -119,11 +157,11 @@ def archive():
     return out.getvalue()
 
 
-def export(output):
+def export(output, *, pocket=False):
     output = output.absolute()
     catalog.require(output.suffix.lower() == ".zip" and ".." not in output.parts, "Choose a new ZIP path")
     catalog.require(not catalog.regular(output), "Output already exists")
-    payload = archive()
+    payload = archive(pocket=pocket)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as target:
         target.write(payload)
@@ -134,10 +172,11 @@ def export(output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pocket", action="store_true", help="Only the offline booklet and blank stockbook")
     parser.add_argument("--out", type=Path, required=True, help="New ZIP file. Keep the SHA-256 separately.")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(export(args.out)))
+        print(json.dumps(export(args.out, pocket=args.pocket)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.error(str(error))
 

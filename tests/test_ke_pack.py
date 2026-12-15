@@ -34,6 +34,48 @@ class Response(io.BytesIO):
         return self.url
 
 
+class PocketTests(unittest.TestCase):
+    def test_pocket_works_without_the_network_or_model_catalogue(self):
+        with patch("socket.socket.connect", side_effect=AssertionError), patch.object(
+                ke_pack.ke_plan, "plan", side_effect=AssertionError):
+            data = ke_pack.archive(pocket=True)
+            self.assertEqual(data, ke_pack.archive(pocket=True))
+        with ZipFile(io.BytesIO(data)) as z:
+            self.assertIsNone(z.testzip())
+            self.assertEqual(sorted(z.namelist()), sorted(["先读我.txt", "core/KE.txt", "core/index.html",
+                                                         "stockbook/index.html", "stockbook/交接练习.txt",
+                                                         "SHA256SUMS"]))
+            rows = z.read("SHA256SUMS").decode("utf-8").splitlines()
+            self.assertEqual(len(rows), 5)
+            pins = {name: digest for digest, name in (line.split("  ", 1) for line in rows)}
+            self.assertEqual(pins, {n: hashlib.sha256(z.read(n)).hexdigest()
+                                    for n in z.namelist() if n != "SHA256SUMS"})
+            for target, relative in ke_pack.POCKET.items():
+                self.assertEqual(z.read(target), (ROOT / relative).read_bytes().replace(b"\r\n", b"\n"))
+            self.assertIn("不自动存档", z.read("先读我.txt").decode("utf-8"))
+
+    def test_only_named_sources_are_included_and_existing_outputs_stay_untouched(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            for rel in ke_pack.POCKET.values():
+                source = base / rel
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_bytes(b"example\r\n")
+            secret = base / "examples/stockbook/filled.json"
+            secret.write_bytes(b"private-sentinel")
+            with patch.object(ke_pack, "HERE", base / "scripts"):
+                output = base / "pocket.zip"
+                meta = ke_pack.export(output, pocket=True)
+                self.assertNotIn(b"private-sentinel", output.read_bytes())
+                self.assertEqual(meta["sha256"], hashlib.sha256(output.read_bytes()).hexdigest())
+                with self.assertRaises(ValueError):
+                    ke_pack.export(output, pocket=True)
+                (base / "core/KE.txt").unlink()
+                with self.assertRaises(ValueError):
+                    ke_pack.export(base / "missing.zip", pocket=True)
+                self.assertFalse((base / "missing.zip").exists())
+
+
 class FetchKitTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

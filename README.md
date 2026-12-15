@@ -10,6 +10,12 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 
 需要逐笔登记时，把[物资流水账](examples/stockbook/index.html)复制到自己的工作目录。试用虚构的纸张账，先导出再读回，请另一人按纸单复算。[两人练习](examples/stockbook/README.md)还演示了如何用记事本加一栏和撤回改动。浏览器禁用脚本时可直接抄写或打印空表。导出的 JSON 是明文，别放回交给他人的空白盘。
 
+**只想给家人带走一份小册和空表**，可从干净的源码根目录执行以下命令。它按固定路径打包，忽略另存的个人记录。收件人先核对整包摘要，解压后打开 `先读我.txt`。无需安装 Python、下载模型或登录。
+
+```powershell
+python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip
+```
+
 [项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md)
 
 ## 给只需要下载清单的人
