@@ -13,6 +13,8 @@
 
 ## 1. 不插受损盘也能查看计划
 
+实践资料单独成册时没有 `core` 文件夹。把下方的 `$scope = 'core'` 改为 `$scope = 'path:KE.txt'`，要取装好的范例 PDF 则填 `$scope = 'path:pdf/classic.pdf'`。若用的是口袋资料夹整份清单，实践册文字的路径为 `path:practice/KE.txt`。
+
 以下 PowerShell 命令在**包含四个脚本的交接包根目录**运行，脚本放在 `check` 下。使用源码时把 `$tool` 换成 `'.\scripts\ke_salvage_xor.py'`。若手头只有四个脚本，在它们所在的目录把 `$tool` 设为 `'.\ke_salvage_xor.py'`。按提示输入路径时不加引号。
 
 ```powershell
@@ -40,7 +42,7 @@ $plan | Select-Object scope, files, bytes, parity_bytes
 
 ## 2. 确认预算，再取回
 
-在同一个 PowerShell 窗口运行。输入原先放有 `release-manifest.json` 的受损副本根目录。预算请填整数，至少为计划列出的 `bytes`。另留文件系统目录、分配单元等开销。工具只暂存一份所选文件，复读通过后在同一父目录下改名。
+在同一个 PowerShell 窗口运行。输入[该版本的根目录](INTEGRITY.md)。随身版、口袋资料夹和实践资料选原先有 `SHA256SUMS` 的那一层。阅读、轻量和社区版选原先有 `release-manifest.json` 的那一层。预算请填整数，至少为计划列出的 `bytes`。另留文件系统目录、分配单元等开销。工具只暂存一份所选文件，复读通过后在同一父目录下改名。
 
 ```powershell
 $first = Read-Host '受损 KE 根目录'
