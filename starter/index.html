@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>智识火种 · 离线交接包</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#fbf9f2;color:#153632;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;max-width:992px;padding:2rem}
+header,footer,.reading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem}
+header{border-bottom:2px solid #194f43;padding-bottom:.9rem}
+header strong{font-size:1.2rem;letter-spacing:.05em}
+header i{display:inline-block;width:.63rem;height:.88rem;border-radius:90% 12% 70% 25%;background:#bc4b14;transform:rotate(14deg);margin-right:.7rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.75rem,4.2vw,2.65rem);line-height:1.24;margin:2.05rem 0 .8rem;text-wrap:balance}
+@media screen and (max-width:425px){h1 span{display:block}}
+h2{font-size:1.12rem;margin:2rem 0 .5rem;letter-spacing:.03em}
+h3{font-size:1.12rem;line-height:1.5}
+a{color:#065d51;text-underline-offset:.24em;text-decoration-thickness:1px;font-weight:650;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #df690d;outline-offset:4px}
+p{color:#39514a}
+nav a+ a{margin-left:1.1rem}
+.lead{max-width:42rem}
+.reading{background:#12483e;color:white;margin-top:1.55rem;padding:1.4rem 1.6rem;border-radius:.35rem}
+.reading a{color:white;display:inline-block}
+.reading a:first-child{font-size:1.32rem}
+.reading a+a{margin-left:1.25rem}
+.reading p{color:#d2eae0}
+small,code,footer{font-size:.9rem}
+code{overflow-wrap:anywhere;color:#74371a;font-family:Consolas,ui-monospace,monospace}
+.choices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #4f756c}
+article{border-bottom:1px solid #b9c9bd;padding:1.1rem 1.25rem 1.2rem 0;min-width:0}
+article:nth-child(even){border-left:1px solid #b9c9bd;padding-left:1.35rem;padding-right:0}
+article b{display:block;color:#9b451f;font:650 .9rem/1.65 system-ui;margin-bottom:.25rem}
+article p{margin:.32rem 0}
+article a{margin-right:1em}
+aside{margin-top:1.35rem;border-left:3px solid #bc5225;padding-left:1rem}
+aside p+p{margin-top:.35rem}
+footer{padding:1.15rem 0;margin-top:1.65rem;border-top:1px solid #9fb3ab;color:#415b52}
+@media(max-width:680px){
+ body{padding:1rem}.reading{padding:1rem}.reading div{display:flex;align-items:baseline;gap:.6rem 1.2rem;flex-wrap:wrap}
+ .reading a+a{margin-left:0}h1,h2{margin-top:1.3rem}.choices{display:block}
+ article,article:nth-child(even){border-left:0;padding:1rem 0}article a{display:inline-block;padding:.4rem 0}
+}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ body{font:10pt/1.5 "Microsoft YaHei",sans-serif;padding:0;background:white}h1{font-size:21pt;margin:5mm 0 2mm}
+ header{padding-bottom:3mm}header nav,header i{display:none}
+ h2{margin:5mm 0 2mm}h2,h3{font-size:12pt}
+ a{color:#132924;text-decoration:none}
+ a::after{content:" (" attr(href) ")";font:8pt Consolas,monospace;color:#202825}
+ .reading{border:1px solid #67857d;margin-top:4mm;background:white;padding:4mm}
+ .reading p,.reading a{color:#142925}
+ .reading a:first-child{font-size:12pt}
+ article{padding:4mm 4mm 4mm 0;break-inside:avoid}
+ article:nth-child(even){padding-left:4mm}
+ article b,code,footer{font-size:9pt}
+ article a{display:block;margin:.75mm 0}
+ aside,footer{margin-top:5mm}footer{padding-top:4mm}
+}
+</style>
+</head>
+<body>
+<header><strong><i></i>智识火种　/　KE v0.2</strong>
+<nav><a href="AGENTS.md">接手说明</a><a href="routes.json">机器清单</a></nav></header>
+<main>
+<h1>断网能读，<span>联网时按需补齐</span></h1>
+<p class="lead">先把整个 ZIP 解压到空目录。下面的小册、台账和纸笔练习已经在手边。原件、百科和模型等到需要时再取。</p>
+<div class="reading"><div><a href="pocket/core/index.html">打开随身小册 →</a><a href="pocket/core/KE.txt">纯文本</a><a href="pocket/stockbook/index.html">空白台账</a></div><p>直接复制 pocket 文件夹</p></div>
+<h2>按手头的事选一项</h2>
+<div class="choices">
+<article><b>01　现在就能用</b><h3>两人练习，互相复核</h3>
+<p>一人记账，一人复算。也可以用方格和纸片给孩子上课。原版配图另取。</p>
+<a href="practice/index.html">观察和交接</a><a href="practice/parity-lesson/index.html">纸笔翻格课</a></article>
+<article><b>02　联网补原文</b><h3>做一份可以独立阅读的资料夹</h3>
+<p>用 seed 还原约 38 MB 的静态资料夹。另有三道读图和测量题，配套资料不到 7 MB。</p>
+<a href="seed/AGENTS.md">静态版复原</a><a href="readings/AGENTS.md">补充阅读</a></article>
+<article><b>03　先算空间</b><h3>准备地图、图文百科和模型</h3>
+<p>用 take 比较六档容量。在同一张盘上，还能选不同的大模型组合。只出计划不会下载。</p>
+<a href="capacity.html">试算余量</a><a href="take/AGENTS.md">取件步骤</a><a href="take/plans.json">来源表</a></article>
+<article><b>04　先保留原件</b><h3>取回一件损坏的资料</h3>
+<p>修复要有可信的盘外清单和另一份可读来源。手边是扫码小册时，直接扫描 01 至 11 读正文。</p>
+<a href="repair/AGENTS.md">异地补块</a><a href="paper.txt">扫码小册还原</a></article>
+</div>
+<aside><p><strong>交给自己的 Agent</strong>　先看 <a href="AGENTS.md">AGENTS.md</a> 和 <a href="routes.json">routes.json</a>。核对可信的整包摘要后，用 <code>python -I -B check.py</code> 复查解压内容。</p>
+<p>把选中的子目录另复制到工作区，再按说明取件。个人记录另存。请不要转发填过的表格或整套第三方原件。</p></aside>
+</main>
+<footer><span>离线交接包　·　个人候选版</span><span>首次核对需要独立可信的摘要</span></footer>
+</body>
+</html>

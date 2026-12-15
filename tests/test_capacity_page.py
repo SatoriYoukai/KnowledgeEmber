@@ -8,6 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ke_plan as planner
+import ke_catalog
+import ke_pack
 
 HTML = (ROOT / "examples/capacity/index.html").read_text(encoding="utf8")
 GB = planner.frontier.GB
@@ -19,6 +21,28 @@ def data(name):
 
 
 class CapacityPage(unittest.TestCase):
+    def test_take_and_source_commands_choose_identical_direct_inputs(self):
+        doc = ke_pack.plan_index()
+        self.assertIn('<code id="take">python -I -B take/ke_fetch.py plan --capacity 128 '
+                      '--profile community --omit-map-pages --wiki-mirror kiwix --json</code>', HTML)
+        self.assertIn('<code id="command">python -B scripts/ke_plan.py --capacity 128 '
+                      '--profile community --map-text --wiki-mirror kiwix --json</code>', HTML)
+        self.assertIn('python -I -B take/ke_map_text.py plan', HTML)
+        self.assertIn('const kitSize=samePlan?size:128;', HTML)
+        def identities(rows):
+            return {(r["url"], r["bytes"], r["cache"], r.get("sha256"), r.get("sha512")) for r in rows}
+        for capacity, _, _, preferred in data("disks"):
+            for opt in planner.frontier.same_disk(capacity):
+                key = opt["profile"]
+                kit_size = capacity if key == preferred or capacity == 128 else 128
+                plan = planner.plan(capacity, key, map_text=True, wiki_mirror="kiwix")
+                profile, selection = ke_pack.ke_fetch.select(
+                    doc, kit_size, key, wiki_mirror="kiwix", omit_map_pages=True)
+                rows = ke_catalog.downloads(selection)
+                self.assertEqual(profile, key)
+                self.assertEqual(len(rows), plan["download_count"])
+                self.assertEqual(identities(rows.values()), identities(plan["downloads"]))
+
     def test_fixed_scope_and_public_numbers(self):
         rows = data("models")
         self.assertEqual([row[0] for row in rows], list(planner.frontier.FULL_PROFILES))

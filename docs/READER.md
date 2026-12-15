@@ -17,15 +17,19 @@
 ```powershell
 $modules = 'ke-web','ocr','maps','map-ui','glyphs','manuals'
 python -B scripts/ke_catalog.py check
-python -B scripts/ke_catalog.py plan @modules --json
+python -B scripts/ke_inputs.py plan --map-text @modules
+python -I -B scripts/ke_map_text.py plan
 ```
 
-空缓存 56 个直接输入合计 422,578,156 字节，已计入在制作机使用的 SDK。另有浙江区域地图的 Range 请求，受累计账本约束。确认下载预算、磁盘空间和依赖后再执行。已有下载包时可以复用其中按摘要命名的缓存。
+旧版 56 件中有两份网页已不能原样重取。现在建议单独[核对四份交付正文](MAP-TEXT.md)，其余 52 个直取件空缓存合计 422,439,119 字节，已计入制作机用的 SDK。四份来源页另预留 400,000 字节响应预算。浙江区域地图的 Range 请求受累计账本约束。确认下载预算、磁盘空间和依赖后再执行。有四份已验 TXT 时按原名放入专用的 `.ke/map-text` 目录，跳过第二行的 fetch。复用下载包时，将按摘要命名的缓存放入 `.ke/assets`。保留旧版的完整四份网页和对应摘要时仍可按[原始模块方案](MODULES.md)单独复现。
 
 ```powershell
-python -B scripts/ke_catalog.py fetch --budget-bytes 422578156 @modules
-python -B scripts/ke_catalog.py verify @modules
-python -B scripts/ke_catalog.py seed @modules
+if (!(Test-Path -LiteralPath .ke)) { New-Item -ItemType Directory .ke -ErrorAction Stop }
+python -I -B scripts/ke_map_text.py fetch --out .ke/map-text --budget-bytes 400000
+python -I -B scripts/ke_map_text.py verify --out .ke/map-text
+python -B scripts/ke_inputs.py fetch --map-text --budget-bytes 422439119 @modules
+python -B scripts/ke_inputs.py verify --map-text @modules
+python -B scripts/ke_inputs.py seed --map-text @modules
 powershell.exe -NoProfile -File scripts/build-ke-web.ps1 -Offline
 python -B scripts/prepare-ocr.py
 python -B scripts/prepare-map-ui.py
@@ -36,7 +40,7 @@ node scripts/prepare-map-glyphs.mjs --resume
 
 ```powershell
 python -B scripts/prepare-zhejiang-map.py --init-budget
-python -B scripts/prepare-zhejiang-map.py
+python -B scripts/prepare-zhejiang-map.py --verified-source-text .ke/map-text
 ```
 
 下面使用可直接取回的四份 PDF。在已有九份原文的场景，改用[已审快照迁移](CONTENT.md)，或者把 `--manuals-from` 指向经核对的成品根目录。工具重新验证整个原文子目录，只取通过白名单检查的内容。旧速查卡、档案以外的文件及个人目录不能混入。
@@ -56,3 +60,12 @@ python -B scripts/ke_reader.py build @target --sha256 $plan.expected_manifest_sh
 ```
 
 计划和组装两次核验来源、组件凭据和文件，成品落盘后按同一摘要复验。发生中断时保留现场，在新的空路径重做计划。复制到目标介质前另做[分块清单](INTEGRITY.md)，复验实际副本，并按[交接演练](HANDOFF.md)在断网、只读、中文路径下检查退出清理、地图稀有字和识字误差。软件、字体、地图和原文的传播授权仍需逐件确认。
+
+## 只有交接包时
+
+在[统一交接包](STARTER.md)的解压根目录运行以下两条只读命令。第一条借用 32 GB 档的来源表，按六个模块筛出同一批 52 件，排除了模型、语音和百科。第二条另列四份正文。两条都不下载。实际取件时将 `take` 另复制到工作区，按其中的 `AGENTS.md` 操作。制作端仍需对应版本的源码、区域地图和构建环境。
+
+```powershell
+python -I -B take/ke_fetch.py plan --capacity 32 --module ke-web ocr maps map-ui glyphs manuals --omit-map-pages --json
+python -I -B take/ke_map_text.py plan
+```

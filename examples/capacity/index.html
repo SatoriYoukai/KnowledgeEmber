@@ -43,7 +43,8 @@ input{width:100%;font-weight:500}
 .budget i{height:1em;width:2px;background:var(--mark);display:inline-block;margin:0 .4em -.12em 0}
 .outcome{margin:1.25rem 0;border-left:4px solid var(--green);padding-left:.95rem}
 #result{font-weight:650;margin-bottom:.25rem}
-code{font-family:Consolas,monospace;overflow-wrap:anywhere;white-space:normal;font-size:.9rem}
+code{display:block;line-height:1.42;font-family:Consolas,monospace;overflow-wrap:anywhere;white-space:normal;font-size:.9rem}
+.location{margin:.7rem 0 .16rem;font-size:.88rem;font-weight:650;color:var(--muted)}
 details{padding:.7rem 0;border-top:1px solid var(--rule);margin:1.4rem 0 0}
 summary{font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:.91rem;line-height:1.5}
@@ -72,7 +73,8 @@ p+p{margin-top:.45rem}
  html{color-scheme:light;--paper:white;--ink:black;--muted:#343434;--green:#163e34;--rule:#aaa;--rust:black;--track:#ddd;--soft:#eee}
  body{max-width:none;font-size:10pt;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  h1{font-size:21pt;margin-top:.7rem}
- .form,details{display:none}p,.foot,small,table,.compact,code{font-size:9.2pt}
+ .form,details{display:none}p,.foot,small,table,.compact,code,.location{font-size:9.2pt}
+ .location{margin:.4rem 0 0}.outcome{margin:.65rem 0}code{line-height:1.32}
  .row{grid-template-columns:1.52fr .76fr .76fr 2.35fr 1.18fr;gap:.5rem;padding:.56rem .38rem}
  .row:first-child{display:grid}
  .row>span:nth-child(n),.row:not(:first-child)>span:nth-child(4){grid-area:auto}
@@ -108,7 +110,14 @@ p+p{margin-top:.45rem}
 <div class="outcome" aria-live="polite" aria-atomic="true">
 <p id="result">要保留 35B 和 25 GB 新资料，128 GB 档可行。两代都保留，需 256 GB 档。</p>
 <p class="compact" id="choice">保留 35B 的设置比只带小模型多占约 35.11 GB。模型能否运行还取决于电脑。</p>
-<code id="command">python -B scripts/ke_plan.py --capacity 128 --profile community --json</code>
+<div id="commands">
+<p class="location">有 Agent 交接包，在解压根目录列取件计划</p>
+<code id="take">python -I -B take/ke_fetch.py plan --capacity 128 --profile community --omit-map-pages --wiki-mirror kiwix --json</code>
+<code>python -I -B take/ke_map_text.py plan</code>
+<p class="compact" id="equivalent" hidden></p>
+<p class="location">有完整源码，在仓库根目录列制盘计划</p>
+<code id="command">python -B scripts/ke_plan.py --capacity 128 --profile community --map-text --wiki-mirror kiwix --json</code>
+</div>
 </div>
 </div>
 <h2>六档制盘预算</h2>
@@ -125,7 +134,7 @@ p+p{margin-top:.45rem}
 <p class="foot">8 GB 只带小册和 1.7B 等基础件。32 GB 增加 9B、地图、识字和转写。64 GB 起带图文百科和编程工具。128 GB 默认加 35B，256 与 512 GB 默认保留两代。</p>
 <details><summary>怎样核对预算和实际大小</summary>
 <p>一 GB 按十亿字节计。可新增资料等于组装上限减去基础占用和恢复预留。每个方案都用相同预留，表中的基础和差额按字节比较，再四舍五入到 0.01 GB。目标线超出刻度时隐藏。</p>
-<p>优先采用该容量的默认模型组合。若装不下，用达到资料目标且直取量最少的组合。切换目标只改变试算。上面的命令在源码根目录运行，生成固定组合的下载计划，不会替你下载、预订空间或修改资料集。</p>
+<p>优先采用该容量的默认模型组合。若装不下，用达到资料目标且直取量最少的组合。上面的命令只列计划，不下载。交接包按组合列直取件，制盘需要完整源码。表中按原始计划统计件数，建议命令把四份地图网页改为另验正文，用同版百科镜像。</p>
 <p>下载量按空缓存的固定公开输入计算，未含区域地图分段请求、历史网页、协议开销、重试和编译暂存。制作与恢复都另需足够的可用空间。用实际分块清单重新计算纠错开销。64 GB 档按建议装入新资料后，完整 XOR 约需 3.19 GB，可从未分配的空间补足。</p>
 </details>
 <p class="foot">按 v0.2 清单估算。社区版实物含主清单约 76.88 GB。预算不代表已装入全部新资料、硬件可用或获准分发。另存一份异地副本。</p>
@@ -174,7 +183,7 @@ function update(){
   el[4].textContent=diff===0?"刚好":(diff<0?"差 ":"余 ")+amount(Math.abs(diff));
  });
  const both=first(3);
- $("command").hidden=selected===-1;
+ $("commands").hidden=selected===-1;
  if(selected===-1){
    const next=first(0),less=target-(pool-models[0][1]);
    $("result").textContent="这一档的四种组合都装不下。";
@@ -184,7 +193,13 @@ function update(){
  const remain=pool-models[selected][1]-target;
  $("result").textContent="按当前目标，建议"+optional[selected]+"，上限内另余 "+amount(remain)+" GB。";
  $("choice").textContent=selected===3?"两代都装得下。改为只保留 35B，可多留 "+fmt(models[3][1]-models[2][1])+" GB。":both?"若两代都保留，按此目标至少需要 "+both+" GB 档。模型能否运行还取决于电脑。":"按此目标，双大模型组合在六档中都放不下。";
- $("command").textContent="python -B scripts/ke_plan.py --capacity "+size+" --profile "+models[selected][0]+" --json";
+ const profile=models[selected][0];
+ const samePlan=profile===preferred||size===128;
+ const kitSize=samePlan?size:128;
+ $("take").textContent="python -I -B take/ke_fetch.py plan --capacity "+kitSize+" --profile "+profile+" --omit-map-pages --wiki-mirror kiwix --json";
+ $("equivalent").hidden=samePlan;
+ $("equivalent").textContent=samePlan?"":"交接包借用 128 GB 的同组合直取表。取件内容相同，实际制盘预算仍按 "+size+" GB 计算。";
+ $("command").textContent="python -B scripts/ke_plan.py --capacity "+size+" --profile "+profile+" --map-text --wiki-mirror kiwix --json";
 }
 controls.forEach(b=>b.addEventListener("click",()=>{controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update()}));
 $("goal").addEventListener("input",update);

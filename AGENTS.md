@@ -17,3 +17,4 @@
 15. 需要精确保留现有版本，先核对该版本的分块清单和计划，按[原版保留包](docs/KEEP.md)分开保存难重做的内容和普通取件。只在指定的已验安装包内按内容比对。`stored`、`base` 只恢复部分项目。借原盘做 `check --scope all` 时要说明直取件仍来自原盘。切勿把这项检查当成全盘异地备份或已写出的完整副本。
 16. 一张纸保留小册用[扫码正文](docs/PAPER.md)。只接受锁定的空白小册。交付前用独立解码器核对各码，并用单独的 `ke_leaf.py` 试还原。验收卡仅记录摘要，两张纸用途不同。
 17. [补充阅读](docs/READINGS.md)独立于封存盘和静态重建包。用 `python -I -B scripts/ke_readings.py plan` 列出直取件和预算。按需选择 `box`、`cup`、`bike`。不可跳过配套公告。只在指定用途内保存原件，交接空白取件包。未经复核的图解只用来练习查证。
+18. 未确定收件人只需要哪一件时，可用[统一交接包](docs/STARTER.md)。先运行 `python -I -B scripts/ke_starter.py`，核对预期摘要后生成。解压后从 `routes.json` 读取计划，不能把计划命令当作下载授权。操作前另复制所选子目录。若只需[静态重建包](docs/SEED.md)，`python -I -B scripts/ke_seed.py --from-source` 无需已有成品，只核对模板。
