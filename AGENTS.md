@@ -14,3 +14,4 @@
 12. 当前重新制作含地图的档位时，优先读[冻结正文计划](docs/PLAN.md)。32 GB 加 `--map-text`，64 GB 以上可再加 `--wiki-mirror kiwix`。未经核验不能把动态网页冒充原档。独立包用 `--omit-map-pages`，另交四份已验 TXT。若只需从损坏副本取回小册，使用[局部取回](docs/SALVAGE.md)，不要把选中项通过说成整盘合格。
 13. [选取小册或原文并纠错](docs/SALVAGE-XOR.md)要先核验完整的盘外 XOR 文件。工具可能读取同组未选项目，只写选中内容。严格只读指定原件时，使用普通的局部取回工具。
 14. [异地补块](docs/BLOCKS.md)仅传指定单件所需的 8 MiB 块和末块。制作独立包用 `python -B scripts/ke_pack.py --repair --out .ke/KE-Repair.zip`。需求单能透露原件身份，勿擅自外发。只有 [ke_ranges.py fetch](docs/RANGES.md) 会联网补块。先按单件核对来源、区段、需求单摘要和字节预算，恢复到新目录并另验。
+15. 需要精确保留现有版本，先核对该版本的分块清单和计划，按[原版保留包](docs/KEEP.md)分开保存难重做的内容和普通取件。只在指定的已验安装包内按内容比对。`stored`、`base` 只恢复部分项目。借原盘做 `check --scope all` 时要说明直取件仍来自原盘。切勿把这项检查当成全盘异地备份或已写出的完整副本。
