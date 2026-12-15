@@ -1,0 +1,452 @@
+{
+  "schema": "KE/evaluation/cpu-book/1",
+  "date": "2026-12-15",
+  "source_revision": "4cfcb6a2fb67b667ac0cc4d5fad83e8b87314073",
+  "platform": "Windows x64; shared host; CPU only; private single-turn lab; mixed storage, see model rows",
+  "run_order": [
+    "1.7b",
+    "4b",
+    "9b",
+    "35b",
+    "27b"
+  ],
+  "program_sha256": "e4874e20e64ef0c4f3c4985aa8b55783ddadc7dd327492e8555cf0b570166566",
+  "protocol_sha256": "0d32611ddae3ff311dde000275a7e0ebefc5c7dd157325e0029e4c1108456121",
+  "protocol": {
+    "schema": 1,
+    "prompts": {
+      "Q01": "4dc22654e30b9cc5d2ac389ef065594b661076d2e97174c00af732507012e740",
+      "Q02": "b5999cc98b6622cd7d04da7a205ad11ef0201cce1b9043003f39145a96e7a049",
+      "Q03": "83651dc19f38f321f08fa0a6c162f60db9b223286ce827359287e93adfd3b1b9",
+      "Q04": "3ea041083b4b06ed88c3dc844e194c17ef724b0ecdc290bdb13a8c3321442b1c"
+    },
+    "rubric_sha256": "15801c249ec57ca91309eace08699614919f0807536e4bda6857f1522f163027",
+    "tasks_sha256": "27c27be8c8006148bda01f9153fa70534997a027c4b49baed1a83b949332a2bf",
+    "variant": "expert",
+    "model_bytes": {
+      "1.7b": 1768720512,
+      "4b": 3543441312,
+      "9b": 5680522464,
+      "27b": 18973870528,
+      "35b": 32897838496
+    },
+    "arguments": [
+      "--prefetch",
+      "off",
+      "--lazy-mode",
+      "on",
+      "--no-warmup",
+      "--no-repack",
+      "--offline",
+      "--device",
+      "none",
+      "--load-mode",
+      "mmap",
+      "-ngl",
+      "0",
+      "--temp",
+      "0",
+      "--reasoning",
+      "off",
+      "-t",
+      "3",
+      "-tb",
+      "3",
+      "-c",
+      "2048",
+      "-b",
+      "64",
+      "-ub",
+      "64",
+      "-n",
+      "192",
+      "-lv",
+      "5"
+    ],
+    "working_set_mib": 2300,
+    "attempts_per_case": 1,
+    "consecutive_incomplete_stop": 2,
+    "maximum_seconds_per_process": 300,
+    "scoring": "normal_eog_valid_utf8_then_blind_review_of_two_criteria"
+  },
+  "find_sha256": "1207c264a2ecfbdbe29b4c4047fe38b6b3799f1315ab73edb708496e2642519b",
+  "limits": {
+    "preflight_free_commit_mib": 5360,
+    "preflight_free_physical_mib": 6550,
+    "preflight_timeout_s": 480,
+    "minimum_commit_mib": 3200,
+    "minimum_physical_mib": 3400,
+    "job_commit_limit_mib": 1550,
+    "process_working_set_limit_mib": 2300
+  },
+  "review": {
+    "method": "two independent blinded agent reviews; reconcile differences before revealing model ID",
+    "complete": 3,
+    "criteria_per_answer": 2,
+    "agreement": 3,
+    "adjudicated": 0,
+    "incomplete_unscored": true
+  },
+  "results": [
+    {
+      "model": "1.7b",
+      "storage": "local NVMe temporary copy",
+      "model_sha256": [
+        "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+      ],
+      "completed": 3,
+      "started": 3,
+      "points": 3,
+      "scored_max": 6,
+      "fully_correct": 0,
+      "format": {
+        "passed": 0,
+        "scored": 3
+      },
+      "tag": {
+        "passed": 0,
+        "scored": 0
+      },
+      "citation": {
+        "passed": 0,
+        "scored": 0
+      },
+      "abstention": {
+        "passed": 0,
+        "scored": 0
+      },
+      "median_first_token_seconds": 5.4285,
+      "median_process_seconds": 9.688,
+      "by_case": [
+        {
+          "id": "Q01",
+          "status": "complete",
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 5.234,
+            "min_commit_mib": 5077,
+            "min_phys_mib": 4482,
+            "peak_rss_bytes": 1409765376,
+            "peak_job_bytes": 189091840
+          },
+          "prompt_tokens": 269,
+          "output_tokens": 21,
+          "first_token_s": 3.80844,
+          "end_s": 4.948387,
+          "mechanical": {
+            "format_ok": false,
+            "tag_ok": null,
+            "citation_hit": null
+          },
+          "criteria_earned": [
+            0,
+            1
+          ],
+          "adjudicated": false
+        },
+        {
+          "id": "Q02",
+          "status": "complete",
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 21.188,
+            "min_commit_mib": 5864,
+            "min_phys_mib": 5219,
+            "peak_rss_bytes": 1410805760,
+            "peak_job_bytes": 189267968
+          },
+          "prompt_tokens": 617,
+          "output_tokens": 179,
+          "first_token_s": 10.840708,
+          "end_s": 20.974089,
+          "mechanical": {
+            "format_ok": false,
+            "tag_ok": null,
+            "citation_hit": null
+          },
+          "criteria_earned": [
+            1,
+            0
+          ],
+          "adjudicated": false
+        },
+        {
+          "id": "Q03",
+          "status": "complete",
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 9.688,
+            "min_commit_mib": 4625,
+            "min_phys_mib": 3784,
+            "peak_rss_bytes": 1410109440,
+            "peak_job_bytes": 189218816
+          },
+          "prompt_tokens": 382,
+          "output_tokens": 69,
+          "first_token_s": 5.42847,
+          "end_s": 9.477269,
+          "mechanical": {
+            "format_ok": false,
+            "tag_ok": null,
+            "citation_hit": null
+          },
+          "criteria_earned": [
+            0,
+            1
+          ],
+          "adjudicated": false
+        },
+        {
+          "id": "Q04",
+          "status": "preflight_timeout",
+          "criteria_earned": null,
+          "adjudicated": null
+        }
+      ]
+    },
+    {
+      "model": "4b",
+      "storage": "local NVMe temporary copy",
+      "model_sha256": [
+        "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9"
+      ],
+      "completed": 0,
+      "started": 0,
+      "points": 0,
+      "scored_max": 0,
+      "fully_correct": 0,
+      "format": {
+        "passed": 0,
+        "scored": 0
+      },
+      "tag": {
+        "passed": 0,
+        "scored": 0
+      },
+      "citation": {
+        "passed": 0,
+        "scored": 0
+      },
+      "abstention": {
+        "passed": 0,
+        "scored": 0
+      },
+      "median_first_token_seconds": null,
+      "median_process_seconds": null,
+      "by_case": [
+        {
+          "id": "Q01",
+          "status": "preflight_timeout",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q02",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q03",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q04",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        }
+      ]
+    },
+    {
+      "model": "9b",
+      "storage": "local NVMe temporary copy",
+      "model_sha256": [
+        "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+      ],
+      "completed": 0,
+      "started": 1,
+      "points": 0,
+      "scored_max": 0,
+      "fully_correct": 0,
+      "format": {
+        "passed": 0,
+        "scored": 0
+      },
+      "tag": {
+        "passed": 0,
+        "scored": 0
+      },
+      "citation": {
+        "passed": 0,
+        "scored": 0
+      },
+      "abstention": {
+        "passed": 0,
+        "scored": 0
+      },
+      "median_first_token_seconds": null,
+      "median_process_seconds": null,
+      "by_case": [
+        {
+          "id": "Q01",
+          "status": "memory",
+          "process": {
+            "exit_code": 4,
+            "stopped": "memory",
+            "seconds": 6.797,
+            "min_commit_mib": 4649,
+            "min_phys_mib": 3283,
+            "peak_rss_bytes": 2126401536,
+            "peak_job_bytes": 293429248
+          },
+          "prompt_tokens": 260,
+          "output_tokens": null,
+          "first_token_s": null,
+          "end_s": null,
+          "mechanical": null,
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q02",
+          "status": "preflight_timeout",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q03",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q04",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        }
+      ]
+    },
+    {
+      "model": "35b",
+      "storage": "existing read-only external preview",
+      "model_sha256": [
+        "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+        "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+        "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+      ],
+      "completed": 0,
+      "started": 0,
+      "points": 0,
+      "scored_max": 0,
+      "fully_correct": 0,
+      "format": {
+        "passed": 0,
+        "scored": 0
+      },
+      "tag": {
+        "passed": 0,
+        "scored": 0
+      },
+      "citation": {
+        "passed": 0,
+        "scored": 0
+      },
+      "abstention": {
+        "passed": 0,
+        "scored": 0
+      },
+      "median_first_token_seconds": null,
+      "median_process_seconds": null,
+      "by_case": [
+        {
+          "id": "Q01",
+          "status": "preflight_timeout",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q02",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q03",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q04",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        }
+      ]
+    },
+    {
+      "model": "27b",
+      "storage": "local NVMe temporary copy",
+      "model_sha256": [
+        "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+      ],
+      "completed": 0,
+      "started": 0,
+      "points": 0,
+      "scored_max": 0,
+      "fully_correct": 0,
+      "format": {
+        "passed": 0,
+        "scored": 0
+      },
+      "tag": {
+        "passed": 0,
+        "scored": 0
+      },
+      "citation": {
+        "passed": 0,
+        "scored": 0
+      },
+      "abstention": {
+        "passed": 0,
+        "scored": 0
+      },
+      "median_first_token_seconds": null,
+      "median_process_seconds": null,
+      "by_case": [
+        {
+          "id": "Q01",
+          "status": "preflight_timeout",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q02",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q03",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        },
+        {
+          "id": "Q04",
+          "status": "not_started",
+          "criteria_earned": null,
+          "adjudicated": null
+        }
+      ]
+    }
+  ],
+  "common_to_all": []
+}
