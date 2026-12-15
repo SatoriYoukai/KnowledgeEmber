@@ -8,10 +8,11 @@ import runpy
 import sys
 
 if __package__:
-    from . import ke_catalog as catalog, ke_frontier as frontier
+    from . import ke_catalog as catalog, ke_frontier as frontier, ke_inputs
 else:
     import ke_catalog as catalog
     import ke_frontier as frontier
+    import ke_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
 require = catalog.require
@@ -159,7 +160,7 @@ def recipes(selection, assembly):
     return result
 
 
-def collect(selection, index):
+def collect(selection, index, wiki_mirror=None):
     pdfs, originals = manuals(selection)
     repo, ranges, archive, seed_modules = [], [], [], []
     seed_bytes = 0
@@ -179,7 +180,10 @@ def collect(selection, index):
                 use = dict(module=key, action="build")
                 if key == "wiki":
                     wiki = read("config/wiki-content-windows-x64.json")
-                    require(wiki["source"] == row["url"] and wiki["bytes"] == row["bytes"]
+                    url = wiki["source"]
+                    if wiki_mirror is not None:
+                        url = ke_inputs.ke_fetch.mirror_url(dict(row, url=url), wiki_mirror)
+                    require(url == row["url"] and wiki["bytes"] == row["bytes"]
                             and wiki["sha256"] == row["sha256"], "ZIM lock mismatch")
                     use.update(action="copy", target=catalog.relative(wiki["target"]))
                 elif key == "manuals":
@@ -193,7 +197,7 @@ def collect(selection, index):
     return repo, ranges, dict(included=False, originals=originals, snapshots=archive), seed_modules, seed_bytes
 
 
-def steps(media, selection, budget, seeds):
+def steps(media, selection, budget, seeds, map_text=False, wiki_mirror=None):
     profile, capacity = media["profile"], media["capacity_gb"]
     if "retained" in media:
         capacity = f"{capacity}-{profile}"
@@ -214,12 +218,22 @@ def steps(media, selection, budget, seeds):
     step("在干净克隆根目录的同一 Windows x64 PowerShell 会话逐条检查退出码。失败即停，使用空的专用输出目录。",
          '$env:PYTHONUTF8 = "1"', f'$preview = Join-Path (Get-Location) "{preview}"',
          prepare + " --plan", r".\scripts\build-launcher.ps1 -Test")
+    if map_text:
+        step("先取四份冻结正文。已有同版 .ke/map-text 时只执行 verify。没有核验历史网页字节。",
+             "python -I -B scripts/ke_map_text.py plan",
+             "if (-not (Test-Path -LiteralPath .ke)) { New-Item -ItemType Directory -Path .ke -ErrorAction Stop }",
+             f"python -I -B scripts/ke_map_text.py fetch --out .ke/map-text --budget-bytes {ke_inputs.ke_map_text.BUDGET}",
+             "python -I -B scripts/ke_map_text.py verify --out .ke/map-text")
+    text_arg = " --map-text" if map_text else ""
+    opts = text_arg + (f" --wiki-mirror {wiki_mirror}" if wiki_mirror else "")
+    fetcher = "python -B scripts/" + ("ke_inputs.py" if opts else "ke_catalog.py")
     step("确认下载量、制作盘空间、来源和许可，批准联网后串行获取。每个预算只约束对应脚本。",
-         f"python -B scripts/ke_catalog.py fetch --budget-bytes {budget} {names}",
-         f"python -B scripts/ke_catalog.py verify {names}")
+         f"{fetcher} fetch{opts} --budget-bytes {budget} {names}",
+         f"{fetcher} verify{opts} {names}")
     if seeds:
+        seed_cmd = "ke_inputs.py seed --map-text" if map_text else "ke_catalog.py seed"
         step("仅复制构建需要的暂存输入。" + ("组装直接使用已验的 ZIM 缓存。" if "wiki" in selection else ""),
-             "python -B scripts/ke_catalog.py seed " + " ".join(seeds))
+             "python -B scripts/" + seed_cmd + " " + " ".join(seeds))
     for name, mod in selection.items():
         builder = mod["builder"]
         command = f"python -B {builder}"
@@ -234,7 +248,7 @@ def steps(media, selection, budget, seeds):
         elif name == "maps":
             step("仅专用 Range。先核对原累计账本。旧账本丢失立即停止并恢复。"
                  "确认从未使用过的新工作区才按 docs/MODULES.md 完成首次登记。禁止整包下载。",
-                 command)
+                 command + (" --verified-source-text .ke/map-text" if map_text else ""))
         elif name == "glyphs":
             step(mod["label"], "node " + builder)
         elif name == "codex":
@@ -251,7 +265,7 @@ def steps(media, selection, budget, seeds):
     return tasks
 
 
-def plan(capacity, profile=None):
+def plan(capacity, profile=None, *, map_text=False, wiki_mirror=None):
     if profile is None:
         matches = [row for row in frontier.frontier() if row["capacity_gb"] == capacity]
     else:
@@ -259,20 +273,27 @@ def plan(capacity, profile=None):
     require(len(matches) == 1, "No matching build fits this capacity and reserve. Check ke_frontier.py.")
     media = matches[0]
     selection = select_modules(media["modules"], catalog.read_catalog())
+    selection = ke_inputs.select(selection, map_text, wiki_mirror)
     direct = {}
     installed, reserve = add_models(media, direct)
-    repo, ranges, archive, seeds, seed_bytes = collect(selection, direct)
+    repo, ranges, archive, seeds, seed_bytes = collect(selection, direct, wiki_mirror)
     downloads = list(direct.values())
     total = sum(row["bytes"] for row in downloads)
     budget = catalog.plan(selection)["download_bytes"]
-    return dict(
+    report = dict(
         schema=1, status="distribution_blocked", media=media, modules=recipes(selection, media["modules"]),
         download_count=len(downloads), download_bytes=total, catalog_download_bytes=budget,
         downloads=downloads, range_only=ranges, repository_inputs=repo, optional_archive=archive,
         staging=dict(cache_bytes=total, seed_copy_bytes=seed_bytes, preview_model_runtime_bytes=installed,
                      free_space_reserve_bytes=reserve, peak_bytes=None),
-        steps=steps(media, selection, budget, seeds),
+        steps=steps(media, selection, budget, seeds, map_text, wiki_mirror),
     )
+    if map_text:
+        report["map_text"] = ke_inputs.text_plan()
+        report["staging"]["map_text_bytes"] = report["map_text"]["text_bytes"]
+    if wiki_mirror:
+        report["wiki_mirror"] = wiki_mirror
+    return report
 
 
 def render(report):
@@ -289,6 +310,10 @@ def render(report):
     if "retained" in m:
         yield (f"同盘备选。另存大模型 {'、'.join(m['retained']) or '无'}。"
                f"扣除恢复预留，新增资料预算合计最多 {m['content_budget_bytes']} B，已含拟增资料。")
+    if "map_text" in report:
+        block = report["map_text"]
+        yield (f"四份地图来源正文另取，交付文本 {block['text_bytes']} B，响应载荷另限 {block['budget_bytes']} B。"
+               "只核验冻结正文，不宣称原 HTML 相同。")
     yield "\n模块与依赖"
     for key, mod in report["modules"].items():
         yield f"{key}  {mod['label']}  依赖 {', '.join(mod['requires']) or '-'}  {mod.get('receipt', '')}"
@@ -325,9 +350,11 @@ def main(argv=None):
     parser.add_argument("--profile", choices=frontier.FULL_PROFILES,
                         help="Optional full-library choice from ke_frontier.py --compare-gb")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--map-text", action="store_true", help="Verify the four map texts separately")
+    parser.add_argument("--wiki-mirror", choices=sorted(ke_inputs.ke_fetch.WIKI_MIRRORS))
     args = parser.parse_args(argv)
     try:
-        report = plan(args.capacity, args.profile)
+        report = plan(args.capacity, args.profile, map_text=args.map_text, wiki_mirror=args.wiki_mirror)
         print(json.dumps(report, indent=2) if args.json else "\n".join(render(report)))
     except (ValueError, TypeError, KeyError, OSError, AttributeError, IndexError) as exc:
         parser.error(f"Cannot plan from these locks: {exc}")

@@ -22,7 +22,7 @@ GUIDE = """# KE 公开输入取件封套
 
 适用于接手的 Agent 和人工复核。仅提供普通下载项，使用 Python 3.10+ 标准库，无需 GitHub 仓库权限。
 先从可信独立渠道取得 ZIP 的 SHA-256，解压前比对整包摘要。解压到干净的新目录。不要信任来源不明的脚本。
-包内 SHA256SUMS 用于检出文件变化，不能证明发布者身份。只运行 ke_fetch.py，不安装、解包或执行任何下载内容。
+包内 SHA256SUMS 用于检出文件变化，不能证明发布者身份。取件用 ke_fetch.py。地图来源正文另有 ke_map_text.py，不安装、解包或执行下载内容。
 
 ## 选定档位
 
@@ -58,6 +58,30 @@ python -I -B ke_fetch.py plan --capacity 8 --id cdc-132189 --json
 文件名由哈希决定。自定义缓存时沿用计划中 cache 的文件名。一份文件供多个目标使用时只下载一次。
 --budget-bytes 限制本次新增响应载荷，协议和重试开销另算。不要并发写同一缓存。
 旧缓存损坏、来源变化或断点不匹配时保留现场，在新缓存中复核。不要放宽摘要、改动地址或关闭 TLS 校验。
+
+## 先确认容易失效的项目
+
+先小后大。需要 maps 时，先单独核对来源网页。两份旧 HTML 本轮已不能原样取得。
+若只需要相同的署名与许可正文，使用下面的独立路径，保留两种检查的区别。不要取整张全球底图。
+ke_map_text.py 的 fetch 需要系统 curl。仅请求四个固定页面，在内存中提取，核对先前锁定的正文和交付文本。
+请先 plan。确认预算再 fetch，使用尚不存在的新目录。若已有四份 TXT，直接 verify。任一步失败都先保留原件。
+
+~~~text
+python -I -B ke_map_text.py plan
+python -I -B ke_map_text.py fetch --out map-text --budget-bytes 400000
+python -I -B ke_map_text.py verify --out map-text
+python -I -B ke_fetch.py plan --capacity 128 --module maps --omit-map-pages --json
+~~~
+
+对含地图的选择，后续 plan、fetch、verify 沿用 --omit-map-pages。这只排除四份 HTML，命令成功不代表 TXT 已核对。
+交给制图者时一并带走四份 TXT 与核验记录，按源码的 docs/MAP-TEXT.md 操作。原始 HTML 仍走不加参数的严格流程。
+中文百科的默认站点有时会转向返回 403 的镜像。可显式选用 Kiwix 公布的同版镜像 kiwix 或 your。
+只改对应 ZIM 的来源，沿用同一缓存名、预算和整文件摘要。先 plan，再按实际预算决定是否 fetch。
+
+~~~text
+python -I -B ke_fetch.py plan --capacity 128 --module wiki --wiki-mirror kiwix --json
+python -I -B ke_fetch.py plan --capacity 128 --wiki-mirror kiwix --omit-map-pages --json
+~~~
 
 ## 范围
 
@@ -101,7 +125,7 @@ def contents():
         "AGENTS.md": GUIDE.format(table=table, modules=modules).encode("utf-8"),
         "plans.json": (json.dumps(doc, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii"),
     }
-    for name in ("ke_catalog.py", "ke_fetch.py"):
+    for name in ("ke_catalog.py", "ke_fetch.py", "ke_map_text.py"):
         path = HERE / name
         catalog.require(catalog.regular(path), "Missing kit helper")
         files[name] = path.read_bytes().replace(b"\r\n", b"\n")

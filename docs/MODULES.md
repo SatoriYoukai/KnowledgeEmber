@@ -4,6 +4,12 @@
 
 ## 给接手 Agent 的最短流程
 
+需要浙江地图和中文百科时，先看[已验证的来源选择](PLAN.md)和[地图来源文本](MAP-TEXT.md)。若旧网页已无法重现，可显式用以下命令查看两模块的备用来源。它只读清单，不取文件、裁地图或启动服务。制盘时按完整容量计划先核对四份 TXT，再用 `ke_inputs.py` 的 `fetch`、`verify` 和 `seed`。地图工具仍须另核。这里不会把正文相同记作原网页相同。
+
+```powershell
+python -B scripts/ke_inputs.py plan --map-text --wiki-mirror kiwix maps wiki
+```
+
 下例只重建地图前端，下载 6,781,682 字节。每一步都要检查退出码。遇错停在该步，尤其不能在预算检查失败后直接启动可能联网的生成脚本。
 
 ```powershell

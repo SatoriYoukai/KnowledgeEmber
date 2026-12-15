@@ -107,7 +107,7 @@ class FetchKitTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(other.read_bytes()).hexdigest(), self.meta["sha256"])
         with ZipFile(other) as z:
             self.assertEqual(z.namelist(), sorted(["AGENTS.md", "SHA256SUMS", "plans.json",
-                                                   "ke_fetch.py", "ke_catalog.py"]))
+                                                   "ke_fetch.py", "ke_catalog.py", "ke_map_text.py"]))
             self.assertIsNone(z.testzip())
             for name in z.namelist():
                 self.assertEqual(z.getinfo(name).date_time, (1980, 1, 1, 0, 0, 0))
@@ -153,6 +153,48 @@ class FetchKitTests(unittest.TestCase):
         for bad in (("--module", "wiki"), ("--profile", "archive"), ("--id", "cdc-132189", "missing"),
                     ("--module", "manuals", "--id", "cdc-132189")):
             self.cli("plan", "--capacity", "8", *bad, ok=False)
+
+    def test_explicit_omission_only_filters_the_four_html_pages(self):
+        args = ("--capacity", "128", "--json")
+        raw = json.loads(self.cli("plan", *args).stdout)
+        text = json.loads(self.cli("plan", *args, "--omit-map-pages").stdout)
+        self.assertEqual(set(text["omitted_map_pages"]), ke_fetch.MAP_HTML)
+        self.assertFalse(text["map_text_verified"])
+        expected = [r for r in raw["downloads"] if r["uses"][0]["id"] not in ke_fetch.MAP_HTML]
+        self.assertEqual(text["downloads"], expected)
+        self.assertEqual(text["download_count"], 265)
+        self.assertEqual(text["download_bytes"], sum(r["bytes"] for r in expected))
+        combined = json.loads(self.cli("plan", *args, "--omit-map-pages", "--wiki-mirror", "kiwix").stdout)
+        self.assertEqual(text["download_bytes"], combined["download_bytes"])
+        self.cli("plan", *args, "--module", "manuals", "--omit-map-pages", ok=False)
+        self.cli("plan", *args, "--id", "go-pmtiles-1.31.2", "--omit-map-pages", ok=False)
+
+    def test_wiki_mirrors_use_the_same_locked_input(self):
+        args = ("--capacity", "128", "--module", "wiki", "--json")
+        base = json.loads(self.cli("plan", *args).stdout)
+        for mirror, link in ke_fetch.WIKI_MIRRORS.items():
+            other = json.loads(self.cli("plan", *args, "--wiki-mirror", mirror).stdout)
+            self.assertEqual(other["downloads"][0]["url"], link)
+            other["downloads"][0]["url"] = ke_fetch.WIKI_ORIGIN
+            self.assertEqual(other, base)
+        self.assertEqual(base["downloads"][0]["sha256"], ke_fetch.WIKI_SHA)
+        self.cli("plan", *args, "--wiki-mirror", "https://example.org", ok=False)
+        self.cli("plan", "--capacity", "8", "--wiki-mirror", "kiwix", ok=False)
+        before = copy.deepcopy(self.doc)
+        _, selected = ke_fetch.select(self.doc, 128, wiki_mirror="kiwix")
+        self.assertEqual(self.doc, before)
+        _, default = ke_fetch.select(self.doc, 128)
+        changed = [(a, b) for a, b in zip(default["selected"]["inputs"], selected["selected"]["inputs"]) if a != b]
+        self.assertEqual(len(changed), 1)
+        self.assertEqual(changed[0][1], dict(changed[0][0], url=ke_fetch.WIKI_MIRRORS["kiwix"]))
+
+    def test_switch_requires_exact_wiki_source_and_hash(self):
+        for change in (dict(bytes=1), dict(sha256="0" * 64), dict(cache=".ke/assets/wrong.asset"),
+                       dict(url="https://download.kiwix.org/zim/wikipedia/next.zim")):
+            doc = copy.deepcopy(self.doc)
+            doc["assets"]["wikipedia-zh-maxi"].update(change)
+            with self.assertRaises(ValueError):
+                ke_fetch.select(doc, 128, wiki_mirror="your")
 
     def test_modified_kit_rejected_before_import_or_fetch(self):
         altered = self.tmp / "tampered"

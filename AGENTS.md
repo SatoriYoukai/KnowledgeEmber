@@ -11,3 +11,4 @@
 9. 只需要独立小册和空白台账时，用 `python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip`。在干净副本中运行。随身版和取件包用途不同，均需在包外核对摘要。
 10. 恢复完整副本时，先看[接收者说明](docs/INTEGRITY.md)。Windows 可用[单独恢复器](docs/RECOVER.md)，遇到只有一份受损盘和可信校验文件的情况，可试[局部纠错](docs/PARITY.md)。保留所有原件，复验新目标。
 11. 接收者不具备 Git 权限又只需静态资料时，使用[静态版重建包](docs/SEED.md)。先独立核对种子 ZIP，再读包内 AGENTS.md。十件 PDF 实测合计 37,903,022 字节。组包检查成品预定摘要。交接干净副本时可用新版 Windows 验盘器的第 4 项排查多余目录和旧版手册。
+12. 当前重新制作含地图的档位时，优先读[冻结正文计划](docs/PLAN.md)。32 GB 加 `--map-text`，64 GB 以上可再加 `--wiki-mirror kiwix`。未经核验不能把动态网页冒充原档。独立包用 `--omit-map-pages`，另交四份已验 TXT。若只需从损坏副本取回小册，使用[局部取回](docs/SALVAGE.md)，不要把选中项通过说成整盘合格。

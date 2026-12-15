@@ -636,11 +636,42 @@ def fixed_download(url, output, size, sha256):
     partial.replace(output)
 
 
-def license_records(staging):
+def verify_source_text(folder):
+    # Resolve the trusted sibling explicitly, including under python -I. The
+    # default HTML path and the cumulative Range guard need no extra module.
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ke_map_text", Path(__file__).with_name("ke_map_text.py"))
+    text = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(text)
+    return text.verify(folder)
+
+
+def stage_verified_source_text(folder, staging):
+    records = verify_source_text(folder)
+    if [(r["file"], r["title"], r["source"]) for r in records] != [
+            (stem + ".txt", title, url) for stem, title, url, *_ in SOURCE_DOCUMENTS]:
+        raise ValueError("Frozen text and map source identities differ.")
+    for record in records:
+        name = record["file"]
+        target = staging / name
+        if target.is_symlink() or target.resolve() != target.absolute():
+            raise ValueError(f"Invalid staging path for frozen source text: {name}")
+        checked_copy(folder / name, target, record["bytes"], record["sha256"])
+        record.update(source_kind="frozen-visible-text", html_snapshot_verified=False,
+                      transformation="Verified UTF-8 title, URL and visible text against frozen file and body SHA-256.")
+    return records
+
+
+def license_records(staging, verified_text=None):
     records = []
     for name, url, size, sha256 in LICENSES:
         fixed_download(url, staging / name, size, sha256)
         records.append({"file": name, "source": url, "bytes": size, "sha256": sha256})
+    if verified_text is not None:
+        for record in verified_text:
+            if not matches(staging / record["file"], record["bytes"], record["sha256"]):
+                raise ValueError(f"Staged source text changed: {record['file']}")
+        return records + verified_text
     for stem, title, url, size, sha256, root_tag, root_attribute in SOURCE_DOCUMENTS:
         raw = staging / (stem + ".html")
         fixed_download(url, raw, size, sha256)
@@ -792,6 +823,9 @@ def prepare(args):
     if not budget.path.is_file():
         raise ValueError("Missing range budget. Use --init-budget only for a new workspace, or restore the original ledger.")
     budget.snapshot()
+    verified_text = None
+    if args.verified_source_text is not None:
+        verified_text = stage_verified_source_text(args.verified_source_text, staging)
     if shutil.disk_usage(staging).free < MAX_OUTPUT + RESERVE:
         raise OSError("Preparation requires room for the 30 GB review limit plus 5 GiB reserve.")
     tool_zip = staging / "go-pmtiles-1.31.2.zip"
@@ -852,7 +886,7 @@ def prepare(args):
     if output_header["minzoom"] != 0 or output_header["maxzoom"] != 15 or "clustered: true" not in output_show:
         raise ValueError("The extracted map does not retain the approved z0-15 clustered archive.")
     output = {"file": final.name, "bytes": partial.stat().st_size, "sha256": digest(partial)}
-    licensing = license_records(staging)
+    licensing = license_records(staging, verified_text)
     attribution_source = PROJECT / "config/maps/ATTRIBUTION.txt"
     attribution_record = {"file": attribution_source.name, "bytes": attribution_source.stat().st_size,
                           "sha256": digest(attribution_source)}
@@ -904,6 +938,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--staging", type=Path, default=WORK / "staging/maps")
     parser.add_argument("--destination", type=Path, default=WORK / "assets-derived/maps")
+    parser.add_argument("--verified-source-text", type=Path,
+                        help="Verify and stage the four frozen ke_map_text.py TXT files instead of fetching source HTML.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--estimate-only", action="store_true")
     modes.add_argument("--init-budget", action="store_true",

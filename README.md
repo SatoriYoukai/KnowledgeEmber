@@ -32,7 +32,13 @@ python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip
 python -I -B ke_fetch.py plan --capacity 128 --json
 ```
 
-详见[单独下载与断点续传](docs/FETCH.md)。接收端只需 Python 3.10+ 标准库。它只获取公开的固定输入，编译、安装、签名验收、区域底图和历史原文另行处理。完整制盘仍需源码。
+详见[单独下载与断点续传](docs/FETCH.md)。普通取件只需 Python 3.10+ 标准库。地图来源文本的联网步骤另用系统 curl。编译、安装、签名验收、区域底图和历史原文另行处理。完整制盘仍需源码。
+
+**含地图的盘，建议先走[冻结正文路线](docs/PLAN.md)。** 这次重取发现两份来源网页的原始字节变了，但四份交付文本均能按原摘要重现。默认百科入口也曾转到拒绝请求的站点。新版支持两个同版镜像。接收者的独立包用 `--omit-map-pages` 并另验正文，完整源码可直接生成以下计划。
+
+```powershell
+python -B scripts/ke_plan.py --capacity 128 --map-text --wiki-mirror kiwix --json
+```
 
 ## 给制盘 Agent
 
@@ -73,6 +79,8 @@ python -B scripts/assemble-release.py --config .ke/rescue.json --verify --manife
 Windows 接收者可直接双击 `KE-Verify.exe` [只读验盘](docs/INTEGRITY.md)，或用 `KE-Recover.exe` [从两份副本恢复](docs/RECOVER.md)。两者无需 Python，分别用 `.\scripts\build-ke-verify.ps1 -Test` 和 `.\scripts\build-ke-recover.ps1 -Test` 制作。工具、分块清单和摘要另存，重要摘要保留一份独立的可信记录。先制作第二份副本并复验，优先异地保管。
 
 制作分块清单需要 Python。另可预留约 6.26% 的额外空间生成 [XOR 校验文件](docs/PARITY.md)，供只剩一份可读介质时修复局部损坏。每组只能修复一个坏块，整盘遗失仍需另一份副本。
+
+**手边没有空间恢复整盘时**，可先[只取回小册或指定原件](docs/SALVAGE.md)。从一份或两份同版副本按清单挑选，写入新目录后复读。社区版实测取出两份小册只需写入 35,217 字节的内容。
 
 ## 如何选盘
 
