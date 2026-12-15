@@ -26,6 +26,17 @@ class LabTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build.patch(name, b"unknown revision\n")
 
+    def test_compact_logging_only_gates_expert_diagnostics(self):
+        source = (build.LAB / "ke-expert-prefetch.h").read_text(encoding="utf-8").encode()
+        private = build.expert_header(source)
+        flag = b"int ke_lab_expert_details = 1;\n"
+        gate = b"if (ke_lab_expert_details) "
+        self.assertEqual(private.count(flag), 1)
+        self.assertEqual(private.count(gate + b'fprintf(stderr, "KE_EXPERT '), 2)
+        self.assertEqual(private.replace(flag, b"").replace(gate, b""), source)
+        with self.assertRaises(ValueError):
+            build.expert_header(source.replace(b"KE_EXPERT tick_ms=", b"other ", 1))
+
     def test_tar_output_separator_and_invalid_members(self):
         listing = "w64devkit/\r\nw64devkit/bin/\r\nw64devkit/bin/gcc.exe\r\n\n"
         self.assertEqual(build.listing_digest(listing), build.listing_digest(listing.rstrip()))

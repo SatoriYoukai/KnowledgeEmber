@@ -144,6 +144,19 @@ def tree_id(node):
     return git_id("tree",b"".join(record for _,record in sorted(rows)))
 
 
+def expert_header(data):
+    """Only gate the two direct stderr writes in the private CPU compilation copy.
+
+    The long test can invoke this operator tens of thousands of times. Both
+    prefetch and the unmodified operator smoke test must remain active.
+    """
+    begin = b"#ifndef KE_TEST_PLANNER_ONLY\n"
+    report = b'fprintf(stderr, "KE_EXPERT '
+    require(data.count(begin) == 1 and data.count(report) == 2, "Review expert diagnostic sites.")
+    data = data.replace(begin, begin + b"int ke_lab_expert_details = 1;\n")
+    return data.replace(report, b"if (ke_lab_expert_details) " + report)
+
+
 def unpack_source(work, archive):
     check_input(archive, SOURCE)
     src = work / "src"
@@ -190,9 +203,10 @@ def unpack_source(work, archive):
             f.write(data)
         saved[work / name] = hashlib.sha256(data).hexdigest()
     header = src / "ggml/src/ggml-cpu/ke-expert-prefetch.h"
+    private_header = expert_header((work / header.name).read_bytes())
     with header.open("xb") as f:
-        f.write((work / header.name).read_bytes())
-    saved[header] = saved[work / header.name]
+        f.write(private_header)
+    saved[header] = hashlib.sha256(private_header).hexdigest()
     require(all(sha(p) == pin for p, pin in saved.items()), "Extracted sources changed.")
     return saved
 
@@ -291,6 +305,8 @@ def check_variant(work, kit, variant):
         program = local(folder / (name + "-" + variant + ".exe"))
         text = run(work, [program, "--self-test"], limit=200)
         require("No model loaded." in text, "Self-test did not complete.")
+        if name == "ke-llama-lab":
+            require("CLI pairs 512/8 and 2048/192" in text, "Missing fixed profile checks.")
         if name == "ke-op-test":
             good = [l for l in text.splitlines() if l.startswith("PASS cpu=1 split=1 copy=1 ")]
             require(len(good) == 4, "CPU arithmetic test failure.")
@@ -363,6 +379,7 @@ def build(args):
         shutil.copyfile(license_file, out / license_file.name)
     result = dict(scope="KE private offline experiment only", model_loaded=False, source=SOURCE, git_tree=TREE,
                   toolchain=kit_lock(), kit_tree_sha256=KIT_TREE, tools=tools, variants=reports,
+                  private_expert_header_sha256=saved[work / "src/ggml/src/ggml-cpu/ke-expert-prefetch.h"],
                   lab_sources={name: sha(LAB / name) for name in
                                (*LOCAL_INPUTS, "expert.diff", "load-prefetch.diff", "guard.py", "build.py")})
     with (out / "checks.json").open("x", encoding="utf-8") as f:

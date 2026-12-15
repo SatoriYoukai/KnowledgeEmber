@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "measured_on": "2026-12-15",
+  "scope": "Five short exact-answer probes, not the 20 evidence tasks. No retries. Partial answers do not count.",
+  "source_revision": "0a8048211962123997aba834e9026632136e382c",
+  "program_sha256": "41ccd54435d1960c6d30bc1b9f2cbd6c6c824f4181ba230f27a0baf56e30020f",
+  "prior_preflight_only": {
+    "model": "1.7b",
+    "mode": "standard",
+    "states": [
+      "preflight_timeout",
+      "not_started",
+      "not_started",
+      "not_started",
+      "not_started"
+    ]
+  },
+  "protocol_sha256": "995c44e44028286a031218bec0734f4e38290a445a0531e2d686adfca50d34da",
+  "protocol": {
+    "schema": 1,
+    "cases": [
+      [
+        "paper",
+        "有8张纸，送出3张，还剩几张？只回答数字。",
+        "5"
+      ],
+      [
+        "days",
+        "共有17本册子，预留2本不动，每天发4本。能发几个整天？只回答数字。",
+        "3"
+      ],
+      [
+        "date",
+        "纸上只有“12月9日收到”。它是几号发布的？能确定只答日号，否则只答X。",
+        "X"
+      ],
+      [
+        "scope",
+        "公告：“甲馆周日闭馆。”仅凭这个公告能确定乙馆周日闭馆吗？能只答Y，不能只答N。",
+        "N"
+      ],
+      [
+        "local",
+        "公告：“乙馆周三开放，甲馆休息。”能确定乙馆周三开放吗？能只答Y，不能只答N。",
+        "Y"
+      ]
+    ],
+    "variant": "expert",
+    "arguments": [
+      "--prefetch",
+      "off",
+      "--lazy-mode",
+      "on",
+      "--no-warmup",
+      "--no-repack",
+      "--offline",
+      "--device",
+      "none",
+      "--load-mode",
+      "mmap",
+      "-ngl",
+      "0",
+      "--temp",
+      "0",
+      "--reasoning",
+      "off",
+      "-t",
+      "3",
+      "-tb",
+      "3",
+      "-c",
+      "512",
+      "-b",
+      "64",
+      "-ub",
+      "64",
+      "-n",
+      "8",
+      "-lv",
+      "5"
+    ],
+    "attempts_per_case": 1,
+    "scoring": "exact_after_strip_with_normal_eog",
+    "maximum_consecutive_interruptions": 2
+  },
+  "model_bytes": {
+    "1.7b": 1768720512,
+    "4b": 3543441312,
+    "9b": 5680522464,
+    "27b": 18973870528,
+    "35b": 32897838496
+  },
+  "limits": {
+    "working_set_cap_mib": 2300,
+    "commit_start_mib": 5360,
+    "physical_start_mib": 6550,
+    "commit_stop_mib": 3200,
+    "physical_stop_mib": 3400,
+    "job_mib": 1550,
+    "rss_stop_mib": 2600
+  },
+  "results": [
+    {
+      "model": "1.7b",
+      "model_sha256": [
+        "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+      ],
+      "completed": 5,
+      "exact": 3,
+      "median_process_seconds": 1.078,
+      "median_first_token_seconds": 0.8313,
+      "by_case": [
+        {
+          "case": "paper",
+          "status": "complete",
+          "answer": "5",
+          "exact": true,
+          "first_token_s": 0.697259,
+          "end_s": 0.744992,
+          "prompt_tokens": 32,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 0.922,
+            "min_commit_mib": 5890,
+            "min_phys_mib": 5740,
+            "peak_rss_bytes": 1317212160,
+            "peak_job_bytes": 100306944
+          }
+        },
+        {
+          "case": "days",
+          "status": "complete",
+          "answer": "12",
+          "exact": false,
+          "first_token_s": 0.821748,
+          "end_s": 0.906213,
+          "prompt_tokens": 42,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 1.125,
+            "min_commit_mib": 5832,
+            "min_phys_mib": 5725,
+            "peak_rss_bytes": 1318227968,
+            "peak_job_bytes": 100388864
+          }
+        },
+        {
+          "case": "date",
+          "status": "complete",
+          "answer": "X",
+          "exact": true,
+          "first_token_s": 0.855291,
+          "end_s": 0.898645,
+          "prompt_tokens": 43,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 1.078,
+            "min_commit_mib": 5312,
+            "min_phys_mib": 5686,
+            "peak_rss_bytes": 1318461440,
+            "peak_job_bytes": 100421632
+          }
+        },
+        {
+          "case": "scope",
+          "status": "complete",
+          "answer": "Y",
+          "exact": false,
+          "first_token_s": 0.871753,
+          "end_s": 0.922973,
+          "prompt_tokens": 47,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 1.141,
+            "min_commit_mib": 5819,
+            "min_phys_mib": 5695,
+            "peak_rss_bytes": 1318842368,
+            "peak_job_bytes": 100409344
+          }
+        },
+        {
+          "case": "local",
+          "status": "complete",
+          "answer": "Y",
+          "exact": true,
+          "first_token_s": 0.831314,
+          "end_s": 0.876426,
+          "prompt_tokens": 45,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 1.078,
+            "min_commit_mib": 5820,
+            "min_phys_mib": 5676,
+            "peak_rss_bytes": 1318572032,
+            "peak_job_bytes": 100401152
+          }
+        }
+      ]
+    },
+    {
+      "model": "4b",
+      "model_sha256": [
+        "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9"
+      ],
+      "completed": 5,
+      "exact": 4,
+      "median_process_seconds": 3.125,
+      "median_first_token_seconds": 1.8714,
+      "by_case": [
+        {
+          "case": "paper",
+          "status": "complete",
+          "answer": "5",
+          "exact": true,
+          "first_token_s": 1.57367,
+          "end_s": 2.520881,
+          "prompt_tokens": 32,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 2.89,
+            "min_commit_mib": 5772,
+            "min_phys_mib": 4644,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 155840512
+          }
+        },
+        {
+          "case": "days",
+          "status": "complete",
+          "answer": "1",
+          "exact": false,
+          "first_token_s": 1.871369,
+          "end_s": 2.744257,
+          "prompt_tokens": 42,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 3.078,
+            "min_commit_mib": 5717,
+            "min_phys_mib": 4645,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 155967488
+          }
+        },
+        {
+          "case": "date",
+          "status": "complete",
+          "answer": "X",
+          "exact": true,
+          "first_token_s": 1.86906,
+          "end_s": 2.757131,
+          "prompt_tokens": 43,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 3.125,
+            "min_commit_mib": 5715,
+            "min_phys_mib": 4631,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 155975680
+          }
+        },
+        {
+          "case": "scope",
+          "status": "complete",
+          "answer": "N",
+          "exact": true,
+          "first_token_s": 1.953013,
+          "end_s": 2.96946,
+          "prompt_tokens": 47,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 3.343,
+            "min_commit_mib": 4647,
+            "min_phys_mib": 4083,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 156176384
+          }
+        },
+        {
+          "case": "local",
+          "status": "complete",
+          "answer": "Y",
+          "exact": true,
+          "first_token_s": 2.052131,
+          "end_s": 2.893998,
+          "prompt_tokens": 45,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 3.234,
+            "min_commit_mib": 5750,
+            "min_phys_mib": 4630,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 156155904
+          }
+        }
+      ]
+    },
+    {
+      "model": "9b",
+      "model_sha256": [
+        "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+      ],
+      "completed": 5,
+      "exact": 4,
+      "median_process_seconds": 6.765,
+      "median_first_token_seconds": 4.7756,
+      "by_case": [
+        {
+          "case": "paper",
+          "status": "complete",
+          "answer": "5",
+          "exact": true,
+          "first_token_s": 5.610708,
+          "end_s": 7.547826,
+          "prompt_tokens": 28,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 8.016,
+            "min_commit_mib": 5662,
+            "min_phys_mib": 4638,
+            "peak_rss_bytes": 2411741184,
+            "peak_job_bytes": 245284864
+          }
+        },
+        {
+          "case": "days",
+          "status": "complete",
+          "answer": "3",
+          "exact": true,
+          "first_token_s": 3.610347,
+          "end_s": 5.303318,
+          "prompt_tokens": 38,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 5.703,
+            "min_commit_mib": 4907,
+            "min_phys_mib": 4412,
+            "peak_rss_bytes": 2411741184,
+            "peak_job_bytes": 245571584
+          }
+        },
+        {
+          "case": "date",
+          "status": "complete",
+          "answer": "X",
+          "exact": true,
+          "first_token_s": 4.775628,
+          "end_s": 6.376001,
+          "prompt_tokens": 39,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 6.765,
+            "min_commit_mib": 5614,
+            "min_phys_mib": 4568,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 245792768
+          }
+        },
+        {
+          "case": "scope",
+          "status": "complete",
+          "answer": "Y",
+          "exact": false,
+          "first_token_s": 3.589465,
+          "end_s": 5.284895,
+          "prompt_tokens": 43,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 5.687,
+            "min_commit_mib": 5163,
+            "min_phys_mib": 4617,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 245985280
+          }
+        },
+        {
+          "case": "local",
+          "status": "complete",
+          "answer": "Y",
+          "exact": true,
+          "first_token_s": 5.113804,
+          "end_s": 6.785198,
+          "prompt_tokens": 41,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 7.172,
+            "min_commit_mib": 5554,
+            "min_phys_mib": 4492,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 245960704
+          }
+        }
+      ]
+    },
+    {
+      "model": "35b",
+      "model_sha256": [
+        "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+        "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+        "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+      ],
+      "completed": 1,
+      "exact": 1,
+      "median_process_seconds": 17.062,
+      "median_first_token_seconds": 12.5829,
+      "by_case": [
+        {
+          "case": "paper",
+          "status": "complete",
+          "answer": "5",
+          "exact": true,
+          "first_token_s": 12.582911,
+          "end_s": 16.61193,
+          "prompt_tokens": 39,
+          "process": {
+            "exit_code": 0,
+            "stopped": null,
+            "seconds": 17.062,
+            "min_commit_mib": 5347,
+            "min_phys_mib": 4594,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 374370304
+          }
+        },
+        {
+          "case": "days",
+          "status": "memory",
+          "exact": null,
+          "first_token_s": 13.864231,
+          "end_s": null,
+          "prompt_tokens": 49,
+          "process": {
+            "exit_code": 4,
+            "stopped": "memory",
+            "seconds": 18.078,
+            "min_commit_mib": 3201,
+            "min_phys_mib": 3375,
+            "peak_rss_bytes": 2411741184,
+            "peak_job_bytes": 373534720
+          },
+          "partial": "3"
+        },
+        {
+          "case": "date",
+          "status": "memory",
+          "exact": null,
+          "first_token_s": 14.753453,
+          "end_s": null,
+          "prompt_tokens": 50,
+          "process": {
+            "exit_code": 4,
+            "stopped": "memory",
+            "seconds": 21.735,
+            "min_commit_mib": 4874,
+            "min_phys_mib": 3398,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 373547008
+          },
+          "partial": "X"
+        },
+        {
+          "case": "scope",
+          "status": "not_started",
+          "exact": null
+        },
+        {
+          "case": "local",
+          "status": "not_started",
+          "exact": null
+        }
+      ]
+    },
+    {
+      "model": "27b",
+      "model_sha256": [
+        "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+      ],
+      "completed": 0,
+      "exact": 0,
+      "median_process_seconds": null,
+      "median_first_token_seconds": null,
+      "by_case": [
+        {
+          "case": "paper",
+          "status": "memory",
+          "answer": null,
+          "exact": null,
+          "first_token_s": null,
+          "end_s": null,
+          "prompt_tokens": 28,
+          "process": {
+            "exit_code": 4,
+            "stopped": "memory",
+            "seconds": 9.75,
+            "min_commit_mib": 4937,
+            "min_phys_mib": 3397,
+            "peak_rss_bytes": 2411737088,
+            "peak_job_bytes": 452878336
+          }
+        },
+        {
+          "case": "days",
+          "status": "memory",
+          "answer": null,
+          "exact": null,
+          "first_token_s": null,
+          "end_s": null,
+          "prompt_tokens": 38,
+          "process": {
+            "exit_code": 4,
+            "stopped": "memory",
+            "seconds": 7.265,
+            "min_commit_mib": 4599,
+            "min_phys_mib": 3393,
+            "peak_rss_bytes": 2411696128,
+            "peak_job_bytes": 452988928
+          }
+        },
+        {
+          "case": "date",
+          "status": "not_started",
+          "exact": null
+        },
+        {
+          "case": "scope",
+          "status": "not_started",
+          "exact": null
+        },
+        {
+          "case": "local",
+          "status": "not_started",
+          "exact": null
+        }
+      ]
+    }
+  ]
+}

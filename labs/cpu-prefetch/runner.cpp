@@ -9,6 +9,7 @@
 #include "json.h"
 #include "jinja/parser.h"
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -21,6 +22,7 @@
 
 #if defined(KE_TRIAL_EXPERT)
 #define KE_VARIANT "expert"
+extern "C" int ke_lab_expert_details;
 #else
 #define KE_VARIANT "sched4"
 #endif
@@ -30,6 +32,8 @@ using std::string;
 using clock_type = std::chrono::steady_clock;
 static const auto started = clock_type::now();
 static int verbosity = 5;
+static bool evaluation = false;
+static std::atomic<size_t> library_log_bytes{0};
 
 static void check(bool value, const char * error) {
     if (!value) throw std::runtime_error(error);
@@ -53,6 +57,17 @@ static void logger(ggml_log_level level, const char * text, void *) {
                level == GGML_LOG_LEVEL_WARN ? 2 : level == GGML_LOG_LEVEL_ERROR ? 1 : 0;
     }
     if (last <= verbosity) {
+        if (evaluation) {
+            // Keep lifecycle events separate from verbose library diagnostics.
+            // Allow for Windows CRLF expansion under the existing 8 MiB pipe limit.
+            constexpr size_t cap = 2 * 1024 * 1024;
+            const size_t n = std::strlen(text);
+            const size_t used = library_log_bytes.fetch_add(n, std::memory_order_relaxed);
+            if (used > cap || n > cap - used) {
+                if (used <= cap) std::fputs("KE_LOG library_truncated=1\n", stderr);
+                return;
+            }
+        }
         std::fputs(text, stderr);
         std::fflush(stderr);
     }
@@ -87,6 +102,7 @@ struct options {
 
 static options parse(const std::vector<string> & args) {
     options o;
+    bool context_set = false, predict_set = false;
     for (size_t i=0; i<args.size(); ++i) {
         const string & key = args[i];
         auto value = [&]() -> const string & {
@@ -109,11 +125,17 @@ static options parse(const std::vector<string> & args) {
         } else if (key == "-p" || key == "--prompt") o.question = value();
         else if (key == "-t" || key == "--threads") o.threads = number(3,3);
         else if (key == "-tb" || key == "--threads-batch") o.batch_threads = number(3,3);
-        else if (key == "-c" || key == "--ctx-size") o.context = number(512,512);
-        else if (key == "-b" || key == "--batch-size") o.batch = number(64,64);
+        else if (key == "-c" || key == "--ctx-size") {
+            check(!context_set, "Duplicate context size");
+            context_set = true;
+            o.context = number(512,2048);
+        } else if (key == "-b" || key == "--batch-size") o.batch = number(64,64);
         else if (key == "-ub" || key == "--ubatch-size") o.ubatch = number(64,64);
-        else if (key == "-n" || key == "--predict" || key == "--n-predict") o.predict = number(8,8);
-        else if (key == "-lv" || key == "--log-verbosity" || key == "--verbosity") verbosity = number(0,5);
+        else if (key == "-n" || key == "--predict" || key == "--n-predict") {
+            check(!predict_set, "Duplicate prediction limit");
+            predict_set = true;
+            o.predict = number(8,192);
+        } else if (key == "-lv" || key == "--log-verbosity" || key == "--verbosity") verbosity = number(0,5);
         else if (key == "--prefetch") {
             const auto & v = value();
             check(v == "off", "Full-map prefetch disabled in both variants");
@@ -128,6 +150,8 @@ static options parse(const std::vector<string> & args) {
             // These settings are always enforced. There is no alternate execution path.
         } else throw std::runtime_error("Unsupported argument: "+key);
     }
+    check((o.context == 512 && o.predict == 8) || (o.context == 2048 && o.predict == 192),
+          "Use -c 512 -n 8 or -c 2048 -n 192");
     check(o.files.size()==1 || o.files.size()==3, "Specify -m FIRST or -m FIRST --split SECOND --split THIRD");
     for (const auto & path : o.files) {
         check(path.size()>5 && path.substr(path.size()-5)==".gguf" && path.find("://")==string::npos &&
@@ -259,6 +283,12 @@ static void check_guard() {
 static int answer(const options & o) {
     cpu_gate();
     check_guard();
+    evaluation = o.context == 2048;
+#if defined(KE_TRIAL_EXPERT)
+    // Set once before worker creation. Only the two diagnostic writes are gated.
+    ke_lab_expert_details = !evaluation;
+#endif
+    if (evaluation) std::fputs("KE_LOG expert_details=off library_cap_B=2097152\n", stderr);
     ke_lab_prefetch_on_load=o.prefetch;
     llama_log_set(logger,nullptr);
     backend_scope runtime;
@@ -344,10 +374,27 @@ static int self_test() {
                   "-c","512","--reasoning","off","-n","8","--no-repack","--no-warmup","-lv","5","--lazy-mode","on"});
     check(a.files.size()==3 && !a.prefetch && a.predict==8 && a.batch_threads==3 && verbosity==5,"Invalid defaults");
     check(a.batch == 64 && a.ubatch == 64 && a.context == 512, "Invalid lab dimensions");
-    bool caught=false;
-    try { parse({"-m","a.gguf","--prefetch","on"}); }
-    catch (const std::runtime_error &) { caught=true; }
-    check(caught,"Invalid switch accepted");
+    const auto defaults = parse({"-m","a.gguf"});
+    check(defaults.context == 512 && defaults.predict == 8, "Default short run changed");
+    const auto longer = parse({"-m","a.gguf","-c","2048","-n","192"});
+    const auto aliases = parse({"-m","a.gguf","--n-predict","192","--ctx-size","2048"});
+    check(longer.context == 2048 && longer.predict == 192 && aliases.context == 2048 && aliases.predict == 192 &&
+          longer.threads == 3 && longer.batch_threads == 3 && longer.batch == 64 && longer.ubatch == 64 &&
+          !longer.prefetch, "Invalid evaluation settings");
+    const std::vector<std::vector<string>> invalid = {
+        {"--prefetch","on"}, {"-c","2048"}, {"-n","192"}, {"-c","512","-n","192"},
+        {"-c","2048","-n","8"}, {"-c","1024","-n","8"}, {"-c","2048","-n","64"},
+        {"-c","512","--ctx-size","2048","-n","192"}, {"-n","192","--predict","8"},
+        {"-c","2048","-n","192","-b","32"}, {"-c","2048","-n","192","--reasoning","on"}
+    };
+    for (const auto & flags : invalid) {
+        std::vector<string> args{"-m","a.gguf"};
+        args.insert(args.end(),flags.begin(),flags.end());
+        bool caught = false;
+        try { parse(args); }
+        catch (const std::runtime_error &) { caught = true; }
+        check(caught,"Invalid option combination accepted");
+    }
     string question=utf8(L"你好");
     string tmpl="{% for m in messages %}{{ '<|im_start|>' + m.role + '\n' + m.content + '<|im_end|>\n' }}{% endfor %}"
                 "{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% if not enable_thinking %}{{ '<think></think>\n' }}{% endif %}{% endif %}";
@@ -359,7 +406,7 @@ static int self_test() {
     }
     check(rendered==utf8(L"<|im_start|>user\n你好<|im_end|>\n<|im_start|>assistant\n<think></think>\n") && marked,
           "Synthetic chat template or input mark mismatch");
-    std::puts("OK: CPU/OS features, CLI, three path arguments, synthetic UTF-8 Jinja, generation prompt, no reasoning. No model loaded.");
+    std::puts("OK: CPU/OS features, CLI pairs 512/8 and 2048/192, three path arguments, synthetic UTF-8 Jinja, generation prompt, no reasoning. No model loaded.");
     return 0;
 }
 
@@ -375,9 +422,10 @@ int wmain(int argc,wchar_t ** argv) {
         if (args.size()==1 && args[0]=="--self-test") return self_test();
         if (args.size()==1 && args[0]=="--test-guard") { check_guard(); std::puts("Guard OK. No model loaded."); return 0; }
         if (args.size()==1 && (args[0]=="--help" || args[0]=="-h")) {
-            std::puts("KE private CPU-only b13267 variant=" KE_VARIANT ". For inference use trial.py.\n"
+            std::puts("KE private CPU-only b13267 variant=" KE_VARIANT ". Use a guarded caller (trial.py for 512/8).\n"
                       "  -m FIRST.gguf [--split SECOND.gguf --split THIRD.gguf] [-p QUESTION]\n"
-                      "  [--prefetch off] [-t 3] [-tb 3] [-c 512] [-b 64] [-ub 64] [-n 8] [-lv 5]\n"
+                      "  [--prefetch off] [-t 3] [-tb 3] [-b 64] [-ub 64] [-lv 5]\n"
+                      "  Fixed pairs: -c 512 -n 8 (default) or -c 2048 -n 192 (compact logs).\n"
                       "  Always: --offline --load-mode mmap --lazy-mode on --device none -ngl 0 --no-warmup --no-repack\n"
                       "          --temp 0 --reasoning off -st --simple-io --no-display-prompt\n"
                       "  Full-map prefetch disabled. --self-test uses synthetic text, no model.");
