@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CJ2L4ySO+D4uYqQkdR1GPOcpTCt9DHD+unkqT1WCcvY='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>找出抄错的一格 · KE 纸笔游戏</title>
+<style>
+:root{color-scheme:light;--ink:#183831;--green:#115b47;--light:#eaf3ec;--paper:#fffef9;--rust:#913908;--line:#83978e}
+*{box-sizing:border-box}
+body{margin:0;background:#efefe6;color:var(--ink);font:1.07rem/1.7 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:58rem;margin:auto;padding:1.6rem .8rem}
+article,section{background:var(--paper);padding:clamp(1rem,4vw,2.5rem);margin-bottom:1.1rem;border:1px solid #cad1c9;border-radius:.75rem}
+h1,h2,h3,p,ol,ul{margin:0 0 .65rem}
+h1,h2,h3{line-height:1.35}
+h1{font-size:clamp(1.78rem,5vw,2.55rem);letter-spacing:.02em}
+h2{font-size:1.35rem;margin-top:1.35rem}
+h3{font-size:1.12rem;margin-top:1.1rem}
+p:last-child{margin-bottom:0}
+ol,ul{padding-left:1.55em}
+li+li{margin-top:.32rem}
+li::marker,strong,caption{font-weight:700;color:var(--green)}
+.kicker{font-size:.92rem;letter-spacing:.07em;font-weight:700;color:var(--green)}
+.top,.tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.top{justify-content:space-between;margin-bottom:.5rem;border-bottom:2px solid;padding-bottom:.55rem}
+.callout{background:var(--light);padding:.6rem .9rem;border-left:.25rem solid var(--green);margin-top:.75rem}
+.ink{font-weight:bold;color:var(--rust)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start;margin:.9rem 0}
+.grid{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+caption{font-size:1.02rem;margin-bottom:.45rem}
+td,th{border:1px solid var(--line);height:2.15rem;padding:0;line-height:1.2}
+th,.grid tfoot td,.grid tbody td:last-child{font-size:.83rem}
+.grid tbody td:not(:last-child){font-weight:650;font-size:1.18rem}
+.grid tbody tr:last-child td:not(:last-child),.grid tbody td:nth-child(6){background:var(--light)}
+.grid tr>*:nth-child(6){border-left:3px solid var(--ink)}
+.grid tbody tr:last-child>*{border-top:3px solid var(--ink)}
+.grid thead tr,.grid tfoot tr{border-block:2px solid}
+.grid tr>*:first-child{border-right:2px solid}
+.grid tr>*:last-child{border-left:2px solid}
+.line{line-height:2.2;word-spacing:.15rem}
+button{border:1px solid var(--green);border-radius:.4rem;padding:.48rem .78rem;color:var(--green);background:var(--paper);font:inherit;line-height:1.38;cursor:pointer;min-height:2.7rem}
+button:hover{background:var(--light)}
+button:focus-visible{outline:3px solid var(--rust);outline-offset:2px;position:relative;z-index:2}
+.primary{color:white;background:var(--green)}
+.primary:hover{background:var(--ink)}
+#lab h2,#answers h2{margin-top:.4rem}
+#lab .grid button{min-height:2.85rem;display:block;width:100%;padding:0;border:none;border-radius:0;font-size:1.22rem;background:transparent}
+#lab .grid button[aria-pressed=true]{color:white;background:var(--green);font-weight:750}
+#lab .grid button:hover{box-shadow:inset 0 0 0 3px #ef9b3c}
+#lab .grid button.candidate{outline:3px dashed var(--rust);outline-offset:-3px;background:#ffebbb;color:var(--ink)}
+.odd{font-weight:bold;color:var(--rust);background:#ffebbb}
+#result,#truth{display:block;margin-top:.8rem}
+#truth:empty{display:none}
+#toggle{width:100%;margin:0 0 1rem;font-weight:bold}
+@media screen{#answers.folded{display:none}}
+@media(max-width:640px){
+  .two{grid-template-columns:minmax(0,1fr);gap:1rem}
+  main{padding:.45rem}
+  article,section{padding:.9rem}
+  .grid th,.grid tfoot td,.grid tbody td:last-child{font-size:.77rem}
+  #lab .grid{max-width:26rem;margin:auto}
+}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+  :root{--ink:black;--green:black;--line:black;--rust:black;--light:white;--paper:white}
+  body{font:11.5pt/1.55 sans-serif;background:white}
+  main,article{margin:0;padding:0;border:0;max-width:none}
+  #lab,button,.screen{display:none!important}
+  #exercise{break-after:page;page-break-after:always}
+  #answers{display:block!important}
+  h1{font-size:22pt}
+  h2,#answers h2{font-size:15pt;margin:4mm 0 1.5mm}
+  h3{font-size:13pt;margin:4mm 0 1.5mm}
+  p,ol,ul{margin:0 0 2mm}
+  li+li{margin-top:1mm}
+  .top,.callout{padding:1.5mm 2mm;margin:1.5mm 0}
+  .two{grid-template-columns:1fr 1fr;gap:7mm;margin:3mm 0;break-inside:avoid}
+  td,th{height:8.1mm}
+  caption{font-size:11.5pt;margin-bottom:1.5mm}
+  .grid th,.grid tfoot td,.grid tbody td:last-child{font-size:9pt}
+  .grid tbody td:not(:last-child){font-size:13pt}
+}
+</style>
+</head>
+<body>
+<main>
+<article id="exercise">
+  <div class="top"><span class="kicker">KE　纸笔游戏　01 / 02　挑战</span><button id="print" type="button" hidden>打印两页</button></div>
+  <h1>找出抄错的一格</h1>
+  <p>一张纸，一支笔。两个人轮流出题，也能自己玩。先把答案页折到背后。</p>
+  <p class="callout">把写着 <strong>1</strong> 的格子两两配对，跳过 0。没有落单的就叫<strong>偶数</strong>（0、2、4），有一个落单的就叫<strong>奇数</strong>（1、3、5）。我们要让每一横行、每一竖列里的 1 都能配成对。</p>
+  <h2>第一关　先做一张过关的表</h2>
+  <ol>
+    <li>画 5 行 5 列。行叫 A 到 E，列叫 1 到 5。左上角 4 × 4 填入 16 个 0 或 1，先照原表试试。A2 就是 A 行第 2 列。</li>
+    <li>从 A 行到 D 行，每行数前四格的 1。是奇数就在第 5 列补 1，是偶数就补 0。A 行有 3 个 1，补 1 后就有 4 个。照样给前四列在 E 行补数。</li>
+    <li>数 E 行前四格，补右下角 E5。再从上往下数第 5 列，看看也能配对吗？若不能，回头重数。第 5 列和 E 行的校验格也要算。</li>
+  </ol>
+  <p><strong>共 25 格</strong>，16 个数据格 + 4 个行校验格 + 4 个列校验格 + 1 个角格。也可用 <strong>25 张</strong>一面写 0、另一面写 1 的小卡片摆。表头和合计栏都不占卡。</p>
+  <h2>第二关　遮住原表，只查抄本</h2>
+  <p>这次保证只抄错了<strong>一格</strong>。把标着“原表”的那张盖住。横着数抄本中每行有几个 1，填在右边。竖着数每列，填在下边。每次数满五格，圈出所有奇数。</p>
+  <div class="two">
+<table id="source" class="grid">
+  <caption>原表 · 先遮住我</caption>
+  <thead><tr><th scope="col">行</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">合计</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A</th><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td></tr>
+    <tr><th scope="row">B</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+    <tr><th scope="row">C</th><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+    <tr><th scope="row">D</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+    <tr><th scope="row">E</th><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">合计</th><td></td><td></td><td></td><td></td><td></td><td>／</td></tr></tfoot>
+</table>
+<table id="copy" class="grid">
+  <caption>抄本 · 在这里数</caption>
+  <thead><tr><th scope="col">行</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">合计</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">A</th><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td></td></tr>
+    <tr><th scope="row">B</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td></td></tr>
+    <tr><th scope="row">C</th><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td></td></tr>
+    <tr><th scope="row">D</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+    <tr><th scope="row">E</th><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td></td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">合计</th><td></td><td></td><td></td><td></td><td></td><td>／</td></tr></tfoot>
+</table>
+  </div>
+  <p class="line">有落单的行 ____　有落单的列 ____　相交在 ____　把 ____ 改成 ____</p>
+  <p><strong>自己验一遍</strong>　改后重数这行和这列，再揭开原表逐格比一比。换人出题时，先检查原表全都成对，再偷偷翻一格（0 变 1，1 变 0）。角格也可以翻。</p>
+  <noscript><p class="screen">这里不用脚本也能玩。用纸挡住下方答案，做完再往下看。想打印，可用浏览器菜单的“打印”。</p></noscript>
+</article>
+<section id="lab" hidden aria-labelledby="labTitle">
+  <p class="kicker">屏幕练习　·　不印到纸上</p>
+  <h2 id="labTitle">翻格试试</h2>
+  <p>点数字就能翻面。选一题会换掉现在的摆法。先查奇偶，猜一猜，再对照原表，看有没有猜错。</p>
+  <div class="tools" aria-label="换题" role="group">
+    <button type="button" id="start">抄本</button>
+    <button type="button" id="reset">还原原表</button>
+    <button type="button" id="pair">双错</button>
+    <button type="button" id="triple">三错</button>
+    <button type="button" id="square">四角错</button>
+  </div>
+  <div class="two">
+    <div id="board"></div>
+    <div>
+      <div class="tools">
+        <button type="button" id="check" class="primary">查奇偶</button>
+        <button type="button" id="compare">对照原表</button>
+      </div>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p class="callout" id="result"></p>
+        <p id="truth"></p>
+      </div>
+      <h3>再猜一题</h3>
+      <p>选“三错”，查出相交的那格。先对照原表，看它到底错了没有。再翻那格，重查奇偶并对照原表。现在有几格不一样？</p>
+    </div>
+  </div>
+  <p>这块练习板只在当前页面里变化，刷新就回到抄本。打印的是固定题目和答案。</p>
+</section>
+<button type="button" id="toggle" aria-expanded="false" aria-controls="answers" hidden>做完了，展开答案和加赛</button>
+<article id="answers">
+  <div class="top"><span class="kicker">KE　纸笔游戏　02 / 02　核对与加赛</span></div>
+  <h2>抄本里，哪一格翻了面？</h2>
+  <p>抄本的 A、B、C、D、E 行各有 <strong>4、2、1、4、4</strong> 个 1。第 1 到第 5 列各有 <strong>2、3、2、4、4</strong> 个 1。</p>
+  <p class="callout">C 行有 1 个，第 2 列有 3 个。它们相交在 <strong>C2</strong>。把这里的 <strong>0 改成 1</strong>，C 行就有 2 个，第 2 列有 4 个。揭开原表，看看每一格都一样了吗？</p>
+  <h3>为什么能找到？</h3>
+  <p>原表每行每列都成对。只翻一格，只有它所在的行和列会各多一个或少一个 1，各有一个 1 落单。别的行和列都没动。角格也一样，翻 E5 会让 E 行和第 5 列同时出现奇数。</p>
+  <p>原表第 5 列从上到下补了 <strong>1、1、0、1</strong>，E 行从左到右补了 <strong>1、0、1、1</strong>。两边都已有 3 个 1，所以 E5 补 1。原表各行合计是 4、2、2、4、4，各列是 2、4、2、4、4。</p>
+  <h2>加赛　如果没人保证只错一格</h2>
+  <p>每轮从原表重新开始。铅笔圈住指定的格，把 1 当 0、0 当 1，再数一遍。用纸遮住每道题下方的解答，先自己猜。</p>
+  <h3>① 翻 A2 和 C4，能找出这两格吗？</h3>
+  <p>有落单的是 A、C 两行和第 2、4 两列。换成翻 A4 和 C2，落单的行列也一样。单看奇偶，分不清翻了哪一对。</p>
+  <h3>② 翻 A2、A4、C4，交点会说真话吗？</h3>
+  <p>只有 C 行和第 2 列是奇数，交点又是 C2。但这次 C2 根本没动！如果照着交点再翻一次，接下来就是第三题。</p>
+  <h3>③ 翻 A2、A4、C2、C4，能看出错吗？</h3>
+  <p>这四格是一个长方形的四个角。碰到的每行每列各少了两个 1，仍然都是偶数。C 行一个 1 也没有，0 也是偶数。现在四格都错了，检查却没发现。</p>
+  <p class="callout"><strong>交给下一位时，说出这条规则。</strong>只有原表每行每列都成对，且确定只翻了一格，才能按交点改。全是偶数只说明这次没查出错。拿不准就留下抄本，找可信的原表逐格核对。</p>
+  <p>这个游戏只数纸上或屏幕上的格子。KE 核对文件用的 SHA-256 哈希和修复用的 XOR 校验文件另有做法。这张表不能检查或修复真实文件。</p>
+</article>
+</main>
+<script>
+"use strict";
+const lines = "ABCDE";
+const counts = xs => xs.reduce((a, bit) => a + bit, 0);
+const address = (i, j) => lines[i] + (j + 1);
+const column = (rows, j) => rows.map(row => row[j]);
+
+// 先补每行末尾。第 5 列也按列补数，恰好得到角格。
+function build(data) {
+  const rows = data.map(row => [...row, counts(row) % 2]);
+  rows.push(rows[0].map((_, j) => counts(column(rows, j)) % 2));
+  return rows;
+}
+const original = build(["1101","0100","0101","0111"].map(row => [...row].map(Number)));
+const puzzles = {
+  start: ["抄本", ["C2"]],
+  reset: ["原表", []],
+  pair: ["双错", ["A2","C4"]],
+  triple: ["三错", ["A2","A4","C4"]],
+  square: ["四角错", ["A2","A4","C2","C4"]]
+};
+function puzzle(name) {
+  return original.map((row,i) => row.map((bit,j) =>
+    puzzles[name][1].includes(address(i,j)) ? 1 - bit : bit));
+}
+function analyze(board) {
+  const rows = board.map(counts);
+  const cols = board[0].map((_,j) => counts(column(board,j)));
+  const oddRows = [...lines].filter((_,i) => rows[i] % 2);
+  const oddCols = [1,2,3,4,5].filter((_,j) => cols[j] % 2);
+  const candidate = oddRows.length === 1 && oddCols.length === 1 ? oddRows[0] + oddCols[0] : "";
+  return {rows, cols, oddRows, oddCols, candidate};
+}
+function differences(board) {
+  const changed = [];
+  board.forEach((row,i) => row.forEach((bit,j) => {
+    if (bit !== original[i][j]) changed.push(address(i,j));
+  }));
+  return changed;
+}
+function hint({oddRows, oddCols, candidate}) {
+  if (!oddRows.length && !oddCols.length) return "每行每列都是偶数。这次没查出错，仍可能有格子抄错。请对照原表。";
+  const where = "奇数行有 " + (oddRows.join("、") || "0 个") +
+    "，奇数列有 " + (oddCols.join("、") || "0 个") + "。";
+  return where + (candidate ? "只有确定只翻了一格，才能认定是交点 " + candidate + "。多处错也可能指向这里。"
+    : "这不符合只翻一格的情形。先别改，和原表逐格比。");
+}
+function reveal(board, checked) {
+  const changed = differences(board);
+  if (!changed.length) return "逐格对照后，25 格全和原表一样。";
+  const list = "逐格比过，" + changed.length + " 格不同，分别是 " + changed.join("、") + "。";
+  if (!checked.oddRows.length && !checked.oddCols.length) return list + "这些差异躲过了奇偶检查。";
+  if (checked.candidate && !changed.includes(checked.candidate)) return list + "交点 " + checked.candidate + " 和原表一样，照着交点改会添错。";
+  if (changed.length > 1) return list + "这要靠对照原表才能确定。";
+  return list + "这一回，交点和它对上了。";
+}
+
+function launch() {
+  const get = id => document.getElementById(id);
+  const table = get("copy").cloneNode(true);
+  table.id = "play";
+  const label = table.querySelector("caption");
+  const totals = [...table.querySelectorAll("tbody td:last-child, tfoot td:not(:last-child)")];
+  const cells = [...table.querySelectorAll("tbody td:not(:last-child)")];
+  const buttons = [];
+  let board, title;
+  function paint(total, n) {
+    const odd = n % 2 === 1;
+    total.textContent = n === undefined ? "?" : String(n) + (odd ? " 奇" : "");
+    total.classList.toggle("odd", odd);
+  }
+  function draw() {
+    label.textContent = title + " · 点格翻面";
+    buttons.forEach((button,k) => {
+      const i = Math.floor(k / 5), j = k % 5;
+      const bit = board[i][j];
+      button.textContent = String(bit);
+      button.setAttribute("aria-label", address(i,j) + "，现在是 " + bit + "，翻面");
+      button.setAttribute("aria-pressed", String(bit === 1));
+      button.classList.remove("candidate");
+    });
+    totals.forEach(total => paint(total, undefined));
+    get("result").textContent = title + "。横着和竖着数 1，猜好再查。";
+    get("truth").textContent = "";
+  }
+  function check(compare) {
+    const checked = analyze(board);
+    const values = checked.rows.concat(checked.cols);
+    totals.forEach((total,k) => paint(total, values[k]));
+    buttons.forEach(btn => btn.classList.toggle("candidate", btn.id === checked.candidate));
+    get("result").textContent = hint(checked);
+    get("truth").textContent = compare ? reveal(board, checked) : "";
+  }
+  function load(name) {
+    title = puzzles[name][0];
+    board = puzzle(name);
+    draw();
+  }
+  cells.forEach((cell,k) => {
+    const i = Math.floor(k / 5), j = k % 5;
+    const button = document.createElement("button");
+    button.id = address(i,j);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      board[i][j] = 1 - board[i][j];
+      title = "自己摆的表";
+      draw();
+    });
+    buttons.push(button);
+    cell.textContent = "";
+    cell.appendChild(button);
+  });
+  get("board").appendChild(table);
+  Object.keys(puzzles).forEach(name => get(name).addEventListener("click", () => load(name)));
+  get("check").addEventListener("click", () => check(false));
+  get("compare").addEventListener("click", () => check(true));
+  get("print").addEventListener("click", () => window.print());
+  get("toggle").addEventListener("click", () => {
+    const folded = get("answers").classList.toggle("folded");
+    get("toggle").setAttribute("aria-expanded", String(!folded));
+    get("toggle").textContent = folded ? "做完了，展开答案和加赛" : "收起答案和加赛";
+  });
+  load("start");
+  get("answers").classList.add("folded");
+  get("lab").hidden = get("toggle").hidden = get("print").hidden = false;
+}
+launch();
+</script>
+</body>
+</html>
