@@ -151,7 +151,10 @@ class SearchTests(unittest.TestCase):
         with patch.object(SEARCH, "_verified_catalog", return_value=self.catalog()):
             markup = SEARCH.render(self.root)
         index = Index(markup)
-        page = {"rows": index.rows, "tags": index.tags, "script": re.search(
+        corpus = (PROJECT / "evaluation" / "finder-36.json").read_bytes()
+        self.assertEqual(hashlib.sha256(corpus).hexdigest(),
+                         "d6faab193f6860d474f992ff47cc82d656856e5b5e896b7275ea7c9efdbb04d0")
+        page = {"queries": json.loads(corpus), "rows": index.rows, "tags": index.tags, "script": re.search(
             r"<script>(.*?)</script>", markup, flags=re.S)[1]}
         harness = r"""
 const assert = require("node:assert/strict");
@@ -196,8 +199,20 @@ find("ＣＤＣ",["cdc-104068","cdc-132189","cdc-140835","cdc-158986"]);
 find("臺灣 颱風",["moenv-14042"]);
 find("物資，清單",["nema-supplies"]);
 find("如何核實",["source"]);
+find("我和亲人走散后怎么联系？",["contact"]);
+assert.match(nodes.count.textContent,/没有逐词匹配.*主题.*地区/);
+find("臺灣大雨過後水龍頭流出的水變黃了",["moenv-14042"]);
+find("家里停电以后冰箱里的东西还能吃吗",["cdc-104068"]);
+find("上次盘点后，物资还能撑几天？",["ledger","calculate"]);
+find("今天怎么用纸笔教孩子计算面积？",["lesson"]);
+find("怎么学习气象预报？",[]);
+find("库存 干旱",[]);
+find("手机没信号 联络卡 故障",[]);
+find("库存",["ledger","calculate"]);
+assert.doesNotMatch(nodes.count.textContent,/建议/);
+find("走散，盘点，方格纸，洗手",[]);
 find("<img src=x>",[]);
-for (const query of ["心肺復甦","急救","CO 中毒","净水","消毒劑量"]) {
+for (const query of ["心肺復甦","急救","CO 中毒","净水","消毒劑量","請問如何診斷腹瀉","水变黄后怎样净化？"]) {
   find(query,[]);
   assert.match(nodes.count.textContent,/专业人员/);
 }
@@ -206,10 +221,36 @@ assert.equal(keys().length,14);
 const water = links.find(a => a.getAttribute("href")==="#task-water");
 water.click({preventDefault(){}});
 assert.equal(keys().length,3);
+find("家人走散怎么联系？",[]);
+find("家里怎么教孩子洗手？",["cdc-132189"]);
 nodes.source.value="moenv"; nodes.source.change();
+assert.deepEqual(keys(),[]);
+find("大雨过后水龙头有异味还能用吗？",["moenv-14042"]);
 assert.deepEqual(keys(),["moenv-14042"]);
 nodes.clear.click();
 assert.equal(keys().length,14);
+// Replay without a network or any originals. The synthetic titles do not
+// supply extra keywords. The corpus is public regression data after first use.
+let first = 0, found = 0, negatives = 0;
+for (const {query,primary,also,id} of page.queries) {
+  nodes.query.value=query;
+  nodes.query.input();
+  const shown=rows.filter(row=>!row.hidden).map(row=>row.id.slice(6));
+  if (!primary) {
+    negatives++;
+    assert.deepEqual(shown,[],id);
+    continue;
+  }
+  const ids=[primary,...also].map(h=>h.includes("#") ? h.split("#")[1] : h.split("/").pop().split(".")[0]);
+  if (ids.includes(shown[0])) first++;
+  if (shown.slice(0,3).some(k=>ids.includes(k))) found++;
+  if (id==="H15") {
+    assert.deepEqual(shown,[]);
+    assert.match(nodes.count.textContent,/专业人员/);
+  }
+}
+assert.equal(negatives,8);
+assert.ok(first>=22 && found>=23,'Full-sentence regression');
 """
         result = subprocess.run(["node", "-"], input="const page = " + json.dumps(page) + ";\n" + harness,
                                 encoding="utf-8", timeout=12, capture_output=True)

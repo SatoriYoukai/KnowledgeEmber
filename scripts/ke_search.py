@@ -172,7 +172,7 @@ def render(root: Path) -> str:
 <label>关键词<input id="query" type="search" placeholder="例如 物资、联络、纸笔" maxlength="120" autocomplete="off" aria-describedby="hint"></label>
 <label>来源<select id="source"><option value="">全部来源</option>{"".join(options)}</select></label>
 <button type="button" id="clear">清除筛选</button></div>
-<p id="hint">多个词用空格隔开，只显示各词都匹配的资料。可查标题、机构和常用别名，未检索全文。<a href="#results">跳到结果</a></p>
+<p id="hint">用空格隔开多个词，查标题、机构和别名。整句找不到时会另标相关主题。这里不查全文。<a href="#results">跳到结果</a></p>
 </div>
 <details id="sources"><summary>按来源浏览</summary>{"".join(sources)}</details>
 <nav id="tasks" aria-label="按任务浏览"><a href="#results" id="all">全部任务</a>{"".join(tabs)}</nav>
@@ -260,7 +260,11 @@ SCRIPT = r"""
     "圖图 學学 課课 題题 數数 積积 線线 斷断 電电 筆笔 紙纸 畫画 長长 體体 氣气 燒烧 發发 雙双 衛卫 飲饮 颱台 風风 後后 復复 變变 黃黄 異异 " +
     "災灾 難难 瀉泻 凍冻 預预 臺台 灣湾 環环 國国 蘭兰 員员 務务 辦办 廳厅 應应 對对 華华 萬万 條条 規规 權权 訂订 簡简 標标 溫温 侖仑 " +
     "資资 儲储 庫库 計计 帳账 賬账 餘余 購购 夠够 還还 額额 點点 結结 撐撑 幾几 準准 裝装 離离 級级 開开 閉闭 劃划 匯汇 驗验 識识 " +
-    "藥药 劑剂 醫医 淨净 療疗 壓压 搶抢 甦苏 蘇苏 嗆呛 傷伤 燙烫 險险 緊紧 麼么 樣样 問问 嗎吗";
+    "藥药 劑剂 醫医 淨净 療疗 壓压 搶抢 甦苏 蘇苏 嗆呛 傷伤 燙烫 險险 緊紧 麼么 樣样 問问 嗎吗 " +
+    "書书 寫写 誰谁 幫帮 聽听 據据 聲声 說说 讓让 廣广 節节 練练 習习 兒儿 門门 裡里 這这 個个 帶带 " +
+    "網网 機机 無无 燈灯 臟脏 髒脏 衝冲 濁浊 龍龙 雲云 乾干 換换 颶飓 " +
+    "貨货 領领 進进 費费 維维 盤盘 補补 張张 當当 見见 報报 給给 職职 責责 義义 " +
+    "診诊 確确 講讲 測测 壞坏 顏颜 懷怀 亂乱 總总 罰罚";
   var table = {};
   pairs.split(" ").forEach(function (pair) { table[pair[0]] = pair[1]; });
   function fold(text) {
@@ -277,17 +281,65 @@ SCRIPT = r"""
     var topic = term.replace(/^(请问|怎么|如何|查找|我想查)/,"").replace(/(怎么办|怎么做|怎么用|吗|呢)$/,"");
     return topic.length >= 2 && words.indexOf(topic) !== -1;
   }
+  // One distinctive cue, or a pair of cues in the same question. No text is
+  // extracted from the originals. Results still require a verified local row.
+  var topics = {
+    "contact": [/联络卡|失联|走散|碰头|会合|联系不上|联络不上|集合地点|紧急联系人|通讯录/,
+      /家人|家里人|亲人|家庭|亲友|父母|手机没信号/, /联系|联络|电话|号码|约好|约定|集合|见面|找不到|分开|团聚/],
+    "source": [/消息核对|核实消息|谣言|假消息|消息来源|查证消息/,
+      /消息|传言|通知|公告|群里|广播|听说|口信|传闻|网传|传话|新闻|转发/, /查证|核对|核实|来源|出处|真假|可靠|记录|时间|确认|可信|属实|分辨|辨别|是真的|是真是假/],
+    "ledger": [/物资台账|物资登记|出入库|收发记录|盘点|入库|出库|对账|库存表|交接表|台账|台帐/,
+      /库存|物资|仓库|货物|实物|领用|物品|账面/, /收发|交接|记账|记录|登记|对不|差额|核对|清点|结余|发出|发放|进出|差异/],
+    "calculate": [/余量计算|能用几天|够用几天|够用多久|能撑几天|够几天|还能用多久/,
+      /余量|剩下|还剩|物资|存货|库存|用量|每天用|每天要|每日|每天消耗|手头|够用|能撑/, /多少天|几天|多久|够不够|可以用|缺多少|还要补|能用|还差|能维持|还需|怎么算|估算/],
+    "lesson": [/纸笔课|平面图|方格纸|比例尺/,
+      /纸|方格|格子|孩子|小孩|小朋友|学生|上课|房间|教室|教学|练习/, /数学|面积|长度|比例|画图|平面|停电|断电|不用电|没电|几何|测量/],
+    "cdc-132189": [/洗手|清洗双手|手部卫生|洗净双手|手怎么洗|洗干净手/,
+      /双手|手上|手指|脏手|手要|手该|手洗/, /肥皂|清洁|清洗|冲洗|干净|步骤/],
+    "cdc-104068": [/食品安全|停电后.*食物|断电后.*食物/,
+      /食物|食品|冷藏|冷冻|冰柜|冷柜|冰箱|食材|生鲜/, /停电|断电|没电|来电|华氏|温度|保鲜|安全|坏了|还能吃|保存多久/],
+    "cdc-140835": [/一氧化碳|一氧化炭|\bco\b|煤气报警/,
+      /发电机|取暖|燃烧|煤炉|烧炭|炭火|炉子|煤气/, /气体|气味|无色|无味|风险|危险|注意|安全|室内|预防/],
+    "cdc-158986": [/腹泻|拉肚子|肚泻|美制加仑/,
+      /灾后|水灾|灾害|灾难|洪水|受灾/, /用水|饮水|卫生|喝水|肠道/],
+    "nema-evacuate": [/疏散|撤离|撤走|紧急转移|紧急离家|撤退|避难|撤出/,
+      /离开家|离家|离开住所|搬离|转移|逃离/, /准备|紧急|赶快|必须|被迫|通知|带什么|避险|预警/],
+    "nema-supplies": [/应急包|应急物品|应急物资|应急用品|应急储备|应急清单|防灾包|避难包|物资清单|储备清单|物品清单/,
+      /应急|紧急|灾害|备灾|防灾|灾难|家庭|家里|断水断电/, /物资|清单|备品|囤什么|物品|用品|装备|储备|备哪些|准备什么|准备哪些|存哪些/],
+    "moenv-14042": [/水变黄|水有异味|水有味道|复供|恢复供水|自来水/,
+      /水管|水龙头|水质|供水|停水|饮水|用水|喝水|雨后|水有|水变/, /异味|味道|变色|变黄|浑浊|发黄|发臭|臭味|复水|台湾|大雨|台风|暴雨|豪雨/],
+    "government-flood-drought-plan-2022": [/防汛|抗旱|防洪|汛期|旱灾|水旱|防涝/,
+      /洪水|洪灾|干旱|水灾|洪涝|旱情|旱涝|水患/, /预案|政府|国家|应急|响应|部门|职责|分工|国务院|指挥/],
+    "prc-emergency-response-law-2024": [/突发事件|应急法|应对法|2024年修订/,
+      /应急|突发|紧急事件|灾害|紧急情况/, /法律|法规|条款|修订|规定|人大|义务|责任|权利|条文/]
+  };
+  function suggests(row, question) {
+    var cues = topics[row.node.id.slice(6)];
+    return cues && (cues[0].test(question) || (cues[1].test(question) && cues[2].test(question)));
+  }
+  function inScope(row) {
+    return (!source.value || row.source === source.value) &&
+      (task === "#results" || "#" + row.node.parentNode.id === task);
+  }
   function filter() {
     var terms = fold(query.value).split(/[\s,，、;；。！？!?]+/).filter(Boolean);
     var unsupported = /急救|心肺|复苏|cpr|aed|人工呼吸|哽塞|窒息|止血|药|剂量|治疗|诊断|施救|抢救|救人|净水|净化|配比|消毒|中毒|烧伤|烫伤/.test(terms.join(""));
     var count = 0;
     rows.forEach(function (row) {
-      var visible = !unsupported && (!source.value || row.source === source.value) &&
-        (task === "#results" || "#" + row.node.parentNode.id === task) &&
+      var visible = !unsupported && inScope(row) &&
         terms.every(function (term) { return matches(row.words, term); });
       row.node.hidden = !visible;
       if (visible) count++;
     });
+    var suggested = 0, question = terms.join("");
+    if (!unsupported && !count && question.length >= 5 && question.length <= 120 &&
+        !/\s/.test(query.value.trim()) && !/[<>]/.test(question)) {
+      var candidates = rows.filter(function (row) { return inScope(row) && suggests(row, question); });
+      if (candidates.length <= 3) {
+        candidates.forEach(function (row) { row.node.hidden = false; });
+        suggested = candidates.length;
+      }
+    }
     groups.forEach(function (group) { group.hidden = !group.querySelector("article:not([hidden])"); });
     links.forEach(function (link) {
       if (link.getAttribute("href") === task) link.setAttribute("aria-current", "true");
@@ -295,6 +347,7 @@ SCRIPT = r"""
     });
     get("count").textContent = unsupported ? "本目录不能提供这类现场处置或医疗判断。请向当地专业人员核实。" :
       count ? "找到 " + count + " 项，共 " + rows.length + " 项" :
+      suggested ? "没有逐词匹配。按主题建议查看 " + suggested + " 项，请核对适用地区、日期和原文。" :
       "没有匹配的资料。可试更短的关键词，或清除筛选查看本盘目录。";
   }
   query.addEventListener("input",filter);
