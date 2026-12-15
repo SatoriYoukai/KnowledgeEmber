@@ -8,6 +8,8 @@ v0.2 私有工程候选 · 主目标为 Windows x64 · 整盘验收待完成 · 
 
 下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
 
+需要逐笔登记时，把[物资流水账](examples/stockbook/index.html)复制到自己的工作目录。试用虚构的纸张账，先导出再读回，请另一人按纸单复算。[两人练习](examples/stockbook/README.md)还演示了如何用记事本加一栏和撤回改动。浏览器禁用脚本时可直接抄写或打印空表。导出的 JSON 是明文，别放回交给他人的空白盘。
+
 [项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md)
 
 ## 给只需要下载清单的人

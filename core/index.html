@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-fDSMcZJIK4cdjOC5I8hVDRn9YISG9oE8qf8UAk/zrxk='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-nhJrxGqDQskBYcNCTeR/1eDyGS9nrtjNDzCyJjQbhBk='; base-uri 'none'; form-action 'none'">
 <title>智识火种 · 断网手册</title>
 <style>
 * { box-sizing: border-box; }
@@ -200,21 +200,21 @@ output.error { background: #833315; }
   <p>只算一种物品。先确定起数对应的时间，只加减此后已发生的收发。如果手里已有最新实点数，就把它填作起数，收到和发出都填 0。</p>
   <section id="calculator" class="calc" aria-labelledby="calc-title" hidden>
     <h3 id="calc-title">本地计算器</h3>
-    <p id="format" class="note">前五项用同一单位，填 0 至 999999.999，最多三位小数。每日合计须大于 0，计划天数为 1 至 9999 的整数。</p>
+    <p id="format" class="note">前五项用同一单位，填 0 至 999999.999，最多三位小数。每日合计须大于 0。想知道能用多久，填这五项即可。要比较计划，再填 1 至 9999 的整数天数。</p>
     <div class="numbers">
       <label>起数<input id="opening" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
       <label>收到总量<input id="received" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
       <label>发出总量<input id="issued" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
       <label>预留不动<input id="reserve" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
       <label>每日合计用量<input id="daily" type="text" inputmode="decimal" autocomplete="off" aria-describedby="format"></label>
-      <label>计划天数<input id="days" type="text" inputmode="numeric" autocomplete="off" aria-describedby="format"></label>
+      <label>计划天数（选填）<input id="days" type="text" inputmode="numeric" autocomplete="off" aria-describedby="format"></label>
     </div>
     <div class="actions">
       <button type="button" id="run">计算</button>
       <button type="button" id="sample" class="secondary">填入纸张例题</button>
       <button type="button" id="clear" class="secondary">清空</button>
     </div>
-    <output id="answer" aria-live="polite" aria-atomic="true">填完六项后点“计算”，也可以先试例题。</output>
+    <output id="answer" aria-live="polite" aria-atomic="true">填完前五项后点“计算”，也可以先试例题。</output>
     <p class="note">本页不上传、不主动保存输入。用完可点“清空”。打印时只保留手算页。</p>
   </section>
   <noscript><p class="screen note">脚本已关闭，请按下面的步骤用纸笔计算。</p></noscript>
@@ -350,6 +350,7 @@ output.error { background: #833315; }
     resetErrors();
     var values = [];
     for (var i = 0; i < fields.length; i++) {
+      if (i === 5 && !fields[i].value.trim()) break;
       var v = read(fields[i].value, i === 5);
       if (v === null) {
         return invalid(i, names[i] + (i === 5 ? "请填 1 至 9999 的整数。" :
@@ -364,11 +365,13 @@ output.error { background: #833315; }
     var daily = values[4], days = values[5];
     if (daily === 0) return invalid(4, "每日合计用量是 0，无法推算天数。");
     var whole = Math.floor(usable / daily), rest = usable % daily;
+    var summary = "结存 " + quantity(balance) + "，可用 " + quantity(usable) +
+      "。能用满 " + whole + " 天，零头 " + quantity(rest) + "。";
+    if (days === undefined) return report(summary);
     var target = daily * days, difference = target - usable;
     var outcome = difference === 0 ? "刚好够用" : difference > 0 ?
       "还缺 " + quantity(difference) : "可剩 " + quantity(-difference);
-    report("结存 " + quantity(balance) + "，可用 " + quantity(usable) +
-      "。能用满 " + whole + " 天，零头 " + quantity(rest) + "。计划 " + days +
+    report(summary + "计划 " + days +
       " 天需 " + quantity(target) + "，" + outcome + "。");
   }
   fields.forEach(function (field) {

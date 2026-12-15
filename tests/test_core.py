@@ -70,6 +70,8 @@ class BookletTests(unittest.TestCase):
         self.assertEqual(re.findall(r"^\[(\d\d)\]", TEXT, re.M), ["01", "02", "03", "04", "05"])
         self.assertEqual(len(re.findall(r"^  [O+](?:---\+){12}$", TEXT, re.M)), 9)
         self.assertIn("@media print", HTML)
+        period = next(line for line in TEXT.splitlines() if line.startswith("约定时段"))
+        self.assertEqual(period.count("分"), 2)
         self.assertIn("size: A4 portrait", HTML)
         self.assertIn("break-after: page", HTML)
         self.assertIn("article:last-of-type", HTML)
@@ -122,9 +124,13 @@ check([0,0,0,0,999999.999,9999],/还缺 9998999990\.001/);
 check([1,0,2,0,1,1],/发出总量超过/,"issued");
 check([3,0,2,2,1,1],/预留数量超过/,"reserve");
 check([1,0,0,0,0,1],/无法推算天数/,"daily");
+check([32,10,8,4,6,""],/^结存 34，可用 30。能用满 5 天，零头 0。$/);
+check([1,0,0,0,0.3,"　 "],/^结存 1，可用 1。能用满 3 天，零头 0\.1。$/);
+check([1,0,0,0,0,""],/无法推算天数/,"daily");
+check([1,0,0,0,"",""],/请填/,"daily");
 for(const v of ["","-1","1e3","1,000",".","12.3456","1000000","NaN","Infinity","<b>1</b>"])
   check([v,0,0,0,1,1],/请填/,"opening");
-for(const v of ["0","1.5","10000",""]) check([1,0,0,0,1,v],/请填/,"days");
+for(const v of ["0","1.5","10000","-1","e3"]) check([1,0,0,0,1,v],/请填/,"days");
 nodes.clear.click();
 assert.ok(fields.every(id => nodes[id].value === "" && !nodes[id].attrs["aria-invalid"]));
 assert.equal(focused,"opening");

@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UJQe7t5Z61OoYOmz+14hfYTxlaWhvB6C0ltKXp8kZn4='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- 改造练习：只改下一行 content 的空引号，例如填入 箱号。先复制空白文件。 -->
+<meta name="ke-stock-column" content="">
+<title>物资流水账 · 智识火种</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light;--bg:#f1f0e9;--ink:#19382f;--pine:#13584b;--muted:#4d625b;--line:#a7bbb1;--orange:#984016;--paper:#fffef9}
+html{background:var(--bg);color:var(--ink);font:100%/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{max-width:76rem;margin:auto;padding:2.2rem 2rem 3rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2{font:700 2.25rem/1.35 "Songti SC","Noto Serif CJK SC",SimSun,serif}
+h2{font-size:1.44rem}
+h3{font-size:1.05rem}
+ol{padding-left:1.5rem}
+small,.help,footer{font-size:.91rem;color:var(--muted)}
+.brand,.index{font:bold .9rem/1.5 Consolas,monospace;color:var(--orange)}
+.brand{letter-spacing:.11em;display:flex;gap:.75rem;align-items:center}
+.brand::before{content:"";display:inline-block;width:1.15rem;height:1.15rem;background:repeating-linear-gradient(to bottom,var(--pine) 0 2px,transparent 2px 6px);border-left:4px solid var(--orange)}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between;margin-bottom:1.2rem}
+header h1{margin:.32rem 0}
+.actions{display:flex;gap:.62rem;flex-wrap:wrap;align-items:center}
+button,input,select{border:1px solid var(--pine);border-radius:.3rem;padding:.46rem .68rem;font:inherit;min-height:2.8rem;max-width:100%;color:var(--ink)}
+button{background:var(--pine);color:white;font-weight:600;cursor:pointer}
+button.light{color:var(--pine);background:var(--paper)}
+button:hover{filter:brightness(.94)}
+button.danger{color:#932f13;border-color:#ae674a;background:var(--paper)}
+button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid #b14a1c;outline-offset:3px}
+label{display:block;min-width:0;font-size:.92rem;font-weight:600}
+input,select{display:block;background:white;width:100%;font-size:1rem;font-weight:400;margin-top:.19rem;border-color:#759488}
+input::placeholder{color:#626e69}
+input[aria-invalid="true"]{border:2px solid #a73f1c}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(17rem,1fr);gap:1.15rem;align-items:start}
+.stack{display:grid;gap:1.15rem;min-width:0}
+.panel,#paper,#sheet{background:var(--paper);padding:1.32rem 1.5rem;border-top:3px solid var(--pine);min-width:0}
+.panel>*+*,#paper>*+*,#sheet>*+*{margin-top:.88rem}
+.panel h2,.line-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem}
+#training,.caution{background:#f8ebd9;color:#743313;border-left:4px solid var(--orange);padding:.65rem .9rem}
+#training,#testResult{font-weight:bold;margin:0 0 1rem}
+#testResult{padding:.65rem .9rem;border-left:4px solid var(--pine);background:#e4eee5}
+.results{background:#143f37;color:white;padding:1.4rem 1.5rem;min-width:0}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem;margin:1.05rem 0}
+.totals div{min-width:0;border-top:1px solid #73958b;padding-top:.45rem}
+dt{font-size:.95rem;color:#d9ebe2}
+dd{font-size:1.36rem;line-height:1.42;font-weight:700}
+#message{padding:.72rem .8rem;background:#e4eee5;min-height:3.1rem}
+#message.error,.error{background:#f8e7d8;color:#832e0d}
+#journal{list-style:none;padding:0;display:grid;gap:.75rem}
+.record{padding:.8rem;border:1px solid var(--line);border-radius:.25rem}
+.record h3{color:var(--pine)}
+.line-title{align-items:center;margin-bottom:.65rem}
+.line-title button{font-size:.9rem;padding:.4rem .65rem}
+.step{color:var(--pine);font-weight:bold;margin-top:.5rem}
+#manual{display:grid;gap:.35em}
+#stamp{font:bold 1.1rem/1.5 Consolas,monospace;letter-spacing:.07em}
+#review{font-weight:600}
+#paper table,#sheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.94rem}
+td,th{border:1px solid #80958c;overflow-wrap:anywhere;vertical-align:top;text-align:left;padding:.38rem}
+th{background:#edf2ec}
+td{height:2.6rem}
+#paper h2{margin-top:1rem}
+#sheet,.paper-only{display:none}
+footer{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.8rem}
+@media(max-width:850px){
+ body{max-width:48rem;padding:1.25rem}
+ .layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:550px){
+ body{padding:.85rem .6rem 1.8rem}
+ h1{font-size:1.9rem}
+ h2{font-size:1.32rem}
+ .panel,.results,#paper{padding:1rem .78rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .record{padding:.62rem}
+ dd{font-size:1.18rem}
+ th,td{font-size:.82rem;padding:.22rem}
+ .actions button{flex:1 1 7.4rem}
+}
+@media(max-width:340px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ html,body{background:white;margin:0;padding:0;font:10.5pt/1.55 sans-serif;max-width:none}
+ *{color:black!important;background:white!important;border-color:#333!important}
+ header,#workspace,footer,.screen{display:none!important}
+ #sheet,#paper{display:block;border:0;padding:0;margin:0}
+ tr,.sign,.caution,#checklines,h2,h3{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ thead{display:table-header-group}
+ #paper th,#paper td,#sheet th,#sheet td{font-size:9.5pt;padding:1.4mm}
+ #sheet td{height:7mm}
+ #paper td{height:11mm}
+ #paper>*+*,#sheet>*+*{margin-top:3.5mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><p class="brand">智识火种　/　离线练习</p><h1>物资流水账</h1>
+  <p>一张表记一种物品、一个地点、一个整数单位。按发生顺序逐笔登记。</p></div>
+  <div id="tools" class="actions" hidden><button type="button" id="demo" class="light">载入纸张演示</button>
+  <button type="button" id="test" class="light">算例自检</button></div>
+</header>
+<main>
+<section id="paper" aria-labelledby="paperTitle">
+  <p id="fallback" class="caution screen">电子台账未启用。可直接打印本页，或按表头在纸上抄一份。</p>
+  <h2 id="paperTitle">智识火种 · 纸笔交接单</h2>
+  <p>物品＿＿＿＿　地点代号＿＿＿＿　单位＿＿　起始时刻＿＿＿＿　起数＿＿＿＿</p>
+  <table aria-label="逐笔手写表">
+    <thead><tr><th>时间</th><th>来源或去向</th><th>份数 × 每份</th><th>收到</th><th>发出</th><th>结存</th></tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <h3>两人各算一遍</h3>
+  <ol>
+    <li>份数乘每份数量。每行只记一次收或发，无收发的一格写 0。上次结存加收到、减发出，得到本行结存。负数先查账。</li>
+    <li>起数＿＿＋总收＿＿－总发＿＿＝结存＿＿。逐行计算也应得到同一个数。</li>
+    <li>结存＿＿－预留＿＿＝可用＿＿。预留超过结存时暂停推算。可用除以每日＿＿，商为整天＿＿，余数＿＿。每日为 0 或未定时写“待核”。</li>
+    <li>整天 × 每日 ＋ 余数 ＋ 预留，应等于结存。仅按今后每日用量不变、没有新增收发估算。</li>
+    <li>实点＿＿－结存＿＿＝差额＿＿。没点过就写“未实点”。有差额先核对，保留原账。</li>
+  </ol>
+  <p class="caution"><strong>虚构算例</strong>　32 张练习纸，收 2 包各 5 张，结存 42 张。发 8 张后余 34 张，留 4 张，可用 30 张。每日 6 张够 5 整天，余 0。未实点，差额未知。</p>
+  <p class="sign">待核事项＿＿＿＿＿＿＿＿　交接时间＿＿＿＿＿＿　双方代号＿＿＿＿＿＿</p>
+</section>
+<div id="workspace" hidden>
+  <p id="testResult" role="status" hidden></p>
+  <p id="training" hidden>演示用虚构数据 · 改过数字仍为演示。要记自己的账，请先恢复空表。</p>
+  <div class="layout">
+    <div class="stack">
+      <section class="panel">
+        <h2>开一张表 <span class="index">01 / 03</span></h2>
+        <p><strong>离开前请导出或打印。</strong>本页不自动存档。</p>
+        <p class="help">数量用 0 至 999999999 的整数。袋、包、箱先换成同一单位，散件每份填 1。请用代号，勿填个人资料。</p>
+        <div class="grid">
+          <label>物品<input autocomplete="off" spellcheck="false" id="item" placeholder="例　练习纸"></label>
+          <label>地点代号<input autocomplete="off" spellcheck="false" id="place" placeholder="例　甲架"></label>
+          <label>单位<input autocomplete="off" spellcheck="false" id="unit" placeholder="例　张"></label>
+          <label>起始时间<input autocomplete="off" spellcheck="false" id="start" placeholder="例　5月1日 08:00"></label>
+          <label>起数<input autocomplete="off" id="opening" inputmode="numeric" placeholder="起始时有多少"></label>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>逐笔登记 <span class="index">02 / 03</span></h2>
+        <p id="columnInfo" class="help"></p>
+        <ol id="journal" aria-label="按录入顺序结算"></ol>
+        <div class="actions"><button id="addIn" type="button">＋ 收到一笔</button><button id="addOut" type="button" class="light">－ 发出一笔</button></div>
+        <p class="help">每笔的份数与每份数量都大于 0。按行号结算，不按时间排序。上限 100 笔。改动后要重新实点、另存并告知接手人。</p>
+      </section>
+      <section class="panel">
+        <h2>盘点与估算 <span class="index">03 / 03</span></h2>
+        <div class="grid">
+          <label>预留不动<input autocomplete="off" id="reserve" inputmode="numeric" placeholder="未知可留空"></label>
+          <label>每日合计<input autocomplete="off" id="daily" inputmode="numeric" placeholder="未知可留空"></label>
+          <label>实点数<input autocomplete="off" id="actual" inputmode="numeric" placeholder="没点过就留空"></label>
+        </div>
+        <button type="button" class="light" id="recount" hidden>已重新实点，确认数值</button>
+        <p class="help">实点数指最后一笔之后实际数到的数量。0 表示确实没有。预留和每日只用于估算，不会重复扣账。按今后没有新增收发且用量不变估算。</p>
+      </section>
+    </div>
+    <aside class="stack">
+      <section class="results"><h2>交接小结</h2>
+        <dl class="totals" aria-live="polite" aria-atomic="true">
+          <div><dt>账面结存</dt><dd id="balance">—</dd></div><div><dt>可用</dt><dd id="usable">—</dd></div>
+          <div><dt>按账面可用满</dt><dd id="days">—</dd></div><div><dt>实点减账面</dt><dd id="difference">—</dd></div>
+        </dl>
+        <p id="review"></p>
+      </section>
+      <section class="panel"><h2>换个人复算</h2>
+        <ol id="manual"></ol>
+        <p>核对码　<span id="stamp">—</span></p>
+        <p class="help">用纸记下核对码和结存。接手人读入文件后，先对码，再复算和实点。核对码只能帮助发现抄错或拿错文件。</p>
+      </section>
+      <section class="panel">
+        <h2>留一份交接记录</h2>
+        <p class="caution">关闭或刷新会丢失当前输入。先导出，在另一页读入确认，或打印核对后再清空。</p>
+        <p role="status" aria-live="polite" id="message">从开表填起，或载入纸张演示。</p>
+        <div class="actions">
+          <button id="save" type="button">导出交接文件</button>
+          <button id="load" type="button" class="light">读入交接文件</button>
+          <input id="file" type="file" accept=".json,application/json" autocomplete="off" hidden>
+          <button id="print" type="button" class="light">打印交接单</button>
+          <button id="clear" type="button" class="danger">恢复空表</button>
+        </div>
+        <p class="help">页面只在内存中处理输入。JSON 是明文，请保存在自己的位置。清空页面不会删除下载、打印件或浏览器留下的记录。</p>
+      </section>
+    </aside>
+  </div>
+</div>
+<section id="sheet" hidden aria-label="打印交接单"></section>
+</main>
+<footer>KE · 物资交接练习　单个 HTML 可独立使用。共享电脑请关闭自动填充，交接后清空并关闭页面。导出或打印前确认保存位置。</footer>
+<script>
+(function () {
+"use strict";
+const LIMIT = 999999999, ROWS = 100, SIZE = 131072;
+const fields = ["item","place","unit","start","opening","reserve","daily","actual"];
+function reject(message, field) {
+  const error = new Error(message);
+  error.field = field;
+  throw error;
+}
+function clean(value, field, name, max, optional) {
+  if (typeof value !== "string") reject(name + "的格式有误。",field);
+  const text = value.normalize("NFKC").trim();
+  if (!text && optional) return "";
+  if (!text) reject("请填写" + name + "。",field);
+  if (text.length > max) reject(name + "最多 " + max + " 个字。",field);
+  if (!/^[A-Za-z0-9\u3400-\u9fff][A-Za-z0-9\u3400-\u9fff ./_():，,、。·#-]*$/.test(text)) {
+    reject(name + "请用中文、字母或数字开头，可带空格、括号、点、冒号和短横线等。",field);
+  }
+  return text;
+}
+function columnName(value) {
+  const label = clean(value,"","附加栏名",8,true);
+  if (["行号","时间","收发","方向","份数","每份","数量","结存","来源或去向"].includes(label)) reject("附加栏与原栏重名。");
+  return label;
+}
+function number(value, field, name, minimum, optional) {
+  if (typeof value !== "string") reject(name + "的格式有误。",field);
+  const text = value.trim().replace(/[０-９]/g,c => String.fromCharCode(c.charCodeAt(0)-65248));
+  if (optional && !text) return null;
+  if (!/^[0-9]{1,9}$/.test(text) || Number(text) < minimum) {
+    reject(name + "请填 " + minimum + " 至 999999999 的整数，最多 9 位。",field);
+  }
+  return Number(text);
+}
+function blank() {
+  return {item:"",place:"",unit:"",start:"",opening:"",reserve:"",daily:"",actual:"",rows:[]};
+}
+function sample(label) {
+  return {
+    item:"练习纸",place:"甲架",unit:"张",start:"5月1日 08:00",opening:"32",reserve:"4",daily:"6",actual:"",
+    rows:[
+      {time:"5月1日 09:00",kind:"in",packs:"2",each:"5",note:"领回两包",extra:label ? "A1" : ""},
+      {time:"5月1日 10:00",kind:"out",packs:"8",each:"1",note:"发给乙组",extra:label ? "A2" : ""}
+    ]
+  };
+}
+function calculate(raw, label) {
+  if (!raw || !Array.isArray(raw.rows) || raw.rows.length > ROWS) reject("每份账最多 100 笔。");
+  const book = blank();
+  book.item = clean(raw.item,"item","物品",24);
+  book.place = clean(raw.place,"place","地点代号",18);
+  book.unit = clean(raw.unit,"unit","单位",6);
+  book.start = clean(raw.start,"start","起始时间",24);
+  const opening = number(raw.opening,"opening","起数",0);
+  book.opening = String(opening);
+  let balance = opening, received = 0, issued = 0;
+  const lines = [];
+  // Each product is bounded before multiplication. Sums stay below 100 * LIMIT.
+  raw.rows.forEach((row,index) => {
+    const prefix = "第 " + (index+1) + " 笔", id = "r" + index + "-";
+    if (!row || !["in","out"].includes(row.kind)) reject(prefix + "收发方向有误。",id+"kind");
+    const time = clean(row.time,id+"time",prefix+"时间",24);
+    const packs = number(row.packs,id+"packs",prefix+"份数",1);
+    const each = number(row.each,id+"each",prefix+"每份数量",1);
+    if (packs > Math.floor(LIMIT / each)) reject(prefix + "数量超过上限，请核对单位。",id+"packs");
+    const qty = packs * each;
+    if (row.kind === "in") {
+      received += qty;
+      balance += qty;
+    } else {
+      issued += qty;
+      balance -= qty;
+    }
+    if (balance < 0) reject(prefix + "发出超过当时结存，请核对顺序和数量。",id+"packs");
+    if (balance > LIMIT) reject(prefix + "结存超过 999999999，请核对单位。",id+"packs");
+    const note = clean(row.note,id+"note",prefix+"来源或去向",32,true);
+    const extra = clean(row.extra,id+"extra",prefix+"附加栏",20,true);
+    if (!label && extra) reject("原表没有附加栏，请查文件。");
+    book.rows.push({time,kind:row.kind,packs:String(packs),each:String(each),note,extra});
+    lines.push({qty,balance});
+  });
+  const reserve = number(raw.reserve,"reserve","预留",0,true);
+  const daily = number(raw.daily,"daily","每日合计",0,true);
+  const actual = number(raw.actual,"actual","实点数",0,true);
+  if (reserve !== null && reserve > balance) reject("预留超过账面结存 " + balance + "，请先查账。","reserve");
+  book.reserve = reserve === null ? "" : String(reserve);
+  book.daily = daily === null ? "" : String(daily);
+  book.actual = actual === null ? "" : String(actual);
+  const usable = reserve === null ? null : balance-reserve;
+  const rest = usable === null || !daily ? null : usable % daily;
+  const days = rest === null ? null : (usable-rest) / daily;
+  const difference = actual === null ? null : actual-balance;
+  return {book,lines,received,issued,balance,usable,days,rest,difference};
+}
+function reason(r) {
+  const b = r.book;
+  return [
+    "起数 " + b.opening + " ＋ 总收 " + r.received + " − 总发 " + r.issued + " ＝ 结存 " + r.balance + " " + b.unit,
+    r.usable === null ? "还没定预留量，可用量待核。" : "结存 " + r.balance + " − 预留 " + b.reserve + " ＝ 可用 " + r.usable,
+    r.days === null ? "每日未知、为零或预留未定，无法推算天数。" :
+      r.usable + " ÷ " + b.daily + " ＝ " + r.days + " 整天，余 " + r.rest + "。反算 " +
+      r.days + " × " + b.daily + " ＋ " + r.rest + " ＋ " + b.reserve + " ＝ " + r.balance,
+    r.difference === null ? "未实点，差额未知。" :
+      "实点 " + b.actual + " − 结存 " + r.balance + " ＝ " + signed(r.difference) + "。" +
+      (r.difference ? "有差异，先核对流水和单位，按账面估算的天数暂不作为安排依据。" : "账实相符。")
+  ];
+}
+function signed(value) { return value > 0 ? "+" + value : String(value); }
+// A short check for transcription errors. This is not a digital signature.
+function checkCode(text) {
+  let h = 2166136261;
+  for (let i=0; i<text.length; i++) h = Math.imul(h ^ text.charCodeAt(i),16777619);
+  return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();
+}
+function encode(r,label,training) {
+  const data = {format:"KE-stockbook-1",column:label,training,book:r.book};
+  const code = checkCode(JSON.stringify(data));
+  return {code,text:JSON.stringify({data,code},null,2)+"\n"};
+}
+function decode(text,label) {
+  if (typeof text !== "string" || text.length > SIZE) reject("文件太大。");
+  const src = text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").trim();
+  const envelope = JSON.parse(src);
+  const d = envelope && envelope.data;
+  if (!d || d.format !== "KE-stockbook-1" || typeof d.training !== "boolean") reject("版本或格式不符。");
+  const original = columnName(d.column);
+  const r = calculate(d.book,original);
+  if (encode(r,original,d.training).text.trim() !== src) reject("核对码或格式不符，请从原表重新导出。");
+  if (original && original !== label) reject("请在带有“"+original+"”栏的副本中打开，以保留附加内容。");
+  return {book:r.book,training:d.training,upgraded:original!==label,oldCode:envelope.code};
+}
+function selfCheck(label) {
+  const a = sample(label);
+  const r = calculate(a,label);
+  if (r.received!==10 || r.issued!==8 || r.lines[0].balance!==42 || r.balance!==34 ||
+      r.usable!==30 || r.days!==5 || r.rest!==0 || r.difference!==null) reject("主算例不符。");
+  a.actual="33"; a.daily="7";
+  const b=calculate(a,label), saved=encode(b,label,true);
+  const imported=decode(saved.text,label);
+  if (b.days!==4 || b.rest!==2 || b.difference!==-1 ||
+      imported.book.rows[0].extra!==(label ? "A1" : "") || !imported.training ||
+      encode(calculate(imported.book,label),label,true).text!==saved.text) reject("复核算例不符。");
+  return "自检通过。结存 34，能用满 5 天。另测每日 7，余 2。实点 33，差额 −1。已核对" +
+    (label ? "“"+label+"”栏及" : "") + "文件往返。";
+}
+
+function launch() {
+  const get = id => document.getElementById(id);
+  const label = columnName(document.querySelector('meta[name="ke-stock-column"]').content);
+  const itemNodes = [];
+  let training = false, stale = false, revision = 0, reader = null;
+  const el = (tag,text) => {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent=text;
+    return node;
+  };
+  const on = (id,fn) => get(id).addEventListener("click",fn);
+  function tell(message,error) {
+    get("message").className=error ? "error" : "";
+    get("message").textContent=message;
+  }
+  function read() {
+    const raw=blank();
+    fields.forEach(key => {raw[key]=get(key).value;});
+    raw.rows=itemNodes.map(row=>({
+      time:row.time.value,kind:row.kind.value,packs:row.packs.value,each:row.each.value,
+      note:row.note.value,extra:label ? row.extra.value : ""
+    }));
+    return raw;
+  }
+  function hasData() {
+    return training || itemNodes.length>0 || fields.some(key=>get(key).value!=="");
+  }
+  function checkReplace(action) {
+    return !hasData() || window.confirm(action+"会替换当前整张表。已另存并核对，或确认可以放弃当前输入吗？");
+  }
+  function makeSheet(r,code) {
+    const area=get("sheet"), b=r.book;
+    area.appendChild(el("h2",(training?"虚构演示 · ":"")+"物资交接单　"+code));
+    area.appendChild(el("p",b.item+"　地点 "+b.place+"　单位 "+b.unit+"　起始 "+b.start+"　起数 "+b.opening));
+    const table=el("table"),head=el("thead"),body=el("tbody");
+    function row(parent,tag,values) {
+      const tr=el("tr");
+      values.forEach(value=>tr.appendChild(el(tag,value)));
+      parent.appendChild(tr);
+    }
+    const headers=["行号","时间","来源或去向","收发","份数 × 每份","数量","结存"];
+    if (label) headers.push(label);
+    row(head,"th",headers);
+    b.rows.forEach((line,i)=>{
+      const values=[i+1,line.time,line.note||"—",line.kind==="in"?"收":"发",line.packs+" × "+line.each,
+        r.lines[i].qty,r.lines[i].balance];
+      if (label) values.push(line.extra||"—");
+      row(body,"td",values);
+    });
+    table.appendChild(head); table.appendChild(body);
+    area.appendChild(b.rows.length ? table : el("p","无收发记录。"));
+    const block=el("section");
+    block.id="checklines";
+    block.appendChild(el("p","每日 "+(b.daily||"未定")+"　预留 "+(b.reserve||"未定")+"　按固定日用量、无新增收发估算。"));
+    reason(r).forEach(text=>block.appendChild(el("p",text)));
+    block.appendChild(el("p","待核事项＿＿＿＿＿＿　交接时间＿＿＿＿＿＿　双方代号＿＿＿＿＿＿"));
+    area.appendChild(block);
+  }
+  function update(focus) {
+    const manual=get("manual"),sheet=get("sheet");
+    get("training").hidden=!training;
+    get("recount").hidden=!stale;
+    get("addIn").disabled=get("addOut").disabled=itemNodes.length>=ROWS;
+    get("paper").hidden=hasData();
+    sheet.hidden=!hasData();
+    sheet.textContent="";
+    manual.textContent="";
+    fields.forEach(key=>get(key).removeAttribute("aria-invalid"));
+    itemNodes.forEach(group=>{
+      Object.values(group).forEach(node=>node.removeAttribute("aria-invalid"));
+      group.step.textContent="待核";
+    });
+    ["balance","usable","days","difference","stamp"].forEach(id=>{get(id).textContent="—";});
+    get("review").textContent="尚未核算。";
+    if (!hasData()) {
+      manual.appendChild(el("li","填写开表资料后，这里会逐步列出算式。"));
+      tell("从开表填起，或载入纸张演示。");
+      return null;
+    }
+    try {
+      const r=calculate(read(),label);
+      if (stale) reject("实点后又改过账，请重新清点。可改填实点数、确认数值或留空。","actual");
+      const encoded=encode(r,label,training);
+      r.lines.forEach((line,i)=>{
+        const action = r.book.rows[i].kind==="in" ? "收到" : "发出";
+        itemNodes[i].step.textContent=action+" "+line.qty+"，结存 "+line.balance+" "+r.book.unit;
+      });
+      get("balance").textContent=r.balance+" "+r.book.unit;
+      get("usable").textContent=r.usable===null ? "待核" : r.usable+" "+r.book.unit;
+      get("days").textContent=r.days===null ? "无法估算" : r.days+" 天";
+      get("difference").textContent=r.difference===null ? "未实点" : signed(r.difference)+" "+r.book.unit;
+      get("review").textContent=r.difference===null ? "实点数还没有填写。" : r.difference!==0 ?
+        "账实有差异，请先复核。天数仅按账面估算。" : "账面与所填实点数相同。";
+      reason(r).forEach(t=>manual.appendChild(el("li",t)));
+      get("stamp").textContent=encoded.code;
+      makeSheet(r,encoded.code);
+      tell("已核算 "+itemNodes.length+" 笔。输入仍只在本页，交接前请导出或打印。");
+      return encoded;
+    } catch (error) {
+      const message=error.field ? error.message : "当前数据无法核算，请核对填写内容。";
+      tell(message,true);
+      manual.appendChild(el("li",message));
+      sheet.textContent="未完成的草稿，请返回页面核对。"+message;
+      if (error.field && get(error.field)) {
+        get(error.field).setAttribute("aria-invalid","true");
+        if (focus) get(error.field).focus();
+      }
+      return null;
+    }
+  }
+  function changed(key) {
+    revision++;
+    if (key==="actual") stale=false;
+    else if (key!=="reserve" && key!=="daily" && get("actual").value!=="") stale=true;
+    update(false);
+  }
+  function renderRows(rows) {
+    const list=get("journal");
+    list.textContent="";
+    itemNodes.length=0;
+    rows.forEach((row,i)=>{
+      const li=el("li"), title=el("div"), grid=el("div"), group={};
+      li.className="record";
+      title.className="line-title"; grid.className="grid";
+      title.appendChild(el("h3","第 "+(i+1)+" 笔"));
+      const remove=el("button","删此笔");
+      remove.type="button"; remove.className="danger";
+      remove.setAttribute("aria-label","删除第 "+(i+1)+" 笔");
+      remove.addEventListener("click",()=>{
+        if (!window.confirm("删除第 "+(i+1)+" 笔并重排后续行？删除后只能从已导出的文件找回。")) return;
+        const current=read().rows;
+        current.splice(i,1);
+        renderRows(current);
+        changed("rows");
+      });
+      title.appendChild(remove);
+      li.appendChild(title);
+      function control(key,caption,numeric) {
+        const wrapper=el("label",caption);
+        const node=el(key==="kind" ? "select" : "input");
+        node.id="r"+i+"-"+key;
+        node.setAttribute("autocomplete","off");
+        node.setAttribute("aria-label","第 "+(i+1)+" 笔"+caption);
+        if (key==="kind") {
+          for (const pair of [["in","收到"],["out","发出"]]) {
+            const option=el("option",pair[1]); option.value=pair[0]; node.appendChild(option);
+          }
+        } else {
+          node.setAttribute("spellcheck","false");
+          if (numeric) node.setAttribute("inputmode","numeric");
+        }
+        node.value=row[key];
+        node.addEventListener(key==="kind"?"change":"input",()=>changed("rows"));
+        wrapper.appendChild(node);
+        grid.appendChild(wrapper);
+        group[key]=node;
+      }
+      control("time","时间");
+      control("kind","收发方向");
+      control("note","来源或去向（可空）");
+      control("packs","份数",true);
+      control("each","每份数量",true);
+      if (label) control("extra",label+"（可空）");
+      li.appendChild(grid);
+      group.step=el("p"); group.step.className="step";
+      li.appendChild(group.step);
+      list.appendChild(li);
+      itemNodes.push(group);
+    });
+  }
+  function add(kind) {
+    if (itemNodes.length>=ROWS) return tell("满 100 笔了，请先交接再开新表。",true);
+    const rows=read().rows;
+    rows.push({time:"",kind,packs:"",each:"1",note:"",extra:""});
+    renderRows(rows);
+    changed("rows");
+    itemNodes[itemNodes.length-1].time.focus();
+  }
+  function replace(book,isTraining) {
+    revision++;
+    if (reader) {
+      const old=reader; reader=null;
+      if (old.readyState===1) old.abort();
+    }
+    get("file").value="";
+    get("testResult").hidden=true;
+    get("testResult").textContent="";
+    training=isTraining;
+    stale=false;
+    fields.forEach(key=>{get(key).value=book[key];});
+    renderRows(book.rows);
+    update(false);
+  }
+  function openFile() {
+    const file=get("file").files[0];
+    get("file").value="";
+    if (!file) return;
+    if (file.size>SIZE || !file.size) return tell("请选择小于等于 128 KiB 的交接文件。原表未改。",true);
+    const at=revision;
+    let task;
+    try {
+      task=new FileReader();
+      reader=task;
+      task.onload=()=>{
+        if (reader!==task) return;
+        reader=null;
+        if (at!==revision) return tell("读取时你又改过账，已取消读入。",true);
+        let entry;
+        try { entry=decode(task.result,label); }
+        catch (error) {
+          const note = error instanceof SyntaxError || error instanceof TypeError ? "文件无法识别。" : error.message;
+          return tell(note+" 当前表未改。",true);
+        }
+        if (!checkReplace("读入文件")) return;
+        replace(entry.book,entry.training);
+        tell(entry.upgraded ? "已读入原表，旧核对码 "+entry.oldCode+"。新增栏留空，核对码会改变。" :
+          "已读入。核对码 "+entry.oldCode+"，请与交接人核对，再手算一遍。");
+      };
+      task.onerror=()=>{
+        if (reader===task) {reader=null; tell("文件读取失败。原表未改。",true);}
+      };
+      task.readAsText(file,"UTF-8");
+    } catch (error) { reader=null; tell("这里不能读取文件，请对照纸单手工录入。",true); }
+  }
+  function save() {
+    const encoded=update(true);
+    if (!encoded) return;
+    let url;
+    try {
+      const a=el("a");
+      url=URL.createObjectURL(new Blob([encoded.text],{type:"application/json;charset=utf-8"}));
+      a.href=url;
+      a.download="KE-"+(training?"demo-":"")+"stockbook-"+encoded.code+"-"+Date.now()+".json";
+      document.body.appendChild(a);
+      try { a.click(); } finally { a.remove(); }
+      tell("已请求下载 "+encoded.code+"。请在另一页读入，核对后再清空。未见文件就先打印或抄下。");
+    } catch (error) { tell("导出未完成。请保留本页，尝试打印或手抄。",true); }
+    finally { if (url) window.setTimeout(()=>URL.revokeObjectURL(url),10000); }
+  }
+  fields.forEach(id=>get(id).addEventListener("input",()=>changed(id)));
+  on("addIn",()=>add("in"));
+  on("addOut",()=>add("out"));
+  on("demo",()=>{ if (checkReplace("载入演示")) replace(sample(label),true); });
+  on("clear",()=>{
+    if (checkReplace("恢复空表")) {
+      replace(blank(),false);
+      tell("已恢复空表。导出文件和打印件请另行保管。");
+      get("item").focus();
+    }
+  });
+  on("recount",()=>{revision++; stale=false; update(true);});
+  on("save",save);
+  on("load",()=>get("file").click());
+  get("file").addEventListener("change",openFile);
+  on("print",()=>{if (!hasData() || update(true)) window.print();});
+  on("test",()=>{
+    const result=get("testResult");
+    result.hidden=false;
+    try { result.textContent=selfCheck(label)+" 自检未改动你的表。"; }
+    catch (error) { result.textContent="算例复核失败，请改用纸笔并恢复原始副本。"; }
+  });
+  window.addEventListener("beforeunload",event=>{
+    if (hasData()) { event.preventDefault(); event.returnValue=""; }
+  });
+  window.addEventListener("pagehide",()=>replace(blank(),false));
+  window.addEventListener("pageshow",event=>{if (event.persisted) replace(blank(),false);});
+  get("columnInfo").textContent=label ? "附加栏已启用 · "+label : "收或发各占一行。每次新增一笔，填时间和数量。";
+  selfCheck(label);
+  replace(blank(),false);
+  get("paper").className="paper-only";
+  get("workspace").hidden=false;
+  get("tools").hidden=false;
+}
+try { launch(); }
+catch (error) {
+  document.getElementById("fallback").textContent="电子台账未通过启动检查，请用原始副本或直接使用下方纸笔表。";
+}
+}());
+</script>
+</body>
+</html>
