@@ -18,6 +18,8 @@ python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip
 
 [项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md)
 
+**要带走地图、原文和图片识字，又不需要本地模型**，可单独制作[阅读版](docs/READER.md)。成品上限 500 MB。普通浏览器可直接打开小册和查找页。浙江地图和图片识字由 Windows x64 本机服务提供，阅读模式不启用编程接口。
+
 ## 给只需要下载清单的人
 
 制作端运行 `python -B scripts/ke_pack.py --out .ke/KE-Fetch.zip`，得到六档默认方案和 128 GB 的三组备选。把 ZIP 与独立的 SHA-256 记录交给接收者，即使没有源码仓库权限，也可在解压目录中运行以下命令。只读计划，无需登录。

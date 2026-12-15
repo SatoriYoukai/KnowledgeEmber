@@ -23,7 +23,7 @@ STAGING = STAGING_ROOT / "ke-web-tests"
 REPORT = STAGING / "http-results.json"
 
 
-def start_server(root):
+def start_server(root, *options):
     started = time.perf_counter()
     environment = dict(os.environ)
     environment.update({
@@ -36,7 +36,7 @@ def start_server(root):
         "DOTNET_ROOT_X64": str(root / "absent-dotnet"),
         "DOTNET_MULTILEVEL_LOOKUP": "0",
     })
-    process = subprocess.Popen([str(EXECUTABLE), "--root", str(root), "--watch-stdin"],
+    process = subprocess.Popen([str(EXECUTABLE), "--root", str(root), "--watch-stdin", *options],
                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                text=True, encoding="utf-8", env=environment)
     ready_lines = queue.Queue()
@@ -161,6 +161,26 @@ class KeWebTests(unittest.TestCase):
                 status, _, body = self.request(path)
                 self.assertIn(status, (400, 404))
                 self.assertNotIn(b"PERSONAL_SENTINEL", body)
+
+    def test_no_workspace_or_coding_in_reader_mode(self):
+        folder = Path(tempfile.mkdtemp(prefix="只读交接 ", dir=STAGING))
+        (folder / "resources/coding").mkdir(parents=True)
+        (folder / "resources/index.html").write_text("reader", encoding="utf8")
+        (folder / "resources/coding/index.html").write_text("editor", encoding="utf8")
+        (folder / "find.html").write_text("search", encoding="utf8")
+        before = {p: p.read_bytes() if p.is_file() else None for p in folder.rglob("*")}
+        service, port, _ = start_server(folder, "--reader-only")
+        self.port = port
+        try:
+            self.assertEqual(self.request("/")[2], b"reader")
+            self.assertEqual(self.request("/find.html")[2], b"search")
+            for url in ("/coding/", "/resources/coding/index.html", "/api/coding", "/api/coding/status"):
+                self.assertEqual(self.request(url)[0], 404, url)
+            self.assertEqual(self.request("/api/coding", method="POST", body=b"")[0], 405)
+        finally:
+            del self.port
+            self.assertEqual(stop_server(service), 0)
+        self.assertEqual({p: p.read_bytes() if p.is_file() else None for p in folder.rglob("*")}, before)
 
     def test_directory_index_redirect_stays_local(self):
         status, headers, _ = self.request("/maps")

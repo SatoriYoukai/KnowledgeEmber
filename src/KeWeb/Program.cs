@@ -20,8 +20,10 @@ internal static class Program
                 return await CodingCliRunner.RunAsync(args);
 
             var options = Options.Parse(args);
-            var files = new BundleFiles(options.Root);
-            var codingApi = new CodingApiEndpoints(options.Root);
+            var files = new BundleFiles(options.Root, options.ReaderOnly);
+            // Constructing the coding workspace can write to the bundle. A reader
+            // must start from an immutable medium without even creating user/.
+            var codingApi = options.ReaderOnly ? null : new CodingApiEndpoints(options.Root);
             var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions
             {
                 Args = [],
@@ -40,8 +42,8 @@ internal static class Program
             app.Run(context =>
             {
                 string reqPath = context.Request.Path.Value ?? string.Empty;
-                if (reqPath.StartsWith("/api/coding/", StringComparison.OrdinalIgnoreCase)
-                    || reqPath.Equals("/api/coding", StringComparison.OrdinalIgnoreCase))
+                if (codingApi != null && (reqPath.StartsWith("/api/coding/", StringComparison.OrdinalIgnoreCase)
+                    || reqPath.Equals("/api/coding", StringComparison.OrdinalIgnoreCase)))
                     return codingApi.HandleAsync(context);
                 return files.ServeAsync(context);
             });
@@ -51,6 +53,20 @@ internal static class Program
             string address = addresses?.Single() ?? throw new InvalidOperationException("无法取得回环地址。");
             Console.Out.WriteLine(JsonSerializer.Serialize(new { @event = "ready", url = address.TrimEnd('/') + "/" }));
             Console.Out.Flush();
+            if (options.OpenReader)
+            {
+                string url = address.TrimEnd('/') + "/";
+                Console.Error.WriteLine($"请在本机浏览器打开 {url} 。阅读结束后按 Ctrl+C 关闭。");
+                try
+                {
+                    using var browser = System.Diagnostics.Process.Start(
+                        new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+                }
+                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+                {
+                    Console.Error.WriteLine("未能自动打开浏览器，请手动复制上面的网址。");
+                }
+            }
             if (options.WatchStdin)
                 _ = StopOnInputCloseAsync(app.Lifetime);
             await app.WaitForShutdownAsync();
@@ -75,13 +91,14 @@ internal static class Program
     }
 }
 
-internal sealed record Options(string Root, int Port, bool WatchStdin)
+internal sealed record Options(string Root, int Port, bool WatchStdin, bool ReaderOnly, bool OpenReader)
 {
     internal static Options Parse(string[] args)
     {
         string? root = null;
         int port = 0;
         bool watchStdin = false;
+        bool readerOnly = false, openReader = false;
         for (int index = 0; index < args.Length; index++)
         {
             switch (args[index])
@@ -96,19 +113,26 @@ internal sealed record Options(string Root, int Port, bool WatchStdin)
                 case "--watch-stdin":
                     watchStdin = true;
                     break;
+                case "--reader-only":
+                    readerOnly = true;
+                    break;
+                case "--open-reader":
+                    readerOnly = openReader = true;
+                    break;
                 default:
                     throw new ArgumentException("无法识别启动参数 " + args[index] + "。");
             }
         }
         if (root is null || !Directory.Exists(root))
             throw new ArgumentException("请用 --root 指定已存在的 KE 盘目录。");
-        return new Options(root, port, watchStdin);
+        return new Options(root, port, watchStdin, readerOnly, openReader);
     }
 }
 
 internal sealed class BundleFiles
 {
     private readonly string root;
+    private readonly bool readerOnly;
     private static readonly HashSet<string> PublicDirectories = new(StringComparer.OrdinalIgnoreCase)
         { "manuals", "maps", "ocr", "glyphs", "vendor", "coding" };
     // The guide links to these three reader files outside resources/. Never expose
@@ -133,7 +157,11 @@ internal sealed class BundleFiles
         [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".woff"] = "font/woff", [".woff2"] = "font/woff2"
     };
 
-    internal BundleFiles(string root) => this.root = Path.TrimEndingDirectorySeparator(root);
+    internal BundleFiles(string root, bool readerOnly)
+    {
+        this.root = Path.TrimEndingDirectorySeparator(root);
+        this.readerOnly = readerOnly;
+    }
 
     internal async Task ServeAsync(HttpContext context)
     {
@@ -161,6 +189,11 @@ internal sealed class BundleFiles
             bool resourceAlias = segments[0].Equals("resources", StringComparison.OrdinalIgnoreCase);
             if (resourceAlias) segments = segments[1..];
             if (segments.Length == 0) segments = ["index.html"];
+            if (readerOnly && segments[0].Equals("coding", StringComparison.OrdinalIgnoreCase))
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                return;
+            }
             string relative;
             bool reader = !resourceAlias && ReaderFiles.Contains(string.Join('/', segments));
             if (reader)
