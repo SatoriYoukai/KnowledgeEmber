@@ -1,0 +1,304 @@
+{
+  "version": "ke-v0.2-cpu-20261215",
+  "os": "Windows x64",
+  "trial": "ke-booklet-01",
+  "tasks_sha256": "4164f4ba44a79af1d80dacaa6fb9a36a1e3ab5007d923ffe2871e18ebe9c532a",
+  "updated_suite_sha256": "27c27be8c8006148bda01f9153fa70534997a027c4b49baed1a83b949332a2bf",
+  "case_sha256": "d6ba7723a58b0489269f8b8ea8d042474eb20edd9fc4ab0a392e1755929ff959",
+  "rubric_sha256": "932719a7edb89e5243d0495f0917dc68b08ee2c82f8b83b61bc46e6936032aab",
+  "baseline_find_sha256": "f13d6822f48419231615062d61c1050c0087d15e58e403aecc8f3aece61ddca9",
+  "config": "CPU b13267 --no-repack --no-warmup --offline -t 4 -tb 4 -np 1 -c 2048 -b 128 -ub 128 --load-mode mmap --device none --reasoning off --cache-ram 0 --ctx-checkpoints 0",
+  "parameters": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 192,
+    "reasoning": false
+  },
+  "items": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20"
+  ],
+  "common_ids": [
+    "Q01",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q19",
+    "Q20"
+  ],
+  "points_per_item": 2,
+  "models": {
+    "spark-1.7b": {
+      "completed": 19,
+      "interrupted_attempts": 2,
+      "job_peak_mib": 182,
+      "sampled_rss_peak_mib": 1323,
+      "response_median_s": 3.695,
+      "format": 0,
+      "points": 20,
+      "fully_correct": 5,
+      "by_id": [
+        1,
+        null,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "review_differences": {
+        "Q03": [
+          2,
+          1
+        ]
+      },
+      "automatic": {
+        "retrieval": {
+          "passed": 16,
+          "scored": 16
+        },
+        "format": {
+          "passed": 0,
+          "scored": 19
+        },
+        "tag": {
+          "passed": 0,
+          "scored": 0
+        },
+        "citations": {
+          "passed": 0,
+          "scored": 0
+        },
+        "abstention": {
+          "passed": 0,
+          "scored": 0
+        }
+      },
+      "incomplete": [
+        "Q02"
+      ],
+      "common_points": 15
+    },
+    "qwen35-4b": {
+      "completed": 20,
+      "interrupted_attempts": 11,
+      "job_peak_mib": 545,
+      "sampled_rss_peak_mib": 3149,
+      "response_median_s": 6.9045,
+      "format": 10,
+      "points": 17,
+      "fully_correct": 6,
+      "by_id": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "review_differences": {},
+      "automatic": {
+        "retrieval": {
+          "passed": 16,
+          "scored": 16
+        },
+        "format": {
+          "passed": 10,
+          "scored": 20
+        },
+        "tag": {
+          "passed": 7,
+          "scored": 10
+        },
+        "citations": {
+          "passed": 6,
+          "scored": 10
+        },
+        "abstention": {
+          "passed": 0,
+          "scored": 0
+        }
+      },
+      "incomplete": [],
+      "common_points": 13
+    },
+    "minicpm-v47-1b": {
+      "completed": 16,
+      "interrupted_attempts": 3,
+      "job_peak_mib": 386,
+      "sampled_rss_peak_mib": 679,
+      "response_median_s": 2.0155,
+      "format": 0,
+      "points": 15,
+      "fully_correct": 6,
+      "by_id": [
+        1,
+        0,
+        2,
+        1,
+        0,
+        null,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        null,
+        null,
+        2,
+        0,
+        2,
+        null,
+        2,
+        0
+      ],
+      "review_differences": {},
+      "automatic": {
+        "retrieval": {
+          "passed": 16,
+          "scored": 16
+        },
+        "format": {
+          "passed": 0,
+          "scored": 16
+        },
+        "tag": {
+          "passed": 0,
+          "scored": 0
+        },
+        "citations": {
+          "passed": 0,
+          "scored": 0
+        },
+        "abstention": {
+          "passed": 0,
+          "scored": 0
+        }
+      },
+      "incomplete": [
+        "Q06",
+        "Q13",
+        "Q14",
+        "Q18"
+      ],
+      "common_points": 15
+    },
+    "spark-4b": {
+      "completed": 20,
+      "interrupted_attempts": 11,
+      "job_peak_mib": 297,
+      "sampled_rss_peak_mib": 2987,
+      "response_median_s": 8.2285,
+      "format": 9,
+      "points": 35,
+      "fully_correct": 16,
+      "by_id": [
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "review_differences": {
+        "Q10": [
+          1,
+          0
+        ]
+      },
+      "automatic": {
+        "retrieval": {
+          "passed": 16,
+          "scored": 16
+        },
+        "format": {
+          "passed": 9,
+          "scored": 20
+        },
+        "tag": {
+          "passed": 7,
+          "scored": 9
+        },
+        "citations": {
+          "passed": 4,
+          "scored": 6
+        },
+        "abstention": {
+          "passed": 1,
+          "scored": 3
+        }
+      },
+      "incomplete": [],
+      "common_points": 26
+    }
+  }
+}
