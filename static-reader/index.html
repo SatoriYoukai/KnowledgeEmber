@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>智识火种 · 口袋资料夹</title>
+<style>
+* { box-sizing:border-box }
+html { background:#faf8f1; color:#183c36; font:100%/1.6 "PingFang SC","Microsoft YaHei",sans-serif }
+body { max-width:67rem; margin:auto; padding:0 2rem 1.8rem }
+h1,h2,p { margin:0 }
+h1,h2,.question { font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif; font-weight:700 }
+h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.25; letter-spacing:.035em }
+h2 { font-size:1.32rem; margin-bottom:.5rem }
+a { color:#115c50; text-underline-offset:.24em; text-decoration-thickness:1px }
+a:hover { color:#963f20; text-decoration-thickness:2px }
+a:focus-visible { outline:3px solid #ab471d; outline-offset:3px }
+header,.lead,.choices,.shelf,.line,.find,.prints { display:flex; align-items:center }
+header,.lead,.line { justify-content:space-between }
+header { gap:.65rem; border-bottom:1px solid #aab8ac; padding:1.12rem 0 }
+header strong { display:flex; align-items:center; gap:.65rem; letter-spacing:.05em }
+header strong::before { content:""; width:1rem; height:1.38rem; background:#b34b22;
+  border-radius:80% 8% 75% 45%; transform:rotate(19deg); box-shadow:inset .32rem -.21rem #dc833d }
+header a,.line a:last-child { white-space:nowrap; font-size:.92rem }
+.lead { margin:1.9rem 0 1.4rem; gap:1rem }
+.find { gap:1rem; text-decoration:none; padding:.3rem 0 }
+.find strong,.line a:first-child { text-decoration:underline; text-underline-offset:.26em }
+.find span,section p,footer { color:#4b6058; font-size:.93rem }
+.choices,.shelf { align-items:stretch; gap:2.25rem }
+.first,.read { flex:0 0 39%; min-width:0 }
+.first { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+  background:#164c42; color:#fffdf4; padding:1.65rem 1.85rem; text-decoration:none;
+  border-radius:.28rem; position:relative }
+.first::before { content:""; position:absolute; top:0; right:1.8rem; width:1.35rem; height:2.25rem;
+  background:#efaa61; clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%) }
+.first:hover { color:white; background:#103c35 }
+.first .label { color:#fbd5a5; font-size:.96rem; letter-spacing:.06em }
+.question { font-size:clamp(1.6rem,3.4vw,2.05rem); line-height:1.4; margin:.85rem 0 }
+.first b { font-size:.96rem; border-bottom:1px solid #fbd5a5 }
+.rows,.practice { flex:1; min-width:0 }
+.rows { display:grid; grid-template-rows:repeat(4,1fr); border-top:1px solid #aab8ac }
+.row { display:grid; align-items:center; grid-template-columns:auto 1fr auto auto; gap:1rem; padding:1rem .25rem;
+  border-bottom:1px solid #bdc9bf; text-decoration:none }
+.row:hover { background:#f0eee3 }
+.row strong { font-size:1.12rem }
+.row small { color:#4b6058; font-size:.93rem }
+.row span { font:600 .9rem/1.4 Consolas,monospace; color:#994321 }
+.row::after,.first b::after { content:"→"; margin-left:.25em }
+.shelf { margin:1.85rem 0 1.2rem }
+.read a { display:inline-block; padding:.32rem 0; font-weight:600 }
+.read a + a { margin-left:1rem }
+.read p { margin-top:.1rem; max-width:23em }
+.read p + p { margin-top:.5rem }
+.line { gap:.7rem; padding:.35rem 0 }
+.line a:first-child { font-weight:600 }
+.practice p { margin-top:.35rem }
+.prints,footer { border-top:1px solid #bdc9bf; padding:1rem 0 }
+.prints { flex-wrap:wrap; gap:.35rem 1.35rem }
+.prints h2 { margin:0; font-size:1.08rem }
+footer { font-size:.87rem; padding-bottom:0 }
+@media screen and (max-width:53rem) {
+  body { padding:0 1.25rem 1.25rem }
+  .choices,.shelf { gap:1.25rem }
+  .first { padding:1.4rem }
+  .find { display:grid; gap:0 }
+  .row { gap:.6rem }
+}
+@media screen and (max-width:44rem) {
+  .choices,.shelf { display:block }
+  .rows { margin-top:.85rem }
+  .practice { margin-top:1.35rem }
+  .lead { margin:1.4rem 0 1.1rem }
+  .line { min-height:2.8rem }
+  .read p { max-width:none }
+  .shelf { margin-top:1.45rem }
+}
+@media screen and (max-width:30rem) {
+  body { padding:0 1rem 1.25rem }
+  header { flex-wrap:wrap; padding:.8rem 0 }
+  header strong { font-size:.94rem; letter-spacing:0; gap:.42rem }
+  .lead { display:block; margin:1.1rem 0 .75rem }
+  .find { display:flex; flex-wrap:wrap; gap:.1rem .75rem; margin-top:.35rem }
+  .first { padding:1.1rem 1.25rem }
+  .row { grid-template-columns:auto 1fr auto; gap:.1rem .72rem; padding:.7rem .1rem }
+  .row strong { font-size:1.05rem }
+  .row small { grid-column:2 }
+  .row::after { grid-column:3; grid-row:1/3 }
+  .line { align-items:baseline; flex-wrap:wrap; gap:.1rem .6rem }
+  .prints h2 { width:100% }
+}
+@page { size:A4 portrait; margin:14mm }
+@media print {
+  html,body { background:white; font-size:10pt }
+  body { padding:0; max-width:none }
+  * { color:black !important; box-shadow:none !important }
+  header strong::before,.first::before,.first b::after { display:none }
+  header,.prints,footer { padding:.65rem 0 }
+  .lead,.shelf { margin:1rem 0 }
+  .first { background:none; border:1px solid; padding:1rem }
+  .row { padding:.7rem 0 }
+  .line,.row,.first,.prints { break-inside:avoid }
+  .first::after,.row::after,.find::after,section a::after,header a::after { display:block; content:attr(href);
+    font:8pt/1.4 monospace; overflow-wrap:anywhere; margin:0 }
+  .first b { border:none }
+  .row { grid-template-columns:auto 1fr auto; gap:.1rem .7rem }
+  .row::after { grid-column:2/-1 }
+  .find { display:block }
+  .line { flex-wrap:wrap; gap:.3rem }
+  .read a { display:block }
+  .read a + a { margin:0 }
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>智识火种 · 口袋资料夹</strong>
+  <a href="KE.txt">纯文本入口</a>
+</header>
+<main>
+  <div class="lead">
+    <h1>先做一件事</h1>
+    <a class="find" href="find.html"><strong>查找资料</strong><span>仅查小册和机构原文，试搜“库存”</span></a>
+  </div>
+  <nav class="choices" aria-label="按问题打开断网手册">
+    <a class="first" href="core/index.html#contact">
+      <span class="label">01　家庭联络卡</span>
+      <span class="question">说好图书馆见，<br>在哪个门等？</span>
+      <b>打开空表，各留一份</b>
+    </a>
+    <div class="rows">
+      <a class="row" href="core/index.html#ledger"><span>02</span><strong>收了两包纸，怎么记账？</strong><small>物资台账</small></a>
+      <a class="row" href="core/index.html#calculate"><span>03</span><strong>剩下的纸能用几天？</strong><small>余量计算</small></a>
+      <a class="row" href="core/index.html#source"><span>04</span><strong>两人传话，出处相同吗？</strong><small>消息核对单</small></a>
+      <a class="row" href="core/index.html#lesson"><span>05</span><strong>怎样用方格画一间屋子？</strong><small>停电纸笔课</small></a>
+    </div>
+  </nav>
+  <div class="shelf">
+    <section class="read">
+      <h2>翻手册，查原文</h2>
+      <a href="core/index.html">断网手册</a><a href="core/KE.txt">手册纯文本</a>
+      <p>可用浏览器按 A4 打印空表和例题。</p>
+      <a href="resources/manuals/index.html">机构原文目录</a>
+      <p>先核对地区、日期和适用条件。收录情况以目录为准，现场情况需另行确认。</p>
+    </section>
+    <section class="practice">
+      <h2>两个人换手练</h2>
+      <div class="line"><a href="practice/index.html">实践册 · 从播种记到交接</a><a href="practice/KE.txt">实践册纯文本</a></div>
+      <div class="line"><a href="practice/stockbook/index.html">空白流水账 · 逐笔核对</a><a href="practice/stockbook/README.txt">台账说明</a></div>
+      <div class="line"><a href="practice/parity-lesson/index.html">纸笔翻格 · 找出抄错的一格</a><a href="practice/parity-lesson/KE.txt">翻格纯文本</a></div>
+      <p>用副本记账。网页不会自动保存，关页前先导出或抄到纸上。</p>
+    </section>
+  </div>
+<!-- PRINTS -->
+  <section class="prints">
+    <h2>个人打印稿</h2>
+    <a href="print/handbook.pdf">手册 · 9 页 PDF</a>
+    <a href="print/zhejiang.pdf">浙江局部样图 · 5 幅 PDF</a>
+    <p>样图日期为 2026-11-09，不能据此判断能否通行。</p>
+  </section>
+<!-- /PRINTS -->
+</main>
+<footer>个人候选版 · 整包分发所需的权利尚未逐件确认。请另存含私人信息的记录，保留空白原件。</footer>
+</body>
+</html>

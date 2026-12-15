@@ -1,0 +1,42 @@
+智识火种 · 口袋资料夹
+
+先做一件事
+说好图书馆见，在哪个门等？
+打开 core/KE.txt，找到 [01] 家庭联络卡。各抄一份，写清哪个门、
+门里还是门外、等到几点、错过后怎么联系。再各自读一遍，比对约定。
+
+这份小册里还能找到
+  [02] 物资台账　　收了两包纸，先换成张数再记账。
+  [03] 余量计算　　扣掉预留的纸，剩下的能用几整天？
+  [04] 消息核对单　两人说的“明天开门”，出自同一张便条吗？
+  [05] 停电纸笔课　用方格画一间屋子，再换一种比例重画。
+
+用浏览器打开 index.html 可以按问题选页。
+  core/index.html　断网手册，可按 A4 打印空表和例题。
+  find.html　仅查小册和机构原文，试搜“库存”或“联络”。
+  resources/manuals/index.html　机构原文目录，收录情况以目录为准。
+  先核对地区、日期和适用条件。现场情况需另行确认。
+
+两个人换手练
+  实践册 · 从播种记到交接
+  practice/KE.txt
+  practice/index.html
+
+  空白流水账 · 逐笔核对
+  practice/stockbook/README.txt
+  practice/stockbook/index.html
+  用副本记账。网页不会自动保存，关页前先导出或抄到纸上。
+
+  纸笔翻格 · 找出抄错的一格
+  practice/parity-lesson/KE.txt
+  practice/parity-lesson/index.html
+
+[PRINTS]
+个人打印稿
+  print/handbook.pdf　手册，9 页。
+  print/zhejiang.pdf　浙江局部样图，5 幅。
+  样图日期为 2026-11-09，不能据此判断能否通行。
+
+[/PRINTS]
+个人候选版。整包分发所需的权利尚未逐件确认。
+请另存含私人信息的记录，保留空白原件。
