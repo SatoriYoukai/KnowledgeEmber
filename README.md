@@ -54,7 +54,13 @@ $pin = Read-Host '输入计划中预先保存的主清单 SHA-256'
 python -B scripts/assemble-release.py --config .ke/rescue.json --verify --manifest-sha256 $pin
 ```
 
-产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。Windows 接收者运行助手和[独立验盘工具](docs/INTEGRITY.md)均无需部署 Python。用 `.\scripts\build-ke-verify.ps1 -Test` 单独制作验盘工具，另存清单与摘要。生成分块清单和双副本恢复仍需 Python。
+产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。
+
+## 把副本交给别人
+
+Windows 接收者可直接双击 `KE-Verify.exe` [只读验盘](docs/INTEGRITY.md)，或用 `KE-Recover.exe` [从两份副本恢复](docs/RECOVER.md)。两者无需 Python，分别用 `.\scripts\build-ke-verify.ps1 -Test` 和 `.\scripts\build-ke-recover.ps1 -Test` 制作。工具、分块清单和摘要另存，重要摘要保留一份独立的可信记录。先制作第二份副本并复验，优先异地保管。
+
+制作分块清单需要 Python。另可预留约 6.26% 的额外空间生成 [XOR 校验文件](docs/PARITY.md)，供只剩一份可读介质时修复局部损坏。每组只能修复一个坏块，整盘遗失仍需另一份副本。
 
 ## 如何选盘
 

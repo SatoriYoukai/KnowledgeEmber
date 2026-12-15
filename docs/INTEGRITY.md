@@ -1,10 +1,43 @@
 # KE 离线验盘与双副本恢复
 
-**接收者在 Windows 上双击 `KE-Verify.exe` 即可验盘，无需安装 Python。** 从可信来源取得验盘程序，另备分块清单和事先记录的 SHA-256。制作清单和恢复副本使用 `scripts/ke_integrity.py`，只依赖 Python 3.9+ 标准库。全程无需联网。
+**接收者在 Windows 上双击 `KE-Verify.exe` 即可验盘，无需安装 Python。** 从可信来源取得工具，另备分块清单和事先记录的 SHA-256。制作清单和跨平台恢复使用 `scripts/ke_integrity.py`，只依赖 Python 3.9+ 标准库。全程无需联网。
+
+| 手头有什么 | 可做的操作 |
+|---|---|
+| 两份同版目录，缺损可以互补 | 双击 [KE-Recover.exe](RECOVER.md) 按中文提示重建，或使用下方的 Python 命令 |
+| 一份受损目录，事先另存过 XOR 校验文件及摘要 | 按[局部纠错说明](PARITY.md)尝试重建，需要 Python，单组多处丢块时会失败 |
+| 只有受损目录和摘要 | 能定位缺损，不能仅凭摘要补出丢失内容。保留原件，从仍然完好的小册开始阅读 |
 
 先用可信的完好副本建立清单，另存工具、清单及其 SHA-256。摘要可打印或抄录。**从受损盘重新生成清单可能会把损坏当成基准。** 验盘程序与分块清单请存放在待验目录之外，优先使用另一块物理介质。检查程序只能判断目录是否分离。
 
-以下 PowerShell 命令在工程目录运行。盘符及路径均为示例。先关闭使用这些目录的程序，确保建清单和恢复期间没人修改目录、拔盘或换盘。使用本地独立目录，预先建好清单与新目标的父目录。
+先关闭使用这些目录的程序，确保建清单和恢复期间没人修改目录、拔盘或换盘。使用本地独立目录，预先建好清单与新目标的父目录。盘符及路径均为示例。
+
+## 只有交接包，没有源码
+
+**已有可信分块清单时，跳过建清单。** 在包含 `check` 文件夹的交接包根目录打开 PowerShell。只想验盘，双击 `check\KE-Verify.exe`，按第 2 节的中文提示操作。要恢复，双击 `check\KE-Recover.exe`，找一份与待救目录属于同一封存版本的副本。两份来源允许有不同的损坏。新目标不得已存在，其父目录必须存在并能容纳完整副本。私人文件要另外保存。
+
+下例用于装有 Python 3.9+、随包带有 `check\ke_integrity.py` 的电脑。先从另一份可信记录核对脚本摘要。按提示输入完整本地路径，不加引号。轻量版清单如 `check\private-rescue-integrity.json`，社区版请选对应清单。两份来源均选原先放有 `release-manifest.json` 的目录。
+
+```powershell
+& {
+    $scriptFile = '.\check\ke_integrity.py'
+    $toolPin = Read-Host '输入事先另存的 ke_integrity.py SHA-256'
+    if ($toolPin -notmatch '^[0-9a-fA-F]{64}$' -or (Get-FileHash -LiteralPath $scriptFile -Algorithm SHA256).Hash -ine $toolPin) {
+        throw '脚本摘要不符，请换可信工具'
+    }
+    $first = Read-Host '待救目录'
+    $second = Read-Host '另一份同版目录'
+    $new = Read-Host '恢复到哪个全新目录'
+    $inventory = Read-Host '对应的分块清单文件'
+    $pin = Read-Host '输入事先另存的分块清单 SHA-256'
+    python -I -B $scriptFile recover $first $second $new $inventory --sha256 $pin
+    if ($LASTEXITCODE -ne 0) { throw '恢复未通过，请保留两份原件和错误提示' }
+    python -I -B $scriptFile verify $new $inventory --sha256 $pin
+    if ($LASTEXITCODE -ne 0) { throw '新副本复验未通过，请保留两份原件' }
+}
+```
+
+两次都输出 `"ok": true` 才完成。命令失败时不要向半成品补写或覆盖原件。下面的制盘和开发命令从**源码工程根目录**运行。
 
 ## 1. 封存时建立分块清单
 
