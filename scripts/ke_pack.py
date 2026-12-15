@@ -1,4 +1,4 @@
-"""Export a deterministic download kit or a standalone reading and stockbook ZIP. No downloads."""
+"""Export a deterministic download, pocket or practice ZIP. No downloads."""
 
 import argparse
 import hashlib
@@ -9,10 +9,11 @@ import sys
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
 if __package__:
-    from . import ke_fetch, ke_plan
+    from . import ke_fetch, ke_plan, ke_practice
 else:
     import ke_fetch
     import ke_plan
+    import ke_practice
 
 HERE = Path(__file__).resolve().parent
 catalog = ke_plan.catalog
@@ -145,8 +146,20 @@ def pocket_contents():
     return files
 
 
-def archive(*, pocket=False):
-    files = pocket_contents() if pocket else contents()
+def practice_contents():
+    files = {}
+    for name, relative in ke_practice.KIT.items():
+        path = HERE.parent / relative
+        catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked practice input")
+        files[name] = path.read_bytes().replace(b"\r\n", b"\n")
+    ke_practice.references(catalog, files)
+    files["SHA256SUMS"] = ke_practice.checksums(files)
+    return files
+
+
+def archive(*, pocket=False, practice=False):
+    catalog.require(not (pocket and practice), "Select at most one kit")
+    files = practice_contents() if practice else pocket_contents() if pocket else contents()
     out = io.BytesIO()
     with ZipFile(out, mode="w", compression=ZIP_STORED) as kit:
         for name, data in sorted(files.items()):
@@ -157,11 +170,11 @@ def archive(*, pocket=False):
     return out.getvalue()
 
 
-def export(output, *, pocket=False):
+def export(output, *, pocket=False, practice=False):
     output = output.absolute()
     catalog.require(output.suffix.lower() == ".zip" and ".." not in output.parts, "Choose a new ZIP path")
     catalog.require(not catalog.regular(output), "Output already exists")
-    payload = archive(pocket=pocket)
+    payload = archive(pocket=pocket, practice=practice)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as target:
         target.write(payload)
@@ -172,11 +185,13 @@ def export(output, *, pocket=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pocket", action="store_true", help="Only the offline booklet and blank stockbook")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--pocket", action="store_true", help="Only the offline booklet and blank stockbook")
+    group.add_argument("--practice", action="store_true", help="Worksheets, lesson and optional PDF fetcher")
     parser.add_argument("--out", type=Path, required=True, help="New ZIP file. Keep the SHA-256 separately.")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(export(args.out, pocket=args.pocket)))
+        print(json.dumps(export(args.out, pocket=args.pocket, practice=args.practice)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.error(str(error))
 
