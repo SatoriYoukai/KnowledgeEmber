@@ -24,6 +24,8 @@ python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip
 
 ## 给只需要下载清单的人
 
+**只重建约 38 MB 的口袋资料夹**，可以带走 [83 KB 静态版重建包](docs/SEED.md)和另存的可信摘要。接收者的 Agent 能用 Python 标准库从十个固定地址取回原件并离线组包。已经从空缓存实际重建，成品摘要与预定 ZIP 一致。这个版本没有历史网页、模型和个人打印稿。
+
 制作端运行 `python -B scripts/ke_pack.py --out .ke/KE-Fetch.zip`，得到六档默认方案和 128 GB 的三组备选。把 ZIP 与独立的 SHA-256 记录交给接收者，即使没有源码仓库权限，也可在解压目录中运行以下命令。只读计划，无需登录。
 
 ```powershell
