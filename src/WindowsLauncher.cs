@@ -678,6 +678,53 @@ namespace KnowledgeEmber
         private const string Qwen4Shard = "Qwen4-35B-A3B-Q4_K_M-{0:00000}-of-00003.gguf";
         private const string Qwen4Projector = "mmproj-Qwen4-35B-A3B-Q8_0.gguf";
 
+        private sealed class Asset
+        {
+            public string target { get; set; }
+            public long bytes { get; set; }
+        }
+
+        private sealed class Catalog
+        {
+            public Asset[] assets { get; set; }
+        }
+
+        // Reject truncation and accidentally swapped parts before starting the runner.
+        // Use the build-time catalogue, not a second unverified file on the copied disk.
+        // Equal length never substitutes for the receiver's full SHA-256 verification.
+        internal static void CheckQwen4Sizes(LaunchProfile profile, Func<string, long> length)
+        {
+            if (!Path.GetFileName(profile.Model).StartsWith("Qwen4-35B-A3B-", StringComparison.Ordinal))
+                return;
+            var sizes = new Dictionary<string, long>(StringComparer.Ordinal);
+            using (Stream stream = typeof(Bundle).Assembly.GetManifestResourceStream("KnowledgeEmber.Assets"))
+            {
+                if (stream == null) throw new InvalidDataException("启动器缺少内置模型清单，请按制盘说明重新构建。");
+                using (var reader = new StreamReader(stream, Encoding.UTF8))
+                {
+                    var parser = new System.Web.Script.Serialization.JavaScriptSerializer();
+                    Catalog catalog = parser.Deserialize<Catalog>(reader.ReadToEnd());
+                    string prefix = "models/" + Qwen4Directory + "/";
+                    foreach (Asset row in catalog.assets)
+                        if (row.target.StartsWith(prefix, StringComparison.Ordinal))
+                            sizes.Add(row.target.Substring(prefix.Length), row.bytes);
+                }
+            }
+            string folder = Path.GetDirectoryName(profile.Model);
+            for (int i = 1; i <= (profile.Projector == null ? 3 : 4); ++i)
+            {
+                string name = i == 4 ? Qwen4Projector : String.Format(CultureInfo.InvariantCulture, Qwen4Shard, i);
+                long expected;
+                if (!sizes.TryGetValue(name, out expected) || expected < 1)
+                    throw new InvalidDataException("启动器内置清单缺少 Qwen4 文件记录。" + Environment.NewLine + name);
+                long actual = length(Path.Combine(folder, name));
+                if (actual != expected)
+                    throw new InvalidDataException(String.Format(CultureInfo.InvariantCulture,
+                        "Qwen4 文件大小不符，已停止加载。{0}{1}{0}预期 {2} 字节，实际 {3} 字节。请用验盘器核对，或改选 CPU 保底。",
+                        Environment.NewLine, name, expected, actual));
+            }
+        }
+
         // llama.cpp opens all three adjacent shards when given the first. Check them
         // here so that a partial copy is diagnosed before the server starts loading.
         private static string Qwen4Entry(string directory)
@@ -773,8 +820,10 @@ namespace KnowledgeEmber
                 int manualContext = codingMode
                     ? (useCuda && qwenModel ? 12288 : 16384)
                     : (qwenModel ? 2048 : 4096);
+                // The b13267 runner can size GPU offload for the available VRAM.
+                // A fixed number of layers from the older models is not comparable for this MoE.
                 return new LaunchProfile(label, runtime, selected, projector,
-                    useCuda, manualContext, useCuda && qwenModel ? 12 : -1, qwenModel, codingMode);
+                    useCuda, manualContext, useCuda && qwenModel && !qwen4 ? 12 : -1, qwenModel, codingMode);
             }
             if (backendChoice != "cpu" && arch == "x64" && Present(cuda))
             {
@@ -967,6 +1016,7 @@ namespace KnowledgeEmber
 
         internal static ServerRun Start(LaunchProfile profile)
         {
+            Bundle.CheckQwen4Sizes(profile, path => new FileInfo(path).Length);
             int port = AvailablePort();
             string args = BuildArguments(profile, port);
             var info = new ProcessStartInfo(profile.Runtime, args)
@@ -1012,9 +1062,15 @@ namespace KnowledgeEmber
             if (!profile.Cuda) args += " -ngl 0";
             else if (profile.GpuLayers >= 0) args += " -ngl " + profile.GpuLayers.ToString(CultureInfo.InvariantCulture);
             string modelName = Path.GetFileName(profile.Model);
-            if (modelName.StartsWith("spark-", StringComparison.Ordinal) ||
-                modelName.StartsWith("Qwen4-35B-A3B-", StringComparison.Ordinal))
+            bool qwen4 = modelName.StartsWith("Qwen4-35B-A3B-", StringComparison.Ordinal);
+            if (modelName.StartsWith("spark-", StringComparison.Ordinal) || qwen4)
                 args += " --reasoning off";
+            if (qwen4)
+            {
+                args += " --load-mode mmap --lazy-mode on --no-repack --no-warmup";
+                if (profile.Cuda) args += " --fit on";
+                if (profile.Projector == null) args += " --no-mmproj";
+            }
             if (profile.Projector != null)
             {
                 args += " --mmproj " + QuotePath(profile.Projector);

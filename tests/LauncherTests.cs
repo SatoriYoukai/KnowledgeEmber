@@ -129,7 +129,32 @@ namespace KnowledgeEmber
                 vision.Projector == Path.GetFullPath(Path.Combine(root, projector)), "35B CUDA and projector paths");
             args = ServerRun.BuildArguments(vision, 54321);
             Assert(args.Contains("--mmproj \"" + vision.Projector + "\" --no-mmproj-offload") &&
-                args.Contains("-np 1 -ngl 12"), "35B uses the separate projector and a single slot");
+                args.Contains("-np 1") && args.Contains("--fit on") && !args.Contains("-ngl "),
+                "35B leaves CUDA offload sizing to its own runner, with the projector on CPU");
+            string cpuArgs = ServerRun.BuildArguments(text, 54321);
+            Assert(cpuArgs.Contains("--no-mmproj") && cpuArgs.Contains("--load-mode mmap --lazy-mode on") &&
+                cpuArgs.Contains("--no-repack") && cpuArgs.Contains("--no-warmup") && !cpuArgs.Contains("--fit on"),
+                "35B text avoids a projector, full warmup and weight repacking");
+            // Exercise 64-bit lengths without allocating or downloading any model weights.
+            var sizes = new System.Collections.Generic.Dictionary<string, long> {
+                { Path.GetFileName(first), 10948032L }, { Path.GetFileName(second), 27989660224L },
+                { Path.GetFileName(third), 4897230240L }, { Path.GetFileName(projector), 614194208L }
+            };
+            int checkedCount = 0;
+            Func<string, long> measure = path => { checkedCount++; return sizes[Path.GetFileName(path)]; };
+            Bundle.CheckQwen4Sizes(text, measure);
+            Assert(checkedCount == 3, "35B text requires all three exact sizes without the projector");
+            checkedCount = 0;
+            Bundle.CheckQwen4Sizes(vision, measure);
+            Assert(checkedCount == 4, "35B vision also checks the exact length of the projector");
+            foreach (string part in sizes.Keys.ToArray())
+            {
+                sizes[part]--;
+                Expect<InvalidDataException>(() => Bundle.CheckQwen4Sizes(vision, measure),
+                    "reject one-byte truncation of " + part);
+                sizes[part]++;
+            }
+            Expect<InvalidDataException>(() => ServerRun.Start(text), "reject tiny nonempty 35B shards before spawn");
             Assert(Bundle.Choose(root, false, "auto", "auto", true).Model != vision.Model,
                 "automatic selection never picks the unbenchmarked 35B tier");
             Assert(Bundle.Choose(root, true, "35b", "cuda", true).Model.EndsWith("spark-1.7b.gguf"),
@@ -138,6 +163,8 @@ namespace KnowledgeEmber
             LaunchProfile old = Bundle.Choose(root, false, "27b", "cpu", false);
             Assert(old.Model.EndsWith("qwen-27b.gguf") && !old.Runtime.Contains("qwen4-"),
                 "legacy 27B remains available with its original runtime");
+            Assert(!ServerRun.BuildArguments(old, 54321).Contains("--lazy-mode"),
+                "legacy runners receive no Qwen4-only arguments");
         }
 
         private static void ExpectMissing(string root, string backend, bool vision, string expected)

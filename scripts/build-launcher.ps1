@@ -30,7 +30,8 @@ $sources = @(
 $flags = @(
     '/nologo', '/codepage:65001', '/utf8output', '/optimize+', '/platform:anycpu',
     '/reference:System.Web.Extensions.dll', '/reference:System.Drawing.dll',
-    '/reference:System.Windows.Forms.dll'
+    '/reference:System.Windows.Forms.dll',
+    "/resource:$(Join-Path $projectRoot 'assets.json'),KnowledgeEmber.Assets"
 )
 
 if ($Test) {
