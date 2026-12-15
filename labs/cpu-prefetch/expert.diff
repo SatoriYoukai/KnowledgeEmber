@@ -1,0 +1,23 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1690,6 +1690,10 @@
+     }
+ }
+ 
++#if defined(KE_PREFETCH_EXPERTS)
++#include "ke-expert-prefetch.h"
++#endif
++
+ static void ggml_compute_forward_mul_mat_id(
+         const struct ggml_compute_params * params,
+               struct ggml_tensor * dst) {
+@@ -1809,6 +1813,9 @@
+                 matrix_row_counts[i02] += 1;
+             }
+         }
++#if defined(KE_PREFETCH_EXPERTS)
++        ke_lab_prefetch_selected(src0, matrix_row_counts, n_as, ids->ne[1]);
++#endif
+     }
+ 
+     // reset current_chunk

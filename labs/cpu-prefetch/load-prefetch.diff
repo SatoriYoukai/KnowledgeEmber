@@ -1,0 +1,19 @@
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -2026,9 +2026,15 @@
+     }
+ 
+     load_prec_policy(ml);
+ 
+-    ml.init_mappings(true, use_mlock ? &pimpl->mlock_mmaps : nullptr);
++    // KE private controlled trial. This switch changes load-time prefetch only.
++    extern bool ke_lab_prefetch_on_load;
++    if (!ml.use_mmap || use_mlock) {
++        throw std::runtime_error("KE experiment requires plain mmap without mlock");
++    }
++    LLAMA_LOG_INFO("KE_INIT_MAPPINGS mmap=1 mlock=0 prefetch=%d\n", int(ke_lab_prefetch_on_load));
++    ml.init_mappings(ke_lab_prefetch_on_load, use_mlock ? &pimpl->mlock_mmaps : nullptr);
+     pimpl->mappings.reserve(ml.mappings.size());
+ 
+     // create the backend buffers
+     // note: the buffers are owned by pimpl->ctxs_bufs, this is a raw-pointer view used to load the data

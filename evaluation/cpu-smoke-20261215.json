@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "measured_on": "2026-12-15",
+  "scope": "Single short CPU arithmetic trial, experimental binaries only. Not graded in the 20-item evaluation. Windows API requests do not measure physical disk bytes.",
+  "source_commit": "fe1563f36b91a9c99b99e1a347e43edde8e5f880",
+  "cpu_threads": 3,
+  "context": 512,
+  "max_new_tokens": 8,
+  "greedy": true,
+  "thinking": false,
+  "vision": false,
+  "prompt": "有8张纸，送出3张，还剩几张？只回答数字。",
+  "expected": "5",
+  "stop_if_available_commit_mib_below": 3200,
+  "stop_if_available_physical_mib_below": 3400,
+  "working_set_cap_mib": 3000,
+  "job_limit_mib": 1550,
+  "system_without_ke_inference": {
+    "seconds": 319.97,
+    "samples": 491,
+    "min_commit_available_mib": 2324,
+    "median_commit_available_mib": 4087,
+    "max_commit_available_mib": 6138,
+    "below_stop_line": 38
+  },
+  "trials": [
+    {
+      "model": "qwen4",
+      "inputs": [
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "bytes": 10948032,
+          "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "bytes": 27989660224,
+          "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "bytes": 4897230240,
+          "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+        }
+      ],
+      "variant": "no-initial-prefetch",
+      "executable_sha256_at_test": "21129913936e79ae79e3626d20dabe04bbc8efad0dd95b3555fb37f1a9b670a2",
+      "prompt_tokens": 39,
+      "batch_and_ubatch": 32,
+      "response": null,
+      "exit_code": 4,
+      "stopped": "commit",
+      "event_seconds": {
+        "load_begin": 0.004256,
+        "load_end": 0.457172,
+        "context_begin": 0.458484,
+        "context_end": 0.49498,
+        "prompt_begin": 0.495072
+      },
+      "end_of_generation_seconds": null,
+      "subprocess_seconds": 21.343,
+      "job_peak_mib": 840,
+      "sampled_working_set_peak_mib": 3000,
+      "system_available_commit_min_mib": 3040,
+      "system_available_physical_min_mib": 3799
+    },
+    {
+      "model": "qwen-9b",
+      "inputs": [
+        {
+          "path": "models/qwen-9b.gguf",
+          "bytes": 5680522464,
+          "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+        }
+      ],
+      "variant": "sched4",
+      "executable_sha256_at_test": "ff553d579710768e0f1599673fa7c6571a6f424b75bab7140e725d307333e0b7",
+      "prompt_tokens": 28,
+      "batch_and_ubatch": 64,
+      "response": "5",
+      "exit_code": 0,
+      "stopped": null,
+      "event_seconds": {
+        "load_begin": 0.00387,
+        "load_end": 0.580837,
+        "context_begin": 0.582511,
+        "context_end": 0.600576,
+        "prompt_begin": 0.600661,
+        "prompt_end": 4.357329,
+        "first_token": 4.358995
+      },
+      "end_of_generation_seconds": 5.957246,
+      "subprocess_seconds": 6.485,
+      "job_peak_mib": 234,
+      "sampled_working_set_peak_mib": 3000,
+      "system_available_commit_min_mib": 5711,
+      "system_available_physical_min_mib": 5050
+    },
+    {
+      "model": "qwen4",
+      "inputs": [
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "bytes": 10948032,
+          "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "bytes": 27989660224,
+          "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "bytes": 4897230240,
+          "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+        }
+      ],
+      "variant": "sched4",
+      "executable_sha256_at_test": "ff553d579710768e0f1599673fa7c6571a6f424b75bab7140e725d307333e0b7",
+      "prompt_tokens": 39,
+      "batch_and_ubatch": 64,
+      "response": null,
+      "exit_code": 4,
+      "stopped": "commit",
+      "event_seconds": {
+        "load_begin": 0.00367,
+        "load_end": 0.381112,
+        "context_begin": 0.382418,
+        "context_end": 0.41399,
+        "prompt_begin": 0.414076
+      },
+      "end_of_generation_seconds": null,
+      "subprocess_seconds": 22.39,
+      "job_peak_mib": 353,
+      "sampled_working_set_peak_mib": 3000,
+      "system_available_commit_min_mib": 3120,
+      "system_available_physical_min_mib": 3642
+    },
+    {
+      "model": "qwen4",
+      "inputs": [
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+          "bytes": 10948032,
+          "sha256": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf",
+          "bytes": 27989660224,
+          "sha256": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf",
+          "bytes": 4897230240,
+          "sha256": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7"
+        }
+      ],
+      "variant": "sched4-expert",
+      "executable_sha256_at_test": "fbd4ef2cd7be52276c6853f3d52de8d89b4036d62323c73e7e23123974528035",
+      "prompt_tokens": 39,
+      "batch_and_ubatch": 64,
+      "response": "5",
+      "exit_code": 0,
+      "stopped": null,
+      "event_seconds": {
+        "load_begin": 0.003758,
+        "load_end": 0.459983,
+        "context_begin": 0.461326,
+        "context_end": 0.494774,
+        "prompt_begin": 0.494866,
+        "prompt_end": 10.432139,
+        "first_token": 10.433802
+      },
+      "end_of_generation_seconds": 13.485181,
+      "subprocess_seconds": 14.047,
+      "job_peak_mib": 356,
+      "sampled_working_set_peak_mib": 3000,
+      "system_available_commit_min_mib": 5381,
+      "system_available_physical_min_mib": 5202,
+      "prefetch_events": 240,
+      "api_accepted_B": 6281146368,
+      "api_submitted_B": 6281146368,
+      "api_dt_us": 4653115
+    }
+  ]
+}

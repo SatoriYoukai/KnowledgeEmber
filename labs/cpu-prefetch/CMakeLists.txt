@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.22)
+project(ke_llama_local_lab LANGUAGES C CXX)
+if(NOT WIN32 OR NOT MINGW OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "Use the approved x64 MinGW toolchain.")
+endif()
+if(NOT KE_VARIANT MATCHES "^(sched4|expert)$")
+    message(FATAL_ERROR "Use the offline lab driver to choose the variant.")
+endif()
+add_subdirectory(src upstream EXCLUDE_FROM_ALL)
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/src/ggml/src/ggml-backend.cpp"
+    TARGET_DIRECTORY ggml-base PROPERTIES COMPILE_DEFINITIONS GGML_SCHED_MAX_SPLIT_INPUTS=4)
+if(KE_VARIANT STREQUAL "expert")
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/src/ggml/src/ggml-cpu/ggml-cpu.c"
+        TARGET_DIRECTORY ggml-cpu PROPERTIES COMPILE_DEFINITIONS KE_PREFETCH_EXPERTS=1)
+endif()
+# Keep individual translation units small enough to resume during variable host load.
+set_target_properties(llama PROPERTIES UNITY_BUILD_BATCH_SIZE 8)
+# Only the embedded-template parser and its data dependencies. No HTTP or common server components.
+add_library(ke-jinja STATIC
+    src/common/jinja/lexer.cpp src/common/jinja/parser.cpp src/common/jinja/runtime.cpp
+    src/common/jinja/string.cpp src/common/jinja/value.cpp src/common/unicode.cpp src/common/json.cpp)
+target_include_directories(ke-jinja PUBLIC src/common PRIVATE src/vendor)
+target_compile_features(ke-jinja PUBLIC cxx_std_17)
+target_link_libraries(ke-jinja PRIVATE ggml)
+target_compile_options(ke-jinja PRIVATE -O1)
+add_executable(ke-llama-lab runner.cpp)
+target_compile_features(ke-llama-lab PRIVATE cxx_std_17)
+target_link_options(ke-llama-lab PRIVATE -municode)
+target_link_libraries(ke-llama-lab PRIVATE llama ke-jinja)
+add_executable(ke-op-test test-operator.c)
+target_link_libraries(ke-op-test PRIVATE ggml)
+set_target_properties(ke-op-test PROPERTIES LINKER_LANGUAGE CXX)
+add_executable(ke-prefetch-test test-prefetch.c)
+target_compile_options(ke-prefetch-test PRIVATE -Wall -Wextra -Werror)
+if(KE_VARIANT STREQUAL "expert")
+    target_compile_definitions(ke-llama-lab PRIVATE KE_TRIAL_EXPERT=1)
+endif()
+foreach(tool ke-llama-lab ke-op-test ke-prefetch-test)
+    set_target_properties(${tool} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
+        OUTPUT_NAME "${tool}-${KE_VARIANT}")
+endforeach()

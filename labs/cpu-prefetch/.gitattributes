@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# A context-only blank line in unified diff is represented by one space.
+*.diff whitespace=-blank-at-eol
