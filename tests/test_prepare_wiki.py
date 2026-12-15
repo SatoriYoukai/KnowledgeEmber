@@ -1,6 +1,7 @@
 import importlib.util
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -46,6 +47,57 @@ class WikiMetadataTests(unittest.TestCase):
                 info = json.loads(result.stdout)
                 self.assertTrue(Path(info.get("staging", info.get("runtime"))).is_relative_to(root))
                 self.assertFalse(root.exists())
+
+    def test_installed_wiki_probe_has_no_writes_in_plan_mode(self):
+        root = self.root / "受控 资料"
+        path = SCRIPT.parent / "validate-kiwix-zim.py"
+        flags = ["--verified-release", str(root), "--release-sha256", "a"*64, "--plan"]
+        for more, expect in (([], True), (["--reports", str(root / "data")], False),
+                             (["--runtime", str(self.root / "another")], False),
+                             (["--release-sha256", "bad"], False)):
+            result = subprocess.run([sys.executable, "-B", str(path), *flags, *more],
+                                    cwd=self.root, capture_output=True, timeout=15,
+                                    env=dict(os.environ, PYTHONUTF8="1"))
+            self.assertEqual(result.returncode == 0, expect, result.stderr)
+            if expect:
+                info = json.loads(result.stdout)
+                self.assertEqual(Path(info["zim"]), root / "resources/wiki" / wiki.ZIM_NAME)
+                self.assertEqual(Path(info["runtime"]), root / "runtimes/windows-x64-kiwix")
+            self.assertFalse(root.exists())
+
+    def test_installed_probe_binds_manifest_and_every_runtime_file(self):
+        spec = importlib.util.spec_from_file_location("probe", SCRIPT.parent / "validate-kiwix-zim.py")
+        probe = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(probe)
+        root = self.root / "sealed"
+        first = probe.RELEASE_RUNTIME + "/kiwix-serve.exe"
+        second = probe.RELEASE_RUNTIME + "/runtime.dll"
+        payload = {probe.RELEASE_ZIM: b"test zim", first: b"program", second: b"library"}
+        for name, data in payload.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_bytes(data)
+        rows = [dict(path=k, bytes=len(v), managed=True, sha256=hashlib.sha256(v).hexdigest())
+                for k, v in payload.items()]
+        raw = json.dumps(dict(schema=1, generator="KE assemble-release", files=rows,
+                              payload_bytes=sum(len(v) for v in payload.values()))).encode("utf8")
+        (root / "release-manifest.json").write_bytes(raw)
+        pin = hashlib.sha256(raw).hexdigest()
+        probe.ZIM_BYTES = len(payload[probe.RELEASE_ZIM])
+        with self.assertRaisesRegex(ValueError, "locked Chinese ZIM"):
+            probe.verified_runtime(root, pin)
+        probe.ZIM = Path(rows[0]["sha256"] + ".asset")
+        self.assertEqual(probe.verified_runtime(root, pin), 2)
+        with self.assertRaises(ValueError):
+            probe.verified_runtime(root, "a"*64)
+        (root / second).write_bytes(b"LIBRARY")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            probe.verified_runtime(root, pin)
+        (root / second).rename(root / probe.RELEASE_RUNTIME / "unexpected.dll")
+        with self.assertRaisesRegex(ValueError, "Unexpected Kiwix"):
+            probe.verified_runtime(root, pin)
+        (root / probe.RELEASE_RUNTIME / "unexpected.dll").rename(self.root / "outside")
+        with self.assertRaisesRegex(ValueError, "Incomplete Kiwix"):
+            probe.verified_runtime(root, pin)
 
     def test_cli_blocks_overlap_without_preparing(self):
         root = self.root / "fresh"

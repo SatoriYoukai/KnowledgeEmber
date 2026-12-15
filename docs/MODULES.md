@@ -66,6 +66,25 @@ python -B scripts/prepare-map-ui.py
 - 61 份包或源码签名摘要来自历史发布记录，其余 27 份通过官方 HTTPS 签名 URL 补取并计算摘要。哈希核对与 GnuPG 验签应分别完成。打包时还要保留对应源码及许可，不得跳过嵌入资源和字体的授权复核。
 - 旧版分发状态为 `distribution_blocked`。任何输入、脚本或样本通过校验，都不表示完整候选盘已获对外分发许可。
 
+### 在实际成品里验证百科
+
+先从盘外取到可信的主清单、分块清单摘要和工具，在接收设备完成[整盘复验](INTEGRITY.md)。以下是额外的功能测试。它从已验成品中读取固定中文 ZIM，检查清单身份、ZIM 长度和摘要记录，重新计算 Kiwix 目录下全部运行文件的哈希。它不再通读一遍 26.6 GB 的 ZIM。如果成品可能被替换、损坏或在两次检测间写过，请重新整盘复验。
+
+在 Windows 制作端从源码根目录执行。此处提交的是 **release-manifest.json 的外部 SHA-256**。报告目录应在成品之外且未使用过。测试会在本机运行盘内程序，访问目录，搜索“计算机”，取回中文条目正文和配图，再核对服务退出情况。只在信任该版本和工具来源时运行。
+
+```powershell
+$bundle = Read-Host '已经验过的成品绝对路径'
+$pin = Read-Host '事先保存的主清单 SHA-256'
+$reports = Join-Path (Get-Location) '.ke/qa/wiki-a'
+$options = '--verified-release',$bundle,'--release-sha256',$pin,'--reports',$reports
+python -B scripts/validate-kiwix-zim.py @options --plan
+python -B scripts/validate-kiwix-zim.py @options
+```
+
+检查退出码、`local_content_checks_passed`、`owned_loopback_only` 与 `owned_cleanup_passed`。本地报告含绝对路径及抽取的网页片段，不要提交或公开整份报告。一次查询成功并不能证明所有条目、搜索词或浏览器兼容。
+
+2026 年 12 月 15 日在社区版样盘上实测，40 个运行文件和盘外主清单匹配，目录、首页、中文检索、《中国计算机学会计算机博物馆》正文、本地配图均返回 HTTP 200。服务只监听本机回环地址，退出后无残留监听。原件的 `License`、`Licence` 元数据请求均为 404。这两项无法据此确认传播条件。
+
 ## 从模块收据到组装配方
 
 `scripts/ke_release.py` 的 `--modules` 选项使用下列分组。程序通过 `scripts/ke_components.py` 读取 `config/components.json` 的第 2 版规则及各模块实际构建收据，按文件冻结绝对来源路径、目标、字节数和 SHA-256。新配方只放在个人工作目录，不提交到 Git。

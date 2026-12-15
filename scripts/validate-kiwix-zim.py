@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import hashlib
 from html.parser import HTMLParser
 import http.client
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 WORK = PROJECT / ".ke"
 RUNTIME = WORK / "assets-derived/kiwix-ucrt64/runtimes/windows-x64-kiwix"
 ZIM = WORK / "assets/704b43f43d2e8026990cc5577cf7571c25ab2ca5d4e4f2624a182b5f0fe57c10.asset"
+RELEASE_ZIM = "resources/wiki/wikipedia_zh_all_maxi_2026-08.zim"
+RELEASE_RUNTIME = "runtimes/windows-x64-kiwix"
+ZIM_BYTES = 26_601_056_121
 records = []
 
 
@@ -121,15 +125,64 @@ def owned_listeners(pid):
     return values if isinstance(values, list) else [values]
 
 
+def verified_runtime(root, pin):
+    """Bind to the externally verified release. Recheck all executable inputs before launch."""
+    spec = importlib.util.spec_from_file_location("ke_integrity", PROJECT / "scripts/ke_integrity.py")
+    verifier = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(verifier)
+    manifest = verifier._inventory(verifier._checked(root, directory=True), False, pin)
+    if manifest.get(RELEASE_ZIM) != (ZIM_BYTES, ZIM.stem):
+        raise ValueError("Not the locked Chinese ZIM")
+    if verifier._checked(root / RELEASE_ZIM).stat().st_size != ZIM_BYTES:
+        raise ValueError("Wrong ZIM size")
+    expected = {k: v for k, v in manifest.items() if k.startswith(RELEASE_RUNTIME + "/")}
+    if RELEASE_RUNTIME + "/kiwix-serve.exe" not in expected:
+        raise ValueError("Missing Kiwix executable receipt")
+
+    def walk(folder):
+        for item in verifier._checked(folder, directory=True).iterdir():
+            if item.is_dir():
+                yield from walk(item)
+                continue
+            path = verifier._checked(item)
+            name = path.relative_to(root).as_posix()
+            if name not in expected or path.stat().st_size != expected[name][0]:
+                raise ValueError(f"Unexpected Kiwix runtime input: {name}")
+            digest = hashlib.sha256()
+            with path.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            if digest.hexdigest() != expected[name][1]:
+                raise ValueError(f"Kiwix runtime hash mismatch: {name}")
+            yield name
+
+    if set(walk(root / RELEASE_RUNTIME)) != set(expected):
+        raise ValueError("Incomplete Kiwix runtime")
+    return len(expected)
+
+
 def main():
     global base, port
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runtime", type=Path, default=RUNTIME)
-    parser.add_argument("--asset-store", type=Path, default=WORK / "assets")
+    parser.add_argument("--runtime", type=Path)
+    parser.add_argument("--asset-store", type=Path)
+    parser.add_argument("--verified-release", type=Path, help="Already verified full release, used read-only")
+    parser.add_argument("--release-sha256", help="External SHA-256 of release-manifest.json")
     parser.add_argument("--reports", type=Path, default=WORK / "reports")
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
-    paths = [args.runtime, args.asset_store, args.reports]
+    bundle = args.verified_release
+    if bundle is not None:
+        if args.runtime or args.asset_store or not re.fullmatch("[0-9a-fA-F]{64}", args.release_sha256 or ""):
+            parser.error("Use --verified-release with --release-sha256 alone, without runtime/cache overrides")
+        runtime, zim = bundle / RELEASE_RUNTIME, bundle / RELEASE_ZIM
+        paths = [bundle, args.reports]
+    else:
+        if args.release_sha256 is not None:
+            parser.error("--release-sha256 requires --verified-release")
+        runtime = args.runtime or RUNTIME
+        zim = (args.asset_store or WORK / "assets") / ZIM.name
+        paths = [runtime, zim.parent, args.reports]
     if any(not path.is_absolute() or path == Path(path.anchor) or path.resolve() != path for path in paths):
         parser.error("Use dedicated absolute directories without links.")
     if any(path.is_relative_to(other) or other.is_relative_to(path)
@@ -137,8 +190,6 @@ def main():
         parser.error("Runtime, cache and reports directories must be independent.")
     ROOT = args.reports / "kiwix-3.8.2-zim-evidence"
     REPORT = args.reports / "kiwix-3.8.2-zim.json"
-    runtime = args.runtime
-    zim = args.asset_store / ZIM.name
     if args.plan:
         print(json.dumps({"runtime": str(runtime), "zim": str(zim), "report": str(REPORT)},
                          ensure_ascii=False, indent=2))
@@ -150,19 +201,25 @@ def main():
         raise SystemExit("The smoke report already exists. Preserve the original result.")
     if zim.resolve() != zim or (runtime / "kiwix-serve.exe").resolve() != runtime / "kiwix-serve.exe":
         raise SystemExit("Use direct paths for the executable and verified ZIM.")
-    if zim.stat().st_size != 26_601_056_121:
+    try:
+        verified = verified_runtime(bundle, args.release_sha256.lower()) if bundle is not None else None
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+    if zim.stat().st_size != ZIM_BYTES:
         raise SystemExit("Verified cache has the wrong size")
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
     base = f"http://127.0.0.1:{port}"
     ROOT.mkdir(parents=True, exist_ok=False)
+    launch_cwd = ROOT if bundle is not None else runtime
     log_path = ROOT / "server.log"
     report = {"schema": 1, "started_at_utc": datetime.now(timezone.utc).isoformat(),
               "purpose": "Independent Kiwix 3.8.2 bounded real-ZIM content validation",
               "acceptance_scope": "Catalog, Chinese full-text search, article and image HTTP requests",
-              "zim_rehashed": False, "zim": str(zim), "zim_expected_bytes": 26_601_056_121,
-              "zim_previously_verified_sha256": zim.stem, "port": port,
+              "zim_rehashed": False, "zim": str(zim), "zim_expected_bytes": ZIM_BYTES,
+              "zim_previously_verified_sha256": ZIM.stem, "port": port,
+              "release_manifest_sha256": args.release_sha256, "runtime_files_rehashed": verified,
               "http": records, "process_stopped": False}
     system_root = os.environ.get("SystemRoot", r"C:\Windows")
     child_environment = os.environ.copy()
@@ -189,14 +246,14 @@ def main():
         if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
             raise ValueError("The executable changed during hashing")
         report["executable"] = {"path": str(executable), "bytes": before.st_size, "sha256": checksum.hexdigest()}
-        version = subprocess.run([str(executable), "--version"], cwd=runtime, env=child_environment,
+        version = subprocess.run([str(executable), "--version"], cwd=launch_cwd, env=child_environment,
                                  capture_output=True, timeout=30, check=True,
                                  creationflags=subprocess.CREATE_NO_WINDOW)
         report["version_output"] = (version.stdout + version.stderr).decode("utf-8", errors="replace")
         if not re.search(r"^kiwix-tools 3\.8\.2(?:\s|$)", report["version_output"]):
             raise ValueError("The actual executable does not report kiwix-tools 3.8.2")
         with log_path.open("wb") as log:
-            process = subprocess.Popen(command, cwd=runtime, env=child_environment, stdout=log, stderr=subprocess.STDOUT,
+            process = subprocess.Popen(command, cwd=launch_cwd, env=child_environment, stdout=log, stderr=subprocess.STDOUT,
                                        creationflags=subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS)
             report["pid"] = process.pid
             deadline = time.monotonic() + 60
