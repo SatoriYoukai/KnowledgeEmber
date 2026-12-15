@@ -37,7 +37,7 @@ python -B scripts/prepare-map-ui.py
 | map-ui | 6,781,682 | `python -B scripts/prepare-map-ui.py` | MapLibre 前端、图标和样式，图层读取依赖地图和本地服务 |
 | ocr | 23,508,545 | `python -B scripts/prepare-ocr.py` | 浏览器 OCR 的引擎、语言文件和许可，需 ke-web 提供资源 |
 | manuals | 3,239,125 | `python -B scripts/prepare-manuals.py --pdf-only --destination .ke/work/manuals` | 新目标目录，4 份固定 PDF，另有已审旧快照路线 |
-| whisper | 804,293,255 | `python -B scripts/prepare-whisper-static.py` | Windows 原生静态工具和小型多语言模型。检查输入格式及转写准确性 |
+| whisper | 804,293,255 | `python -B scripts/prepare-whisper-static.py` | Windows 原生静态工具和小型多语言模型。可另做 [AVX2 转写对照](WHISPER-AVX2.md)，试件不替换通用版或其构建收据 |
 | codex | 228,582,419 | `python -B scripts/prepare-codex.py`，随后 `--verify` | 仅编程工具，另配本地模型和工作区。构建使用全新目录 |
 | ke-web | 353,509,175 | PowerShell 运行 `./scripts/build-ke-web.ps1` | 官方 SDK 压缩包及两个 .NET 10.0.14 运行时包。默认监听本机，未经隔离不要公开编程接口 |
 
