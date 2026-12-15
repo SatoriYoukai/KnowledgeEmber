@@ -848,6 +848,17 @@ def read_originals(root, pdf_only):
             for item in (PDFS if pdf_only else PDFS + EVIDENCE)}
 
 
+def _pdf_item(pdf, proof):
+    return {**pdf, "status": "available", "license": "Public Domain (CDC Stacks item record)",
+            "license_url": CDC_POLICY, "use_policy_url": CDC_USE, "license_evidence": proof,
+            "distribution_review": "pending"}
+
+
+def pdf_only_templates():
+    """Render the future PDF-only edition's pages, without obtaining or verifying any originals."""
+    return _catalog_pages([_pdf_item(pdf, []) for pdf in PDFS], True)
+
+
 def render(files, pdf_only):
     """Build a closed set of outputs in memory, including a fresh, approved-only search index."""
     items = []
@@ -860,19 +871,21 @@ def render(files, pdf_only):
         ]
         if proof and b"Public Domain" not in files[proof[0]]:
             raise ValueError(f"Missing CDC rights metadata: {pdf['id']}")
-        items.append({**pdf, "status": "available", "license": "Public Domain (CDC Stacks item record)",
-                      "license_url": CDC_POLICY, "use_policy_url": CDC_USE, "license_evidence": proof,
-                      "distribution_review": "pending"})
-    if pdf_only:
-        files["LICENSES_AND_SCOPE.html"] = PDF_ONLY_NOTICE
-    else:
+        items.append(_pdf_item(pdf, proof))
+    if not pdf_only:
         evidence = {"schema": 1, "items": EVIDENCE}
         files["evidence/manifest.json"] = encode_json(evidence)
         items.append(government_original(files, evidence))
         items.append(emergency_law_original(files, evidence))
         items.extend(text_originals(files, evidence))
         files["LICENSES_AND_SCOPE.html"] = full_license_page(evidence)
+    pages, catalog = _catalog_pages(items, pdf_only)
+    files.update(pages)
+    return catalog
 
+
+def _catalog_pages(items, pdf_only):
+    files = {"LICENSES_AND_SCOPE.html": PDF_ONLY_NOTICE} if pdf_only else {}
     script = search_script(items)
     files["manuals-ui.js"] = script
     catalog = {
@@ -885,7 +898,7 @@ def render(files, pdf_only):
     }
     files["catalog.json"] = encode_json(catalog)
     files["index.html"] = static_index(catalog)
-    return catalog
+    return files, catalog
 
 
 def audit_links(root, files):

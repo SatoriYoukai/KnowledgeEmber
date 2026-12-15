@@ -88,7 +88,10 @@ def _originals(root):
     if not (_plain(resources, directory=True, optional=True) and
             _plain(manuals, directory=True, optional=True)):
         return []
-    catalog = _verified_catalog(manuals)
+    return _catalog_entries(_verified_catalog(manuals))
+
+
+def _catalog_entries(catalog):
     items = {item["id"]: item for item in catalog["items"] if item["status"] == "available"}
     result = []
     for key, (task, source, keywords) in ORIGINALS.items():
@@ -113,7 +116,10 @@ def _chapters(root):
         trusted = PROJECT / "core" / name
         if target.stat().st_size != trusted.stat().st_size or target.read_bytes() != trusted.read_bytes():
             raise ValueError(f"Core does not match the booklet in this release: {target}")
-    content = (core / "index.html").read_text(encoding="utf-8")
+    return _chapter_entries((core / "index.html").read_text(encoding="utf-8"))
+
+
+def _chapter_entries(content):
     entries = []
     for key, task, title, scope, terms in CHAPTERS:
         if f'id="{key}"' not in content:
@@ -140,6 +146,17 @@ def render(root: Path) -> str:
     _plain(root, directory=True)
     chapters = _chapters(root)
     originals = _originals(root)
+    return _markup(chapters, originals, _plain(root / "guide.html", optional=True))
+
+
+def pdf_only_template(core_html, catalog):
+    """Render only the fixed future edition's finder. This does not verify an installed module."""
+    if catalog["profile"] != "pdf-only":
+        raise ValueError("Expected the PDF-only recipe")
+    return _markup(_chapter_entries(core_html), _catalog_entries(catalog), False)
+
+
+def _markup(chapters, originals, has_guide):
     entries = chapters + originals
     tabs, groups, options, sources = [], [], [], []
     for key, name in TASKS.items():
@@ -154,7 +171,7 @@ def render(root: Path) -> str:
             options.append(f'<option value="{key}">{name}（{len(rows)}）</option>')
             links = " · ".join(f'<a href="#entry-{row.key}">{escape(row.title)}</a>' for row in rows)
             sources.append(f'<p><strong>{name}</strong>　{links}</p>')
-    guide = '<a href="guide.html">使用指南</a>' if _plain(root / "guide.html", optional=True) else ""
+    guide = '<a href="guide.html">使用指南</a>' if has_guide else ""
     manuals = '<a href="resources/manuals/index.html">原文目录</a>' if originals else ""
     coverage = (f"本盘收录 {len(chapters)} 张小册页和 {len(originals)} 份机构原文。"
                 if originals else "本盘仅含随身小册的检索入口，未安装机构原文包。")

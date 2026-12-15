@@ -1,19 +1,25 @@
-"""Make a portable seed for one pinned static direct ZIP. Never fetch or execute its contents."""
+"""Export a seed from the pinned direct ZIP or reconstruct its templates from trusted sources."""
 
 import argparse
 from hashlib import sha256
+import importlib.util
 import io
 import json
 from pathlib import Path
+import sys
 from zipfile import BadZipFile, ZIP_DEFLATED, ZIP_STORED, ZipFile
 
+HERE = Path(__file__).absolute().parent
 if __package__:
     from . import ke_sow as sow
 else:
-    import ke_sow as sow
+    sys.path.insert(0, str(HERE))
+    try:
+        import ke_sow as sow
+    finally:
+        sys.path.pop(0)
 
 
-HERE = Path(__file__).absolute().parent
 GUIDE = """# 智识火种 · 静态直取版复原种子
 
 先比对你从可信渠道另存的种子 ZIP SHA-256。只有整包摘要一致且来源可信时才解压和运行脚本。
@@ -78,8 +84,72 @@ def source_templates(path):
     return templates, doc
 
 
-def contents(direct):
-    templates, doc = source_templates(direct)
+def _checkout_module(name):
+    """Load only a named producer beside this script, never from an archive or a device."""
+    sow.require(name in ("ke_catalog.py", "ke_practice.py", "prepare-manuals.py", "ke_search.py"),
+                "Unexpected seed producer")
+    path = sow.local(HERE / name)
+    if name == "ke_catalog.py":
+        raw = sow.read_small(path).replace(b"\r\n", b"\n")
+        sow.require(sha256(raw).hexdigest() == sow.CATALOG_SHA, "Untrusted download helper")
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _direct_page(name):
+    """The no-print branch of ke_static.section, without importing the release assembler."""
+    lines = sow.read_small(HERE.parent / "static-reader" / name).decode("utf-8").splitlines()
+    start, end = ("<!-- PRINTS -->", "<!-- /PRINTS -->") if name == "index.html" else ("[PRINTS]", "[/PRINTS]")
+    sow.require(lines.count(start) == lines.count(end) == 1 and lines.index(start) < lines.index(end),
+                "Expected one optional print section")
+    body = "\n".join(lines[:lines.index(start)] + lines[lines.index(end) + 1:]) + "\n"
+    sow.require("print/" not in body, "Unexpected print attachment")
+    return body.encode("utf-8")
+
+
+def _checkout_templates():
+    """Generate the intended pages and their checksum table. PDF hashes are commitments only."""
+    cat = _checkout_module("ke_catalog.py")
+    practice = _checkout_module("ke_practice.py")
+    manuals = _checkout_module("prepare-manuals.py")
+    search = _checkout_module("ke_search.py")
+    templates = {name: _direct_page(name) for name in ("index.html", "KE.txt")}
+    for name in ("core/index.html", "core/KE.txt"):
+        templates[name] = sow.read_small(HERE.parent / name)
+
+    pages, catalog = manuals.pdf_only_templates()
+    templates.update({"resources/manuals/" + name: data for name, data in pages.items()})
+    booklet = templates["core/index.html"].decode("utf-8")
+    templates["find.html"] = search.pdf_only_template(booklet, catalog).encode("utf-8")
+
+    # Bind the same page links and ordered appendix as ke_practice.assemble. No PDF filesystem tree.
+    lessons = {name: sow.read_small(HERE.parent / path).replace(b"\r\n", b"\n")
+               for name, path in practice.READER.items()}
+    rows = list(practice.references(cat, lessons).values())
+    for row in rows:
+        marker = f'data-ref="{row["id"]}"'.encode()
+        link = f' href="{row["seed"]}#page={row["pages"][0]}"'.encode()
+        lessons["index.html"] = lessons["index.html"].replace(marker, marker + link)
+    lessons["SHA256SUMS"] = practice.checksums(lessons) + "".join(
+        f'{row["sha256"]}  {row["seed"]}\n' for row in rows).encode("ascii")
+    templates.update({"practice/" + name: data for name, data in lessons.items()})
+
+    hashes = {name: sha256(body).hexdigest() for name, body in templates.items()}
+    pins = [("resources/manuals/" + item["href"], item) for item in manuals.PDFS]
+    pins.extend(("practice/" + item["seed"], item) for item in rows)
+    for path, item in pins:
+        cat.check_record(item)
+        sow.require(path == sow.PDFS[item["id"]] and path not in hashes, "Unexpected PDF target")
+        hashes[path] = item["sha256"]
+    sow.require(hashes.keys() == sow.MEMBERS - {"SHA256SUMS"}, "Unexpected static member set")
+    templates["SHA256SUMS"] = "".join(f"{digest}  {name}\n" for name, digest in sorted(hashes.items())).encode("ascii")
+    sow.require(sha256(templates["SHA256SUMS"]).hexdigest() == sow.SUMS_SHA, "Reconstructed template digest mismatch")
+    return templates
+
+
+def _seed_files(templates, doc):
     files = {"template/" + name: data for name, data in templates.items()}
     files["AGENTS.md"] = GUIDE.encode("utf-8")
     sow.require(sha256(files["AGENTS.md"]).hexdigest() == sow.GUIDE_SHA,
@@ -94,15 +164,25 @@ def contents(direct):
     return files
 
 
-def make(direct, out=None):
-    direct = sow.local(direct)
-    target = sow.new_zip(out, direct) if out is not None else None
-    files = contents(direct)
+def contents(direct):
+    return _seed_files(*source_templates(direct))
+
+
+def _archive(files):
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as archive:
         for name, data in sorted(files.items()):
             archive.writestr(sow.zip_info(name), data, compress_type=ZIP_DEFLATED, compresslevel=9)
-    raw = buffer.getvalue()
+    return buffer.getvalue()
+
+
+def from_source() -> bytes:
+    """Return the pinned seed recipe, without accessing or verifying any of its ten PDFs."""
+    templates = _checkout_templates()
+    return _archive(_seed_files(templates, sow.recipe(templates)))
+
+
+def _publish(raw, target):
     digest = sha256(raw).hexdigest()
     if target is not None:
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -110,19 +190,42 @@ def make(direct, out=None):
         with target.open("xb") as file:
             file.write(raw)
         sow.require(sha256(sow.local(target).read_bytes()).hexdigest() == digest, "Failed seed readback")
+    return digest
+
+
+def make(direct, out=None):
+    direct = sow.local(direct)
+    target = sow.new_zip(out, direct) if out is not None else None
+    files = contents(direct)
+    raw = _archive(files)
+    digest = _publish(raw, target)
     return dict(files=len(files), bytes=len(raw), sha256=digest, download_count=len(sow.PDFS),
                 download_bytes=sow.PDF_TOTAL, target_sha256=sow.TARGET_SHA,
                 distribution_status="distribution_blocked")
 
 
+def _source_report(out):
+    inputs = [HERE, *(HERE.parent / name for name in ("static-reader", "core", "practice", "examples"))]
+    target = sow.new_zip(out, *inputs) if out is not None else None
+    raw = from_source()
+    digest = _publish(raw, target)
+    return dict(mode="from-source", files=len(sow.SEED_FILES), bytes=len(raw), sha256=digest,
+                verified_templates=len(sow.TEMPLATES), template_sums_sha256=sow.SUMS_SHA,
+                required_pdfs=len(sow.PDFS), required_pdf_bytes=sow.PDF_TOTAL, verified_pdfs=0,
+                downloaded_pdfs=0, downloaded_bytes=0, target_verified=False,
+                distribution_status="distribution_blocked")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--direct", required=True, type=Path, help="The original pinned static-direct ZIP")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--direct", type=Path, help="The original pinned static-direct ZIP")
+    mode.add_argument("--from-source", action="store_true", help="Verify templates only. No original PDFs read.")
     parser.add_argument("--out", type=Path, help="New seed ZIP. Omit for an offline plan only.")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(make(args.direct, args.out), indent=2))
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, BadZipFile) as error:
+        print(json.dumps(_source_report(args.out) if args.from_source else make(args.direct, args.out), indent=2))
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, ImportError, BadZipFile) as error:
         parser.error(str(error))
 
 

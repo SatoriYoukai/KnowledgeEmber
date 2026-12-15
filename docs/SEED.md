@@ -58,7 +58,23 @@ Get-FileHash -LiteralPath .\KE-v0.2-static-direct.zip -Algorithm SHA256
 
 ## 制作端
 
-在可信源码仓库根目录运行。输入必须是上述已核验的静态直取版 ZIP。例子中 `incoming` 是制作人自行准备的目录。路径可用绝对路径，请勿使用 `..`、链接或共享目录。省略 `--out` 时仅打印计划。
+在可信源码仓库根目录从以下两种做法中选一种。省略 `--out` 时只打印计划。可以用绝对路径，请勿使用 `..`、链接或共享目录。
+
+### 只有源码
+
+用现有小册、索引生成器、实践册和公开输入清单重做模板。无需联网、缓存和已有成品。
+
+```powershell
+python -I -B scripts/ke_seed.py --from-source --out .ke/KE-v0.2-static-seed.zip
+if ($LASTEXITCODE -ne 0) { throw '从源码生成种子失败' }
+Get-FileHash -LiteralPath .ke\KE-v0.2-static-seed.zip -Algorithm SHA256
+```
+
+这条路径核对 18 项模板，十件 PDF 只登记预定的来源、长度和摘要。报告中的 `verified_pdfs` 和 `downloaded_bytes` 都应为零，`target_verified` 应为假。模板目录缺原文，不能作为阅读成品。接收者仍需按上文取件和组装。
+
+### 已有静态直取版
+
+若希望同时核对手头的静态成品，使用 `--direct` 指定上文的完整 ZIP。`incoming` 为自备目录。
 
 ```powershell
 $direct = (Resolve-Path -LiteralPath .\incoming\KE-v0.2-static-direct.zip).Path
@@ -75,8 +91,11 @@ Get-FileHash -LiteralPath .ke\KE-v0.2-static-seed.zip -Algorithm SHA256
 
 ```powershell
 python -B tests/test_ke_seed.py -v
+python -B tests/test_seed_from_source.py -v
 ```
 
 合成测试阻止实际网络访问，覆盖预算和断点、错误响应、恶意成员、改写清单、链接、私人数据、已有目标及重建字节一致性。另在 Windows Python 3.10.11 上将固定成品中的十件 PDF 分离到隔离缓存，仅依靠独立种子的脚本复验和组装，再逐字节比对原 ZIP。
+
+另用仅含 17 个源码输入的干净目录重建。禁止访问网络、PDF 和外部归档文件时，仍能生成与现有种子逐字节一致的 ZIP。23 项的文件清单 `SHA256SUMS` 自身的 SHA-256 为 `29a458302786f2bee3ff19f67b2bdafcec5e7dc18257d84fd5f9d4e5dc342440`。修改教学参考条目后重建会失败，缺原文的模板也过不了实物复验。
 
 2026 年 12 月 15 日还做了一次真实取件。从单独解压的 82,682 字节种子 ZIP 开始，空缓存下载并核验 10 件、37,903,022 字节。离线组包后 28 项、38,069,767 字节，SHA-256 与上方预定值一致。再次以零预算运行，新增载荷为零，10 件均通过复验。种子 ZIP 的 SHA-256 为 `a1e01324449476f811c71a2188f9ac23f585c3c9479b4fffb4a692da54c910b3`。这些结果对应当日锁定的版本，不能保证上游持续可用，分发审核仍未完成。
