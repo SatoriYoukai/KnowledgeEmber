@@ -57,6 +57,24 @@ python scripts/ke_integrity.py create $first $inventory --release-sha256 $releas
 - 默认只收录 `release-manifest.json` 及其列出的受控文件，逐一核对文件大小和 SHA-256。清单外的个人文件、日志和缓存不参与恢复。生成结果只含相对路径、文件大小、整文件和每个 8 MiB 分块的 SHA-256。末块可以更短。
 - 对没有发布主清单的独立资料集，可用 `python scripts/ke_integrity.py create F:\Curated H:\KE-check\curated.json --standalone`。此模式递归收录文件，跳过 `user`、`logs`、`work`、`user-data`、`log`、`.staging`、`.git`、`__pycache__`。事先人工排除其他个人内容。已存在发布主清单时禁止使用该模式。
 
+### 把可信摘要另存到纸上
+
+用制作端的 `scripts/ke_paper.py` 生成一张独立的 A4 验收卡。只要有分块清单和事先记录的摘要，就能在另一台电脑上制作，无需连接原盘。每份清单加一项 `--inventory`，最多六份。还可以用 `--attach` 列出最多三个可信的小文件，例如验盘器、恢复器、其他摘要的附表。每个附件限 64 MiB。以下例子中的日期改成自己的封存日期。
+
+```powershell
+$pin = Read-Host '输入另存的分块清单摘要'
+$tool = Read-Host '输入另存的验盘程序摘要'
+python -I -B scripts/ke_paper.py --edition 2026-12-15 `
+    --inventory 轻量版 H:\KE-check\blocks.json $pin `
+    --attach H:\KE-check\KE-Verify.exe $tool --out H:\KE-check\card.html
+```
+
+卡片只列短标签、清单文件名、项目数、字节数与摘要，不展开源目录和清单条目。使用简短中英文标签与简短英文文件名。程序会检查清单格式、清单与附件的摘要，不会打开载荷。验收卡无法替代原始清单、文件复验或来源核查。
+
+默认只用 Python 标准库。要加二维码，可另取 [qrcode 8.2 纯 Python 包](https://files.pythonhosted.org/packages/dd/b8/d2d6d731733f51684bbf76bf34dab3b70a9148e8f2cef2bb544fccec681a/qrcode-8.2-py3-none-any.whl)，在命令末尾加 `--qr-wheel H:\KE-check\qrcode-8.2-py3-none-any.whl`。脚本离线核对 45,986 字节及 SHA-256 `16e64e0716c14960108e85d853062c9e8bba5ca8252c0b4d0231b9df4060ff4f` 才会从临时副本加载，免安装。二维码只编码同一行的大写 SHA-256，不含网址或命令。
+
+在浏览器打印预览里选 A4 纵向、关闭页眉页脚。先逐项对照可信记录，再打印或另存 PDF。实物上试读一行，两个 32 位字符串按上下顺序连起来。把纸卡和电子清单各留一份在原盘外。卡片、工具和数据同时取自一个陌生来源时，彼此吻合也无法证明来源可信。
+
 ## 2. Windows 只读验盘
 
 制作端在 Windows x64 电脑上运行以下命令。脚本使用系统自带的 .NET Framework 4.x C# 编译器，无需管理员权限或下载依赖。默认构建无需 Python，输出为 `.ke\tools\KE-Verify.exe`，不会写入 `package` 或候选包。把这一个文件单独交给持盘人，保留可信的程序来源。接收端需要 Windows 桌面版 .NET Framework 4.5 以上运行环境。
