@@ -67,6 +67,7 @@ export function optionsFrom(arguments_) {
     plan: false,
     probe: false,
     downloadOnly: false,
+    resume: false,
     delaySeconds: 0,
   };
   for (let index = 0; index < arguments_.length; index++) {
@@ -74,6 +75,7 @@ export function optionsFrom(arguments_) {
     if (argument === '--plan') options.plan = true;
     else if (argument === '--probe') options.probe = true;
     else if (argument === '--download-only') options.downloadOnly = true;
+    else if (argument === '--resume') options.resume = true;
     else if (argument === '--staging') options.staging = arguments_[++index];
     else if (argument === '--output') options.output = arguments_[++index];
     else if (argument === '--delay-seconds') options.delaySeconds = Number(arguments_[++index]);
@@ -86,6 +88,9 @@ export function optionsFrom(arguments_) {
     if (path.resolve(directory) === path.parse(path.resolve(directory)).root) {
       throw new Error('请选用专用目录，不能使用盘根目录。');
     }
+  }
+  if (options.resume && (options.probe || options.downloadOnly)) {
+    throw new Error('续制只适用于正式生成。');
   }
   if (!Number.isFinite(options.delaySeconds) || options.delaySeconds < 0) {
     throw new Error('等待秒数必须是非负数。');
@@ -427,6 +432,27 @@ export async function archiveSupplementaryBatch(working, previous, reports = pat
   return { browserReview: batch.browserReview, path: `${relative}/batch.json`, bytes: bytes.length, sha256: sha256(bytes) };
 }
 
+// A partial batch has no trusted manifest yet. Compare a finished range to the
+// checkout's locked output before parsing it. Do not adopt .part files or a
+// local inventory supplied with the unfinished build.
+export async function resumeRange(filename, pin) {
+  if (!Array.isArray(pin) || !Number.isSafeInteger(pin[0]) || pin[0] <= 0 ||
+      !/^[a-f0-9]{64}$/.test(pin[1])) throw new Error('字形段缺少固定摘要。');
+  await checkDirectDirectory(path.dirname(filename));
+  let stat;
+  try { stat = await fs.lstat(filename); }
+  catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw e;
+  }
+  if (!stat.isFile() || stat.isSymbolicLink() || stat.nlink !== 1 || stat.size !== pin[0]) {
+    throw new Error('已有字形段类型或长度不符 ' + filename);
+  }
+  const bytes = await fs.readFile(filename);
+  if (sha256(bytes) !== pin[1]) throw new Error('已有字形段摘要不符 ' + filename);
+  return bytes;
+}
+
 async function generate(options, assets, previous = null) {
   const working = previous ? options.output : path.join(options.staging, options.probe ? 'probe' : 'generated-bmp');
   const fontDirectory = path.join(working, FONTSTACK);
@@ -441,29 +467,41 @@ async function generate(options, assets, previous = null) {
   const started = performance.now();
   const files = previous ? [...previous.manifest.files] : [];
   try {
+    const locked = options.resume && !previous
+      ? JSON.parse(await fs.readFile(path.join(PROJECT, 'config', 'components.json'), 'utf8'))
+        .components.find(item => item.id === 'glyphs').fixed
+      : null;
     module.ccall('fontstack_add_face', null, ['number', 'number', 'number'], [stack, fontPointer, font.length]);
     const starts = options.probe ? [19968] : previous ? [SUPPLEMENTARY.start] : REQUIRED_STARTS;
     for (const start of starts) {
       const rangeStarted = performance.now();
-      const encoded = module.ccall('generate_glyph_buffer', 'number', ['number', 'number'], [stack, start]);
-      let bytes;
-      try {
-        const pointer = module.ccall('glyph_buffer_data', 'number', ['number'], [encoded]);
-        const length = module.ccall('glyph_buffer_size', 'number', ['number'], [encoded]);
-        bytes = Buffer.from(module.HEAPU8.subarray(pointer, pointer + length));
-      } finally {
-        module.ccall('free_glyph_buffer', null, ['number'], [encoded]);
+      const relative = `${FONTSTACK}/${start}-${start + 255}.pbf`;
+      const filename = path.join(working, ...relative.split('/'));
+      const cached = locked ? await resumeRange(filename, locked[relative]) : null;
+      let bytes = cached;
+      if (!cached) {
+        const encoded = module.ccall('generate_glyph_buffer', 'number', ['number', 'number'], [stack, start]);
+        try {
+          const pointer = module.ccall('glyph_buffer_data', 'number', ['number'], [encoded]);
+          const length = module.ccall('glyph_buffer_size', 'number', ['number'], [encoded]);
+          bytes = Buffer.from(module.HEAPU8.subarray(pointer, pointer + length));
+        } finally {
+          module.ccall('free_glyph_buffer', null, ['number'], [encoded]);
+        }
       }
       const ids = validateGlyphs(bytes, start);
       if (start === SUPPLEMENTARY.start) verifySupplementary(bytes, ids);
       if (start === 19968 && (!ids.has('中'.codePointAt(0)) || !ids.has('人'.codePointAt(0)))) {
         throw new Error('中文探针缺少“中”或“人”的实际字形。');
       }
-      const relative = `${FONTSTACK}/${start}-${start + 255}.pbf`;
-      await writeChecked(path.join(working, ...relative.split('/')), bytes);
+      if (locked && (bytes.length !== locked[relative][0] || sha256(bytes) !== locked[relative][1])) {
+        throw new Error('生成的字形段与固定输出不符 ' + relative);
+      }
+      await writeChecked(filename, bytes);
       files.push({
         path: relative, bytes: bytes.length, sha256: sha256(bytes),
         glyphs: ids.size, empty: ids.size === 0,
+        ...(cached ? { reusedVerifiedRange: true } : {}),
         generationMs: Math.round(performance.now() - rangeStarted),
       });
       console.log(`${start}-${start + 255}  ${ids.size} glyphs  ${bytes.length} bytes`);

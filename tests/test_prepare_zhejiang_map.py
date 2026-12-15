@@ -666,6 +666,36 @@ class PersistentBudgetTests(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which("node"), "Node is required for glyph producer checks")
 class PortableGlyphTests(unittest.TestCase):
+    def test_resume_only_reuses_pinned_regular_ranges(self):
+        code = """
+            import { link, writeFile } from 'node:fs/promises';
+            import { createHash } from 'node:crypto';
+            import path from 'node:path';
+            import assert from 'node:assert/strict';
+            const { optionsFrom, resumeRange } = await import(process.argv[2]);
+            assert.equal(optionsFrom(['--resume']).resume, true);
+            assert.throws(() => optionsFrom(['--resume', '--probe']));
+            assert.throws(() => optionsFrom(['--resume', '--download-only']));
+            const p = path.resolve('sample.pbf'), bytes = Buffer.from('sample 1');
+            const pin = [bytes.length, createHash('sha256').update(bytes).digest('hex')];
+            await writeFile(p+'.part', bytes);
+            assert.equal(await resumeRange(p,pin), null);
+            await writeFile(p, bytes);
+            assert.deepEqual(await resumeRange(p,pin), bytes);
+            await assert.rejects(resumeRange(p,undefined));
+            await assert.rejects(resumeRange(p,[2,pin[1]]));
+            await writeFile(p,'sample 2');
+            await assert.rejects(resumeRange(p,pin));
+            await writeFile(p,bytes);
+            await link(p,p+'.linked');
+            await assert.rejects(resumeRange(p,pin));
+        """
+        script = SCRIPT.parent / "prepare-map-glyphs.mjs"
+        with tempfile.TemporaryDirectory(prefix="ke-glyph-resume-") as folder:
+            result = subprocess.run([shutil.which("node"), "--input-type=module", "-", script.as_uri()],
+                                    input=code.encode("utf-8"), cwd=folder, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_pending_without_historical_reports_and_partial_evidence_fails_closed(self):
         code = """
             import { mkdir, readFile, writeFile } from 'node:fs/promises';
