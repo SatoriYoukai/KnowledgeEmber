@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>智识火种 · 同一张盘，能留多少资料</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light dark;--paper:#faf9f3;--ink:#173731;--muted:#45645e;--rule:#afc0b6;--green:#126456;--soft:#e1f1e7;--rust:#9b3f16;--track:#e0e6df;--mark:#8f4518}
+@media(prefers-color-scheme:dark){html{--paper:#152823;--ink:#f5f3e8;--muted:#c3d3cd;--rule:#536960;--green:#81d2b3;--soft:#263f36;--rust:#ffb88e;--track:#344f46;--mark:#ffcf9c}}
+body{background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,"Microsoft YaHei",sans-serif;max-width:1020px;margin:auto;padding:1.55rem clamp(1rem,4vw,2.6rem);font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}header{display:flex;flex-wrap:wrap;gap:.6em;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:.7rem}
+header strong{letter-spacing:.1em}small,header span,.compact,.foot{font-size:.89rem;color:var(--muted)}
+h1{font:600 clamp(1.65rem,4.2vw,2.45rem)/1.32 'Noto Serif CJK SC','Songti SC',SimSun,serif;margin:1.3rem 0 .4rem}
+h2{font-size:1.15rem;line-height:1.4;margin:1.55rem 0 .56rem}
+.form{margin:1.35rem 0 1rem;display:flex;align-items:flex-end;gap:1.3rem;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0;min-width:0;flex:1.22 1 19rem}
+legend,label{font-weight:600;font-size:.93rem;padding:0}
+fieldset div{display:flex;gap:.35rem}
+button,input{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:.28rem;min-height:44px;margin-top:.36rem;padding:.42rem .52rem}
+button{flex:1}
+button[aria-pressed=true]{background:var(--green);color:var(--paper);font-weight:700}
+button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+label{display:block;flex:1 1 10rem}
+input{width:100%;font-weight:500}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+#limit{color:var(--muted);font-size:.92rem}
+.row{display:grid;grid-template-columns:1.52fr .76fr .76fr 2.35fr 1.18fr;align-items:center;gap:.7rem;padding:.9rem .6rem;border-bottom:1px solid var(--rule)}
+.row:first-child{border-bottom:1.5px solid var(--green);padding-top:1.25rem;font-size:.87rem;color:var(--muted)}
+.row>span:not(:first-child){text-align:right}
+.row sup{font-size:.8rem;vertical-align:baseline}
+.row small{display:block;font-size:.8rem}
+.row:not(:first-child)>span:nth-child(4){display:grid;grid-template-columns:1fr 4.5em;align-items:center;gap:.45rem}
+.row[aria-current=true]{background:var(--soft)}
+.row b{font-weight:650}
+.row em{font:inherit}
+.row .no{color:var(--rust)}
+.bar{display:block;height:.62rem;background:var(--track);position:relative}
+.bar i{display:block;background:var(--green);height:100%}
+.bar s{position:absolute;background:var(--mark);width:2px;top:-.25rem;bottom:-.25rem;left:24.27%}
+.budget{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:.52rem}
+.budget i{height:1em;width:2px;background:var(--mark);display:inline-block;margin:0 .4em -.12em 0}
+.outcome{margin:1.25rem 0;border-left:4px solid var(--green);padding-left:.95rem}
+#result{font-weight:650;margin-bottom:.25rem}
+code{font-family:Consolas,monospace;overflow-wrap:anywhere;white-space:normal;font-size:.9rem}
+details{padding:.7rem 0;border-top:1px solid var(--rule);margin:1.4rem 0 0}
+summary{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.91rem;line-height:1.5}
+th,td{text-align:right;padding:.43rem .35rem;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.foot{margin-top:1rem}
+p+p{margin-top:.45rem}
+[hidden]{display:none!important}
+@media(max-width:680px){
+ body{font-size:15px}
+ .form{gap:.75rem}input{font-size:16px}
+ .row{grid-template-columns:1fr 1fr;gap:.3rem;padding:.8rem .42rem}
+ .row:first-child{display:none}
+ .row>span:first-child{grid-area:1/1}
+ .row>span:nth-child(2),.row>span:nth-child(3){font-size:.86rem;text-align:left;color:var(--muted)}
+ .row>span:nth-child(2):before{content:"直取 "}.row>span:nth-child(3):before{content:"基础 "}
+ .row>span:nth-child(3){text-align:right}
+ .row:not(:first-child)>span:nth-child(4){grid-column:1/3;grid-template-columns:auto 1fr auto}
+ .row>span:nth-child(4):before{content:"资料预算";font-size:.87rem;color:var(--muted)}
+ .row>span:last-child{grid-area:1/2}
+ table{font-size:.79rem}td,th{padding:.42rem .2rem}td:last-child,th:last-child{display:none}
+}
+@media screen and (max-width:420px){h1 span{display:block}}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ html{color-scheme:light;--paper:white;--ink:black;--muted:#343434;--green:#163e34;--rule:#aaa;--rust:black;--track:#ddd;--soft:#eee}
+ body{max-width:none;font-size:10pt;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ h1{font-size:21pt;margin-top:.7rem}
+ .form,details{display:none}p,.foot,small,table,.compact,code{font-size:9.2pt}
+ .row{grid-template-columns:1.52fr .76fr .76fr 2.35fr 1.18fr;gap:.5rem;padding:.56rem .38rem}
+ .row:first-child{display:grid}
+ .row>span:nth-child(n),.row:not(:first-child)>span:nth-child(4){grid-area:auto}
+ .row:not(:first-child)>span:nth-child(4){grid-template-columns:1fr 4.5em}
+ .row>span:nth-child(n):before{display:none}
+ table td:last-child,table th:last-child{display:table-cell}
+ td,th{padding:.3rem}h2{margin-top:.9rem}
+}
+</style>
+</head>
+<body>
+<header><strong>智识火种　/　KE</strong><span>v0.2　制盘笔记　·　十进制 GB</span></header>
+<h1>同一张盘，<span>能留多少资料？</span></h1>
+<p class="compact">下面四种方案都带图文百科、地图、图片识字、转写、编程工具和 1.7B、4B、9B 模型。只改变大模型的取舍。</p>
+<div class="form" hidden id="settings">
+<fieldset><legend>标称容量（GB）</legend>
+<div id="sizes"><button type="button" aria-pressed="false">64</button><button type="button" aria-pressed="true">128</button><button type="button" aria-pressed="false">256</button><button type="button" aria-pressed="false">512</button></div>
+</fieldset>
+<label>打算新增多少资料（GB）<input id="goal" type="number" min="0" max="512" step="0.01" value="25" inputmode="decimal"></label>
+</div>
+<noscript><p>当前显示 128 GB 档的固定对照。启用脚本后可切换容量和资料目标。</p></noscript>
+<p id="error" role="alert" hidden></p>
+<div id="report">
+<p id="limit">128 GB 盘　·　组装上限 112 GB　·　恢复预留 9 GB　·　新资料目标 25 GB</p>
+<div id="rows">
+<div class="row"><strong>保留的大模型</strong><span>直取量</span><span>基础占用</span><span>可新增资料</span><span>与目标相比</span></div>
+<div class="row"><span><b>只带小模型</b><small>balanced</small></span><span>41.15</span><span>41.87</span><span><i class="bar" aria-hidden="true"><i style="width:59.35%"></i><s></s></i><b>61.13</b></span><span>余 36.13</span></div>
+<div class="row"><span><b>27B</b><small>legacy</small></span><span>61.05</span><span>61.77</span><span><i class="bar" aria-hidden="true"><i style="width:40.02%"></i><s></s></i><b>41.23</b></span><span>余 16.23</span></div>
+<div class="row" aria-current="true"><span><b>35B-A3B</b><small>community</small></span><span>75.10</span><span>76.98</span><span><i class="bar" aria-hidden="true"><i style="width:25.26%"></i><s></s></i><b>26.02</b></span><span>余 1.02</span></div>
+<div class="row"><span><b>27B 与 35B</b><small>archive</small></span><span>95.00</span><span>96.88</span><span><i class="bar" aria-hidden="true"><i style="width:5.94%"></i><s></s></i><b>6.12</b></span><span class="no">差 18.88</span></div>
+</div>
+<div class="budget"><span id="scale">共用刻度 0–103 GB</span><span id="tick"><i></i>新增资料目标</span></div>
+<div class="outcome" aria-live="polite" aria-atomic="true">
+<p id="result">要保留 35B 和 25 GB 新资料，128 GB 档可行。两代都保留，需 256 GB 档。</p>
+<p class="compact" id="choice">保留 35B 的设置比只带小模型多占约 35.11 GB。模型能否运行还取决于电脑。</p>
+<code id="command">python -B scripts/ke_plan.py --capacity 128 --profile community --json</code>
+</div>
+</div>
+<h2>六档制盘预算</h2>
+<table>
+<thead><tr><th>盘容量</th><th>基础</th><th>拟增资料</th><th>恢复预留</th><th>占用上限</th><th>直取件数</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>1.93</td><td>3</td><td>1</td><td>7</td><td>6</td></tr>
+<tr><td>32 GB</td><td>10.71</td><td>13</td><td>3</td><td>28</td><td>72</td></tr>
+<tr><td>64 GB</td><td>41.87</td><td>9</td><td>3</td><td>56</td><td>263</td></tr>
+<tr><td>128 GB</td><td>76.98</td><td>25</td><td>9</td><td>112</td><td>269</td></tr>
+<tr><td>256 GB</td><td>96.88</td><td>100</td><td>24</td><td>224</td><td>271</td></tr>
+<tr><td>512 GB</td><td>96.88</td><td>300</td><td>56</td><td>460</td><td>271</td></tr>
+</tbody></table>
+<p class="foot">8 GB 只带小册和 1.7B 等基础件。32 GB 增加 9B、地图、识字和转写。64 GB 起带图文百科和编程工具。128 GB 默认加 35B，256 与 512 GB 默认保留两代。</p>
+<details><summary>怎样核对预算和实际大小</summary>
+<p>一 GB 按十亿字节计。可新增资料等于组装上限减去基础占用和恢复预留。每个方案都用相同预留，表中的基础和差额按字节比较，再四舍五入到 0.01 GB。目标线超出刻度时隐藏。</p>
+<p>优先采用该容量的默认模型组合。若装不下，用达到资料目标且直取量最少的组合。切换目标只改变试算。上面的命令在源码根目录运行，生成固定组合的下载计划，不会替你下载、预订空间或修改资料集。</p>
+<p>下载量按空缓存的固定公开输入计算，未含区域地图分段请求、历史网页、协议开销、重试和编译暂存。制作与恢复都另需足够的可用空间。用实际分块清单重新计算纠错开销。64 GB 档按建议装入新资料后，完整 XOR 约需 3.19 GB，可从未分配的空间补足。</p>
+</details>
+<p class="foot">按 v0.2 清单估算。社区版实物含主清单约 76.88 GB。预算不代表已装入全部新资料、硬件可用或获准分发。另存一份异地副本。</p>
+<script id="models" type="application/json">
+[["balanced",41869707743,41149248277],["legacy",61774724159,61054264693],["community",76976557017,75098983813],["archive",96881573433,95004000229]]
+</script>
+<script id="disks" type="application/json">
+[[64,56,3,"balanced"],[128,112,9,"community"],[256,224,24,"archive"],[512,460,56,"archive"]]
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), GB=1e9;
+const models=JSON.parse($("models").textContent),disks=JSON.parse($("disks").textContent);
+const controls=Array.from($("sizes").querySelectorAll("button"));
+const rows=Array.from($("rows").querySelectorAll(".row")).slice(1);
+const optional=["只带小模型","保留 27B","保留 35B","保留两代"];
+const fmt=n=>(n/GB).toFixed(2);
+const amount=n=>n>0&&n<1e7?"不足 0.01":fmt(n);
+function update(){
+ const index=controls.findIndex(b=>b.getAttribute("aria-pressed")==="true");
+ const [size,limit,repair,preferred]=disks[index],pool=(limit-repair)*GB;
+ const field=$("goal"),value=field.valueAsNumber;
+ const invalid=!Number.isFinite(value)||!field.validity.valid||value<0||value>512;
+ $("error").hidden=!invalid;$("report").hidden=invalid;
+ $("error").textContent=invalid?"请填 0 至 512 之间的 GB 数，最多两位小数。":"";
+ if(invalid)return;
+ const target=Math.round(value*GB);
+ $("limit").textContent=size+" GB 盘　·　组装上限 "+limit+" GB　·　恢复预留 "+repair+" GB　·　新资料目标 "+value+" GB";
+ $("scale").textContent="共用刻度 0–"+(limit-repair)+" GB";
+ $("tick").hidden=target>pool;
+ const fits=models.map(m=>pool-m[1]>=target);
+ let selected=models.findIndex((m,i)=>m[0]===preferred&&fits[i]);
+ if(selected===-1)selected=fits.indexOf(true);
+ function first(which){let disk=disks.find(d=>(d[1]-d[2])*GB-models[which][1]>=target);return disk?disk[0]:0}
+ rows.forEach((row,i)=>{
+  const [,base,transfer]=models[i],room=pool-base,diff=room-target;
+  row.setAttribute("aria-current",String(i===selected));
+  const el=row.children;
+  el[1].textContent=fmt(transfer);el[2].textContent=fmt(base);
+  el[3].querySelector("b").textContent=room<0?"放不下":fmt(room);
+  el[3].querySelector(".bar i").style.width=Math.max(0,100*room/pool)+"%";
+  const tick=el[3].querySelector("s");
+  tick.hidden=target>pool;tick.style.left=(100*Math.min(target,pool)/pool)+"%";
+  el[4].className=diff<0?"no":"";
+  el[4].textContent=diff===0?"刚好":(diff<0?"差 ":"余 ")+amount(Math.abs(diff));
+ });
+ const both=first(3);
+ $("command").hidden=selected===-1;
+ if(selected===-1){
+   const next=first(0),less=target-(pool-models[0][1]);
+   $("result").textContent="这一档的四种组合都装不下。";
+   $("choice").textContent=next?"只带小模型，至少需 "+next+" GB 档。当前档资料目标需下调约 "+amount(less)+" GB。":"即使只带小模型，512 GB 档最多可新增 "+fmt((460-56)*GB-models[0][1])+" GB。需要分盘或缩小范围。";
+   return;
+ }
+ const remain=pool-models[selected][1]-target;
+ $("result").textContent="按当前目标，建议"+optional[selected]+"，上限内另余 "+amount(remain)+" GB。";
+ $("choice").textContent=selected===3?"两代都装得下。改为只保留 35B，可多留 "+fmt(models[3][1]-models[2][1])+" GB。":both?"若两代都保留，按此目标至少需要 "+both+" GB 档。模型能否运行还取决于电脑。":"按此目标，双大模型组合在六档中都放不下。";
+ $("command").textContent="python -B scripts/ke_plan.py --capacity "+size+" --profile "+models[selected][0]+" --json";
+}
+controls.forEach(b=>b.addEventListener("click",()=>{controls.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update()}));
+$("goal").addEventListener("input",update);
+update();$("settings").hidden=false;
+})();
+</script>
+</body>
+</html>

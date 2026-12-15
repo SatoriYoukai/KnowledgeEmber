@@ -84,7 +84,7 @@ Windows 接收者可直接双击 `KE-Verify.exe` [只读验盘](docs/INTEGRITY.m
 | **128 GB** | **community** | **76.98 GB** | 保留 1.7B、4B、9B，加手选 Qwen4 35B-A3B 和独立运行器 |
 | 256 / 512 GB | archive | 96.88 GB | 保留上一代 27B，扩充专业资料和独立恢复空间 |
 
-基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。预算中的新资料与恢复空间尚未填入。多一份独立副本往往比同一介质内重复文件更有用。
+基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。[容量试算页](examples/capacity/index.html)可下载后单独打开。新增资料与恢复空间都是预算，实物占用按封存清单核算。多一份独立副本往往比同一介质内重复文件更有用。
 
 同一张盘也有不同的取舍。运行 `python -B scripts/ke_frontier.py --compare-gb 128`，固定完整资料模块和恢复预留，比较 27B、35B、两者兼备或只带小模型四种组合。选定后用 `python -B scripts/ke_plan.py --capacity 128 --profile community --json` 生成对应下载计划。
 
