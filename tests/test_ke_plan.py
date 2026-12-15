@@ -118,7 +118,13 @@ class PlanTests(unittest.TestCase):
                 self.assertIn(f"--budget-bytes {media['model_and_runtime_download_bytes']}", "\n".join(cmds))
                 self.assertNotIn("--init-budget", "\n".join(cmds))
                 self.assertFalse(any(" seed " in s and "wiki" in s.split() for s in cmds))
-                self.assertTrue(cmds[-1].endswith("--verify"))
+                self.assertTrue(cmds[-6].endswith("--plan"))
+                self.assertIn("$releasePin = Read-Host", cmds[-5])
+                self.assertIn("throw", cmds[-4])
+                self.assertTrue(cmds[-3].endswith("--expect-manifest $releasePin"))
+                self.assertTrue(cmds[-2].endswith("--verify --manifest-sha256 $releasePin"))
+                self.assertIn(f"create .ke/release-{n} .ke/integrity-{n}.json", cmds[-1])
+                self.assertTrue(cmds[-1].endswith("--release-sha256 $releasePin"))
 
     def test_download_once_install_twice(self):
         report = self.reports[128]

@@ -259,9 +259,17 @@ def steps(media, selection, budget, seeds, map_text=False, wiki_mirror=None):
             require(name == "wiki" and builder is None, f"Unknown build step for {name}")
     step("核对模型和运行器总量。此预算包括缓存命中，预览和解压另占空间。",
          prepare + f" --budget-bytes {media['model_and_runtime_download_bytes']}")
-    step("核对当前档位、构建收据和组装上限。", release, assemble + " --plan")
-    step("仅在 ready 为 true、无缺项、已核对额外空间及目标路径时执行。校验后另存盘外摘要，另做断网实测与分发审核。",
-         assemble, assemble + " --verify")
+    step("核对档位、构建收据、目标与空间。先将预检输出中的 expected_manifest_sha256 另存到盘外。",
+         release, assemble + " --plan")
+    step("仅当 ready 为 true、无缺项、目标为空、预期主清单摘要已另存时继续。将同一摘要用于组装和复验。",
+         "$releasePin = Read-Host '输入预检时另存的主清单 SHA-256'",
+         "if ($releasePin -notmatch '^[0-9a-fA-F]{64}$') { throw '主清单摘要格式有误' }",
+         assemble + " --expect-manifest $releasePin",
+         assemble + " --verify --manifest-sha256 $releasePin")
+    step("核对复验结果 ok、pin_checked 均为 true，untracked_files 为空。生成盘外分块清单，另存其摘要和清单。"
+         "后续按 docs/INTEGRITY.md 做交接检查。另做断网实测与分发审核。",
+         f"python -I -B scripts/ke_integrity.py create .ke/release-{capacity} .ke/integrity-{capacity}.json"
+         " --release-sha256 $releasePin")
     return tasks
 
 

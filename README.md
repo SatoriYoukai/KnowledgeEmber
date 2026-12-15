@@ -67,12 +67,13 @@ python -B scripts/assemble-release.py --config .ke/rescue.json --plan
 确认计划内 `ready` 为 true、未混入个人资料、缓存和制盘峰值均有空间后，把计划中的 `expected_manifest_sha256` 单独存放，再组装并验盘。
 
 ```powershell
-python -B scripts/assemble-release.py --config .ke/rescue.json
 $pin = Read-Host '输入计划中预先保存的主清单 SHA-256'
+python -B scripts/assemble-release.py --config .ke/rescue.json --expect-manifest $pin
 python -B scripts/assemble-release.py --config .ke/rescue.json --verify --manifest-sha256 $pin
+python -I -B scripts/ke_integrity.py create .ke/release-rescue .ke/rescue-integrity.json --release-sha256 $pin
 ```
 
-产物在 `.ke/release-rescue`。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。
+产物在 `.ke/release-rescue`。另存最后一步生成的分块清单及其独立摘要。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。
 
 ## 把副本交给别人
 

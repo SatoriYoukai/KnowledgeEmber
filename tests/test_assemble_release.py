@@ -112,6 +112,34 @@ class AssembleTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("trusted SHA-256", result.stderr)
 
+    def test_explicit_approval_rejects_unpinned_or_changed_recipe_before_writes(self):
+        with patch.object(release.PREPARE, "prepare_locks", side_effect=AssertionError("locked")):
+            with self.assertRaisesRegex(ValueError, "previously approved"):
+                release.assemble(self.config, expect_manifest="0" * 64)
+        self.config["components"] = []
+        self.config["package_files"] = [
+            dict(path=f.relative_to(self.package).as_posix(), bytes=f.stat().st_size,
+                 sha256=hashlib.sha256(f.read_bytes()).hexdigest())
+            for f in self.package.rglob("*") if f.is_file()]
+        plan = release.describe_plan(release.load_plan(self.config))
+        pin = plan["expected_manifest_sha256"]
+        for bad in ("0" * 64, "", pin + "\n", 123):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "previously approved"):
+                release.assemble(self.config, expect_manifest=bad)
+        with patch.object(release, "describe_plan", side_effect=[plan, dict(plan, expected_manifest_sha256=None)]):
+            with self.assertRaisesRegex(ValueError, "previously approved"):
+                release.assemble(self.config, expect_manifest=pin)
+        self.assertFalse((self.destination / release.MANIFEST).exists())
+        self.assertFalse((self.destination / "index.html").exists())
+        path = self.root / "approved.json"
+        path.write_text(json.dumps(self.config), encoding="utf-8")
+        for mode in ("--plan", "--verify"):
+            self.assertEqual(self.run_cli("--config", path.name, mode, "--expect-manifest", pin).returncode, 2)
+        result = self.run_cli("--config", path.name, "--expect-manifest", pin.upper())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["approved_manifest_checked"])
+        self.assertEqual(json.loads(result.stdout)["manifest_sha256"], pin)
+
     def test_plan_does_not_hash_write_lock_or_copy(self):
         with patch.object(release.PREPARE, "digest", side_effect=AssertionError("hash")), \
                 patch.object(release.PREPARE, "atomic_copy", side_effect=AssertionError("copy")), \

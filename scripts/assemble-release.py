@@ -323,15 +323,24 @@ def describe_plan(plan):
             "unresolved_components": plan["unresolved"], "sha256_checked": False}
 
 
-def assemble(config, destination_override=None):
+def require_expected_manifest(report, expected):
+    if expected is None:
+        return
+    if (not isinstance(expected, str) or not re.fullmatch(r"[a-fA-F0-9]{64}", expected)
+            or report["expected_manifest_sha256"] != expected.lower()):
+        raise ValueError("Assembly does not match the previously approved manifest SHA-256. Review the plan.")
+
+
+def assemble(config, destination_override=None, *, expect_manifest=None):
     plan = load_plan(config, destination_override)
-    describe_plan(plan)
+    require_expected_manifest(describe_plan(plan), expect_manifest)
     if plan["unresolved"]:
         raise ValueError(f"Components are not prepared: {', '.join(plan['unresolved'])}")
     with PREPARE.prepare_locks(plan["destination"], plan["asset_store"], plan["staging"]):
         # Refresh metadata after obtaining the same locks used by the asset preparer.
         plan = load_plan(config, destination_override)
         budget = describe_plan(plan)
+        require_expected_manifest(budget, expect_manifest)
         if plan["unresolved"]:
             raise ValueError("A component disappeared before the assembly lock was acquired.")
         PREPARE.check_space(plan["destination"], budget["additional_space_budget_bytes"])
@@ -414,7 +423,8 @@ def assemble(config, destination_override=None):
             pending.replace(receipt)
         return {"status": "candidate", "acceptance": "pending", "copied": copied, "skipped": skipped,
                 "files": len(records), "total_bytes": total, "preserved_files": preserved,
-                "manifest": str(destination / MANIFEST), "manifest_sha256": digest}
+                "manifest": str(destination / MANIFEST), "manifest_sha256": digest,
+                "approved_manifest_checked": expect_manifest is not None}
 
 
 def verify_release(destination, limit=PREPARE.LIMIT, manifest_sha256=None):
@@ -453,12 +463,15 @@ def main():
     parser.add_argument("--config", type=Path, help="Local component paths and limits. Required to plan or assemble.")
     parser.add_argument("--destination", help="Absolute path to the candidate directory.")
     parser.add_argument("--manifest-sha256", help="For --verify, require this trusted digest before reading the manifest.")
+    parser.add_argument("--expect-manifest", help="For assembly, require the approved SHA-256 from a fully pinned plan.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true", help="Read sizes and validate included manuals, without writing.")
     mode.add_argument("--verify", action="store_true", help="Check every recorded SHA-256 without source inputs.")
     args = parser.parse_args()
     if args.manifest_sha256 is not None and not args.verify:
         parser.error("Use --manifest-sha256 with --verify only.")
+    if args.expect_manifest is not None and (args.plan or args.verify):
+        parser.error("Use --expect-manifest for assembly only.")
     if args.config is None and not (args.verify and args.destination):
         parser.error("Supply --config FILE, or --verify --destination ABSOLUTE_PATH for an existing candidate.")
     config = {}
@@ -473,7 +486,7 @@ def main():
     elif args.plan:
         report = describe_plan(load_plan(config, args.destination))
     else:
-        report = assemble(config, args.destination)
+        report = assemble(config, args.destination, expect_manifest=args.expect_manifest)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if report.get("ok") is False else 0
 
