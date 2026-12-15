@@ -157,6 +157,13 @@ namespace KnowledgeEmber.Verify
             using (Open(path, true)) { }
         }
 
+        // Keep the checked directory pinned while listing its immediate children.
+        // Callers must only enter approved subdirectories, never recurse by wildcard.
+        internal static IDisposable HoldDirectory(string path)
+        {
+            return Open(path, true);
+        }
+
         internal static FileStream Read(string path)
         {
             SafeFileHandle handle = Open(path, false);

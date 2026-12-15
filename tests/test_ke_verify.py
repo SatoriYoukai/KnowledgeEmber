@@ -189,6 +189,65 @@ class VerifyWindowsTests(unittest.TestCase):
         self.change_inventory()
         self.assertNotIn("缺件", self.check(2, scope="path:core"))
 
+    def test_handoff_checks_contents_as_well_as_names(self):
+        out = self.check(0, scope="handoff")
+        self.assertIn("通过  handoff  已检查 6 项", out)
+        self.assertIn("目录名称相符", out)
+        args = f"{self.root}\n{self.manifest}\n{self.pin}\n4\n"
+        self.assertIn("通过  handoff", self.invoke(0, [], args))
+        self.assertIn("handoff", self.invoke(0, ["--help"]))
+        self.asset.write_bytes(b"wrong")
+        self.assertIn("坏块", self.check(1, scope="handoff"))
+        self.asset.unlink()
+        self.assertIn("缺少清单", self.check(1, scope="handoff"))
+
+    def test_handoff_will_not_list_unexpected_names_or_enter_personal_directories(self):
+        extra = self.core / "someones-private-copy.txt"
+        extra.write_bytes(b"private-content")
+        self.assertIn("通过  all", self.check(0))
+        self.assertIn("SHA-256 不符", self.check(2, scope="handoff", pin="f" * 64))
+        out = self.check(1, scope="handoff")
+        self.assertIn("清单外项目", out)
+        self.assertNotIn(extra.name, out)
+        self.assertNotIn("private-content", out)
+        extra.unlink()
+        (self.root / "user").mkdir()
+        self.assertIn("尚未检查文件内容", self.check(1, scope="handoff"))
+
+    def test_handoff_rejects_even_pinned_withdrawn_directories(self):
+        folder = self.root / "resources" / "manuals"
+        folder.mkdir(parents=True)
+        home = folder / "index.html"
+        home.write_bytes(b"approved")
+        self.index("approved.json", [home])
+        for step, name in enumerate(("handbook", "TRIAL-References")):
+            with self.subTest(name=name):
+                prior = folder / name / "old.html"
+                prior.parent.mkdir()
+                prior.write_bytes(b"stale")
+                self.assertIn("已停用", self.check(1, scope="handoff"))
+                self.index(f"stale-{step}.json", [home, prior])
+                self.assertIn("已停用", self.check(1, scope="handoff"))
+                self.assertIn("通过  all", self.check(0))
+                prior.unlink()
+                prior.parent.rmdir()
+                self.index(f"again-{step}.json", [home])
+                self.assertIn("通过  handoff", self.check(0, scope="handoff"))
+
+    def test_handoff_never_enters_an_unlisted_or_replaced_directory(self):
+        import _winapi
+        extra = self.root / "unused"
+        outside = self.base / "elsewhere"
+        outside.mkdir()
+        (outside / "sentinel").touch()
+        _winapi.CreateJunction(str(outside), str(extra))
+        self.assertIn("清单外项目", self.check(1, scope="handoff"))
+        extra.rmdir()
+        keep = self.base / "keep"
+        self.core.rename(keep)
+        _winapi.CreateJunction(str(keep), str(self.core))
+        self.assertIn("重解析点", self.check(2, scope="handoff"))
+
     def test_core_does_not_claim_full_coverage(self):
         self.asset.unlink()
         self.assertIn("范围 core", self.check(0, scope="core"))

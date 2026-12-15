@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
@@ -14,14 +15,15 @@ namespace KnowledgeEmber.Verify
         internal readonly string Label;
         private readonly string key, children;
         internal bool Core { get { return Label == "core"; } }
+        internal bool Handoff { get { return Label == "handoff"; } }
         internal bool ByPath { get { return key != null; } }
 
         internal Selection(string scope)
         {
             Label = scope;
-            if (Core || scope == "all") return;
+            if (Core || Handoff || scope == "all") return;
             if (scope == null || !scope.StartsWith("path:", StringComparison.Ordinal))
-                throw new ArgumentException("检查范围应为 core、all 或 path:资源相对路径。");
+                throw new ArgumentException("检查范围应为 core、all、handoff 或 path:资源相对路径。");
             string relative = scope.Substring(5);
             try
             {
@@ -43,6 +45,77 @@ namespace KnowledgeEmber.Verify
             string candidate = SafePath.EntryKey(entry.Name);
             return String.Equals(candidate, key, StringComparison.OrdinalIgnoreCase) ||
                 candidate.StartsWith(children, StringComparison.OrdinalIgnoreCase);
+        }
+    }
+
+    // A clean handoff is stricter than verifying an in-use copy. Compare names
+    // before reading any payload. Never open an extra directory or print its name.
+    internal sealed class HandoffTree
+    {
+        // A null value denotes a file. A non-null value denotes its expected subtree.
+        private readonly Dictionary<string, HandoffTree> children =
+            new Dictionary<string, HandoffTree>(StringComparer.Ordinal);
+        private int nodes;
+        private static bool Retired(string name)
+        {
+            return name.Equals("resources/manuals/handbook", StringComparison.OrdinalIgnoreCase)
+                || name.Equals("resources/manuals/trial-references", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void Add(Entry entry)
+        {
+            string[] parts = entry.Name.Split('/');
+            if (parts.Length > 128) throw new ArgumentException("交接检查的目录层级超过上限。");
+            HandoffTree here = this;
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string name = parts[i];
+                bool file = i == parts.Length - 1;
+                HandoffTree child;
+                if (!here.children.TryGetValue(name, out child))
+                {
+                    if (++nodes > 500000) throw new ArgumentException("交接目录项超过上限。");
+                    child = file ? null : new HandoffTree();
+                    here.children.Add(name, child);
+                }
+                if ((child == null) != file) throw new ArgumentException("清单目录结构冲突。");
+                here = child;
+            }
+        }
+
+        private bool Match(string directory, string relative)
+        {
+            using (SafePath.HoldDirectory(directory))
+            {
+                foreach (string item in Directory.EnumerateFileSystemEntries(directory))
+                {
+                    string name = Path.GetFileName(item);
+                    string key = relative + name;
+                    if (Retired(key))
+                    {
+                        Console.WriteLine("发现已停用的手册目录。旧章或待审试编资料不能随新版交接。");
+                        return false;
+                    }
+                    HandoffTree child;
+                    if (!children.TryGetValue(name, out child))
+                    {
+                        Console.WriteLine("发现清单外项目或名称大小写不同。为保护隐私，未显示额外名称。");
+                        return false;
+                    }
+                    children.Remove(name);
+                    if (child != null && !child.Match(item, key + "/")) return false;
+                }
+                if (children.Count == 0) return true;
+                Console.WriteLine("缺少清单列出的文件或目录。选 2 全验可查看具体缺件。");
+                return false;
+            }
+        }
+
+        internal static bool Check(string root, FileStream stream)
+        {
+            var tree = new HandoffTree();
+            Inventory.Read(stream, tree.Add);
+            return tree.Match(root, "");
         }
     }
 
@@ -158,7 +231,17 @@ namespace KnowledgeEmber.Verify
                         "分块清单中没有匹配项。请核对相对路径及本版收录内容，未检查任何文件。");
                 }
                 SafePath.CheckDirectory(root);
-                if (scope.ByPath)
+                if (scope.Handoff)
+                {
+                    Console.WriteLine("范围 handoff  先核对目录，拒绝清单外项目和已停用手册，再验全部文件内容。");
+                    if (!HandoffTree.Check(root, stream))
+                    {
+                        Console.WriteLine("未通过交接目录检查，尚未检查文件内容。保留原件，向另一全新目录重建。");
+                        return 1;
+                    }
+                    Console.WriteLine("目录名称相符，正在复验全部清单项。");
+                }
+                else if (scope.ByPath)
                 {
                     Console.WriteLine("范围 {0}  只检查清单中指定的文件或目录内各级文件，其他文件未检查。", scope.Label);
                     Console.WriteLine("通过仅代表选中内容与清单一致，不保证模块依赖齐全或能运行。");
@@ -176,6 +259,13 @@ namespace KnowledgeEmber.Verify
                 });
                 if (checkedFiles != count || selectedBytes != bytes)
                     throw new InvalidDataException("多次读取的清单内容不一致。");
+                // A large disk may take hours. A save, log or index may have
+                // appeared since the initial directory walk. Check both ends.
+                if (scope.Handoff && !HandoffTree.Check(root, stream))
+                {
+                    Console.WriteLine("验盘期间目录发生变化，未通过交接检查。请关闭写入程序后重新核对。");
+                    return 1;
+                }
             }
             if (errors == 0)
             {
@@ -191,7 +281,7 @@ namespace KnowledgeEmber.Verify
     internal static class Program
     {
         private const string Usage =
-            "用法  KE-Verify.exe \"KE 目录\" \"盘外分块清单\" --sha256 64位可信摘要 --scope core|all|path:相对路径";
+            "用法  KE-Verify.exe \"KE 目录\" \"盘外分块清单\" --sha256 64位可信摘要 --scope core|all|handoff|path:相对路径";
 
         private static string Ask(string prompt)
         {
@@ -211,9 +301,10 @@ namespace KnowledgeEmber.Verify
             string root = Ask("1. 输入待验 KE 目录路径，可拖入文件夹。");
             string inventory = Ask("2. 输入独立保存的分块清单路径，例如 H:\\KE-check\\blocks.json。");
             string pin = Ask("3. 输入另存的分块清单 SHA-256，共 64 位。请核对纸质或可信记录。");
-            string scope = Ask("4. 输入 1 只查小册，2 查全部清单项，3 只查一个文件或子目录。");
+            string scope = Ask("4. 输入 1 只查小册，2 查全部清单项，3 只查一个文件或子目录，4 查交接副本及多余项目。");
             if (scope == "1") scope = "core";
             else if (scope == "2") scope = "all";
+            else if (scope == "4") scope = "handoff";
             else if (scope == "3")
             {
                 Console.WriteLine("例如输入 resources/manuals 检查手册及其子目录，或 core/KE.txt 只查一个文件。");
@@ -230,6 +321,7 @@ namespace KnowledgeEmber.Verify
                 Console.WriteLine(Usage);
                 Console.WriteLine("core 只查两份小册文件，all 检查全部清单项。无参数进入中文交互。");
                 Console.WriteLine("path:resources/manuals 查手册及其子目录，path:core/KE.txt 只查一个文件。");
+                Console.WriteLine("handoff 查新交接目录，拒绝多余项目与停用资料，再查全部文件。");
                 return 0;
             }
             if (args.Length != 6) throw new ArgumentException(Usage);
