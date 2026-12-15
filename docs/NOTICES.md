@@ -6,6 +6,13 @@
 
 ## 只检查索引与附件
 
+若拿到含有 `check` 的个人交接目录，在有首页的根目录打开 PowerShell。先按独立记录核对附表，再按表核对 `check/ke_notices.py` 和 `check/ke_integrity.py`。下例只读，不会改写已有的本版导航。轻量版把命令里的两处 `reader` 都换成 `rescue`，另取该版分块清单摘要。
+
+```powershell
+$pin = Read-Host '输入阅读版盘外分块清单 SHA-256'
+python -I -B .\check\ke_notices.py --root .\KE-v0.2-reader --manifest .\check\private-reader-integrity.json --sha256 $pin
+```
+
 用可信的同版工程，或只复制 `scripts/ke_notices.py` 与 `scripts/ke_integrity.py` 到一个单独目录。先核对两份脚本，从可信盘外记录另取分块清单 SHA-256。下面的例子在仓库根目录运行，假定待验目录放在 `incoming`，独立分块清单放在 `checks`。工具需 Python 3.10 或更高版本的标准库。
 
 ```powershell
