@@ -25,6 +25,8 @@ node --test tests/test_ocr_history_state.cjs
 
 ## 本地资料服务 ke-web
 
+服务只引用 .NET 与 ASP.NET Core 两个运行时。项目设置 `DisableTransitiveFrameworkReferenceDownloads=true`，避免 SDK 在全新缓存中另外索取 WindowsDesktop。若离线还原报告缺少 `Microsoft.WindowsDesktop.App.Runtime.win-x64`，先检查项目文件与构建脚本是否来自同一版。无需在清单之外补装桌面运行包。
+
 在**制盘电脑**上首次构建时允许联网，准备 curl.exe。脚本按[模块清单](../catalog/modules.json)核对 [.NET SDK 10.0.403](https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.403/dotnet-sdk-10.0.403-win-x64.zip) 与两份 NuGet 运行包的来源和版本。SDK 压缩包为 300,745,255 字节，采用 SHA-512 校验。两份 win-x64 运行包均为 10.0.14，合计 52,763,920 字节，逐件核对 SHA-256。空缓存时这三项共需下载 353,509,175 字节，另需解压、编译和发布空间。可用 `-Plan` 查看路径及摘要，此命令不安装、不联网，也不校验现存压缩包。
 
 ```powershell

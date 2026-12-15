@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("ke_components", ROOT / "scripts/ke_components.py")
@@ -35,6 +36,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(kc.inputs(self.work, set()), [])
         with self.assertRaisesRegex(ValueError, "Unknown modules"):
             kc.inputs(self.work, {"old"})
+
+    def test_web_offline_restore_matches_the_two_catalogue_packs(self):
+        # With the SDK defaults, a clean self-contained win-x64 restore also
+        # requests WindowsDesktop, even though the service does not use it.
+        project = ElementTree.parse(ROOT / "src/KeWeb/KeWeb.csproj")
+        self.assertEqual(project.findtext("./PropertyGroup/DisableTransitiveFrameworkReferenceDownloads"), "true")
+        packages = kc._web_packages(kc.checks.read_catalog()["ke-web"])
+        self.assertEqual({r["package"] for r in packages}, {
+            "microsoft.netcore.app.runtime.win-x64", "microsoft.aspnetcore.app.runtime.win-x64"})
+        self.assertEqual({r["version"] for r in packages}, {
+            project.findtext("./PropertyGroup/RuntimeFrameworkVersion")})
 
     def test_new_checkout_reports_missing_receipts_and_locked_assets(self):
         items = kc.inputs(self.work, set(kc.MODULES))
