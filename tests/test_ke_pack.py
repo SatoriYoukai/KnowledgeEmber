@@ -261,5 +261,62 @@ class FetchKitTests(unittest.TestCase):
             factory.assert_called_once()
 
 
+class RepairKitTests(unittest.TestCase):
+    def test_repair_kit_is_allowlisted_and_reproducible(self):
+        raw = ke_pack.archive(repair=True)
+        self.assertEqual(raw, ke_pack.archive(repair=True))
+        self.assertLess(len(raw), 500000)
+        with ZipFile(io.BytesIO(raw)) as kit:
+            expected = {"AGENTS.md", "assets.json", "config/wiki-content-windows-x64.json", "SHA256SUMS"}
+            expected.update("check/" + n + ".md" for n in
+                            ("BLOCKS", "RANGES", "INTEGRITY", "RECOVER", "SALVAGE", "SALVAGE-XOR", "PARITY"))
+            expected.update("check/ke_" + n + ".py" for n in
+                            ("blocks", "ranges", "integrity", "parity", "salvage", "salvage_xor"))
+            self.assertEqual(sorted(expected), kit.namelist())
+            sums = kit.read("SHA256SUMS").decode("ascii").splitlines()
+            self.assertEqual(sums, [f"{hashlib.sha256(kit.read(n)).hexdigest()}  {n}"
+                                    for n in sorted(expected - {"SHA256SUMS"})])
+            self.assertNotIn(str(ROOT).encode(), raw)
+        for flag in ("pocket", "practice"):
+            with self.assertRaises(ValueError):
+                ke_pack.archive(repair=True, **{flag: True})
+
+    def test_repair_kit_without_checkout_runs_each_cli_and_finds_locked_gguf(self):
+        with tempfile.TemporaryDirectory(prefix="ke-extracted-") as temp:
+            folder = Path(temp).resolve()
+            with ZipFile(io.BytesIO(ke_pack.archive(repair=True))) as kit:
+                kit.extractall(folder)
+            def call(name, *args):
+                return subprocess.run([sys.executable, "-I", "-B", str(folder / "check" / name), *args],
+                                      cwd=folder, timeout=25, capture_output=True)
+            for file in sorted((folder / "check").glob("*.py")):
+                res = call(file.name, "--help")
+                self.assertEqual(res.returncode, 0, res.stderr)
+            model = next(x for x in json.loads((folder/"assets.json").read_bytes())["assets"]
+                         if x["id"] == "qwen4-35b-a3b-q4_k_m-00001")
+            # Plan only. No GGUF is present or requested. The two chunk digests are synthetic.
+            entry = dict(path=model["target"], bytes=model["bytes"], sha256=model["sha256"],
+                         chunks=["a" * 64, "b" * 64])
+            inv = folder / "inventory.test.json"
+            inv.write_bytes(json.dumps(dict(format="ke-integrity-v1", chunk_bytes=8388608, files=[entry])).encode())
+            opts = ["--sha256", hashlib.sha256(inv.read_bytes()).hexdigest(), "--path", model["target"]]
+            empty = folder / "missing"
+            empty.mkdir()
+            req = folder / "request.json"
+            scan = call("ke_blocks.py", "scan", empty, inv, *opts, "--request", req)
+            self.assertEqual(scan.returncode, 0, scan.stderr)
+            plan = call("ke_ranges.py", "plan", inv, req, folder/"blocks", *opts)
+            self.assertEqual(plan.returncode, 0, plan.stderr)
+            info = json.loads(plan.stdout)
+            self.assertEqual(info["source"], model["url"])
+            self.assertEqual(info["remaining_bytes"], model["bytes"])
+            self.assertFalse((folder/"blocks").exists())
+            with (folder / "assets.json").open("ab") as stream:
+                stream.write(b"\n")
+            altered = call("ke_ranges.py", "plan", inv, req, folder/"blocks", *opts)
+            self.assertEqual(altered.returncode, 2)
+            self.assertFalse((folder/"blocks").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

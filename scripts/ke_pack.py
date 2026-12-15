@@ -1,7 +1,8 @@
-"""Export a deterministic download, pocket or practice ZIP. No downloads."""
+"""Export a deterministic download, pocket, practice or repair ZIP. No downloads."""
 
 import argparse
 import hashlib
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -181,9 +182,60 @@ def practice_contents():
     return files
 
 
-def archive(*, pocket=False, practice=False):
-    catalog.require(not (pocket and practice), "Select at most one kit")
-    files = practice_contents() if practice else pocket_contents() if pocket else contents()
+REPAIR = """# 智识火种 · 只救需要的文件
+
+这是独立工具包。由受信任的接手人或 Agent 在工作副本上操作。只用 Python 3.10 或以上版本的标准库。
+先按盘外另存的可信 SHA-256 核对 ZIP，再解压到全新目录。SHA256SUMS 用于复核解压结果。
+本包没有私人清单、纠错数据、模型或 Windows 程序。说明中提到的 EXE 属于另行交接的 Windows 工具。
+
+1. 先保留原盘。准备受损版对应的 ke-integrity-v1 清单和独立可信的清单 SHA-256。
+   必须使用封存时的基准。核对输入路径、预算与空白输出位置。每次命令结束先查退出码，失败立即停止。
+2. 只取小册或指定原件，读 check/SALVAGE.md。第二份同版副本也能接入时，直接从中补足缺失的块。
+   只剩一份受损盘，事先另存了 XOR 和摘要，读 check/SALVAGE-XOR.md。整盘恢复另看 check/PARITY.md。
+3. 两块盘分隔两地，读 check/BLOCKS.md。为指定的一件文件生成需求单。核对内容、许可和接收者后自行决定是否转交。
+   需求单不含路径。文件摘要和块号仍能暴露持有什么资料。根据这些字段可以传回原始数据，不能当作加密备份。
+4. 另一端没有资料，但原始 GGUF 或中文版百科仍能从来源站取得，读 check/RANGES.md。
+   先走离线计划。只有 ke_ranges.py fetch 会联网。它要求明确的需求单摘要和本次字节预算。
+   不任意修改下载网址、区段或清单。没有可用原件就保留缺口。绝不回退为全量下载或改变地图账本。
+5. 两种补块方式都用 ke_blocks.py restore 写入新目录。核对 output_verified 为真，并检查内容。
+   取回单件后仍需分开确认其他分片、运行器、来源和整个副本。验盘和完整恢复见 check/INTEGRITY.md。
+   从源码说明切换到本工具包时，把放脚本的 scripts 目录换成 check。所有工具、记录及预算均使用本地路径。
+"""
+
+
+def repair_contents():
+    # Allow only named scripts and instructions. Never auto-collect blocks, media, credentials or user receipts.
+    spec = importlib.util.spec_from_file_location("ke_ranges", HERE / "ke_ranges.py")
+    ke_ranges = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ke_ranges)
+    files = {"AGENTS.md": REPAIR.encode("utf-8")}
+    for name, digest in ke_ranges.LOCKS.items():
+        path = HERE.parent / name
+        catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked source lock")
+        files[name] = path.read_bytes()
+        catalog.require(hashlib.sha256(files[name]).hexdigest() == digest, "Unreviewed repair source lock")
+    for folder, names in (
+        ("scripts", ("ke_integrity.py", "ke_parity.py", "ke_salvage.py", "ke_salvage_xor.py",
+                     "ke_blocks.py", "ke_ranges.py")),
+        ("docs", ("INTEGRITY.md", "RECOVER.md", "PARITY.md", "SALVAGE.md", "SALVAGE-XOR.md",
+                  "BLOCKS.md", "RANGES.md")),
+    ):
+        for name in names:
+            path = HERE.parent / folder / name
+            catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked repair input")
+            files["check/" + name] = path.read_bytes().replace(b"\r\n", b"\n")
+    files["SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items())
+    ).encode("ascii")
+    return files
+
+
+def archive(*, pocket=False, practice=False, repair=False):
+    catalog.require(sum(map(bool, (pocket, practice, repair))) <= 1, "Select at most one kit")
+    if repair:
+        files = repair_contents()
+    else:
+        files = practice_contents() if practice else pocket_contents() if pocket else contents()
     out = io.BytesIO()
     with ZipFile(out, mode="w", compression=ZIP_STORED) as kit:
         for name, data in sorted(files.items()):
@@ -194,11 +246,11 @@ def archive(*, pocket=False, practice=False):
     return out.getvalue()
 
 
-def export(output, *, pocket=False, practice=False):
+def export(output, *, pocket=False, practice=False, repair=False):
     output = output.absolute()
     catalog.require(output.suffix.lower() == ".zip" and ".." not in output.parts, "Choose a new ZIP path")
     catalog.require(not catalog.regular(output), "Output already exists")
-    payload = archive(pocket=pocket, practice=practice)
+    payload = archive(pocket=pocket, practice=practice, repair=repair)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as target:
         target.write(payload)
@@ -212,10 +264,11 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--pocket", action="store_true", help="Only the offline booklet and blank stockbook")
     group.add_argument("--practice", action="store_true", help="Worksheets, lesson and optional PDF fetcher")
+    group.add_argument("--repair", action="store_true", help="Independent offline recovery and optional range repair")
     parser.add_argument("--out", type=Path, required=True, help="New ZIP file. Keep the SHA-256 separately.")
     args = parser.parse_args(argv)
     try:
-        print(json.dumps(export(args.out, pocket=args.pocket, practice=args.practice)))
+        print(json.dumps(export(args.out, pocket=args.pocket, practice=args.practice, repair=args.repair)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         parser.error(str(error))
 

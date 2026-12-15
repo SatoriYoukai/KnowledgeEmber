@@ -13,3 +13,4 @@
 11. 接收者不具备 Git 权限又只需静态资料时，使用[静态版重建包](docs/SEED.md)。先独立核对种子 ZIP，再读包内 AGENTS.md。十件 PDF 实测合计 37,903,022 字节。组包检查成品预定摘要。交接干净副本时可用新版 Windows 验盘器的第 4 项排查多余目录和旧版手册。
 12. 当前重新制作含地图的档位时，优先读[冻结正文计划](docs/PLAN.md)。32 GB 加 `--map-text`，64 GB 以上可再加 `--wiki-mirror kiwix`。未经核验不能把动态网页冒充原档。独立包用 `--omit-map-pages`，另交四份已验 TXT。若只需从损坏副本取回小册，使用[局部取回](docs/SALVAGE.md)，不要把选中项通过说成整盘合格。
 13. [选取小册或原文并纠错](docs/SALVAGE-XOR.md)要先核验完整的盘外 XOR 文件。工具可能读取同组未选项目，只写选中内容。严格只读指定原件时，使用普通的局部取回工具。
+14. [异地补块](docs/BLOCKS.md)仅传指定单件所需的 8 MiB 块和末块。制作独立包用 `python -B scripts/ke_pack.py --repair --out .ke/KE-Repair.zip`。需求单能透露原件身份，勿擅自外发。只有 [ke_ranges.py fetch](docs/RANGES.md) 会联网补块。先按单件核对来源、区段、需求单摘要和字节预算，恢复到新目录并另验。

@@ -89,3 +89,7 @@ python -B scripts/ke_plan.py --capacity 128 --profile legacy --json
 7. 生成计划仅说明锁与配方可读。实际可下载性、断网运行、设备兼容性和分发许可仍待分别确认。整盘保持 `distribution_blocked`。
 
 离线回归可运行 `python -B tests/test_ke_plan.py`。
+
+## 已有部分内容时
+
+大文件只差少数块时，先检查是否保留封存时的分块清单和可信摘要。可以[在两地之间携带少量块](BLOCKS.md)，或对已锁定的模型和百科[按需获取区段](RANGES.md)。原件全部缺失或没有可信的分块基准时，请按本页的整件计划制作。
