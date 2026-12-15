@@ -93,6 +93,12 @@ class KeWebTests(unittest.TestCase):
             (cls.root / "resources" / directory).mkdir(parents=True)
         (cls.root / "resources" / "index.html").write_text("<h1>盘内主页</h1>", encoding="utf-8")
         (cls.root / "guide.html").write_text("<h1>静态说明</h1>", encoding="utf-8")
+        (cls.root / "find.html").write_text("<h1>按问题检索</h1>", encoding="utf-8")
+        (cls.root / "core").mkdir()
+        (cls.root / "core/index.html").write_text("<h1>小册</h1>", encoding="utf-8")
+        (cls.root / "core/KE.txt").write_text("纸笔复算", encoding="utf-8")
+        (cls.root / "core/filled.txt").write_text("PERSONAL_SENTINEL", encoding="utf-8")
+        (cls.root / "core/notes.html").write_text("PERSONAL_SENTINEL", encoding="utf-8")
         (cls.root / "resources" / "coding" / "index.html").write_text("<h1>编程工作台</h1>", encoding="utf-8")
         (cls.root / "resources" / "maps" / "index.html").write_text("地图入口", encoding="utf-8")
         (cls.root / "resources" / "maps" / "test.pmtiles").write_bytes(b"0123456789")
@@ -139,6 +145,22 @@ class KeWebTests(unittest.TestCase):
                 self.assertEqual(status, 200)
                 self.assertIn(expected, body.decode("utf-8"))
                 self.assertIn("text/html", headers["Content-Type"])
+
+    def test_guide_links_are_limited_to_fixed_reader_files(self):
+        for path, text, mime in [("/find.html", "按问题检索", "text/html"),
+                                 ("/core/index.html", "小册", "text/html"),
+                                 ("/core/KE.txt", "纸笔复算", "text/plain")]:
+            with self.subTest(path=path):
+                status, headers, body = self.request(path)
+                self.assertEqual(status, 200)
+                self.assertIn(text, body.decode("utf-8"))
+                self.assertIn(mime, headers["Content-Type"])
+        for path in ("/core/", "/core/filled.txt", "/core/notes.html", "/resources/core/KE.txt",
+                     "/resources/find.html", "/find.html/other.txt", "/KE.txt"):
+            with self.subTest(path=path):
+                status, _, body = self.request(path)
+                self.assertIn(status, (400, 404))
+                self.assertNotIn(b"PERSONAL_SENTINEL", body)
 
     def test_directory_index_redirect_stays_local(self):
         status, headers, _ = self.request("/maps")

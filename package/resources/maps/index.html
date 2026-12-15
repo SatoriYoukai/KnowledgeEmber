@@ -13,7 +13,7 @@
 <body>
 <main class="map-page">
   <nav class="topline" aria-label="主导航"><a class="brand" href="../index.html">智识火种 KE</a><a href="../../guide.html">开始使用</a></nav>
-  <header class="map-heading"><div><p class="eyebrow">ZHEJIANG / OFFLINE MAP</p><h1>浙江离线地图</h1></div><p>资料快照 2026-11-09<br>浙江省界裁切 · 瓦片 z0–15</p></header>
+  <header class="map-heading"><div><p class="eyebrow">ZHEJIANG / OFFLINE MAP</p><h1>浙江离线地图</h1></div><p>资料快照 <time id="map-date" datetime="2026-11-09">2026-11-09</time><br>浙江省界裁切 · 瓦片 z0–15</p></header>
   <div class="map-toolbar" aria-label="快速定位">
     <span>快速定位</span>
     <button type="button" data-view="province">浙江全省</button>
@@ -22,7 +22,24 @@
     <button type="button" data-view="zhoushan">舟山</button>
     <button type="button" data-view="shengsi">嵊泗</button>
   </div>
-  <p id="map-status" class="map-status" role="status">地图正在准备。请通过启动器的「查应急资料」打开本页。</p>
+  <div data-map-tools>
+    <div class="map-tools">
+      <form id="place-form" class="map-toolbar" role="search" autocomplete="off">
+        <label for="place-name">找地名</label>
+        <input id="place-name" type="search" maxlength="60" placeholder="如金华" aria-describedby="place-scope" spellcheck="false">
+        <button type="submit" id="place-find" disabled>查找</button>
+      </form>
+      <div class="map-toolbar">
+        <button type="button" id="map-north" hidden>恢复正北俯视</button>
+        <button type="button" id="map-print" aria-describedby="print-status" disabled>打印当前地图</button>
+      </div>
+    </div>
+    <p id="place-scope" class="map-tip">仅查 5 个预设和本屏已显示的居民地标签，支持部分简繁别名。找不到时可先移图或放大再查。不能查门牌、路线或本人位置。</p>
+    <p id="place-status" class="map-tip" role="status"></p>
+    <div id="place-results" class="map-toolbar"></div>
+    <p id="print-status" class="map-tip" role="status">等图面载入后用「打印当前地图」。预览时核对图面和署名。</p>
+  </div>
+  <p id="map-status" class="map-status" role="status">地图正在准备。请通过启动器的「百科与工具」打开本页。</p>
   <div id="map" class="map-canvas" aria-label="浙江离线地图，可用鼠标拖动、滚轮缩放或使用地图缩放按钮"></div>
   <section class="map-notes">
     <p>拖动地图查看周边，滚轮或右上角按钮缩放。道路、水系和居民点来自该批离线资料，现场通行情况请核实并另行记录。</p>
@@ -30,5 +47,17 @@
     <details><summary>查看资料来源与许可证</summary><p><a href="manifest.json">地图制作清单</a> · <a href="../glyphs/glyph-manifest.json">中文字体制作清单</a> · <a href="../vendor/map-ui-manifest.json">地图前端资源清单</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 署名与许可</a> · <a href="https://protomaps.com">Protomaps</a></p></details>
   </section>
 </main>
+<section id="map-paper" aria-label="纸质地图交接">
+  <p id="paper-blocked">未生成可交接的地图。请取消打印，等地图完整载入，使用页面上的「打印当前地图」。若载入失败，请核对盘内地图和配套资源。</p>
+  <div id="paper-sheet" hidden>
+    <h1>浙江离线地图　·　资料快照 <span id="paper-date"></span></h1>
+    <p id="paper-view"></p>
+    <canvas id="paper-image" width="1" height="1" aria-label="当前地图的静态图像"></canvas>
+    <p id="paper-scale"></p>
+    <p>省界裁切可能缺图或显示邻省地物，空白处也可能有道路。现场位置与通行情况请另行核实。</p>
+    <p class="paper-write">核对日期 ____________　核对位置 __________________________　记录人 ____________</p>
+    <p class="paper-credit">© OpenStreetMap contributors · Protomaps Basemap · ODbL 1.0 · www.openstreetmap.org/copyright</p>
+  </div>
+</section>
 </body>
 </html>

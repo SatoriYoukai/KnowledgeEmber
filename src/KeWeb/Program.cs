@@ -111,6 +111,10 @@ internal sealed class BundleFiles
     private readonly string root;
     private static readonly HashSet<string> PublicDirectories = new(StringComparer.OrdinalIgnoreCase)
         { "manuals", "maps", "ocr", "glyphs", "vendor", "coding" };
+    // The guide links to these three reader files outside resources/. Never expose
+    // the whole core directory or automatically include personal worksheets.
+    private static readonly HashSet<string> ReaderFiles = new(StringComparer.OrdinalIgnoreCase)
+        { "guide.html", "find.html", "core/index.html", "core/KE.txt" };
     private static readonly HashSet<string> ReservedNames = new(StringComparer.OrdinalIgnoreCase)
         { "CON", "CONIN$", "CONOUT$", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
           "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
@@ -158,9 +162,9 @@ internal sealed class BundleFiles
             if (resourceAlias) segments = segments[1..];
             if (segments.Length == 0) segments = ["index.html"];
             string relative;
-            if (!resourceAlias && segments.Length == 1
-                && segments[0].Equals("guide.html", StringComparison.OrdinalIgnoreCase))
-                relative = "guide.html";
+            bool reader = !resourceAlias && ReaderFiles.Contains(string.Join('/', segments));
+            if (reader)
+                relative = Path.Combine(segments);
             else if ((segments.Length == 1 && segments[0].Equals("index.html", StringComparison.OrdinalIgnoreCase))
                 || PublicDirectories.Contains(segments[0]))
                 relative = Path.Combine(["resources", .. segments]);
@@ -173,6 +177,11 @@ internal sealed class BundleFiles
             CheckComponents(file);
             if (Directory.Exists(file))
             {
+                if (reader)
+                {
+                    context.Response.StatusCode = StatusCodes.Status404NotFound;
+                    return;
+                }
                 if (!rawPath.EndsWith('/'))
                 {
                     context.Response.Redirect(rawPath + "/");
