@@ -53,9 +53,9 @@ Get-FileHash -LiteralPath .ke\KE-v0.2-agent.zip -Algorithm SHA256
 
 ## 本版记录
 
-- 整包 851,100 字节，解压后 78 项、841,436 字节。
-- 整包 SHA-256 为 `25571657d3c239d75551248082544bbfb851c82838a5101cfd46713aaf0c4c54`。
-- 根目录 `SHA256SUMS` 的 SHA-256 为 `257d36ba9cb50846b1b59d664528c0479a8298644e7a2a28970b3005f9cdf696`。
+- 整包 851,202 字节，解压后 78 项、841,538 字节。
+- 整包 SHA-256 为 `d4d58d8eeaa05e9cd83d03452e8403860bd64629750173be40e93a6ec5426d90`。
+- 根目录 `SHA256SUMS` 的 SHA-256 为 `a277be7fd21755847bfa10b84cfa31c6410535f3a38faee38ddec79cc94bacc7`。
 - Windows 含中文、空格的空目录实测。六组文件与分别制作的独立包逐件相同。六条只读命令与六档默认计划均可运行，退出后目录复检通过。另有 `python -B tests/test_ke_starter.py` 覆盖坏摘要、额外文件和缺件等情况。
 
 本版为个人候选，状态为 `distribution_blocked`。收到相同字节不代表上游仍可用。批量转交第三方原件、程序或完整制盘成果前，仍需确认用途、许可和验收结果。

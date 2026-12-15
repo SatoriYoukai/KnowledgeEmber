@@ -29,7 +29,7 @@ KITS = {
     "repair": (17, "c0468772d2ecd64dc07b1958577d6878fe4f9bf781572f36f2e6964fafdbb37f"),
 }
 LONE = {
-    "capacity.html": ("examples/capacity/index.html", "7703cab3b31f591411fd2c2767cddef34512a40d439b3cf57aab39248049607a"),
+    "capacity.html": ("examples/capacity/index.html", "6cd4a71cc62a356912ef0d9b0562061f6a23b467f36bba596f51dcaf9b162b3f"),
     "ke_leaf.py": ("scripts/ke_leaf.py", "1fb7c1f867c39b9cddad3323380817b0ae6699d9b5136d20fd2901286fcc9d9f"),
 }
 UI = {"AGENTS.md": "starter/AGENT-GUIDE.md", "index.html": "starter/index.html",

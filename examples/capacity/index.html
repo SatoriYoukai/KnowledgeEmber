@@ -71,17 +71,18 @@ p+p{margin-top:.45rem}
 @page{size:A4 portrait;margin:14mm}
 @media print{
  html{color-scheme:light;--paper:white;--ink:black;--muted:#343434;--green:#163e34;--rule:#aaa;--rust:black;--track:#ddd;--soft:#eee}
- body{max-width:none;font-size:10pt;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{max-width:none;font-size:10pt;line-height:1.43;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  h1{font-size:21pt;margin-top:.7rem}
  .form,details{display:none}p,.foot,small,table,.compact,code,.location{font-size:9.2pt}
  .location{margin:.4rem 0 0}.outcome{margin:.65rem 0}code{line-height:1.32}
- .row{grid-template-columns:1.52fr .76fr .76fr 2.35fr 1.18fr;gap:.5rem;padding:.56rem .38rem}
- .row:first-child{display:grid}
+ .row{grid-template-columns:1.52fr .76fr .76fr 2.35fr 1.18fr;gap:.5rem;padding:.43rem .38rem}
+ .row:first-child{display:grid;padding-top:.7rem}
+ .foot{margin-top:.6rem}header{padding-bottom:.45rem}
  .row>span:nth-child(n),.row:not(:first-child)>span:nth-child(4){grid-area:auto}
  .row:not(:first-child)>span:nth-child(4){grid-template-columns:1fr 4.5em}
  .row>span:nth-child(n):before{display:none}
  table td:last-child,table th:last-child{display:table-cell}
- td,th{padding:.3rem}h2{margin-top:.9rem}
+ td,th{padding:.24rem .3rem}h2{margin:.65rem 0 .38rem}
 }
 </style>
 </head>
