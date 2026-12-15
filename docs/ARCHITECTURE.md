@@ -32,6 +32,7 @@ flowchart TD
     O --> W[Windows 独立验盘]
     O --> V[事先另存可选 XOR 校验文件]
     V --> Q[新目录恢复]
+    V --> H1
     N --> P[第二份独立副本]
     P --> Q
     O --> Q
