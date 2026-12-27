@@ -6,6 +6,7 @@ from http.client import IncompleteRead
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,7 @@ import sys
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import ProxyHandler, Request, build_opener
 
 
@@ -36,7 +38,7 @@ LOCAL_REQUEST_TIMEOUT = 30
 
 
 @contextmanager
-def fake_source(mode, body_gate=None, tls_context=None):
+def fake_source(mode, body_gate=None):
     calls = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -57,7 +59,12 @@ def fake_source(mode, body_gate=None, tls_context=None):
             self.send_header("Content-Range", content_range)
             self.send_header("Content-Length", str(len(body)))
             etag = '"fixture-v2"' if mode == "changed-etag" and start >= 4 else '"fixture-v1"'
-            self.send_header("ETag", etag)
+            if mode == "weak-etag" or (mode == "later-weak-etag" and start >= 4):
+                etag = 'W/"fixture-v1"'
+            if mode == "bare-etag":
+                etag = "fixture-v1"
+            if mode != "missing-etag":
+                self.send_header("ETag", etag)
             self.end_headers()
             if mode == "stall-body":
                 body_gate[0].set()
@@ -78,17 +85,56 @@ def fake_source(mode, body_gate=None, tls_context=None):
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     server.daemon_threads = False
-    if tls_context is not None:
-        server.socket = tls_context.wrap_socket(server.socket, server_side=True)
     worker = threading.Thread(target=server.serve_forever, daemon=True)
     worker.start()
     try:
-        scheme = "https" if tls_context is not None else "http"
-        yield f"{scheme}://127.0.0.1:{server.server_port}/source", calls
+        yield f"http://127.0.0.1:{server.server_port}/source", calls
     finally:
         server.shutdown()
         server.server_close()
         worker.join()
+
+
+@contextmanager
+def verified_tls(source):
+    # Python's SSLContext.load_cert_chain needs filenames. Terminate TLS
+    # in memory instead, forwarding to the same blocked HTTP range fixture.
+    bridge = r"""
+const tls = require("node:tls"), net = require("node:net");
+const host = "127.0.0.1";
+const [openssl, port] = process.argv.slice(1);
+// No default_keyfile in this stdin config. Both PEM blocks stay in pipes.
+const {status, stdout} = require("node:child_process").spawnSync(openssl,
+  ["req", "-config", "-", "-x509", "-newkey", "rsa:2048", "-days", "2", "-nodes",
+   "-subj", "/CN=" + host, "-addext", "subjectAltName=IP:" + host],
+  {input: "[req]\ndistinguished_name=dn\n[dn]\n", windowsHide: true, timeout: 15000});
+if (status !== 0) process.exit(1);
+const pem = stdout.toString("ascii");
+const cert = pem.match(/-----BEGIN CERTIFICATE-----[^-]+-----END CERTIFICATE-----/)[0];
+const server = tls.createServer({key: pem, cert}, socket => {
+  const target = net.connect(Number(port), host);
+  socket.on("error", () => target.destroy()).on("close", () => target.destroy());
+  target.on("error", () => socket.destroy());
+  socket.pipe(target).pipe(socket);
+});
+server.listen(0, host, () => console.log(JSON.stringify([server.address().port, cert])));
+process.stdin.resume().on("end", () => server.close());
+"""
+    port = str(urlsplit(source).port)
+    with subprocess.Popen(["node", "-e", bridge, OPENSSL, port], stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+        try:
+            tls_port, cert = json.loads(proc.stdout.readline())
+            yield f"https://127.0.0.1:{tls_port}/source", ssl.create_default_context(cadata=cert)
+        finally:
+            proc.stdin.close()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+            if proc.returncode:
+                raise RuntimeError(f"TLS fixture exited with {proc.returncode}")
 
 
 class RangeProxyTests(unittest.TestCase):
@@ -144,6 +190,12 @@ class RangeProxyTests(unittest.TestCase):
     def test_mismatched_total_is_closed_without_reading_body(self):
         self.rejected_upstream("wrong-total")
 
+    def test_strong_etag_required_before_first_byte(self):
+        for mode in ("missing-etag", "weak-etag", "bare-etag"):
+            with self.subTest(mode=mode):
+                self.rejected_upstream(mode)
+                (self.folder / "audit.jsonl").unlink()
+
     def test_short_read_aborts_and_preserves_full_reservation(self):
         with fake_source("short-read") as (source, calls):
             with self.proxy(source) as proxy:
@@ -155,12 +207,19 @@ class RangeProxyTests(unittest.TestCase):
             self.assertEqual(proxy.snapshot()["body_bytes_read"], 4)
             self.assertIn("short read", proxy.error)
 
+    def assert_budget_response(self, error):
+        with error:
+            self.assertEqual(error.code, 429)
+            body = error.read()
+            self.assertEqual(len(body), int(error.headers["Content-Length"]))
+            self.assertIn(b"Cumulative Range budget exceeded.", body)
+
     def test_over_budget_is_rejected_before_upstream_request(self):
         with fake_source("normal") as (source, calls):
             with self.proxy(source, limit=3) as proxy:
                 with self.assertRaises(HTTPError) as caught:
                     self.request(proxy)
-                caught.exception.close()
+                self.assert_budget_response(caught.exception)
             self.assertEqual(calls, [])
             self.assertEqual(proxy.snapshot()["reserved_bytes"], 0)
 
@@ -244,6 +303,20 @@ class RangeProxyTests(unittest.TestCase):
             self.assertEqual(proxy.records[-1]["body_bytes_read"], 0)
             self.assertEqual(proxy.snapshot()["strong_etag"], '"fixture-v1"')
 
+    def test_later_weak_etag_keeps_first_segment_and_charges_both(self):
+        with fake_source("later-weak-etag") as (source, calls):
+            budget = MAP.RangeBudget(self.folder / "ledger.json", source, "c" * 64, limit=8)
+            budget.initialize_once({})
+            with self.proxy(source, limit=8, segment_bytes=4, budget=budget) as proxy:
+                with self.request(proxy, "bytes=0-7") as response:
+                    with self.assertRaises(IncompleteRead) as caught:
+                        response.read()
+                    self.assertEqual(caught.exception.partial, b"0123")
+            self.assertEqual(calls, ["bytes=0-3", "bytes=4-7"])
+            state = budget.snapshot()
+            self.assertEqual((state["reserved_bytes"], state["body_bytes_read"], state["requests"]), (8, 4, 2))
+            self.assertEqual((state["strong_etag"], state["total_length"]), ('"fixture-v1"', 10))
+
     def test_global_segment_parallelism_is_at_most_four(self):
         with fake_source("slow-success") as (source, calls):
             with self.proxy(source, segment_bytes=4) as proxy:
@@ -273,7 +346,7 @@ class RangeProxyTests(unittest.TestCase):
                     started = time.monotonic()
                     with self.assertRaises(HTTPError) as caught:
                         self.request(proxy, "bytes=6-7")
-                    caught.exception.close()
+                    self.assert_budget_response(caught.exception)
                 elapsed = time.monotonic() - started
                 self.assertLess(elapsed, 3, "proxy exit waited for the upstream body")
                 with self.assertRaises((IncompleteRead, OSError)):
@@ -289,21 +362,13 @@ class RangeProxyTests(unittest.TestCase):
         with fake_source("stall-body", body_gate) as (source, calls):
             self.assert_blocked_body_cancels(source, calls, body_gate)
 
-    @unittest.skipUnless(OPENSSL, "OpenSSL is needed to generate the local TLS fixture")
+    @unittest.skipUnless(OPENSSL and shutil.which("node"), "In-memory TLS requires OpenSSL and Node.js")
     def test_global_failure_interrupts_a_verified_tls_body(self):
-        certificate, key = self.folder / "test.crt", self.folder / "test.key"
-        subprocess.run([OPENSSL, "req", "-x509", "-newkey", "rsa:2048",
-                        "-keyout", str(key), "-out", str(certificate), "-days", "2", "-nodes",
-                        "-subj", "/CN=127.0.0.1", "-addext", "subjectAltName=IP:127.0.0.1"],
-                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
-        server_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        server_context.load_cert_chain(str(certificate), str(key))
-        trusted_context = ssl.create_default_context(cafile=str(certificate))
         body_gate = (threading.Event(), threading.Event())
-        with patch.dict(os.environ, {"NO_PROXY": "*", "no_proxy": "*"}):
-            with patch.object(MAP.ssl, "create_default_context", return_value=trusted_context):
-                with fake_source("stall-body", body_gate, server_context) as (source, calls):
-                    self.assert_blocked_body_cancels(source, calls, body_gate)
+        with fake_source("stall-body", body_gate) as (source, calls), verified_tls(source) as (url, trusted):
+            with patch.dict(os.environ, {"NO_PROXY": "*", "no_proxy": "*"}):
+                with patch.object(MAP.ssl, "create_default_context", return_value=trusted):
+                    self.assert_blocked_body_cancels(url, calls, body_gate)
 
 
 class DocumentTextTests(unittest.TestCase):
@@ -463,12 +528,188 @@ class PublicationTests(unittest.TestCase):
         self.assertFalse(destination.exists())
 
 
+class SharedBudgetTests(unittest.TestCase):
+    """Use the frozen scope and production ledger writers, with no remote HTTP."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix="ke-shared-map-budget-")
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        self.region = MAP._region
+        self.seed = json.loads(self.region.BUDGET_SEED_PATH.read_bytes())
+        self.digest = self.seed["region_sha256"]
+        self.source = "HTTPS://BUILD.Protomaps.COM:443/20261109.pmtiles?renewed"
+        self.root = self.folder / "ledger"
+        self.generic = self.region.PersistentRangeBudget.for_scope(self.root, self.source, boundary_sha256=self.digest)
+        self.frozen = MAP.RangeBudget(self.root / MAP.BUDGET_FILENAME, MAP.SOURCE_URL, self.digest)
+        self.assertEqual(self.generic.path, self.frozen.path)
+        self.assertEqual(self.generic.lock_path, self.frozen.lock_path)
+
+    def test_alternating_producers_share_bytes_requests_etag_total_and_interrupted_reservation(self):
+        self.frozen.initialize_from_seed()
+        audit = self.folder / "fake.jsonl"
+        for i in range(3):
+            proxy = (MAP.StrictRangeProxy(MAP.SOURCE_URL, MAP.SOURCE_BYTES, audit, budget=self.frozen) if i == 1
+                     else self.region.BoundedRangeProxy(self.source, audit, boundary_sha256=self.digest,
+                                                        budget_dir=self.root))
+            start = 4 * i
+            response = io.BytesIO(b"abcd")
+            response.status = 206
+            response.headers = {"Content-Range": f"bytes {start}-{start+3}/{MAP.SOURCE_BYTES}", "ETag": ' "A" '}
+            with patch.object(proxy.opener, "open", return_value=response) as contacted:
+                if i == 1:
+                    self.assertEqual(proxy.fetch_segment(start, start+3, [start, start+3]), b"abcd")
+                else:
+                    self.assertEqual(proxy.fetch_segment(start, start+3), (b"abcd", MAP.SOURCE_BYTES))
+                if i:
+                    self.assertEqual(contacted.call_args.args[0].get_header("If-match"), '"A"')
+            snap = proxy.snapshot()
+            self.assertEqual(snap["reserved_bytes"], MAP.BUDGET_BASELINE + start + 4)
+            self.assertEqual(snap["body_bytes_read"], start + 4)
+            self.assertEqual(snap["requests"], i + 1)
+            self.assertEqual((snap["strong_etag"], snap["total_length"]), ('"A"', MAP.SOURCE_BYTES))
+        # Reserve everything still available in another process and stop before its HTTP call.
+        child = """
+import importlib.util, os, pathlib, sys
+spec = importlib.util.spec_from_file_location("zj", sys.argv[1])
+zj = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(zj)
+b = zj.RangeBudget(pathlib.Path(sys.argv[2]), zj.SOURCE_URL, sys.argv[3])
+b.reserve(zj.TRANSFER_LIMIT - b.snapshot()["reserved_bytes"])
+os._exit(17)
+"""
+        result = subprocess.run([sys.executable, "-I", "-B", "-c", child, str(SCRIPT),
+                                 str(self.generic.path), self.digest], capture_output=True, timeout=20)
+        self.assertEqual(result.returncode, 17, result.stderr)
+        with patch.object(proxy.opener, "open") as contacted, self.assertRaises(RuntimeError):
+            proxy.fetch_segment(0, 0)
+        contacted.assert_not_called()
+        self.assertEqual(self.generic.snapshot()["reserved_bytes"], MAP.TRANSFER_LIMIT)
+        self.assertEqual(self.generic.snapshot()["body_bytes_read"], 12)
+        self.assertEqual(self.generic.snapshot()["requests"], 4)
+
+    def test_missing_ledger_or_lock_and_invalid_seed_never_contact_upstream(self):
+        def reject():
+            with patch.object(self.region, "build_opener") as generic, patch.object(MAP, "build_opener") as frozen:
+                with self.assertRaises(ValueError):
+                    self.region.BoundedRangeProxy(self.source, self.folder / "one.jsonl",
+                                                   budget_dir=self.root, boundary_sha256=self.digest)
+                with self.assertRaises(ValueError):
+                    MAP.StrictRangeProxy(MAP.SOURCE_URL, MAP.SOURCE_BYTES, self.folder / "two.jsonl", budget=self.frozen)
+                generic.assert_not_called()
+                frozen.assert_not_called()
+
+        reject()
+        corrupt = self.folder / "seed.json"
+        corrupt.write_bytes(self.region.BUDGET_SEED_PATH.read_bytes() + b" ")
+        with patch.object(self.region, "BUDGET_SEED_PATH", corrupt), self.assertRaisesRegex(ValueError, "SHA-256"):
+            self.frozen.initialize_from_seed()
+        self.assertFalse(self.root.exists())
+        self.generic.initialize_from_seed()
+        self.frozen.reserve(4)
+        for part in (self.generic.lock_path, self.generic.path):
+            original = part.read_bytes()
+            part.unlink()
+            reject()
+            with self.assertRaises(ValueError):
+                self.generic.initialize_from_seed()
+            self.assertFalse(part.exists())
+            part.write_bytes(b"")
+            reject()
+            part.write_bytes(original)
+        self.assertEqual(self.frozen.snapshot()["reserved_bytes"], MAP.BUDGET_BASELINE + 4)
+
+    def _old_ledgers(self, generic, zhejiang):
+        generic.parent.mkdir(exist_ok=True, parents=True)
+        zhejiang.parent.mkdir(exist_ok=True, parents=True)
+        common = dict(schema=1, source_url=MAP.SOURCE_URL, limit_bytes=MAP.TRANSFER_LIMIT,
+                      etag_observed=True, observed_etag='"A"', strong_etag='"A"')
+        generic.write_text(json.dumps(dict(common, source_id=self.generic.scope["source_id"],
+                                           bbox_hash=self.generic.scope["bbox_hash"],
+                                           reserved_bytes=MAP.BUDGET_BASELINE + 12, request_count=3,
+                                           body_bytes_read=11)), encoding="utf-8")
+        generic.with_suffix(".json.lock").write_bytes(b"\0")
+        # The earlier Zhejiang schema recorded reservations but did not measure the read counter.
+        zhejiang.write_text(json.dumps(dict(common, region_sha256=self.digest, baseline_bytes=MAP.BUDGET_BASELINE,
+                                            reserved_bytes=MAP.BUDGET_BASELINE + 4, reservation_count=1,
+                                            seed_evidence=self.seed)), encoding="utf-8")
+        zhejiang.with_suffix(".json.lock").write_bytes(b"")
+
+    def test_migrate_both_previous_defaults_exactly_once_and_detect_stale_writer(self):
+        old_generic = self.folder / "map-budget/range-budget-20261109-04f0926a00eb-fafd8dc3837a.json"
+        old_zhejiang = self.folder / "staging/maps/range-budget-20261109-511dcd77251c.json"
+        self._old_ledgers(old_generic, old_zhejiang)
+        original = old_generic.read_bytes(), old_zhejiang.read_bytes()
+        with patch.object(self.region, "WORK", self.folder), \
+                patch.object(self.region, "DEFAULT_BUDGET_DIR", old_generic.parent):
+            first = self.region.PersistentRangeBudget.for_scope(None, self.source, region_id="zhejiang")
+            second = MAP.RangeBudget(old_zhejiang, MAP.SOURCE_URL, self.digest)
+            self.assertEqual(first.path, old_zhejiang.parent / MAP.BUDGET_FILENAME)
+            self.assertEqual(first.lock_path, second.lock_path)
+            with self.assertRaises(ValueError):
+                second.initialize_from_seed()
+            merged = first.migrate_legacy()
+            self.assertEqual(merged["reserved_bytes"], MAP.BUDGET_BASELINE + 16)
+            self.assertEqual(merged["requests"], 4)
+            self.assertEqual(merged["body_bytes_read"], 11)
+            self.assertEqual(merged["legacy_unmeasured_reserved_bytes"], 4)
+            self.assertEqual(merged["strong_etag"], '"A"')
+            self.assertEqual(merged["total_length"], MAP.SOURCE_BYTES)
+            second.reserve(2)
+            self.assertEqual(first.snapshot()["reserved_bytes"], MAP.BUDGET_BASELINE + 18)
+            with self.assertRaises(ValueError):
+                second.migrate_legacy()
+            self.assertEqual((old_generic.read_bytes(), old_zhejiang.read_bytes()), original)
+            old_zhejiang.write_bytes(original[1] + b" ")
+            with self.assertRaisesRegex(ValueError, "legacy"):
+                first.reserve(1)
+
+    def test_legacy_conflict_damage_or_combined_overrun_preserves_both_originals(self):
+        old_generic = self.root / "range-budget-20261109-04f0926a00eb-fafd8dc3837a.json"
+        old_zhejiang = self.root / "range-budget-20261109-511dcd77251c.json"
+        self._old_ledgers(old_generic, old_zhejiang)
+        good = json.loads(old_generic.read_bytes())
+        for bad in (b"{", b"{}", json.dumps(dict(good, reserved_bytes=MAP.TRANSFER_LIMIT)).encode(),
+                    json.dumps(dict(good, observed_etag='"B"', strong_etag='"B"')).encode(),
+                    json.dumps(dict(good, observed_etag='W/"A"', strong_etag=None)).encode(),
+                    json.dumps(dict(good, body_bytes_read=13)).encode(),
+                    json.dumps(dict(good, request_count=True)).encode()):
+            with self.subTest(bad=bad):
+                old_generic.write_bytes(bad)
+                with self.assertRaises(ValueError):
+                    self.frozen.migrate_legacy()
+                self.assertEqual(old_generic.read_bytes(), bad)
+                self.assertFalse(self.frozen.path.exists())
+                self.assertFalse(self.frozen.lock_path.exists())
+
+    def test_interrupted_legacy_migration_retries_only_with_the_same_sources(self):
+        old_generic = self.root / "range-budget-20261109-04f0926a00eb-fafd8dc3837a.json"
+        old_zhejiang = self.root / "range-budget-20261109-511dcd77251c.json"
+        self._old_ledgers(old_generic, old_zhejiang)
+        original = old_generic.read_bytes()
+        with patch.object(Path, "replace", side_effect=OSError("disk fault")), self.assertRaises(OSError):
+            self.frozen.migrate_legacy()
+        self.assertFalse(self.generic.path.exists())
+        with self.assertRaises(ValueError):
+            self.generic.reserve(1)
+        old_generic.write_bytes(original + b" ")
+        with self.assertRaises(ValueError):
+            self.generic.migrate_legacy()
+        old_generic.write_bytes(original)
+        self.generic.migrate_legacy()
+        self.assertEqual(self.frozen.reserve(1)["reserved_bytes"], MAP.BUDGET_BASELINE + 17)
+        self.frozen.path.unlink()
+        with self.assertRaises(ValueError):
+            self.generic.migrate_legacy()
+
+
 @unittest.skipUnless(sys.platform == "win32", "Windows persistent byte-range lock regressions")
 class PersistentBudgetTests(unittest.TestCase):
     def test_portable_ledger_is_explicit_once_and_stays_in_staging(self):
         staging = self.folder / "临时 空格"
         destination = self.folder / "output"
-        command = [sys.executable, "-B", str(SCRIPT), "--staging", str(staging), "--destination", str(destination)]
+        command = [sys.executable, "-B", str(SCRIPT), "--staging", str(staging), "--destination", str(destination),
+                   "--budget-dir", str(staging)]
         result = subprocess.run([*command, "--init-budget"], capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         ledger = staging / MAP.BUDGET_FILENAME
@@ -484,7 +725,8 @@ class PersistentBudgetTests(unittest.TestCase):
         self.assertFalse(ledger.exists())
 
     def test_missing_ledger_blocks_before_helper_download(self):
-        command = [str(SCRIPT), "--staging", str(self.folder / "stage"), "--destination", str(self.folder / "out")]
+        command = [str(SCRIPT), "--staging", str(self.folder / "stage"), "--destination", str(self.folder / "out"),
+                   "--budget-dir", str(self.folder / "ledger")]
         with patch.object(sys, "argv", command), patch.object(MAP, "fixed_download") as fetch:
             with self.assertRaisesRegex(ValueError, "Missing range budget"):
                 MAP.main()
@@ -497,6 +739,7 @@ class PersistentBudgetTests(unittest.TestCase):
         self.path = self.folder / "budget.json"
         self.source = "https://example.invalid/fixed.pmtiles"
         self.region = "a" * 64
+        self.path = self.budget().path
 
     def budget(self, limit=10, baseline=0, source=None):
         return MAP.RangeBudget(self.path, source or self.source, self.region, limit=limit, baseline=baseline)
@@ -647,7 +890,9 @@ class PersistentBudgetTests(unittest.TestCase):
             with MAP.StrictRangeProxy(source, 10, self.folder / "second.jsonl", limit=6, budget=second) as proxy:
                 with self.assertRaises(HTTPError) as caught:
                     client.open(Request(proxy.url, headers={"Range": "bytes=2-5"}), timeout=LOCAL_REQUEST_TIMEOUT)
-                caught.exception.close()
+                with caught.exception as error:
+                    self.assertEqual(error.code, 429)
+                    self.assertIn(b"Cumulative Range budget exceeded.", error.read())
             self.assertEqual(calls, ["bytes=2-5"])
             self.assertEqual(second.snapshot()["reserved_bytes"], 4)
 

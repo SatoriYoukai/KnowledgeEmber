@@ -151,7 +151,9 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(data, reads.packaging())
         dest = self.home / "独立副本"
         with zipfile.ZipFile(io.BytesIO(data)) as z:
-            self.assertEqual(set(z.namelist()), {*reads.SCRIPT_NAMES, "AGENTS.md", reads.LOCK, "SHA256SUMS"})
+            self.assertEqual(set(z.namelist()), {*reads.SCRIPT_NAMES, "AGENTS.md", reads.LOCK,
+                                                 "LICENSE-MIT.txt", "SHA256SUMS"})
+            self.assertEqual(z.read("LICENSE-MIT.txt"), reads.mit_notice())
             self.assertIsNone(z.testzip())
             z.extractall(dest)
         def call():
@@ -160,8 +162,12 @@ class ReadingTests(unittest.TestCase):
         first = call()
         self.assertEqual(first.returncode, 0, first.stderr)
         self.assertEqual(json.loads(first.stdout)["remaining_bytes"], 2168694)
-        (dest/"AGENTS.md").write_bytes(b"changed")
-        self.assertNotEqual(call().returncode, 0)
+        for name in ("AGENTS.md", "LICENSE-MIT.txt"):
+            with self.subTest(name=name):
+                original = (dest/name).read_bytes()
+                (dest/name).write_bytes(b"changed")
+                self.assertNotEqual(call().returncode, 0)
+                (dest/name).write_bytes(original)
         self.assertFalse((dest/"reading-cache").exists())
 
 

@@ -51,15 +51,38 @@ class StarterTest(unittest.TestCase):
         with ZipFile(BytesIO(self.raw)) as z:
             z.extractall(self.root)
 
+    def test_strict_decimal_limit_and_mit_notice(self):
+        # ZIP_STORED keeps the exact padding length. Rebuild the fixed-width checksum table.
+        tree = delivery.contents()
+        for size in (999_999, 1_000_000, 1_000_001):
+            data = tree.copy()
+            del data["SHA256SUMS"]
+            data["paper.txt"] += b" " * (size - len(self.raw))
+            data["SHA256SUMS"] = delivery.sums(data)
+            with self.subTest(size=size), patch.object(delivery, "contents", return_value=data):
+                if size < 1_000_000:
+                    self.assertEqual(len(delivery.build()[0]), size)
+                else:
+                    with self.assertRaisesRegex(ValueError, "one decimal MB"):
+                        delivery.build()
+        notice = delivery.pack.mit_notice()
+        self.assertEqual(len(notice), 1491)
+        self.assertEqual(sha256(notice).hexdigest(), "b87eb149349738efb3350ec8c846e0c85eadf7d2bc86c0c30744fcbe6d98ed2f")
+        for prefix in ("", "take/", "seed/", "practice/", "readings/", "repair/"):
+            self.assertEqual(tree[prefix + "LICENSE-MIT.txt"], notice)
+        guide = tree["seed/AGENTS.md"].decode()
+        self.assertIn(f"{delivery.seed.sow.TARGET_SIZE:,}", guide)
+        self.assertIn(delivery.seed.sow.TARGET_SHA, guide)
+
     def test_repeatable_and_small(self):
         self.assertEqual(self.raw, delivery.build()[0])
-        self.assertLess(len(self.raw), 1_000_000)
+        self.assertLess(len(self.raw), 995_000)  # Keep room below the decimal MB format limit.
         self.assertFalse(self.report["downloads"])
         self.assertFalse(self.report["originals_verified"])
         with ZipFile(BytesIO(self.raw)) as z:
             self.assertIsNone(z.testzip())
             self.assertEqual(z.namelist(), sorted(z.namelist()))
-            self.assertEqual(len(set(z.namelist())), 78)
+            self.assertEqual(len(set(z.namelist())), 88)
             self.assertFalse(any(s.lower().endswith((".pdf", ".gguf", ".zim", ".exe", ".zip")) for s in z.namelist()))
             self.assertEqual(z.read("pocket/core/KE.txt"), (ROOT/"core/KE.txt").read_bytes())
 
@@ -170,7 +193,7 @@ class StarterTest(unittest.TestCase):
         self.assertEqual(start, run(checks + ["--sha256", self.report["sha256sums"]]))
 
     def test_check_updated_pages_and_unknown_files(self):
-        self.assertEqual(check.inspect(self.root)["files"], 78)
+        self.assertEqual(check.inspect(self.root)["files"], 88)
         with self.assertRaisesRegex(ValueError, "External pin"):
             check.inspect(self.root, "0"*64)
         extra = self.root/"未填写"

@@ -1,130 +1,124 @@
-# 智识火种 · Knowledge Ember
+# 智识火种 · Knowledge Ember (KE v0.3)
 
-**让普通人失去网络服务后，仍能用手边的设备查阅、理解、传授知识，继续解决现实问题。** KE 把可直接读的中文资料、本地模型和校验恢复工具分开保存。每一层都应有独立的用处。
+**让普通人在断网、停电后，仍能用手边的设备查阅、理解、传授知识，并继续解决现实问题。** KE 将可直接阅读的离线小册、离网电力工具、权威机构原文、地区离线地图、带图百科、离线检索问答与本地小模型分层保存——每一层都能脱离其余层独立发挥作用。
 
-v0.2 私有工程候选 · 主目标为 Windows x64 · [六份实物已逐件核验，多机交接待测](docs/VALIDATION.md) · `distribution_blocked`
+> 制盘请先读 [Agent 操作说明](AGENT-START.md)。Python 3.10+ 标准库支持规划、取件与校验。区域提取另需外部 `pmtiles`，完整组装还需已验的 UI、九份机构原件和宿主组件。
 
-[查看各版实际附带的许可与来源文件](docs/NOTICES.md)。总索引覆盖全系列，单独一份许可不能证明该盘包含对应程序、模型或数据。
+v0.3 离线工程版 · 主目标为 Windows x64（兼顾手机局域网只读扫码） · Layer 0 公开开源底座（`open_redistributable`） · Layer 1 第三方载荷按许可分轨自取
 
-如果只准备带走几件文件，先从空目录开始。[按可信附表核对散件](docs/PINS.md)，可以连多出来的文件和空目录一起查出。
+---
 
-## 立即打开
+## v0.3 核心升级一览
 
-先用不依赖模型的入口。需要文字解释时，可在硬件允许的情况下先试星火 4B。新版社区方案保留 Qwen4 35B-A3B 供手选。[实测记录](docs/VALIDATION.md)分开列出了权重校验、启动、短答、开卷作答和实际得分。
+1. **分开交付自有底座与第三方载荷**
+   - **Layer 0** 含 MIT 代码、CC0 自有小册、离网电力手册、计算器、换算卡、[共享规则](config/tier-a-rules.json)、[资产清单](config/v03-manifest.json)与制作脚本，不含第三方权重或 ZIM。适用范围见 [LICENSE](LICENSE)。
+   - **Layer 1** 共 84 项。33 项 Tier A 中 31 项锁定 SHA-256，另两项分别为 Protomaps 区域提取和 Geofabrik 每日快照。再分发前仍须逐件核对许可、署名、通知、相同方式共享及数据库相关义务。51 项 Tier B 仅供个人按清单自取，需显式选择 `--tier include_tier_b`，禁止二次分发。
+   - 84 项中有 **76 项可自动直取、7 项仅列人工入口、1 项需区域提取**。四份美军 PDF 仅登记历史 SHA-1、MD5 和字节长度，未锁定 SHA-256 或 SHA-512。它们只列人工入口，在锁定独立强摘要前，取件器不会下载它们。直取与区域提取的预算分别核准。
+2. **128 GB 默认盘在 A+B 轨给知识与地图预留的载荷占比约 83%（实测 82.95%）**
+   - `v03-community` 统一采用 `llama.cpp b13267`。Qwen4-35B-A3B 改为独立选装，须容量至少 128 GB 且显式传入 `--include-addon-35b`。与旧社区盘相比，默认方案的模型及运行器合计减少约 31.4–32.0 GB。
+   - 规划器按硬件和容量选择 1.7B、4B、9B 等候选模型。32 GB 及以上未选装 35B 时，模型和运行器占可用空间、计划载荷及直取展开量的比例均不超过 25%。下表两种 128 GB 默认方案为知识与地图预留 **76.29–76.68 GiB**，占载荷的比例按一位小数显示，A 轨为 **83.4%**，A+B 轨为 **83.0%**。性能需在目标机实测。详见[容量取舍](docs/CAPACITY.md)。
+3. **离网电力韧性与 Tier A 生命安全分级（零自编医疗 + 共享规则硬阻断）**
+   - 新增 [离网电力与冷存韧性手册](offgrid-power/index.html)（纯文本版 [`OFFGRID-POWER.txt`](offgrid-power/OFFGRID-POWER.txt)）：直流直驱、光伏×磷酸铁锂两档配比、锂电芯本体温度 `< 0°C` 严禁充电、`0°C ≤ T < 5°C` 提示低温临界限流或预热（计算器两档均按 0 Wh 可用充电缓冲处理）、75°C 热态纯铜线径/NEC 60°C 载流/保险丝规格与 SSD（JESD218B.01）/HDD/M-DISC 竖直冷存维护。
+   - [离网电力与续航计算器](examples/powercalc/index.html)可离线运行 6 组基准自检，估算容量、温度影响、直流与逆变损耗、线径及保险丝。光伏理论潜力单列，启动电压不足、超出工作窗或控制器规格未核定时不计入可用充电量。计算器不控制硬件。
+   - 按[内容安全分级规则](docs/CONTENT-TIERS.md)和[共享规则](config/tier-a-rules.json)，Tier A 医疗急救、毒理中毒、应急净水与用药剂量**严禁自编处置步骤**，仅索引经校验的权威机构原件（WikiMed 明确标为“医学百科背景阅读”，Borden / Hesperian 归入 Tier B 独立核查），配套零临床判断的 [中国本土应急电话与单位换算伴随卡](core/locale-cn-card.html)（120/119/110/122/12395 及 °F↔°C、美制加仑↔升、英尺↔米精确/近似换算），在 `ke-web.exe /ask/` 中命中 Tier-A 规则时只返回核准原文或缺件提示。规则覆盖范围须单独验收。
+4. **通用 9 省市 + 自定义 BBox 离线地图（WGS-84）与参考地标索引**
+   - 新增 `scripts/prepare-region-map.py` 与 [`config/maps/regions.json`](config/maps/regions.json)，内置 **9 个省市预设**（`zhejiang` 浙江、`beijing` 北京、`shanghai` 上海、`guangdong` 广东、`sichuan` 四川、`jiangsu` 江苏、`hubei` 湖北、`shaanxi` 陕西、`chongqing` 重庆），未内置地区须显式传 `--bbox` 与 `--name`（预设和自定框均默认排除全国 OSM，另选时须在规划与取件两步都加 `--include-national-osm`），内置 **1 GiB HTTP Range 硬护栏**、少量公开参考地标索引（`poi-index.json`，`coord_precision=landmark_reference`，含城市、少量代表性三甲医院/交通枢纽/开阔地标，**非精确出入口亦非全区应急避难场所或医疗设施全集**），并在界面明确标注 **WGS-84 与高德/腾讯 GCJ-02 存在 300–500 米偏差**。
+5. **手机只读局域网扫码共享（`/lan/`）、离线盘内检索（`/ask/`）与懒启动百科**
+   - `ke-web.exe --root <DIR> --lan-readonly`（亦可在 `Start-KE.exe` 一键开启；Windows 可执行程序需经仓库 `.NET 10` / `.NET Framework 4` 脚本构建或从发行产物获取）生成**纯离线本地 SVG 二维码（`/lan/`）**，供停电时低功耗手机扫码只读查阅小册、离网电力、计算器、地图与原文，硬阻断 `/coding/`、`/api/coding/*` 与全部写入请求，且在未显式配置 `--llama-url` 时对 `/api/ask` 零回环端口探测。
+   - `/api/search` 和 `/api/ask` 共用同一检索与分级入口。Python、静态页和本机服务都先检查紧急信号，再按已核验原件判断一般保护。两级保护都只提供原件、伴随卡与缺口提示。普通检索采用离线 BM25。只有整句通过闭世界技术词表，且五份已审非机构技术正文中有匹配片段，才可在启用并绑定本机模型时进入 `rag_llm`。在 `/api/ask` 中，开关模型共用同一范围检查。域外问题返回 `out_of_scope` 和空证据，提示求助或重新提问。已识别主题缺少正文依据时返回 `no_evidence`，仅命中伴随卡时只能查阅卡片。详见[准入条件](docs/CONTENT-TIERS.md)。
+   - 中文维基 Kiwix 服务默认按需**懒启动**，未打开百科前零后台内存与电量占用。
 
-**先留一份能读、能算、能教的副本。** [口袋资料夹](docs/STATIC.md)把小册、按问题查找、机构原文、[实践册](docs/PRACTICE.md)、流水账和纸笔翻格课放进同一个 ZIP。用公开输入可做出约 38 MB 的版本。解压后打开首页或纯文本，不需要安装程序。第三方原件按清单另取。
+---
 
-下载源码后，双击 [core/index.html](core/index.html)，或用文本阅读器打开 [core/KE.txt](core/KE.txt)。两份文件都可单独携带。小册提供家庭联络、物资交接、余量计算、消息核对和停电纸笔教学，支持打印五张 A4。填写过的表单请另存于私人副本。
+## 立即打开（零安装、零联网）
 
-还可用[一张 A4 保存手册全文](docs/PAPER.md)。前 11 个码直接显示中文，第 12 个可补回缺失的任意一段。HTML 可离线展开全文。另留普通大字打印稿，停电后也能直接阅读。
+下载源码或打开成品盘后，先用不依赖模型的纯静态入口：
 
-再选[三项补充阅读](docs/READINGS.md)。用一张纸比较两种纸盒的容积，给瓶子标刻度，或者在英文图解里查工具。每项都配中文题、核对方法和原件页码。三份原件与一份版权公告合计不到 7 MB，按需单独取得。
+- [随身小册（网页版）](core/index.html) / [随身小册（纯文本）](core/KE.txt) — 家庭联络、物资台账、余量计算、消息核对与停电纸笔课，支持打印五张 A4。
+- [离网电力与冷存手册（网页版）](offgrid-power/index.html) / [纯文本版](offgrid-power/OFFGRID-POWER.txt) — 停电后如何给手机/电脑直流供电与维护冷存介质。
+- [离网电力与续航计算器](examples/powercalc/index.html) — 离线估算可用电量、光伏产出与纯铜线径/保险丝。锂电芯低于 0°C 禁充，0°C 至不足 5°C 提示限流或预热，两档计入 0 Wh。
+- [中国本土应急电话与单位换算卡](core/locale-cn-card.html) — 120/119/110/122/12395 与 °F/加仑/英尺换算（不含医疗剂量）。
+- [物资流水账](examples/stockbook/index.html)（[两人交接练习](examples/stockbook/README.md)）与 [容量试算页](examples/capacity/index.html)。
+- 只有完成宿主和原件组装的盘才提供整套 `guide.html`、`find.html` 和 `Start-KE.exe` 入口。`complete` 说明制盘文件状态，实机断网推理与分发另验。
 
-需要逐笔登记时，把[物资流水账](examples/stockbook/index.html)复制到自己的工作目录。试用虚构的纸张账，先导出再读回，请另一人按纸单复算。[两人练习](examples/stockbook/README.md)还演示了如何用记事本加一栏和撤回改动。浏览器禁用脚本时可直接抄写或打印空表。导出的 JSON 是明文，别放回交给他人的空白盘。
+---
 
-**只想给家人带走一份小册和空表**，可从干净的源码根目录执行以下命令。它按固定路径打包，忽略另存的个人记录。收件人先核对整包摘要，解压后打开 `先读我.txt`。无需安装 Python、下载模型或登录。
+## 六步自助制盘（面向 AI Agent 与人类制作者）
 
-```powershell
-python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip
-```
-
-[项目架构与验收边界](docs/ARCHITECTURE.md) · [容量取舍](docs/CAPACITY.md) · [下载与制盘计划](docs/PLAN.md) · [检索方式](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md)
-
-**要带走地图、原文和图片识字，又不需要本地模型**，可单独制作[阅读版](docs/READER.md)。成品上限 500 MB。普通浏览器可直接打开小册和查找页。浙江地图和图片识字由 Windows x64 本机服务提供，阅读模式不启用编程接口。
-
-## 给只需要下载清单的人
-
-**给另一位使用者和他的 Agent 一个起点**，用[统一交接包](docs/STARTER.md)。约 851 KB，包含可直接阅读的小册、台账、纸笔课，以及原文、模型、百科和修复工具的独立取件说明。没有仓库权限也能打开首页，按 `routes.json` 选择任务，用 `take/plans.json` 查固定地址和摘要。在源码根目录运行 `python -I -B scripts/ke_starter.py` 可先离线核对包的大小和摘要。
-
-**只重建约 38 MB 的口袋资料夹**，可以带走 [83 KB 静态版重建包](docs/SEED.md)和另存的可信摘要。接收者的 Agent 能用 Python 标准库从十个固定地址取回原件并离线组包。已经从空缓存实际重建，成品摘要与预定 ZIP 一致。这个版本没有历史网页、模型和个人打印稿。
-
-制作端运行 `python -B scripts/ke_pack.py --out .ke/KE-Fetch.zip`，得到六档默认方案和 128 GB 的三组备选。把 ZIP 与独立的 SHA-256 记录交给接收者，即使没有源码仓库权限，也可在解压目录中运行以下命令。只读计划，无需登录。
-
-```powershell
-python -I -B ke_fetch.py plan --capacity 128 --json
-```
-
-详见[单独下载与断点续传](docs/FETCH.md)。普通取件只需 Python 3.10+ 标准库。地图来源文本的联网步骤另用系统 curl。编译、安装、签名验收、区域底图和历史原文另行处理。完整制盘仍需源码。
-
-**含地图的盘，建议先走[冻结正文路线](docs/PLAN.md)。** 这次重取发现两份来源网页的原始字节变了，但四份交付文本均能按原摘要重现。默认百科入口也曾转到拒绝请求的站点。新版支持两个同版镜像。接收者的独立包用 `--omit-map-pages` 并另验正文，完整源码可直接生成以下计划。
-
-```powershell
-python -B scripts/ke_plan.py --capacity 128 --map-text --wiki-mirror kiwix --json
-```
-
-## 给制盘 Agent
-
-本仓库保存源代码、小册、测试、许可、版本锁和配方。权重、百科、地图、第三方原件和编译产物从上游单独取得。请先阅读 [AGENTS.md](AGENTS.md)，下列命令在克隆根目录执行。PowerShell 需要 Python 3.10+、curl 和 Windows 的 .NET Framework C# 编译器。
+以下示例按 128 GB、16 GB RAM、8 GB VRAM、浙江和 Tier A 规划。共选入 24 项，其中直取 23 项，资产池预计 96,584,392,907 B。计划生成的 `--max-bytes` 含元数据余量，示例为 96,615,850,202 B。实际执行前请替换占位值，单独核准取件与地图预算。缺少正整数预算时取件器拒绝执行。Tier A 不含专有 cudart，此例选入了 CUDA 运行器，只能按 `complete=false` 检查部分副本。
 
 ```powershell
-$env:PYTHONUTF8 = "1"
-python -B scripts/ke_frontier.py
-python -B scripts/ke_plan.py --capacity 128 --json
-python -B scripts/ke_catalog.py check
-python -B prepare-ke.py --profile rescue --plan
+# 1. 离线审计 Layer 0、84 项许可证据和禁源策略（零联网、零写入）
+python -I -B scripts/ke_builder.py audit-license --json
+
+# 2. 按目标 U 盘与目标主机硬件动态规划（支持 4/32/64/128/256/512 GB 任意正整数容量）
+python -I -B scripts/ke_builder.py plan `
+  --disk-gb 128 --ram-gb 16 --vram-gb 8 --region 浙江 `
+  --mirror-preset cn --tier tier_a_only --json --out ke-plan-128gb.json
+
+# 3. 核准预算后取件，独立保存 pool_index_sha256
+python -I -B scripts/ke_builder.py fetch `
+  --plan ke-plan-128gb.json --pool pool --mirror-preset cn --max-bytes <APPROVED_BYTE_BUDGET> --json
+
+# 4. 生成指定省/区 WGS-84 离线地图预算（内置 9 省市或传 --bbox ... --name ...，先 --dry-run 核对 <=1 GiB）
+python -I -B scripts/prepare-region-map.py --region zhejiang --maxzoom 14 --output-dir region-map --dry-run
+# 另获授权并准备好 pmtiles 后执行正式提取
+python -I -B scripts/prepare-region-map.py --region zhejiang --maxzoom 14 --output-dir region-map
+
+# 5. 从已审源码、宿主工作目录、资产池和正式地图组装到新目录
+python -I -B scripts/ke_builder.py assemble `
+  --plan ke-plan-128gb.json --pool pool --pool-index-sha256 <POOL_SHA256> `
+  --host-dir .ke --launcher-sha256 <LAUNCHER_SHA256> `
+  --map-dir region-map --map-sha256 <MAP_SHA256> --out release --allow-partial --verify --json
+
+# 6. 生成小于 1 MiB 的独立 Agent 自举目录
+python -I -B scripts/ke_builder.py assemble-seed --out .ke/ke-v03-seed --json
 ```
 
-上述步骤不下载。`ke_plan.py` 可选 8、32、64、128、256、512 GB，输出单份机器可读的[完整计划](docs/PLAN.md)。例如 128 GB 档直取 269 件，共 75,098,983,813 字节，按摘要去重，保留每个安装位置。地图分段请求另算。每个接手者在自己的设备上取件即可，无需原开发机账户或盘符。不要把地图全球源或历史网页快照当作普通下载项。
+### 典型容量方案
 
-以下是从空目录制作轻量版的最短路径。每步检查退出码，失败就停止。可选原文包需在制盘前生成，示例下载四份已经锁定的中文 PDF。纯小册和本地助手方案可跳过这一行。
+按浙江预设运行 `ke_builder.py plan`。预计可用空间取标称字节的 96.5%。先扣恢复空间，以及五类固定宿主 576,812,123 B 和随盘文件、启动器、生成件的 81 MiB 预留，再选择模型与知识资产。**计划成品**含上述宿主和随盘成本，恢复空间另留。载荷只含模型、运行器、知识与地图。选入项数含手工和区域提取项。4 GB 档不要求区域地图，入口会说明未安装。请用本机服务打开首页，只有核验地区清单与文件后才启用地图链接。
 
-```powershell
-.\scripts\build-launcher.ps1 -Test
-python -B scripts/prepare-manuals.py --pdf-only --destination package/resources/manuals
-python -B prepare-ke.py --profile rescue --budget-bytes 1800000000
-python -B scripts/ke_release.py --profile rescue --destination .ke/release-rescue --out .ke/rescue.json --limit-gb 7
-python -B scripts/assemble-release.py --config .ke/rescue.json --plan
-```
+[默认容量网格](tests/check_v03_grid.py)按浙江预设、两种许可轨和六种内存组合验收。32–256 GB 标准盘共 2,700 组，模型与运行器合计占可用空间、计划载荷和直取展开量均须 ≤25%，当前最高分别为 22.48%、24.49%、24.94%。4 GB 应急盘 12 组保留五类宿主（约 576.8 MB）与 1.7B 模型，仅限制模型与运行器占可用空间 ≤50%，含恢复预留须装入单盘。1 GB 纯种子档 12 组模型占比 0%，直取载荷为零。显式选装 35B 另按可用空间的 45% 核算。
 
-确认计划内 `ready` 为 true、未混入个人资料、缓存和制盘峰值均有空间后，把计划中的 `expected_manifest_sha256` 单独存放，再组装并验盘。
+| 标称介质 | 预计可用 | 档位 | RAM / VRAM | 许可轨 | 模型和运行器 | 模型占可用 / 占载荷 | 知识和地图 | 知识占载荷 | 计划成品 | 选入 / 直取 |
+|---:|---:|---|---:|---|---:|---:|---:|---:|---:|---:|
+| 4 GB | 3.59 GiB | `v03-pocket` | 4 / 0 GB | Tier A | 1.71 GiB | 47.7% / 76.8% | 0.52 GiB | 23.2% | 2.85 GiB | 7 / 7 |
+| 32 GB | 28.76 GiB | `v03-field` | 8 / 4 GB | Tier A | 2.60 GiB | 9.0% / 14.2% | 15.69 GiB | 85.8% | 18.91 GiB | 13 / 12 |
+| 32 GB | 28.76 GiB | `v03-field` | 8 / 4 GB | Tier A+B | 3.13 GiB | 10.9% / 12.6% | 21.66 GiB | 87.4% | 25.41 GiB | 49 / 41 |
+| 64 GB | 57.52 GiB | `v03-balanced` | 16 / 8 GB | Tier A | 2.60 GiB | 4.5% / 8.7% | 27.22 GiB | 91.3% | 30.43 GiB | 18 / 17 |
+| 64 GB | 57.52 GiB | `v03-balanced` | 16 / 8 GB | Tier A+B | 12.46 GiB | 21.7% / 23.6% | 40.39 GiB | 76.4% | 53.47 GiB | 53 / 45 |
+| 128 GB | 115.04 GiB | `v03-community` | 16 / 8 GB | Tier A | 15.22 GiB | 13.2% / 16.6% | 76.29 GiB | 83.4% | 92.13 GiB | 24 / 23 |
+| 128 GB | 115.04 GiB | `v03-community` | 16 / 8 GB | Tier A+B | 15.76 GiB | 13.7% / 17.0% | 76.68 GiB | 83.0% | 93.06 GiB | 72 / 64 |
+| 256 GB | 230.07 GiB | `v03-archive` | 32 / 16 GB | Tier A+B | 20.39 GiB | 8.9% / 12.6% | 141.15 GiB | 87.4% | 162.16 GiB | 74 / 66 |
+| 256 GB | 230.07 GiB | `v03-archive+addon-35b` | 48 / 16 GB | Tier A+B | 54.00 GiB | 23.5% / 27.7% | 141.15 GiB | 72.3% | 195.77 GiB | 77 / 69 |
 
-```powershell
-$pin = Read-Host '输入计划中预先保存的主清单 SHA-256'
-python -B scripts/assemble-release.py --config .ke/rescue.json --expect-manifest $pin
-python -B scripts/assemble-release.py --config .ke/rescue.json --verify --manifest-sha256 $pin
-python -I -B scripts/ke_integrity.py create .ke/release-rescue .ke/rescue-integrity.json --release-sha256 $pin
-```
+> 完整 10 档（含 `128 GB + addon-35b` 及同卷硬链接/跨卷复制峰值对照）见 [容量取舍](docs/CAPACITY.md)。
 
-产物在 `.ke/release-rescue`。另存最后一步生成的分块清单及其独立摘要。可用 `find.html` 搜索已装入的原文和小册。从根目录打开 `guide.html` 或 `Start-KE.exe`。切换档位请使用新的预览、发布和配置路径。
+---
 
-## 把副本交给别人
+## 独立小包、静态资料夹与离线修复工具
 
-**还拿得到原盘时，先保留难以重做的部分。** 见[原版保留包](docs/KEEP.md)。个人社区版实测用约 692 MB 保留地图、原文、现场编译件等资料，另存六个安装包后共约 2.04 GB。只靠这些载荷和盘外清单已还原 1,482 项。恢复全部 1,491 项还需九个大文件。完整异地副本优先。
+静态种子的 ZIP 与展开成员总和均须小于 **350,000 B**，Starter ZIP 须通过 **< 995,000 B** 的发布回归测试，构建器在 **1,000,000 B** 起拒绝生成。Agent 自举目录须小于 **1,048,576 B**。Fetch（take）、静态种子、Starter、Practice、Readings、Repair 六包均随附完整的 `LICENSE-MIT.txt`，各子包可独立复制。静态种子与 Starter 中的模板各有 14 处 PDF 引用，补齐十件原件后复验成品。
 
-Windows 接收者可直接双击 `KE-Verify.exe` [只读验盘](docs/INTEGRITY.md)，或用 `KE-Recover.exe` [从两份副本恢复](docs/RECOVER.md)。两者无需 Python，分别用 `.\scripts\build-ke-verify.ps1 -Test` 和 `.\scripts\build-ke-recover.ps1 -Test` 制作。工具、分块清单和摘要另存，重要摘要保留一份独立的可信记录。先制作第二份副本并复验，优先异地保管。
+- **随身小包（纯小册 + 空白台账）**：`python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip`
+- **统一离线交接包（`< 1 MB`）**：[统一交接包说明](docs/STARTER.md)（`python -I -B scripts/ke_starter.py`，含更新后的小册、离网电力与换算卡模板清单及六条只读计划）
+- **静态阅读包与重建种子**：[口袋资料夹](docs/STATIC.md) · [静态版重建包](docs/SEED.md) · [一张 A4 扫码保存小册](docs/PAPER.md) · [三项补充阅读](docs/READINGS.md) · [实践册](docs/PRACTICE.md)
+- **无模型阅读版（≤ 500 MB）**：[阅读版说明](docs/READER.md)（含小册、离网电力、计算器、换算卡、机构原文、离线地图与 OCR）
+- **验盘、纠错与异地补块**：`.\scripts\build-ke-verify.ps1 -Test`（[只读验盘](docs/INTEGRITY.md)）、`.\scripts\build-ke-recover.ps1 -Test`（[双副本恢复](docs/RECOVER.md)）、[XOR 校验](docs/PARITY.md)、[单件救援](docs/SALVAGE.md) / [XOR 单件救援](docs/SALVAGE-XOR.md)、[离线补块](docs/BLOCKS.md) / [范围补块](docs/RANGES.md)、[原版保留包](docs/KEEP.md)、[散件核对](docs/PINS.md)
 
-制作分块清单需要 Python。另可预留约 6.26% 的额外空间生成 [XOR 校验文件](docs/PARITY.md)，供只剩一份可读介质时修复局部损坏。每组只能修复一个坏块，整盘遗失仍需另一份副本。
+---
 
-**手边没有空间恢复整盘时**，可先[只取回小册或指定原件](docs/SALVAGE.md)。只剩一个受损副本，但另存过校验文件时，可[用 XOR 单独救出一件或一个目录](docs/SALVAGE-XOR.md)。社区版实测，两份小册一起丢失时仍可重建，写入内容合计 35,217 字节。
+## 文档索引
 
-**两块盘不在一起时**，用[离线补块](docs/BLOCKS.md)为一件文件生成需求单，另一端只需带回缺失的小块。也可向已核准的[模型或百科原站](docs/RANGES.md)按范围取回。第一片 Qwen4 尾部损坏的隔离演练中，两条路径都只需传 2,559,424 字节。重建整件另需完整文件的空间。
+- **核心架构与治理**：[AI Agent 入口](AGENT-START.md) · [项目架构与验收边界](docs/ARCHITECTURE.md) · [内容安全分级](docs/CONTENT-TIERS.md) · [原文筛选与隔离](docs/CONTENT.md) · [容量与取舍](docs/CAPACITY.md)
+- **下载、镜像与构建**：[多镜像取件与断点续传](docs/FETCH.md) · [下载与制盘计划](docs/PLAN.md) · [按模块下载](docs/MODULES.md) · [Windows 构建与组装](docs/BUILD.md) · [许可与来源总览](docs/NOTICES.md) · [第三方组件](THIRD-PARTY.md)
+- **使用与评测**：[免启动检索](docs/SEARCH.md) · [第一次交接演练](docs/HANDOFF.md) · [模型来源与限制](docs/MODELS.md) · [实测记录](docs/VALIDATION.md) · [20 道中文评测任务](evaluation/README.md)
 
-接收者没有仓库权限时，制作端可在干净源码中运行 `python -B scripts/ke_pack.py --repair --out .ke/KE-Repair.zip`。另存 ZIP 摘要，解压后先看 `AGENTS.md`。包内只有 Python 脚本、中文说明、来源锁和自检摘要。接收者另备盘外分块清单、可信摘要及可选纠错数据。
+---
 
-## 如何选盘
+## 当前边界与安全提醒
 
-**日常先用口袋资料夹，完整盘优先选 128 GB。** 社区版实物为 76.88 GB。Qwen4 三片和视觉件已经收齐并核验。官方程序在这台电脑首答前触发内存保护，[独立 CPU 试件](labs/cpu-prefetch/README.md)答对了一道短题。能跑文字助手时，可先试星火 4B。[同一组问题](docs/VALIDATION.md)上它的内容得分最高，但也会算错余量、错把空表当证据。
-
-| 标称介质 | 模型档位 | 估算基础占用 | 适用场景 |
-|---|---|---:|---|
-| 8 GB | rescue | 1.93 GB | 小册与 1.7B 纯 CPU 保底 |
-| 32 GB | field | 10.71 GB | 再加 9B 看图、区域地图、OCR、转写和资料服务 |
-| 64 GB | balanced | 41.87 GB | 增加 4B、带图中文维基与编程工具 |
-| **128 GB** | **community** | **76.98 GB** | 保留 1.7B、4B、9B，加手选 Qwen4 35B-A3B 和独立运行器 |
-| 256 / 512 GB | archive | 96.88 GB | 保留上一代 27B，扩充专业资料和独立恢复空间 |
-
-基础占用按旧版实测模块、上游模型与运行器字节、100 MB 小文件预算估算。**模型档位只决定模型和运行器，资料模块另选。** [容量与取舍](docs/CAPACITY.md)列出每档完整模块和预留。[容量试算页](examples/capacity/index.html)可下载后单独打开。新增资料与恢复空间都是预算，实物占用按封存清单核算。多一份独立副本往往比同一介质内重复文件更有用。
-
-同一张盘也有不同的取舍。运行 `python -B scripts/ke_frontier.py --compare-gb 128`，固定完整资料模块和恢复预留，比较 27B、35B、两者兼备或只带小模型四种组合。选定后用 `python -B scripts/ke_plan.py --capacity 128 --profile community --json` 生成对应下载计划。
-
-- [模型清单](assets.json) · [按档组合](config/profiles.json) · [新模型来源与限制](docs/MODELS.md) · [小模型评测组](config/evaluation/README.md)
-- [20 道中文任务与复核办法](evaluation/README.md) · [任务与证据要求](evaluation/tasks.json)
-- [资料与工具清单](catalog/modules.json) · [按模块下载与重建](docs/MODULES.md) · [免启动检索](docs/SEARCH.md) · [Windows 构建与组装](docs/BUILD.md)
-- [原文筛选与隔离规则](docs/CONTENT.md) · [分块校验和恢复](docs/INTEGRITY.md) · [第三方组件](THIRD-PARTY.md)
-
-## 当前限制
-
-- 旧版六章自编手册已退出制作流程。请停用旧版危险速查条目，勿把历史手册树原样并入新盘。来源、地域、时效与复核状态需要分别判断。
-- 资料服务和模型只面向本机。编程工具可能执行本地命令，仅在可信工作区使用。Python、Node、编译器等开发依赖需另备。不要将本机编程接口开放到局域网。
-- 新模型兼容、内存需求、冷启动时间、离线能力以目标设备实测为准。macOS 与 Linux 入口暂属候选。模型生成内容可能有误，首先核对来源。
-- 文件可下载与允许再分发分别判断。历史 Kiwix 组件、字体与百科媒体等仍有授权问题。仓库没有授予第三方模型、资料和依赖的额外许可。
+- **Tier A 生命安全红线**：旧版六章自编手册已永久退出；盘内与检索器均禁止自编医疗急救、毒理、净水配比或用药剂量，务必核对权威机构原文与本土单位换算。
+- **网络与写入隔离**：本地编程工作台（`/coding/`）与终端 CLI 仅限本机可信工作区使用；开启 `--lan-readonly` 面向手机共享时，所有编程与写入接口均被服务端硬阻断。
+- 组装目录根部的 [LICENSE](LICENSE) 和 [THIRD-PARTY.md](THIRD-PARTY.md) 随盘校验。第三方模型、百科、地图、宿主和机构原件的**下载可行性与再分发授权须分开判断**。Tier A 须满足各上游许可，Tier B 仅供个人按清单自取，禁止二次分发。

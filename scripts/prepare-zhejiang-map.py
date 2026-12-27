@@ -4,7 +4,8 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
-from http.client import HTTPConnection, HTTPException, HTTPSConnection
+import importlib.util
+from http.client import HTTPConnection, HTTPException, HTTPSConnection, IncompleteRead
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from html.parser import HTMLParser
 import json
@@ -24,20 +25,27 @@ from urllib.request import HTTPHandler, HTTPRedirectHandler, HTTPSHandler, Proxy
 import zipfile
 
 
+# The generic producer also ships standalone. Load its one ledger implementation
+# by absolute sibling path so both scripts share policy even under python -I.
+_spec = importlib.util.spec_from_file_location("ke_region_map", Path(__file__).resolve().with_name("prepare-region-map.py"))
+_region = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_region)
+
 PROJECT = Path(__file__).resolve().parents[1]
 WORK = PROJECT / ".ke"
-SOURCE_URL = "https://build.protomaps.com/20261109.pmtiles"
-SOURCE_BYTES = 139_407_008_771
+SOURCE_URL = _region.ZHEJIANG_SOURCE
+SOURCE_BYTES = _region.ZHEJIANG_SOURCE_BYTES
 SOURCE_BLAKE3 = "486b01339886dc58b27f2ee70ee74badece550a8a0f4da980a67e9a9252d84a7"
 TOOL_URL = "https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Windows_x86_64.zip"
 TOOL_BYTES = 17_842_310
 TOOL_SHA256 = "a658baa4d7e55020aef6ca17bd9ff9faa1582671266b36f58c52db0ac8e785a1"
 MAX_OUTPUT = 30_000_000_000
-TRANSFER_LIMIT = 1024**3
-SEGMENT_BYTES = 1024**2
-BUDGET_BASELINE = 88_279_012
-BUDGET_FILENAME = "range-budget-20261109-511dcd77251c.json"
-BUDGET_SEED_SHA256 = "1e3d8e256063ffc77535e6e3fd77716cdc1f3aa7fe5963450be744f31c31617c"
+TRANSFER_LIMIT = _region.TRANSFER_LIMIT_MAX
+SEGMENT_BYTES = _region.SEGMENT_BYTES
+BUDGET_BASELINE = _region.ZHEJIANG_BASELINE
+BUDGET_FILENAME = _region.budget_filename(_region.make_source_id(SOURCE_URL)[0],
+                                          _region.compute_bbox_hash(None, _region.ZHEJIANG_SHA))
+BUDGET_SEED_SHA256 = _region.BUDGET_SEED_SHA256
 RESERVE = 5 * 1024**3
 LICENSES = [
     ("LICENSE-go-pmtiles.txt", "https://raw.githubusercontent.com/protomaps/go-pmtiles/v1.31.2/LICENSE",
@@ -120,115 +128,16 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-class RangeBudget:
-    """Commit reservations across processes before any upstream request starts."""
+class RangeBudget(_region.PersistentRangeBudget):
+    """Keep the older constructor, deriving the sole ledger name from the scope."""
 
-    def __init__(self, path, source_url, region_sha256, limit=TRANSFER_LIMIT, baseline=BUDGET_BASELINE):
-        if type(limit) is not int or not 0 < limit <= TRANSFER_LIMIT:
-            raise ValueError("Persistent budget limit must be at most 1 GiB.")
-        if type(baseline) is not int or not 0 <= baseline <= limit:
-            raise ValueError("Persistent budget baseline is invalid.")
-        self.path = path
-        self.lock_path = path.with_suffix(path.suffix + ".lock")
-        self.scope = {"source_url": source_url, "region_sha256": region_sha256,
-                      "limit_bytes": limit, "baseline_bytes": baseline}
-        self.thread_lock = threading.Lock()
-
-    @contextmanager
-    def transaction(self):
-        import msvcrt
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.thread_lock:
-            with self.lock_path.open("a+b") as handle:
-                handle.seek(0)
-                msvcrt.locking(handle.fileno(), msvcrt.LK_LOCK, 1)
-                try:
-                    yield
-                finally:
-                    handle.seek(0)
-                    msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
-
-    def read_locked(self):
-        if not self.path.is_file():
-            raise ValueError(f"Persistent range budget is missing; automatic reset is forbidden: {self.path}")
-        state = json.loads(self.path.read_text(encoding="utf-8"))
-        if type(state.get("schema")) is not int or state["schema"] != 1 or any(state.get(key) != value for key, value in self.scope.items()):
-            raise ValueError("Persistent range budget has a different source, region, schema or limit.")
-        used = state.get("reserved_bytes")
-        if type(used) is not int or not self.scope["baseline_bytes"] <= used <= self.scope["limit_bytes"]:
-            raise ValueError("Persistent range budget counter is invalid; no network request is permitted.")
-        if type(state.get("etag_observed")) is not bool:
-            raise ValueError("Persistent range source identifier state is invalid.")
-        etag = state.get("observed_etag")
-        if etag is not None and (not isinstance(etag, str) or not re.fullmatch(r'(W/)?"[\x21\x23-\x7e\x80-\xff]*"', etag)):
-            raise ValueError("Persistent range source ETag is invalid.")
-        strong = etag if etag and not etag.startswith("W/") else None
-        if state.get("strong_etag") != strong:
-            raise ValueError("Persistent range strong ETag is inconsistent.")
-        if not state["etag_observed"] and etag is not None:
-            raise ValueError("Persistent range source observation is inconsistent.")
-        if type(state.get("reservation_count")) is not int or state["reservation_count"] < 0:
-            raise ValueError("Persistent range reservation count is invalid.")
-        return state
-
-    def commit_locked(self, state):
-        with tempfile.NamedTemporaryFile(dir=self.path.parent, prefix=".range-budget-", delete=False) as stream:
-            temporary = Path(stream.name)
-            try:
-                stream.write((json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
-                stream.flush()
-                os.fsync(stream.fileno())
-            except BaseException:
-                stream.close()
-                temporary.unlink(missing_ok=True)
-                raise
-        try:
-            temporary.replace(self.path)
-        finally:
-            temporary.unlink(missing_ok=True)
-
-    def initialize_once(self, evidence):
-        with self.transaction():
-            if self.path.exists():
-                raise ValueError("Persistent budget already exists and will be preserved.")
-            if type(self.scope["baseline_bytes"]) is not int or not 0 <= self.scope["baseline_bytes"] <= self.scope["limit_bytes"]:
-                raise ValueError("Budget baseline is outside the approved limit.")
-            state = {"schema": 1, **self.scope, "reserved_bytes": self.scope["baseline_bytes"],
-                     "etag_observed": False, "observed_etag": None, "strong_etag": None,
-                     "seed_evidence": evidence, "reservation_count": 0}
-            with self.path.open("x", encoding="utf-8") as stream:
-                stream.write(json.dumps(state, ensure_ascii=False, indent=2) + "\n")
-                stream.flush()
-                os.fsync(stream.fileno())
+    def __init__(self, path, source_url, region_sha256, limit=TRANSFER_LIMIT, baseline=None):
+        super().__init__(Path(path).parent, source_url, boundary_sha256=region_sha256,
+                         limit_bytes=limit, baseline=baseline, auto_init=False)
 
     def snapshot(self):
-        with self.transaction():
-            return self.read_locked()
-
-    def reserve(self, length):
-        if type(length) is not int or length <= 0:
-            raise ValueError("A reservation must be a positive integer byte count.")
-        with self.transaction():
-            state = self.read_locked()
-            if state["reserved_bytes"] + length > state["limit_bytes"]:
-                raise RuntimeError("The persistent 1 GiB range budget would be exceeded.")
-            state["reserved_bytes"] += length
-            state["reservation_count"] += 1
-            state["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
-            self.commit_locked(state)
-            return state
-
-    def observe_etag(self, etag):
-        with self.transaction():
-            state = self.read_locked()
-            if state["etag_observed"]:
-                if state["observed_etag"] != etag:
-                    raise ValueError("The locked upstream source identifier changed.")
-            else:
-                state.update({"etag_observed": True, "observed_etag": etag,
-                              "strong_etag": etag if etag and not etag.startswith("W/") else None})
-                self.commit_locked(state)
-            return state
+        state = super().snapshot()
+        return dict(state, reservation_count=state["requests"])
 
 
 class RetryableRangeError(RuntimeError):
@@ -250,8 +159,13 @@ class StrictRangeProxy:
         self.audit_path = audit_path
         self.lock = threading.Lock()
         self.budget = budget
+        canonical_url = _region.make_source_id(source_url)[1]
+        if budget is None and not canonical_url.startswith(("http://127.0.0.1:", "https://127.0.0.1:")):
+            raise ValueError("A persistent budget is required for any remote Range source.")
         initial = budget.snapshot() if budget is not None else {}
-        if initial and (initial["source_url"] != source_url or initial["limit_bytes"] != limit):
+        if initial and (initial["source_url"] != canonical_url or initial["limit_bytes"] != limit
+                        or initial["total_length"] not in (None, source_bytes)
+                        or (canonical_url == SOURCE_URL and initial["region_sha256"] != _region.ZHEJIANG_SHA)):
             raise ValueError("The proxy and persistent budget refer to different sources or limits.")
         self.reserved_at_start = initial.get("reserved_bytes", 0)
         self.reserved = self.reserved_at_start
@@ -317,17 +231,16 @@ class StrictRangeProxy:
             if self.error:
                 raise RuntimeError(self.error)
             if self.reserved + length > self.limit:
-                self.error = "The 1 GiB cumulative upstream range budget would be exceeded."
-                raise RuntimeError(self.error)
+                self.error = f"The cumulative Range budget ({self.limit} bytes) would be exceeded."
+                raise _region.RangeBudgetExceeded(self.error)
             self.reserved += length
             self.reserved_this_run += length
             return {"reserved_bytes": self.reserved, "strong_etag": self.strong_etag}
 
     def observe_etag(self, etag):
-        if etag is not None and not re.fullmatch(r'(W/)?"[\x21\x23-\x7e\x80-\xff]*"', etag):
-            raise ValueError("The upstream ETag header is malformed.")
+        etag = _region.strong_etag(etag)
         if self.budget is not None:
-            committed = self.budget.observe_etag(etag)
+            committed = self.budget.observe_etag(etag, self.source_bytes)
             with self.lock:
                 self.etag_observed = committed["etag_observed"]
                 self.observed_etag = committed["observed_etag"]
@@ -338,7 +251,7 @@ class StrictRangeProxy:
                 raise ValueError("The locked upstream source identifier changed.")
             self.etag_observed = True
             self.observed_etag = etag
-            self.strong_etag = etag if etag and not etag.startswith("W/") else None
+            self.strong_etag = etag
 
     @contextmanager
     def segment_slot(self):
@@ -381,32 +294,41 @@ class StrictRangeProxy:
                     self.error = self.error or f"Could not close an owned upstream socket: {error}"
 
     def record(self, item):
+        if self.budget is not None and item["body_bytes_read"]:
+            self.budget.record_read(item["body_bytes_read"])
         with self.lock:
             self.bytes_read += item["body_bytes_read"]
             self.records.append(item)
-            self.audit.write(json.dumps(item, ensure_ascii=False) + "\n")
-            self.audit.flush()
+            if self.audit:
+                self.audit.write(json.dumps(item, ensure_ascii=False) + "\n")
+                self.audit.flush()
 
     def ensure_ok(self):
         if self.error:
             raise RuntimeError(self.error)
 
     def snapshot(self):
+        ledger = self.budget.snapshot() if self.budget is not None else {}
         with self.lock:
-            return {"limit_bytes": self.limit, "reserved_bytes": self.reserved,
+            return {"limit_bytes": self.limit, "reserved_bytes": ledger.get("reserved_bytes", self.reserved),
                     "reserved_at_start_bytes": self.reserved_at_start,
                     "reserved_this_run_bytes": self.reserved_this_run,
-                    "body_bytes_read": self.bytes_read, "request_count": len(self.records),
+                    "body_bytes_read": ledger.get("body_bytes_read", self.bytes_read),
+                    "request_count": ledger.get("request_count", len(self.records)),
+                    "requests": ledger.get("requests", len(self.records)),
+                    "this_run_bytes_read": self.bytes_read, "this_run_request_count": len(self.records),
                     "downstream_bytes_written": self.downstream_bytes,
                     "max_segment_bytes": self.segment_bytes, "parallel_segment_limit": 4,
                     "peak_segments_in_flight": self.peak_segments, "retry_limit": 1,
-                    "observed_etag": self.observed_etag, "strong_etag": self.strong_etag,
+                    "observed_etag": ledger.get("observed_etag", self.observed_etag),
+                    "strong_etag": ledger.get("strong_etag", self.strong_etag),
+                    "total_length": ledger.get("total_length", self.source_bytes if self.etag_observed else None),
                     "failure": self.error, "audit_file": self.audit_path.name,
                     "policy": "Closed segments <=1 MiB; complete validation before forwarding; reserve before each attempt; no refunds or redirects; strict 206, Content-Range and stable source identifier."}
 
     def fetch_once(self, start, end, client_range, attempt):
         length = end - start + 1
-        if not 0 < length <= self.segment_bytes:
+        if not 0 <= start <= end < self.source_bytes or not 0 < length <= self.segment_bytes:
             raise ValueError("The upstream request exceeds the segment limit.")
         item = {"range": [start, end], "client_range": client_range, "attempt": attempt,
                 "reserved_bytes": 0, "upstream_status": None, "content_range": None,
@@ -425,13 +347,14 @@ class StrictRangeProxy:
                 request.add_header("If-Match", committed["strong_etag"])
             upstream = self.opener.open(request, timeout=self.timeout)
             item["upstream_status"] = upstream.status
-            item["content_range"] = upstream.headers.get("Content-Range")
-            item["etag"] = upstream.headers.get("ETag")
+            item["content_range"] = _region.single_header(upstream.headers, "Content-Range")
+            item["etag"] = _region.single_header(upstream.headers, "ETag")
             expected = f"bytes {start}-{end}/{self.source_bytes}"
             if upstream.status != 206 or item["content_range"] != expected:
                 raise ValueError(f"Upstream rejected closed range policy: status {upstream.status}, Content-Range {item['content_range']!r}.")
-            declared_length = upstream.headers.get("Content-Length")
-            if declared_length is not None and declared_length != str(length):
+            declared_length = _region.single_header(upstream.headers, "Content-Length")
+            if ((declared_length is not None and declared_length != str(length))
+                    or _region.single_header(upstream.headers, "Content-Encoding", "identity").lower() != "identity"):
                 raise ValueError("Upstream Content-Length differs from the requested range.")
             self.observe_etag(item["etag"])
             header_validated = True
@@ -439,7 +362,11 @@ class StrictRangeProxy:
             received = 0
             while received < length:
                 self.ensure_ok()
-                chunk = upstream.read1(min(65536, length - received))
+                try:
+                    chunk = upstream.read1(min(65536, length - received))
+                except IncompleteRead as exc:
+                    item["body_bytes_read"] += len(exc.partial)
+                    raise
                 if not chunk:
                     raise RetryableRangeError(f"Upstream short read with {length - received} bytes missing.")
                 buffer[received:received + len(chunk)] = chunk
@@ -469,12 +396,17 @@ class StrictRangeProxy:
             self.record(item)
 
     def fetch_segment(self, start, end, client_range):
-        for attempt in (1, 2):
-            try:
-                return self.fetch_once(start, end, client_range, attempt)
-            except RetryableRangeError:
-                if attempt == 2:
-                    raise
+        try:
+            for attempt in (1, 2):
+                try:
+                    return self.fetch_once(start, end, client_range, attempt)
+                except RetryableRangeError:
+                    if attempt == 2:
+                        raise
+        except Exception as exc:
+            with self.lock:
+                self.error = self.error or str(exc) or type(exc).__name__
+            raise
 
     def __enter__(self):
         owner = self
@@ -495,8 +427,6 @@ class StrictRangeProxy:
                     return
                 length = end - start + 1
                 headers_sent = False
-                with owner.lock:
-                    owner.downstream_sockets.add(self.connection)
                 try:
                     for offset in range(start, end + 1, owner.segment_bytes):
                         segment_end = min(offset + owner.segment_bytes - 1, end)
@@ -505,6 +435,13 @@ class StrictRangeProxy:
                             try:
                                 owner.ensure_ok()
                                 if not headers_sent:
+                                    # Cancel only committed streams. An interrupted upstream
+                                    # worker may itself call fail() while a peer is writing
+                                    # the HTTP error that explains the original failure.
+                                    with owner.lock:
+                                        owner.ensure_ok()
+                                        owner.downstream_sockets.add(self.connection)
+                                        headers_sent = True
                                     self.send_response(206)
                                     self.send_header("Content-Type", "application/octet-stream")
                                     self.send_header("Content-Range", f"bytes {start}-{end}/{owner.source_bytes}")
@@ -513,7 +450,6 @@ class StrictRangeProxy:
                                     if owner.observed_etag is not None:
                                         self.send_header("ETag", owner.observed_etag)
                                     self.end_headers()
-                                    headers_sent = True
                                 self.wfile.write(buffer)
                                 self.wfile.flush()
                                 with owner.lock:
@@ -522,13 +458,18 @@ class StrictRangeProxy:
                                 del buffer
                 except Exception as error:
                     owner.fail(str(error), exclude_downstream=self.connection)
-                    if not headers_sent and self.connection.fileno() >= 0:
-                        try:
-                            self.send_error(502, "The bounded source request failed.")
-                        except ConnectionError:
-                            # A parallel budget failure can close this client first.
-                            pass
                     self.close_connection = True
+                    if not headers_sent:
+                        try:
+                            self.connection.settimeout(1)
+                            if isinstance(error, _region.RangeBudgetExceeded):
+                                self.send_error(429, "Cumulative Range budget exceeded.")
+                            else:
+                                self.send_error(502, "The bounded source request failed.")
+                            self.wfile.flush()
+                        except OSError:
+                            # A client can disappear after sending its request.
+                            pass
                 finally:
                     with owner.lock:
                         owner.downstream_sockets.discard(self.connection)
@@ -637,9 +578,7 @@ def fixed_download(url, output, size, sha256):
 
 
 def verify_source_text(folder):
-    # Resolve the trusted sibling explicitly, including under python -I. The
-    # default HTML path and the cumulative Range guard need no extra module.
-    import importlib.util
+    # Resolve the trusted sibling explicitly, including under python -I.
     spec = importlib.util.spec_from_file_location("ke_map_text", Path(__file__).with_name("ke_map_text.py"))
     text = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(text)
@@ -792,23 +731,28 @@ def prepare(args):
     destination = args.destination
     region_info = json.loads((PROJECT / "config/maps/zhejiang-boundary.json").read_text(encoding="utf-8"))
     region_source = PROJECT / "config/maps/zhejiang-region.geojson"
-    if not matches(region_source, region_info["bytes"], region_info["sha256"]):
+    if (region_info["sha256"] != _region.ZHEJIANG_SHA
+            or not matches(region_source, region_info["bytes"], region_info["sha256"])):
         raise ValueError("The locked Zhejiang boundary failed verification.")
     geometry = json.loads(region_source.read_text(encoding="utf-8"))
     if geometry["type"] != "MultiPolygon":
         raise ValueError("The approved region must be a WGS84 MultiPolygon.")
-    budget = RangeBudget(staging / BUDGET_FILENAME, SOURCE_URL, region_info["sha256"])
+    budget_dir = getattr(args, "budget_dir", _region.DEFAULT_BUDGET_DIR)
+    budget = RangeBudget(budget_dir / BUDGET_FILENAME, SOURCE_URL, region_info["sha256"])
+    if destination in budget.path.parents:
+        raise ValueError("The private Range budget must be outside the delivery directory.")
+    if (staging != budget.path.parent and staging != _region.DEFAULT_BUDGET_DIR
+            and any(staging.glob("range-budget-*.json*"))):
+        raise ValueError("Existing staging ledger found. Select its shared directory with --budget-dir.")
+    if getattr(args, "migrate_budget", False):
+        budget.migrate_legacy()
+        print(f"Migrated the cumulative budget without downloading: {budget.path}")
+        return
     if args.init_budget:
-        seed = PROJECT / "config/maps/map-range-budget-seed.json"
-        if digest(seed) != BUDGET_SEED_SHA256:
-            raise ValueError("The fixed budget seed has changed.")
         if (budget.lock_path.exists() or any(staging.glob("range-proxy-*"))
                 or any(staging.glob("*.pmtiles.part*")) or any(destination.glob("*.pmtiles"))):
             raise ValueError("Range-budget initialization requires a fresh workspace. Restore any missing ledger.")
-        evidence = json.loads(seed.read_text(encoding="utf-8"))
-        if any(evidence.get(key) != value for key, value in budget.scope.items()):
-            raise ValueError("Budget seed does not match the locked source, region or limit.")
-        budget.initialize_once(evidence)
+        budget.initialize_from_seed()
         print(f"Initialized fixed cumulative budget without downloading: {budget.path}")
         return
     region = staging / "zhejiang-region.geojson"
@@ -820,8 +764,6 @@ def prepare(args):
     if verified_publication(destination, region_info, partial):
         return
     # A missing or damaged ledger must fail before even downloading the helper ZIP.
-    if not budget.path.is_file():
-        raise ValueError("Missing range budget. Use --init-budget only for a new workspace, or restore the original ledger.")
     budget.snapshot()
     verified_text = None
     if args.verified_source_text is not None:
@@ -938,12 +880,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--staging", type=Path, default=WORK / "staging/maps")
     parser.add_argument("--destination", type=Path, default=WORK / "assets-derived/maps")
+    parser.add_argument("--budget-dir", type=Path, default=_region.DEFAULT_BUDGET_DIR,
+                        help="Shared stable ledger directory (frozen default: .ke/staging/maps).")
     parser.add_argument("--verified-source-text", type=Path,
                         help="Verify and stage the four frozen ke_map_text.py TXT files instead of fetching source HTML.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--estimate-only", action="store_true")
-    modes.add_argument("--init-budget", action="store_true",
-                       help="Initialize the pinned cumulative budget once in a new staging directory and exit offline.")
+    modes.add_argument("--init-budget", "--init-budget-from-seed", action="store_true",
+                       help="Initialize the pinned cumulative budget once in a new workspace and exit offline.")
+    modes.add_argument("--migrate-budget", action="store_true",
+                       help="Merge verified legacy ledger(s) under lock and exit offline. Keep the old files.")
     args = parser.parse_args()
     paths = [args.staging, args.destination]
     if any(not path.is_absolute() for path in paths):

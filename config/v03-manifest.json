@@ -1,0 +1,3428 @@
+{
+  "schema": 2,
+  "version": "0.3.0",
+  "generated_at": "2026-12-27",
+  "description": "Knowledge Ember (KE) v0.3 declarative multi-mirror asset manifest with dual-track license separation (Layer 0 Public Open Base vs Layer 1 Tier A/Tier B User-Fetched Third-Party) and full cryptographic verification metadata.",
+  "architecture": {
+    "layer_0_public_open_base": {
+      "status": "open_redistributable",
+      "license_spdx": "MIT (code/scripts/config) AND CC0-1.0 (self-authored booklets/companions/calculators)",
+      "includes": [
+        "core/ (offline booklet index.html & KE.txt)",
+        "examples/ (stockbook, capacity calculator, static offline tools)",
+        "scripts/ke_builder.py",
+        "scripts/ke_mirrors.py",
+        "config/v03-manifest.json",
+        "config/profiles.json",
+        "AGENT-START.md",
+        "integrity & recovery verifiers"
+      ],
+      "excludes": [
+        "All third-party model weights (.gguf)",
+        "All Kiwix archives (.zim)",
+        "All non-commercial / restricted third-party manuals or media",
+        "All compiled third-party binaries and proprietary CUDA DLLs",
+        "All machine-local paths, credentials, and personal user directories"
+      ],
+      "license_file": "LICENSE"
+    },
+    "layer_1_user_fetched_third_party": {
+      "tier_a_redistributable": "Strictly whitelisted open-licensed third-party assets (MIT, Apache-2.0, BSD, PSF-2.0, GFDL-1.3-or-later, CC-BY-SA-4.0, CC-BY-SA-2.5-3.0-4.0, ODbL-1.0) with documented upstream license_evidence_url, license_review_note, and SHA-256 verification (or ODbL rolling map feeds with explicit observed metadata). Downstream attribution, NOTICE, GFDL/SA, and ODbL obligations remain required.",
+      "tier_b_manifest_only": "Non-commercial (CC-BY-NC*, PhET HTML5, iFixit, Hesperian), proprietary (NVIDIA CUDA), trademark/jurisdiction-sensitive (Gutenberg), third-party-photo or illustrated/non-free-media-exception collections (Borden, Wikipedia maxi, Wikibooks/Wikiversity/Wikivoyage/Appropedia maxi, Wikisource, Ready.gov, BeReady UK), mixed-license documentation (DevDocs C/C++/JS/Git/SQLite/HTML/CSS/HTTP, ArchWiki, Mankier, MDN, CoMaps, LibreTexts, zimgit, CD3WD, Open Textbook Library), and assets lacking locked SHA-256 (military Archive.org PDFs, DOE portal, OSM.fr provincial templates). Strictly manifest-only for independent user review and personal fetch; never bundled into Layer 0 or publicly redistributed."
+    }
+  },
+  "mirror_presets": {
+    "cn": {
+      "description": "China-accelerated mirror order: ModelScope direct first for GGUF, hf-mirror second, HuggingFace fallback; Kiwix load-balancer + .meta4 verified mirrors + Wikimedia/FAU fallbacks.",
+      "order": [
+        "lan",
+        "modelscope",
+        "hf_mirror",
+        "kiwix_lb",
+        "kiwix_meta4",
+        "kiwix_wikimedia",
+        "kiwix_fau",
+        "kiwix_your",
+        "huggingface",
+        "github_direct",
+        "official",
+        "archive_org"
+      ]
+    },
+    "global": {
+      "description": "Global upstream order: HuggingFace / Kiwix load-balancer / official upstream first, with ModelScope and regional mirrors as automatic failover.",
+      "order": [
+        "lan",
+        "huggingface",
+        "kiwix_lb",
+        "kiwix_meta4",
+        "kiwix_wikimedia",
+        "kiwix_fau",
+        "kiwix_your",
+        "modelscope",
+        "hf_mirror",
+        "github_direct",
+        "official",
+        "archive_org"
+      ]
+    },
+    "templates": {
+      "modelscope": "https://modelscope.cn/models/{owner}/{repo}/resolve/master/{path}",
+      "huggingface": "https://huggingface.co/{owner}/{repo}/resolve/main/{path}",
+      "hf_mirror": "https://hf-mirror.com/{owner}/{repo}/resolve/main/{path}",
+      "kiwix_lb": "https://lb.download.kiwix.org/zim/{relpath}",
+      "kiwix_meta4": "https://lb.download.kiwix.org/zim/{relpath}.meta4",
+      "kiwix_wikimedia": "https://dumps.wikimedia.org/kiwix/zim/{relpath}",
+      "kiwix_fau": "https://ftp.fau.de/kiwix/zim/{relpath}",
+      "kiwix_your": "https://ftpmirror.your.org/pub/kiwix/zim/{relpath}"
+    }
+  },
+  "blocked_sources": [
+    {
+      "id": "blocked-wikihow-zim",
+      "pattern": "wikihow",
+      "match_type": "substring_ci",
+      "reason": "wikiHow ZIM archives have been permanently delisted upstream by Kiwix / publisher takedown; do not reference or attempt to fetch."
+    },
+    {
+      "id": "blocked-tuna-kiwix",
+      "pattern": "mirrors.tuna.tsinghua.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "Tsinghua TUNA Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    },
+    {
+      "id": "blocked-ustc-kiwix",
+      "pattern": "mirrors.ustc.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "USTC Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    },
+    {
+      "id": "blocked-bfsu-kiwix",
+      "pattern": "mirrors.bfsu.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "BFSU Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    }
+  ],
+  "profiles": {
+    "v03-pocket": {
+      "description": "4 GB emergency disk (12 grid plans) reserves five hosts (576,812,123 bytes) and fits a 1.7B CPU model on one disk. Model plus runtime <= 50% of usable space only. Tier A has compact Chinese Wikipedia and developer docs. Only Tier A+B is eligible for medicine and STEM. The 4 GB Tier A+B plan fits medicine but omits STEM. Below minimum at 1 GB (12 grid plans), build the seed only with 0% model share and zero direct payload.",
+      "min_disk_gb": 4,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 4096,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.5,
+      "default_models": [
+        "spark-x26-1.7b-q4km"
+      ],
+      "optional_addons": []
+    },
+    "v03-rescue": {
+      "description": "8 and 16 GB rescue drives use llama.cpp b13267 and Spark-X2.6-1.7B. Tier A includes compact Chinese Wikipedia and developer docs. Medicine and STEM are available only on Tier A+B.",
+      "min_disk_gb": 8,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 4096,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.35,
+      "default_models": [
+        "spark-x26-1.7b-q4km"
+      ],
+      "optional_addons": []
+    },
+    "v03-field": {
+      "description": "32 GB with 8 GB RAM and 4 GB VRAM selects Spark-X2.6-1.7B, llama.cpp b13267 and Chinese Wikipedia without pictures on both tracks. On standard 32-256 GB disks (2,700 default grid plans), model plus runtime must be <= 25% of usable space, planned payload and installed direct payload. Current maxima are 22.48%, 24.49% and 24.94%, respectively.",
+      "min_disk_gb": 32,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 8192,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "national-osm"
+      ]
+    },
+    "v03-balanced": {
+      "description": "64 GB with 16 GB RAM and 8 GB VRAM selects 1.7B and Chinese Wikipedia without pictures on Tier A. Tier A+B includes 1.7B, 4B and 9B with illustrated Chinese Wikipedia. Both use llama.cpp b13267.",
+      "min_disk_gb": 64,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "national-osm"
+      ]
+    },
+    "v03-community": {
+      "description": "128 GB with 16 GB RAM and 8 GB VRAM uses llama.cpp b13267 and keeps 35B optional. Model and runtime savings vs legacy community are 31,989,461,146 bytes on Tier A and 31,415,322,266 bytes on Tier A+B.",
+      "min_disk_gb": 128,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "spark-x26-4b-q4km",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "addon-35b",
+        "national-osm"
+      ]
+    },
+    "v03-archive": {
+      "description": "The 256+ GB Tier A plan includes encyclopedias, engineering and developer resources, and consumer models. Tier A+B adds medical titles and expands engineering and developer coverage. Manual portal entries require separate acquisition and review. The 35B addon is optional.",
+      "min_disk_gb": 256,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 32768,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "spark-x26-4b-q4km",
+        "gemma4-e4b-it-q4km",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "addon-35b",
+        "national-osm"
+      ]
+    },
+    "addon-35b": {
+      "description": "Optional Qwen4 35B with two shards and a projector. CPU inference requires 48 GB RAM and the CPU runner. GPU inference requires 48 GB VRAM, 8 GB RAM, the CUDA runner and cudart. Otherwise the addon is carry_only_unverified_on_host.",
+      "min_disk_gb": 128,
+      "min_ram_gb": 48,
+      "gpu_min_ram_gb": 8,
+      "gpu_min_vram_gb": 48,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q4_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.45,
+      "default_models": [
+        "qwen4-35b-a3b-ud-q4km-00001",
+        "qwen4-35b-a3b-ud-q4km-00002",
+        "qwen4-35b-a3b-mmproj-f16"
+      ],
+      "optional_addons": []
+    }
+  },
+  "assets": [
+    {
+      "id": "llama-cpp-b13267-win-cpu-x64",
+      "name": "llama.cpp b13267 Windows x64 CPU (Unified Runner)",
+      "category": "runtime",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "MIT",
+      "size_bytes": 27237007,
+      "unpacked_bytes": 71404317,
+      "sha256": "d1ece60cfb215e689e3e75bbfafd9e12f32a063d293e1a8b319710325bc30d01",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "github_direct",
+          "region": "global",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/llama-b13267-bin-win-cpu-x64.zip"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "runtimes/windows-x64-llama-b13267-cpu",
+      "priority": 100,
+      "notes": "Unified single llama.cpp b13267 CPU runner covering Spark-X2.6, Qwen3.5, Gemma-4, and Qwen4; replaces legacy b12211 to eliminate duplicate binaries.",
+      "license_evidence_url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13267/LICENSE",
+      "license_review_note": "Audit B.2 A*: Official llama.cpp b13267 MIT release with locked SHA-256; retain MIT and bundled runtime notices on assembly.",
+      "target_kind": "directory"
+    },
+    {
+      "id": "llama-cpp-b13267-win-cuda-x64",
+      "name": "llama.cpp b13267 Windows x64 CUDA 12.4 (Unified GPU Runner)",
+      "category": "runtime",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "MIT",
+      "size_bytes": 410465825,
+      "unpacked_bytes": 949273373,
+      "sha256": "e2821de6a60dfbe4052a47663e6efc681d1b52cc80867e78d843c705146935e1",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "github_direct",
+          "region": "global",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/llama-b13267-bin-win-cuda-12.4-x64.zip"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 8,
+      "min_vram_gb": 4,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "runtimes/windows-x64-llama-b13267-cuda",
+      "priority": 92,
+      "notes": "Single unified CUDA 12.4 runner for all v0.3 models including optional addon-35b; eliminates duplicate b12211+b13267 CUDA DLLs (574,138,880 B duplicate cudart avoided).",
+      "license_evidence_url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13267/LICENSE",
+      "license_review_note": "Audit B.2 A*: Official llama.cpp b13267 CUDA runner binary under MIT with locked SHA-256; inspect archive members and preserve upstream notices on assembly.",
+      "target_kind": "directory"
+    },
+    {
+      "id": "cudart-12.4-win-x64",
+      "name": "NVIDIA CUDA 12.4 Runtime DLLs for llama.cpp b13267",
+      "category": "runtime",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-NVIDIA-CUDA-12.4",
+      "size_bytes": 391443627,
+      "unpacked_bytes": 574138880,
+      "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "github_direct",
+          "region": "global",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13267/cudart-llama-bin-win-cuda-12.4-x64.zip"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 8,
+      "min_vram_gb": 4,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "runtimes/windows-x64-llama-b13267-cuda",
+      "priority": 91,
+      "notes": "NVIDIA CUDA EULA applies; user-fetched once and unpacked into unified b13267 CUDA directory.",
+      "license_evidence_url": "https://docs.nvidia.com/cuda/archive/12.4.0/eula/index.html",
+      "license_review_note": "Audit B.2 B: Proprietary NVIDIA CUDA 12.4 runtime DLLs governed by NVIDIA CUDA EULA; strictly Tier B manifest-only user fetch.",
+      "target_kind": "directory"
+    },
+    {
+      "id": "spark-x26-1.7b-q4km",
+      "name": "Spark-X2.6-1.7B Q4_K_M (Rescue Floor)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 1768720512,
+      "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/XHToken/Spark-X2.6-1.7B-GGUF/resolve/master/Spark-X2.6-1.7B-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/XHToken/Spark-X2.6-1.7B-GGUF/resolve/6173371e7265619b7728626fe2259f5d6f3a048d/Spark-X2.6-1.7B-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF/resolve/6173371e7265619b7728626fe2259f5d6f3a048d/Spark-X2.6-1.7B-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/spark-1.7b.gguf",
+      "priority": 96,
+      "notes": "1.65 GiB Apache-2.0 Chinese/bilingual rescue model; runs smoothly on 4 GB RAM CPU-only laptops.",
+      "license_evidence_url": "https://huggingface.co/XHToken/Spark-X2.6-1.7B-GGUF",
+      "license_review_note": "Audit B.2 A*: Apache-2.0 model card and locked SHA-256 verified; comply with Apache-2.0 Section 4 license/NOTICE/modification obligations.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-4b-q4km",
+      "name": "Qwen3.5-4B Q4_K_M (8 GB Consumer Primary)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 2740937888,
+      "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/Qwen3.5-4B-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/qwen35-4b-q4km.gguf",
+      "priority": 93,
+      "notes": "2.55 GiB Apache-2.0 consumer multimodal model for 8 GB RAM machines; verified identical SHA-256 on ModelScope and HuggingFace.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "license_review_note": "Audit B.2 A*: Upstream Qwen3.5-4B is Apache-2.0 with locked SHA-256; preserve Apache-2.0 license text and Unsloth GGUF quantization attribution.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-4b-mmproj-f16",
+      "name": "Qwen3.5-4B Vision Projector (mmproj-F16)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 672423616,
+      "sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/master/mmproj-F16.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-F16.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-F16.gguf"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/qwen35-4b-mmproj-f16.gguf",
+      "priority": 92,
+      "notes": "0.63 GiB vision projector paired with qwen35-4b-q4km for offline image/diagram reading on 8 GB devices.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "license_review_note": "Audit B.2 A*: Paired vision projector for Apache-2.0 Qwen3.5-4B with locked SHA-256; must stay version-bound to qwen35-4b-q4km.",
+      "target_kind": "file"
+    },
+    {
+      "id": "spark-x26-4b-q4km",
+      "name": "Spark-X2.6-4B Q4_K_M (8 GB Chinese QA Champion)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 3543441312,
+      "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/XHToken/Spark-X2.6-4B-GGUF/resolve/master/Spark-X2.6-4B-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/XHToken/Spark-X2.6-4B-GGUF/resolve/8ebe316282f2dad576398a5316814ae281885015/Spark-X2.6-4B-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/8ebe316282f2dad576398a5316814ae281885015/Spark-X2.6-4B-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/spark-4b.gguf",
+      "priority": 91,
+      "notes": "3.30 GiB Apache-2.0; highest empirical Chinese open-book score among 4B models in KE v0.2 evaluation.",
+      "license_evidence_url": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
+      "license_review_note": "Audit B.2 A*: Apache-2.0 model card and locked SHA-256 verified; retain Apache-2.0 Section 4 license and attribution.",
+      "target_kind": "file"
+    },
+    {
+      "id": "gemma4-e4b-it-q4km",
+      "name": "Gemma-4-E4B-it Q4_K_M (Compact Multilingual/Reasoning)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 4977171584,
+      "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/gemma-4-E4B-it-GGUF/resolve/master/gemma-4-E4B-it-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-gemma4",
+      "target_path": "models/gemma-4-e4b-it-q4km.gguf",
+      "priority": 68,
+      "notes": "4.64 GiB Apache-2.0 Gemma 4 E4B edge model (text-only in current manifest; no vision projector / mmproj bundled yet); optional diverse model family for cross-checking answers.",
+      "license_evidence_url": "https://huggingface.co/google/gemma-4-E4B-it",
+      "license_review_note": "Audit B.2 A*: Official Google Gemma-4-E4B-it model card specifies Apache-2.0 (unlike legacy Gemma terms) with locked SHA-256; text-only here (no mmproj bundled).",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-9b-q4km",
+      "name": "Qwen3.5-9B Q4_K_M (16 GB Consumer Flagship)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/qwen-9b.gguf",
+      "priority": 95,
+      "notes": "5.29 GiB Apache-2.0 primary consumer flagship model for 16 GB RAM PCs (runs smoothly on 8 GB VRAM GPU or 16 GB CPU RAM).",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "license_review_note": "Audit B.2 A*: Upstream Qwen3.5-9B is Apache-2.0 with locked SHA-256; preserve Apache-2.0 Section 4 license/NOTICE and quantization attribution.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-9b-ud-q4kxl",
+      "name": "Qwen3.5-9B UD-Q4_K_XL (Higher-Precision Alternative)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 5966095584,
+      "sha256": "6f5d30666c2d8ae16a306e616d95341dcf3cc46810df84d7e6f5a7d1e4c1b293",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/Qwen3.5-9B-UD-Q4_K_XL.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-UD-Q4_K_XL.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/main/Qwen3.5-9B-UD-Q4_K_XL.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-qwen9b-xl",
+      "target_path": "models/qwen-9b-ud-q4kxl.gguf",
+      "priority": 55,
+      "notes": "5.56 GiB Unsloth dynamic 4-bit XL quant alternative to qwen35-9b-q4km. Text only. Do not pair with the standard 9B projector.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "license_review_note": "Audit B.2 A*: Unsloth dynamic quant of Apache-2.0 Qwen3.5-9B with locked SHA-256; retain Apache-2.0 license and change notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-9b-mmproj-f16",
+      "name": "Qwen3.5-9B Vision Projector (mmproj-F16)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 918166080,
+      "sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-9B-GGUF/resolve/master/mmproj-F16.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "models/qwen-9b-mmproj.gguf",
+      "priority": 94,
+      "notes": "0.86 GiB vision projector paired with qwen35-9b-q4km.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "license_review_note": "Audit B.2 A*: Vision projector for Apache-2.0 Qwen3.5-9B with locked SHA-256; version-bound to qwen35-9b-q4km.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-35b-a3b-ud-iq4xs",
+      "name": "Qwen3.5-35B-A3B UD-IQ4_XS (Optional 35B Compact Addon)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 17486174848,
+      "sha256": "745def087c9ec34d12a94eb9b31eb52dba958b36def510b7e8f6f2e6bf1be123",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/master/Qwen3.5-35B-A3B-UD-IQ4_XS.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-UD-IQ4_XS.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-UD-IQ4_XS.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 24,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-35b-qwen35",
+      "target_path": "models/addon-35b/Qwen3.5-35B-A3B-UD-IQ4_XS.gguf",
+      "priority": 45,
+      "notes": "16.29 GiB MoE (3B active) compact 4-bit quant; optional addon for 24-32 GB RAM workstations.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "license_review_note": "Audit B.2 A*: Upstream Qwen3.5-35B-A3B is Apache-2.0 with locked SHA-256; opt-in only, never silently substituted for Qwen4.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen35-35b-a3b-q4km",
+      "name": "Qwen3.5-35B-A3B Q4_K_M (Optional 35B Standard Addon)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 22016023168,
+      "sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/master/Qwen3.5-35B-A3B-Q4_K_M.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-Q4_K_M.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF/resolve/main/Qwen3.5-35B-A3B-Q4_K_M.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 32,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-35b-qwen35",
+      "target_path": "models/addon-35b/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+      "priority": 44,
+      "notes": "20.50 GiB MoE standard Q4_K_M quant; optional addon for >=32 GB RAM machines.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "license_review_note": "Audit B.2 A*: Upstream Qwen3.5-35B-A3B is Apache-2.0 with locked SHA-256; optional manual addon for >=32 GB RAM hosts.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen4-35b-a3b-ud-q4km-00001",
+      "name": "Qwen4-35B-A3B UD-Q4_K_M Shard 1/2 (addon-35b)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 23664328800,
+      "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF/resolve/master/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 48,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-35b",
+      "target_path": "models/addon-35b/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "priority": 40,
+      "notes": "22.04 GiB shard 1/2 (total 32.77 GiB with shard 2). The addon-35b min_ram_gb field is the CPU threshold. CPU inference requires 48 GB RAM and the CPU runner. GPU inference requires 48 GB VRAM, 8 GB RAM, the CUDA runner and cudart. Otherwise the addon is carry_only_unverified_on_host.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "license_review_note": "Audit B.2 A*: Upstream Qwen4-35B-A3B is Apache-2.0 with locked SHA-256 (Unsloth 2-shard UD-Q4_K_M); opt-in addon-35b only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen4-35b-a3b-ud-q4km-00002",
+      "name": "Qwen4-35B-A3B UD-Q4_K_M Shard 2/2 (addon-35b)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF/resolve/master/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 48,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-35b",
+      "target_path": "models/addon-35b/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+      "priority": 40,
+      "notes": "10.73 GiB shard 2/2 of Qwen4-35B-A3B UD-Q4_K_M (combined 32.77 GiB).",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "license_review_note": "Audit B.2 A*: Shard 2/2 of Apache-2.0 Qwen4-35B-A3B UD-Q4_K_M with locked SHA-256; opt-in addon-35b only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "qwen4-35b-a3b-mmproj-f16",
+      "name": "Qwen4-35B-A3B Vision Projector mmproj-F16 (addon-35b)",
+      "category": "model",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "Apache-2.0",
+      "size_bytes": 899283200,
+      "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+      "verification": {
+        "type": "sha256"
+      },
+      "mirrors": [
+        {
+          "name": "modelscope",
+          "region": "cn",
+          "url": "https://modelscope.cn/models/unsloth/Qwen4-35B-A3B-GGUF/resolve/master/mmproj-F16.gguf"
+        },
+        {
+          "name": "hf_mirror",
+          "region": "cn",
+          "url": "https://hf-mirror.com/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
+        },
+        {
+          "name": "huggingface",
+          "region": "global",
+          "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 48,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "addon-35b",
+      "target_path": "models/addon-35b/mmproj-Qwen4-35B-A3B-F16.gguf",
+      "priority": 40,
+      "notes": "0.84 GiB vision projector paired with Qwen4-35B-A3B UD-Q4_K_M.",
+      "license_evidence_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "license_review_note": "Audit B.2 A*: Vision projector F16 for Apache-2.0 Qwen4-35B-A3B with locked SHA-256; opt-in addon-35b only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-zh-top-mini",
+      "name": "中文维基百科精简置顶版 (top_mini 2026-12)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 542234240,
+      "sha256": "f581869a9fe654611c4db37326d63a9399e4a5b92554693f47e491df2707533d",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_top_mini_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_top_mini_2026-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_zh_top_mini_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_zh_top_mini_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "supersedes_group": "wikipedia-zh",
+      "supersedes_rank": 1,
+      "target_path": "resources/wiki/wikipedia_zh_top_mini_2026-12.zim",
+      "priority": 98,
+      "notes": "517 MiB top Chinese Wikipedia leads; ideal for 4-16 GB pocket/rescue drives.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "license_review_note": "Audit B.3 A*: Text-only lead extract (mini, no images) under CC-BY-SA-4.0 with locked SHA-256; preserve Wikipedia attribution and share-alike notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-zh-all-nopic",
+      "name": "中文维基百科全量无图版 (all_nopic 2026-07)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 14749856832,
+      "sha256": "cc8ae8eed1e0d8913964308be7d98cc512d729222257e8b402c26ac1593f67d0",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_all_nopic_2026-07.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_all_nopic_2026-07.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_zh_all_nopic_2026-07.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_zh_all_nopic_2026-07.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "supersedes_group": "wikipedia-zh",
+      "supersedes_rank": 2,
+      "target_path": "resources/wiki/wikipedia_zh_all_nopic_2026-07.zim",
+      "priority": 97,
+      "notes": "13.74 GiB complete Chinese Wikipedia text without images; optimal for 32 GB field drives.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "license_review_note": "Audit B.3 A*: Complete text-only Chinese Wikipedia (nopic, images stripped) under CC-BY-SA-4.0 with locked SHA-256; retain attribution and share-alike notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-zh-all-maxi",
+      "name": "中文维基百科全量带图版 (all_maxi 2026-08)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 26601056121,
+      "sha256": "704b43f43d2e8026990cc5577cf7571c25ab2ca5d4e4f2624a182b5f0fe57c10",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_zh_all_maxi_2026-08.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "supersedes_group": "wikipedia-zh",
+      "supersedes_rank": 3,
+      "target_path": "resources/wiki/wikipedia_zh_all_maxi_2026-08.zim",
+      "priority": 96,
+      "notes": "24.77 GiB full illustrated Chinese Wikipedia; supersedes top_mini and all_nopic on >=64 GB drives.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated maxi archive includes media files subject to Wikimedia EDP/non-free exceptions; pending media-level audit.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-en-top-maxi",
+      "name": "English Wikipedia Top Illustrated (top_maxi 2026-12)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 7748075450,
+      "sha256": "67baf08ea025ef3951e3738db0633037dc335db661121b68323fdc11e231d732",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_en_top_maxi_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "supersedes_group": "wikipedia-en",
+      "supersedes_rank": 1,
+      "target_path": "resources/wiki/wikipedia_en_top_maxi_2026-12.zim",
+      "priority": 84,
+      "notes": "7.22 GiB top illustrated English Wikipedia articles covering STEM, engineering, and world knowledge.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: English Wikipedia maxi archive may include US Fair Use non-free images under EDP; pending media-level audit.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-en-all-nopic",
+      "name": "English Wikipedia Complete No-Pic (all_nopic 2026-06)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 52690706555,
+      "sha256": "441a56d9e05b2d98f8ae9acb7986a513ed47904d73852c92dc6b7d50baa122e5",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_en_all_nopic_2026-06.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "supersedes_group": "wikipedia-en",
+      "supersedes_rank": 2,
+      "target_path": "resources/wiki/wikipedia_en_all_nopic_2026-06.zim",
+      "priority": 75,
+      "notes": "49.07 GiB complete text-only English Wikipedia archive (nopic, no images); enabled on >=128 GB Tier A drives and >=256 GB full archives.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "license_review_note": "Audit B.3 A*: Text-only English Wikipedia (nopic, images stripped) under CC-BY-SA-4.0 with locked SHA-256; retain Wikipedia attribution and share-alike notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-zh-medicine-maxi",
+      "name": "中文维基医学百科带图版 (2026-12)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 458712933,
+      "sha256": "49a6d61ce3ab500fd31de5b3ee158751e8c218f11a20d787db32227b49e77190",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_medicine_maxi_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_zh_medicine_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_zh_medicine_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_zh_medicine_maxi_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikipedia_zh_medicine_maxi_2026-12.zim",
+      "priority": 99,
+      "notes": "437.5 MiB high-priority standalone Chinese illustrated medical encyclopedia.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated WikiMed maxi bundle carries both non-free media audit gap and background-reading (non-clinical-guideline) boundary.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikipedia-en-medicine-maxi",
+      "name": "English Wikipedia Medicine Illustrated (2026-10)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 1864210320,
+      "sha256": "9a1570f2f346aa18694ee520e0483f19b7447f69e0970e2f727c53ccf0dcc7d6",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikipedia/wikipedia_en_medicine_maxi_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikipedia_en_medicine_maxi_2026-10.zim",
+      "priority": 90,
+      "notes": "1.74 GiB comprehensive English clinical & pharmacology medical encyclopedia.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated English WikiMed maxi bundle carries both non-free media audit gap and background-reading boundary.",
+      "target_kind": "file"
+    },
+    {
+      "id": "borden-field-medicine",
+      "name": "US Army Borden Institute Textbooks of Military Medicine (2026-12c)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov-With-Third-Party-Photos",
+      "size_bytes": 6124912298,
+      "sha256": "1ef26f34bc177f35cffe634e8552d0ef53327cad91beb4a8116b37f023e029cf",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/medcoe.army.mil_en_borden_2026-12c.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/medcoe.army.mil_en_borden_2026-12c.zim",
+      "priority": 89,
+      "notes": "5.70 GiB US Government public-domain trauma, emergency war surgery, infectious disease, and austere-environment medical textbooks.",
+      "license_evidence_url": "https://medcoe.army.mil/bordencontact/",
+      "license_review_note": "Audit B-08 FROZEN to Tier B: Borden Institute official policy explicitly states some photographs are protected by third-party copyright and require rights-holder permission.",
+      "target_kind": "file"
+    },
+    {
+      "id": "appropedia-en-maxi",
+      "name": "Appropedia Appropriate Technology Encyclopedia (2026-02)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 581641351,
+      "sha256": "dcf200ba723c27397e1c9a2e4891ff91fa13993df1fa285315190d8525a53469",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/appropedia_en_all_maxi_2026-02.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/other/appropedia_en_all_maxi_2026-02.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/appropedia_en_all_maxi_2026-02.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/appropedia_en_all_maxi_2026-02.zim",
+      "priority": 95,
+      "notes": "554.7 MiB solar, water purification, sanitation, micro-hydro, open hardware, and permaculture manuals.",
+      "license_evidence_url": "https://www.appropedia.org/Appropedia%3ACC-BY-SA",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Appropedia maxi contains mixed open hardware, software, research, and imported media requiring per-item license separation.",
+      "target_kind": "file"
+    },
+    {
+      "id": "phet-zh-cn-all",
+      "name": "PhET 简中交互式物理/化学/数学仿真 (2026-11)",
+      "category": "knowledge_stem",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-NC-4.0",
+      "size_bytes": 95715972,
+      "sha256": "23e498efeb7125e70a01d52a17a5c7918279dd7b109509c4e9ce80e85b72bc59",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/phet/phet_zh-cn_all_2026-11.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/phet/phet_zh-cn_all_2026-11.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/phet/phet_zh-cn_all_2026-11.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/phet/phet_zh-cn_all_2026-11.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/phet_zh-cn_all_2026-11.zim",
+      "priority": 94,
+      "notes": "91.3 MiB offline HTML5 STEM simulations (circuits, optics, chemistry, mechanics) in Simplified Chinese.",
+      "license_evidence_url": "https://phet.colorado.edu/en/licensing",
+      "license_review_note": "Audit B-07 FROZEN to Tier B: PhET official licensing transitioned regular HTML5 simulations from CC-BY to CC-BY-NC-4.0 (2025 Impact Report); commercial redistribution prohibited.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikibooks-zh-maxi",
+      "name": "中文维基教科书 (2026-10)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 136554480,
+      "sha256": "6dba61de3ca411c62f5ce7bfd3597aeb85f73c587d23a331b84bd36236e17c75",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikibooks/wikibooks_zh_all_maxi_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikibooks/wikibooks_zh_all_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikibooks/wikibooks_zh_all_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikibooks/wikibooks_zh_all_maxi_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikibooks_zh_all_maxi_2026-10.zim",
+      "priority": 88,
+      "notes": "130 MiB Chinese open textbooks and technical guides.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated maxi bundle requires verification of embedded images and imported textbook excerpts.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikiversity-zh-maxi",
+      "name": "中文维基学院 (2026-10)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 125027529,
+      "sha256": "a9d6992d7deb78f48c4f2dd10a630aafea6e055bafd06713bcbd70afd8e3c724",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikiversity/wikiversity_zh_all_maxi_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikiversity/wikiversity_zh_all_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikiversity/wikiversity_zh_all_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikiversity/wikiversity_zh_all_maxi_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikiversity_zh_all_maxi_2026-10.zim",
+      "priority": 85,
+      "notes": "119 MiB Chinese open university learning courses and worksheets.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated maxi bundle requires verification of course attachments and illustrations.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wiktionary-zh-nopic",
+      "name": "中文维基词典 (2026-12)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 3775571148,
+      "sha256": "75284919d135a5cd060a376307078b6ce2e8c58c384e0e487c6e168df341f511",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wiktionary/wiktionary_zh_all_nopic_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wiktionary/wiktionary_zh_all_nopic_2026-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wiktionary/wiktionary_zh_all_nopic_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wiktionary/wiktionary_zh_all_nopic_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wiktionary_zh_all_nopic_2026-12.zim",
+      "priority": 74,
+      "notes": "3.52 GiB multilingual dictionary & Chinese etymology reference.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "license_review_note": "Audit B.3 A*: Text-only Wiktionary (nopic, images stripped) under CC-BY-SA-4.0 with locked SHA-256; preserve Wikimedia attribution and share-alike terms.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikisource-zh-nopic",
+      "name": "中文维基文库全量版 (2026-06)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 24283916719,
+      "sha256": "38aee18c37cf201024b3ecf54165b65b086b92a61efeaf4bb1a2c65a29b00295",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikisource/wikisource_zh_all_nopic_2026-06.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikisource/wikisource_zh_all_nopic_2026-06.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikisource/wikisource_zh_all_nopic_2026-06.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikisource/wikisource_zh_all_nopic_2026-06.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikisource_zh_all_nopic_2026-06.zim",
+      "priority": 64,
+      "notes": "22.62 GiB Chinese classical texts, statutes, and historical primary sources.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Public-domain status of historical texts and translations varies by jurisdiction; cannot assume uniform global redistribution rights.",
+      "target_kind": "file"
+    },
+    {
+      "id": "wikivoyage-zh-maxi",
+      "name": "中文维基导游地理实用指南 (2026-12)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 109594657,
+      "sha256": "00d0b49ef04c34ccddbfafd51de6a3e08b5eb2b6dc59c5c6dca104073fed9b5b",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_zh_all_maxi_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_zh_all_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/wikivoyage/wikivoyage_zh_all_maxi_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/wikivoyage/wikivoyage_zh_all_maxi_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/wikivoyage_zh_all_maxi_2026-12.zim",
+      "priority": 82,
+      "notes": "104.5 MiB regional transit, climate, geography, and emergency phrasebooks.",
+      "license_evidence_url": "https://foundation.wikimedia.org/wiki/Wikimedia_Licensing_Policy",
+      "license_review_note": "Audit B.3 Demoted to Tier B: Illustrated maxi travel guide bundles maps, photographs, and third-party media pending separate clearance.",
+      "target_kind": "file"
+    },
+    {
+      "id": "gutenberg-zh-all",
+      "name": "古腾堡公版中文典籍合集 (2025-12)",
+      "category": "knowledge_wiki",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "US-Public-Domain-And-Gutenberg-Trademark",
+      "size_bytes": 315749940,
+      "sha256": "53805f27b63b44823c07bd4d0a1f399cefa1578fdfd070276bcab53f7706bfab",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_zh_all_2025-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/gutenberg/gutenberg_zh_all_2025-12.zim"
+        },
+        {
+          "name": "kiwix_wikimedia",
+          "region": "global",
+          "url": "https://dumps.wikimedia.org/kiwix/zim/gutenberg/gutenberg_zh_all_2025-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/gutenberg/gutenberg_zh_all_2025-12.zim"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/gutenberg_zh_all_2025-12.zim",
+      "priority": 79,
+      "notes": "301 MiB Project Gutenberg public-domain Chinese literature and classics.",
+      "license_evidence_url": "https://www.gutenberg.org/policy/license",
+      "license_review_note": "Audit B-08 FROZEN to Tier B: Project Gutenberg works are US public domain (NOT CC0-1.0), carry Gutenberg trademark license conditions, and require local copyright verification outside the US.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-python",
+      "name": "DevDocs: Python Documentation (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "PSF-2.0",
+      "size_bytes": 4775641,
+      "sha256": "f9ac72bb99c0b29f57ddff1c686e83b63b35568d35dc58b63bdd7ef554a83009",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_python_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_python_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_python_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_python_2026-10.zim",
+      "priority": 92,
+      "notes": "4.55 MiB DevDocs core pack 1/12.",
+      "license_evidence_url": "https://docs.python.org/3/copyright.html",
+      "license_review_note": "Audit B.4 A*: Official Python 3 documentation under PSF-2.0 (with 0BSD for code examples) and locked SHA-256; preserve PSF copyright notice and DevDocs MPL-2.0 packaging notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-c",
+      "name": "DevDocs: C Standard Library (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-3.0",
+      "size_bytes": 1356873,
+      "sha256": "5b5c00cd83c0cbfc7e89220721afbbc15ce82210d62229ac3639a169a3352431",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_c_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_c_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_c_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_c_2026-10.zim",
+      "priority": 91,
+      "notes": "1.29 MiB DevDocs core pack 2/12.",
+      "license_evidence_url": "https://raw.githubusercontent.com/freeCodeCamp/devdocs/main/COPYRIGHT",
+      "license_review_note": "Audit B.4 Demoted to Tier B: Aggregated cppreference C documentation requires verification of scraped version, attribution, and DevDocs MPL-2.0 wrapper boundaries.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-cpp",
+      "name": "DevDocs: C++ Reference (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-3.0",
+      "size_bytes": 8048596,
+      "sha256": "ee485e3551b3b8fcd7690126ddfd8d96a63b8c85b7bd81c6cb34a89a1a0a0179",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_cpp_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_cpp_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_cpp_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_cpp_2026-10.zim",
+      "priority": 90,
+      "notes": "7.68 MiB DevDocs core pack 3/12.",
+      "license_evidence_url": "https://raw.githubusercontent.com/freeCodeCamp/devdocs/main/COPYRIGHT",
+      "license_review_note": "Audit B.4 Demoted to Tier B: Aggregated cppreference C++ documentation requires verification of scraped version and attribution records.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-javascript",
+      "name": "DevDocs: JavaScript (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-2.5",
+      "size_bytes": 2641021,
+      "sha256": "a4a70cffdc68d2c70d40ff6bd55bf42c70d2e18c2445e5b481b22d6b9495f344",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_javascript_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_javascript_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_javascript_2026-10.zim",
+      "priority": 90,
+      "notes": "2.52 MiB DevDocs core pack 4/12.",
+      "license_evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "license_review_note": "Audit B.4 Demoted to Tier B: MDN prose (CC-BY-SA-2.5) and code samples (CC0/MIT by date) have mixed per-file licensing requiring separate registration.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-bash",
+      "name": "DevDocs: GNU Bash (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "GFDL-1.3-or-later",
+      "size_bytes": 572117,
+      "sha256": "ea4afb04ddf90f31363829ef9fa2485405dc05bd1fc62b4626245fe70c24735d",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_bash_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_bash_2026-10.zim",
+      "priority": 90,
+      "notes": "0.55 MiB DevDocs core pack 5/12.",
+      "license_evidence_url": "https://www.gnu.org/software/bash/manual/",
+      "license_review_note": "Audit B.4 A*: GNU Bash Reference Manual under GFDL-1.3-or-later with locked SHA-256; include full GFDL text, copyright notice, and invariant-section compliance on redistribution.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-git",
+      "name": "DevDocs: Git (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "GPL-2.0-only",
+      "size_bytes": 1588644,
+      "sha256": "9f458df135af723d54279b0a55cffe8428b4f6453adeeef830635a01f63f5a6a",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_git_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_git_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_git_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_git_2026-10.zim",
+      "priority": 89,
+      "notes": "1.51 MiB DevDocs core pack 6/12.",
+      "license_evidence_url": "https://raw.githubusercontent.com/freeCodeCamp/devdocs/main/COPYRIGHT",
+      "license_review_note": "Audit B.4 Demoted to Tier B: Git documentation scrape mixes GPL-2.0 manual sources and wrapper packaging; requires doc-specific license verification.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-sqlite",
+      "name": "DevDocs: SQLite (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "blessing",
+      "size_bytes": 3487091,
+      "sha256": "d83fda4ba97a83a68d8c369cf1b2f3185a1d2683e5acdeca79be365df690f538",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_sqlite_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_sqlite_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_sqlite_2026-10.zim",
+      "priority": 89,
+      "notes": "3.33 MiB DevDocs core pack 7/12.",
+      "license_evidence_url": "https://www.sqlite.org/copyright.html",
+      "license_review_note": "Audit B.4 Demoted to Tier B: SQLite source public-domain dedication alone does not prove uniform status of aggregated DevDocs ZIM packaging.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-html",
+      "name": "DevDocs: HTML (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-2.5",
+      "size_bytes": 1721660,
+      "sha256": "c0e1f40b73fd9831b48cda124e167c0847a779972afc406a27cd842edc909516",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_html_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_html_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_html_2026-10.zim",
+      "priority": 88,
+      "notes": "1.64 MiB DevDocs core pack 8/12.",
+      "license_evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "license_review_note": "Audit B.4 Demoted to Tier B: MDN prose and date-dependent CC0/MIT code samples require separate attribution and license inventory.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-css",
+      "name": "DevDocs: CSS (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-2.5",
+      "size_bytes": 2732639,
+      "sha256": "3f286000670d80d013d0385c580ef13b9307a2065bd3be0cf7d6cf792c00bab2",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_css_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_css_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_css_2026-10.zim",
+      "priority": 88,
+      "notes": "2.61 MiB DevDocs core pack 9/12.",
+      "license_evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "license_review_note": "Audit B.4 Demoted to Tier B: MDN prose and date-dependent CC0/MIT code samples require separate attribution and license inventory.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-http",
+      "name": "DevDocs: HTTP Protocol (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-2.5",
+      "size_bytes": 1949240,
+      "sha256": "738f2c9992d20b90757320a81d3cb9df67cc716f13f99074d3d181b1977d6551",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_http_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_http_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_http_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_http_2026-10.zim",
+      "priority": 88,
+      "notes": "1.86 MiB DevDocs core pack 10/12.",
+      "license_evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "license_review_note": "Audit B.4 Demoted to Tier B: MDN prose, code samples, and third-party RFC/standard excerpts require separate verification.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-rust",
+      "name": "DevDocs: Rust Language (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "MIT",
+      "size_bytes": 6229825,
+      "sha256": "90350f0cf55b26190b7fdc3b52f06fb263d835d4458f7c870be15a0a6a856023",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_rust_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_rust_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_rust_2026-10.zim",
+      "priority": 87,
+      "notes": "5.94 MiB DevDocs core pack 11/12.",
+      "license_evidence_url": "https://rust-lang.org/policies/licenses/",
+      "license_review_note": "Audit B.4 A*: Official Rust documentation dual-licensed MIT/Apache-2.0 (electing MIT here) with locked SHA-256; preserve upstream copyright and DevDocs wrapper notice.",
+      "target_kind": "file"
+    },
+    {
+      "id": "devdocs-gnu-make",
+      "name": "DevDocs: GNU Make (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "GFDL-1.3-or-later",
+      "size_bytes": 613654,
+      "sha256": "582c6e3e1e37bdcef1e5d5be2789a7214ba685179d6755631f1dee2b85138388",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_gnu-make_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/devdocs/devdocs_en_gnu-make_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/devdocs/devdocs_en_gnu-make_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/devdocs/devdocs_en_gnu-make_2026-10.zim",
+      "priority": 87,
+      "notes": "0.59 MiB DevDocs core pack 12/12.",
+      "license_evidence_url": "https://www.gnu.org/software/make/manual/",
+      "license_review_note": "Audit B.4 A*: GNU Make Manual under GFDL-1.3-or-later with locked SHA-256; preserve full GFDL text and GNU manual obligations.",
+      "target_kind": "file"
+    },
+    {
+      "id": "archwiki-en-maxi",
+      "name": "ArchWiki Linux Systems Administration (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "GFDL-1.3-only",
+      "size_bytes": 38311014,
+      "sha256": "e0cabb299ce29d7a60e0a65cab4d3e14d8e60b5995daeb60b2932bbac04e505b",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/archlinux_en_all_maxi_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/archlinux_en_all_maxi_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/archlinux_en_all_maxi_2026-10.zim",
+      "priority": 91,
+      "notes": "36.5 MiB gold-standard Linux networking, filesystems, boot repair, and hardware troubleshooting guide.",
+      "license_evidence_url": "https://wiki.archlinux.org/title/ArchWiki%3ACopyrights",
+      "license_review_note": "Audit B.4 Demoted to Tier B: ArchWiki specifies GNU FDL 1.3 (not explicitly or-later) and maxi archive contains images with per-file license exceptions.",
+      "target_kind": "file"
+    },
+    {
+      "id": "mankier-en-all",
+      "name": "ManKier Unix/Linux Manual Pages (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Manpages",
+      "size_bytes": 182885768,
+      "sha256": "8b64e6c8b18bc9521b8770e42ade0226653d9f3148ee9b6287c7ba4ebae463b8",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/www.mankier.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/www.mankier.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/www.mankier.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/www.mankier.com_en_all_2026-10.zim",
+      "priority": 86,
+      "notes": "174.4 MiB complete cross-linked POSIX/Linux CLI manpages.",
+      "license_evidence_url": "https://www.mankier.com/about",
+      "license_review_note": "Audit B.4 Demoted to Tier B: Aggregated man pages inherit diverse per-package upstream licenses (GPL, BSD, MIT, custom) and cannot be collapsed into a single CC-BY-SA field.",
+      "target_kind": "file"
+    },
+    {
+      "id": "openwrt-en-all",
+      "name": "OpenWRT Offline Mesh & Router Networking Wiki (2026-07)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-4.0",
+      "size_bytes": 519894596,
+      "sha256": "87f0cc7df86f33f0c265d424b6722ac9be1d19dc2c9f6920c9fef32890ca1399",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/openwrt.org_en_all_2026-07.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/openwrt.org_en_all_2026-07.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/openwrt.org_en_all_2026-07.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/openwrt.org_en_all_2026-07.zim",
+      "priority": 85,
+      "notes": "495.8 MiB embedded router flashing, mesh Wi-Fi, LAN/VLAN recovery, and offline networking guides.",
+      "license_evidence_url": "https://openwrt.org/about",
+      "license_review_note": "Audit B.4 A*: OpenWrt Wiki default license is CC-BY-SA-4.0 with locked SHA-256; preserve attribution and respect page-level exception notices.",
+      "target_kind": "file"
+    },
+    {
+      "id": "mdn-en-all",
+      "name": "MDN Web Docs Complete Offline Archive (2026-11)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-SA-2.5",
+      "size_bytes": 587508281,
+      "sha256": "f129084fd06c56de9ff77b0a4270fe3e4364c197beabb521aacb1285eb0521f9",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/developer.mozilla.org_en_all_2026-11.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/developer.mozilla.org_en_all_2026-11.zim",
+      "priority": 84,
+      "notes": "560.3 MiB full Web/HTTP/JS/WebAPI documentation for building local offline browser tools.",
+      "license_evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "license_review_note": "Audit B.4 Demoted to Tier B: Full MDN ZIM combines CC-BY-SA-2.5 prose, CC0/MIT code snippets, and Mozilla trademarks requiring separate clearance.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-engineering",
+      "name": "StackExchange: Engineering Q&A (2026-10)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 258556632,
+      "sha256": "5c0e625750963139cd274c4d75f310ed742a5eaf305b790e0c619f80a9d572a1",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/engineering.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/engineering.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/engineering.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/engineering.stackexchange.com_en_all_2026-10.zim",
+      "priority": 83,
+      "notes": "246.6 MiB mechanical, structural, civil, and thermal engineering Q&A.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange user contributions licensed by date (pre-2011-04-08 BY-SA 2.5, 2011-04-08..2018-05-01 BY-SA 3.0, 2018-05-02+ BY-SA 4.0); preserve per-post attribution and links.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-electronics",
+      "name": "StackExchange: Electrical Engineering Q&A (2026-10)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 4261397539,
+      "sha256": "b28e58b24ed55c602265729b34b0c6cc4e12228e6fe2f55df5b5e9eae169b266",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/electronics.stackexchange.com_en_all_2026-10.zim",
+      "priority": 81,
+      "notes": "3.97 GiB circuit diagnostics, power electronics, battery packs, inverters, and PCB repair.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and review external schematics if excerpted.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-diy",
+      "name": "StackExchange: Home Improvement / DIY Q&A (2026-10)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 2086024326,
+      "sha256": "df795a094698282164ddee422814f88bf84841a2413c89ac23401efd71f22731",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/diy.stackexchange.com_en_all_2026-10.zim",
+      "priority": 78,
+      "notes": "1.94 GiB plumbing, wiring, structural repair, heating, and home infrastructure maintenance.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and share-alike terms.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-gardening",
+      "name": "StackExchange: Gardening & Agriculture Q&A (2026-10)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 933097375,
+      "sha256": "8079b77ba40d830c31cdfa0e3f43a100e9d9488d856b10ffb3aca4e829594e6e",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/gardening.stackexchange.com_en_all_2026-10.zim",
+      "priority": 82,
+      "notes": "889.9 MiB crop pests, soil fertility, seed saving, and small-scale food cultivation.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and share-alike terms.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-ham-radio",
+      "name": "StackExchange: Amateur Radio Q&A (2026-10)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 77108284,
+      "sha256": "cb8a0cd7ae0078279ace1cd2a05e60505aa2494c29e82dac1942bf4cd54fcf9c",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/ham.stackexchange.com_en_all_2026-10.zim",
+      "priority": 87,
+      "notes": "73.5 MiB off-grid HF/VHF/UHF radio antennas, emergency comms, and propagation.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and share-alike terms.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-outdoors",
+      "name": "StackExchange: Great Outdoors & Fieldcraft (2026-10)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 141820374,
+      "sha256": "73752057bd2253af6cf80c69caf0def158bcf378188f0fbc7ab8ed07bbbe9bc5",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 16,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/outdoors.stackexchange.com_en_all_2026-10.zim",
+      "priority": 86,
+      "notes": "135.2 MiB shelter, water filtration, navigation, cold-weather survival, and field skills.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and share-alike terms.",
+      "target_kind": "file"
+    },
+    {
+      "id": "se-unix",
+      "name": "StackExchange: Unix & Linux Q&A (2026-10)",
+      "category": "knowledge_dev",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "CC-BY-SA-2.5-3.0-4.0",
+      "size_bytes": 1316253305,
+      "sha256": "793f0fbaf64e9eb8d2fd59fec80f62cf94acb22ca94c87eb25ae145dd589e551",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/stack_exchange/unix.stackexchange.com_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/unix.stackexchange.com_en_all_2026-10.zim",
+      "priority": 77,
+      "notes": "1.23 GiB Linux/POSIX recovery, shell scripting, and system troubleshooting Q&A.",
+      "license_evidence_url": "https://stackoverflow.com/help/licensing",
+      "license_review_note": "Audit B.5 A*: Stack Exchange contribution-date CC-BY-SA 2.5/3.0/4.0 with locked SHA-256; preserve author attribution and check third-party code quotes.",
+      "target_kind": "file"
+    },
+    {
+      "id": "ready-gov-en",
+      "name": "Ready.gov US Emergency Preparedness (2026-10)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov-With-Third-Party-Media",
+      "size_bytes": 2063895408,
+      "sha256": "c88ce03db2a6dd855c1075d87abb6dceac678718e0dd3fa7912009469b9ca225",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/ready.gov_en_all_2026-10.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/ready.gov_en_all_2026-10.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/ready.gov_en_all_2026-10.zim",
+      "priority": 80,
+      "notes": "1.92 GiB FEMA public-domain disaster preparedness checklists and hazard manuals.",
+      "license_evidence_url": "https://www.copyright.gov/title17/92chap1.html",
+      "license_review_note": "Audit B.5 Demoted to Tier B: Full website crawl of ready.gov may contain third-party licensed imagery/graphics outside 17 U.S.C. 105; pending media clearance.",
+      "target_kind": "file"
+    },
+    {
+      "id": "beready-uk-en",
+      "name": "UK Government BeReady / Prepare Campaign (2026-11a)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "OGL-UK-3.0",
+      "size_bytes": 166069949,
+      "sha256": "84d1f8887451d0b200004ccec7665332fe81b01a0c6a589446c146cb16e32fd1",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/beready.campaign.gov.uk_en_all_2026-11a.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/beready.campaign.gov.uk_en_all_2026-11a.zim",
+      "priority": 89,
+      "notes": "158.4 MiB Open Government Licence household emergency preparedness guide.",
+      "license_evidence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "license_review_note": "Audit B.5 Demoted to Tier B: UK Open Government Licence v3 explicitly excludes third-party rights, logos, and personal data embedded in site crawls.",
+      "target_kind": "file"
+    },
+    {
+      "id": "us-army-fm-21-76",
+      "name": "US Army FM 21-76 Survival Field Manual (Public Domain PDF)",
+      "category": "knowledge_manuals",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov",
+      "size_bytes": 3023620,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "sha1": "e969c16f063b2dd2f7a7010de7502c30f65bd8b8",
+        "md5": "269fbbb0264b20aafe5951749b68dfc4",
+        "portal_url": "https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual.pdf"
+      },
+      "mirrors": [
+        {
+          "name": "archive_org",
+          "region": "global",
+          "url": "https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual.pdf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/references/public-domain/FM21-76_SurvivalManual.pdf",
+      "priority": 93,
+      "notes": "2.88 MiB US Army public-domain field survival manual (water, shelter, fire, food, signaling, navigation). Manual reference only. SHA-1/MD5 are historical identifiers. Independent SHA-256 review required before automatic acquisition.",
+      "license_evidence_url": "https://www.copyright.gov/title17/92chap1.html",
+      "license_review_note": "Tier B manual portal on Archive.org. Only historical SHA-1 and MD5 identifiers are recorded. No SHA-256 or SHA-512 is available. Verify DoD provenance and lock SHA-256 before Tier A.",
+      "target_kind": "file"
+    },
+    {
+      "id": "us-army-fm-4-25-11",
+      "name": "US Army FM 4-25.11 First Aid Field Manual (Public Domain PDF)",
+      "category": "knowledge_manuals",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov",
+      "size_bytes": 2455031,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "sha1": "d85f6c377b75c878878db74b1eb9fa1463d5d392",
+        "md5": "5e6cd892c0ea30952db3d3a7586c8996",
+        "portal_url": "https://archive.org/download/FM4-25.11/FM4-25.11.pdf"
+      },
+      "mirrors": [
+        {
+          "name": "archive_org",
+          "region": "global",
+          "url": "https://archive.org/download/FM4-25.11/FM4-25.11.pdf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/references/public-domain/FM4-25.11_FirstAid.pdf",
+      "priority": 94,
+      "notes": "2.34 MiB US Army public-domain first-aid and hemorrhage/airway/burn care manual. Manual reference only. SHA-1/MD5 are historical identifiers. Independent SHA-256 review required before automatic acquisition.",
+      "license_evidence_url": "https://www.copyright.gov/title17/92chap1.html",
+      "license_review_note": "Tier B manual portal on Archive.org. Only historical SHA-1 and MD5 identifiers are recorded. No SHA-256 or SHA-512 is available. Review the edition and current regional clinical applicability.",
+      "target_kind": "file"
+    },
+    {
+      "id": "us-navy-neets-mod01",
+      "name": "US Navy NEETS Module 01: Matter, Energy, and Direct Current",
+      "category": "knowledge_manuals",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov",
+      "size_bytes": 2080137,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "sha1": "01c9c675b171eb11a6409f93f43bc9f3c6e16e12",
+        "md5": "8f0b2b115737e331dc6f535051d4da11",
+        "portal_url": "https://archive.org/download/NEETSModules/NEETS%20Module%2001%20-%20Introduction%20to%20Matter%20Energy%20and%20Direct%20Current.pdf"
+      },
+      "mirrors": [
+        {
+          "name": "archive_org",
+          "region": "global",
+          "url": "https://archive.org/download/NEETSModules/NEETS%20Module%2001%20-%20Introduction%20to%20Matter%20Energy%20and%20Direct%20Current.pdf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/references/public-domain/NEETS_Mod01_DC.pdf",
+      "priority": 91,
+      "notes": "1.98 MiB US Navy public-domain electricity & DC battery/circuit fundamentals textbook. Manual reference only. SHA-1/MD5 are historical identifiers. Independent SHA-256 review required before automatic acquisition.",
+      "license_evidence_url": "https://www.copyright.gov/title17/92chap1.html",
+      "license_review_note": "Tier B manual portal on Archive.org. Only historical SHA-1 and MD5 identifiers are recorded. No SHA-256 or SHA-512 is available. Verify the edition and lock SHA-256 before Tier A.",
+      "target_kind": "file"
+    },
+    {
+      "id": "us-navy-neets-mod02",
+      "name": "US Navy NEETS Module 02: Alternating Current and Transformers",
+      "category": "knowledge_manuals",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov",
+      "size_bytes": 4021399,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "sha1": "49ed238df23bd6310f082fedaf724ee1a5f5e72e",
+        "md5": "b5f0afd211eb0f120e1cb63d03c6f1c7",
+        "portal_url": "https://archive.org/download/NEETSModules/NEETS%20Module%2002%20-%20Introduction%20to%20Alternating%20Current%20and%20Transformers.pdf"
+      },
+      "mirrors": [
+        {
+          "name": "archive_org",
+          "region": "global",
+          "url": "https://archive.org/download/NEETSModules/NEETS%20Module%2002%20-%20Introduction%20to%20Alternating%20Current%20and%20Transformers.pdf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/references/public-domain/NEETS_Mod02_AC_Transformers.pdf",
+      "priority": 90,
+      "notes": "3.84 MiB US Navy public-domain AC generation, transformers, and power distribution manual. Manual reference only. SHA-1/MD5 are historical identifiers. Independent SHA-256 review required before automatic acquisition.",
+      "license_evidence_url": "https://www.copyright.gov/title17/92chap1.html",
+      "license_review_note": "Tier B manual portal on Archive.org. Only historical SHA-1 and MD5 identifiers are recorded. No SHA-256 or SHA-512 is available. Verify the edition and lock SHA-256 before Tier A.",
+      "target_kind": "file"
+    },
+    {
+      "id": "doe-hdbk-1011-electrical-science",
+      "name": "US DOE-HDBK-1011 Electrical Science Fundamentals (Vol 1-4 Index)",
+      "category": "knowledge_manuals",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "PD-USGov",
+      "size_bytes": 8388608,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "portal_url": "https://digital.library.unt.edu/ark:/67531/metadc1448465/"
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://digital.library.unt.edu/ark:/67531/metadc1448465/"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/references/public-domain/DOE-HDBK-1011/",
+      "priority": 88,
+      "notes": "US Department of Energy public-domain Electrical Science Fundamentals Handbook (Vol 1-4: metadc1448465..1448468); portal-retrieved PDF set (~8 MiB estimated).",
+      "license_evidence_url": "https://digital.library.unt.edu/ark:/67531/metadc1448465/",
+      "license_review_note": "Audit B.5/M-12 Demoted to Tier B: Manual portal reference with estimated 8 MiB placeholder and no locked SHA-256 across the 4 volumes; lock all 4 PDFs before Tier A.",
+      "target_kind": "directory"
+    },
+    {
+      "id": "ifixit-zh-all",
+      "name": "iFixit 中文维修指南全集 (2024-06, Tier B 个人自取)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-NC-SA-3.0",
+      "size_bytes": 3104606881,
+      "sha256": "129d44906ca63d09f1c1be4ee9b7f5984a54138981671b4202949134690857e4",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/ifixit/ifixit_zh_all_2024-06.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/ifixit/ifixit_zh_all_2024-06.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/ifixit/ifixit_zh_all_2024-06.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/ifixit_zh_all_2024-06.zim",
+      "priority": 86,
+      "notes": "2.89 GiB CC-BY-NC-SA hardware/device disassembly & repair guides. Tier B manifest-only (non-commercial restriction).",
+      "license_evidence_url": "https://about.ifixit.com/Info/Licensing",
+      "license_review_note": "Audit B.6 B: iFixit content is CC-BY-NC-SA-3.0 (non-commercial restriction); strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "ifixit-en-all",
+      "name": "iFixit English Repair Manuals (2026-12, Tier B 个人自取)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "CC-BY-NC-SA-3.0",
+      "size_bytes": 4261438116,
+      "sha256": "42a7940cd71c44468055fd7d40837d45e51f2762a4e7da33a28f7ee3e2e6e003",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/ifixit/ifixit_en_all_2026-12.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/ifixit/ifixit_en_all_2026-12.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/ifixit_en_all_2026-12.zim",
+      "priority": 73,
+      "notes": "3.97 GiB English iFixit complete repair corpus. Tier B manifest-only (CC-BY-NC-SA).",
+      "license_evidence_url": "https://about.ifixit.com/Info/Licensing",
+      "license_review_note": "Audit B.6 B: iFixit English repair corpus is CC-BY-NC-SA-3.0 (non-commercial restriction); strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-eng",
+      "name": "LibreTexts Engineering Library (2025-01, Tier B)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 678394631,
+      "sha256": "3d4b25d03082172f4793625163b366a7d21655a5f8868d0758a9c3649ce9d5c2",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_eng_2025-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_eng_2025-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_eng_2025-01.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_eng_2025-01.zim",
+      "priority": 84,
+      "notes": "647 MiB university engineering textbooks; mixed CC-BY/NC-SA chapters -> Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts library contains page-level mixed licenses (CC-BY, CC-BY-NC-SA, undeclared/ARR); strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-med",
+      "name": "LibreTexts Medicine & Nursing Library (2025-01, Tier B)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 1192567339,
+      "sha256": "1def4fb3c76d347cfd2af9eabd8f8edefd24086cc17b476130f710214a5bbc1e",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_med_2025-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_med_2025-01.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_med_2025-01.zim",
+      "priority": 83,
+      "notes": "1.11 GiB clinical/nursing/anatomy textbooks; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts medicine library has mixed per-chapter licenses and requires independent clinical review; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-phys",
+      "name": "LibreTexts Physics Library (2026-01, Tier B)",
+      "category": "knowledge_stem",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 559554453,
+      "sha256": "ace498581e085093cc86383439342d9ff5a4604bd87f6b82448c019e1264830f",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_phys_2026-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_phys_2026-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_phys_2026-01.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_phys_2026-01.zim",
+      "priority": 80,
+      "notes": "533.6 MiB university physics textbooks; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts physics library has page-level mixed licenses including NC/undeclared pages; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-chem",
+      "name": "LibreTexts Chemistry Library (2025-01, Tier B)",
+      "category": "knowledge_stem",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 2182916266,
+      "sha256": "83ba2fbfe36d72abe919661de5548103bb6674749bc26531cd61f83d8a825764",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_chem_2025-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_chem_2025-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_chem_2025-01.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_chem_2025-01.zim",
+      "priority": 76,
+      "notes": "2.03 GiB inorganic/organic/analytical chemistry textbooks; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts chemistry library has page-level mixed licenses including NC/undeclared pages; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-bio",
+      "name": "LibreTexts Biology Library (2025-01, Tier B)",
+      "category": "knowledge_stem",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 2240946728,
+      "sha256": "aa914c19a690429b5d41ccbc91ba8cf7bc2980211b998c8a4a82ef3a21375321",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_bio_2025-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_bio_2025-01.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_bio_2025-01.zim",
+      "priority": 75,
+      "notes": "2.09 GiB microbiology, botany, and biology textbooks; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts biology library has page-level mixed licenses including NC/undeclared pages; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-math",
+      "name": "LibreTexts Mathematics Library (2026-01, Tier B)",
+      "category": "knowledge_stem",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 830646230,
+      "sha256": "7a07f9a4c7ad1ca51c300d573bc74df27a5556f7c4c6fe9407bc337ad9b7b4c8",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_math_2026-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_math_2026-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_math_2026-01.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_math_2026-01.zim",
+      "priority": 79,
+      "notes": "792 MiB algebra, calculus, and applied mathematics textbooks; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts mathematics library has page-level mixed licenses including NC/undeclared pages; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "libretexts-workforce",
+      "name": "LibreTexts Workforce & Vocational Trades (2026-01, Tier B)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-LibreTexts-Mixed-CC-BY-NC-SA",
+      "size_bytes": 513663835,
+      "sha256": "95a383e7ea4733c7bd37c19ff53a42614943e3eec9b832e78908264b3b7e7c67",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_workforce_2026-01.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/libretexts/libretexts.org_en_workforce_2026-01.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/libretexts/libretexts.org_en_workforce_2026-01.zim"
+        }
+      ],
+      "min_disk_gb": 64,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/libretexts.org_en_workforce_2026-01.zim",
+      "priority": 85,
+      "notes": "489.9 MiB welding, plumbing, HVAC, machining, and practical trade skills; Tier B manifest-only.",
+      "license_evidence_url": "https://commons.libretexts.org/insight/undeclared",
+      "license_review_note": "Audit B.6 B: LibreTexts workforce library has page-level mixed licenses including NC/undeclared pages; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "hesperian-wtind-zh",
+      "name": "Hesperian《草根良医 / Where There Is No Doctor》(Tier B 个人自取)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Hesperian-NonCommercial",
+      "size_bytes": 15728640,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "portal_url": "https://languages.hesperian.org/"
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://languages.hesperian.org/"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 1,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/manuals/tier-b/hesperian-where-there-is-no-doctor/",
+      "priority": 95,
+      "notes": "Hesperian Health Guides community healthcare manual (Chinese & English editions). Tier B manifest-only: obtain directly from hesperian.org under Hesperian's non-commercial terms; never redistributed in Layer 0.",
+      "license_evidence_url": "https://languages.hesperian.org/",
+      "license_review_note": "Audit B.6 B: Hesperian Health Guides manual is portal-only under non-commercial/publisher terms; never redistributed in Layer 0.",
+      "target_kind": "directory"
+    },
+    {
+      "id": "zimgit-medicine",
+      "name": "zimgit Field Medicine Archive (2024-08, Tier B)",
+      "category": "knowledge_medical",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Third-Party",
+      "size_bytes": 70179585,
+      "sha256": "a86c31b93e9800aae2cd812ef18cbf9c087a7537784c62fbc259db7f9f9d18c0",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/zimgit-medicine_en_2024-08.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/zimgit-medicine_en_2024-08.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/zimgit-medicine_en_2024-08.zim",
+      "priority": 88,
+      "notes": "66.9 MiB curated offline medicine guides; mixed third-party PDFs -> Tier B manifest-only.",
+      "license_evidence_url": "https://openzim.org/wiki/Zimgit",
+      "license_review_note": "Audit B.6 B: Curated mixed third-party PDF collection; not a vetted Tier A clinical original and strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "zimgit-post-disaster",
+      "name": "zimgit Post-Disaster Survival Archive (2024-05, Tier B)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Third-Party",
+      "size_bytes": 644665513,
+      "sha256": "0ba9bb358b768b94eb0d7920752fe356bf097de514ee61843f3a4da6cce174f8",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/zimgit-post-disaster_en_2024-05.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/zimgit-post-disaster_en_2024-05.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/zimgit-post-disaster_en_2024-05.zim",
+      "priority": 87,
+      "notes": "614.8 MiB disaster relief, sanitation, shelter, and off-grid manuals; mixed sources -> Tier B manifest-only.",
+      "license_evidence_url": "https://openzim.org/wiki/Zimgit",
+      "license_review_note": "Audit B.6 B: Mixed third-party disaster relief manuals without unified redistribution rights; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "zimgit-water",
+      "name": "zimgit Water Purification & Well Engineering (2024-08, Tier B)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Third-Party",
+      "size_bytes": 20924451,
+      "sha256": "392c7bc970a44fddd61dd17f6eabf1f4e21936f2d5c27c83093e1dc475cb56b6",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/zimgit-water_en_2024-08.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/zimgit-water_en_2024-08.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/zimgit-water_en_2024-08.zim",
+      "priority": 90,
+      "notes": "19.95 MiB potable water treatment, sand filtration, and chlorination references; Tier B manifest-only.",
+      "license_evidence_url": "https://openzim.org/wiki/Zimgit",
+      "license_review_note": "Audit B.6 B: Mixed third-party water treatment PDFs; excluded from Tier A redistribution and life-safety AI context.",
+      "target_kind": "file"
+    },
+    {
+      "id": "zimgit-food-preparation",
+      "name": "zimgit Food Preservation & Preparation (2025-04, Tier B)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Third-Party",
+      "size_bytes": 97822565,
+      "sha256": "db92c6c9dac14ff30f1cbc15aa834a7c012c6e87d4ff0519f33a0902ab6e732b",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/zimgit-food-preparation_en_2025-04.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/zimgit-food-preparation_en_2025-04.zim"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/zimgit-food-preparation_en_2025-04.zim",
+      "priority": 86,
+      "notes": "93.3 MiB canning, dehydration, fermentation, and safe food storage; Tier B manifest-only.",
+      "license_evidence_url": "https://openzim.org/wiki/Zimgit",
+      "license_review_note": "Audit B.6 B: Mixed third-party food preservation PDFs; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "zimgit-knots",
+      "name": "zimgit Practical Knots & Rigging (2024-08, Tier B)",
+      "category": "knowledge_emergency",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-Third-Party",
+      "size_bytes": 27945133,
+      "sha256": "7c3120b19fc2dc190b5ebfee01af54150136643d7b9d29d7fa9a6ba29787a57b",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/zimgit-knots_en_2024-08.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/zimgit-knots_en_2024-08.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/zimgit-knots_en_2024-08.zim",
+      "priority": 84,
+      "notes": "26.6 MiB rescue rigging and knot diagrams; Tier B manifest-only.",
+      "license_evidence_url": "https://openzim.org/wiki/Zimgit",
+      "license_review_note": "Audit B.6 B: Mixed third-party knot-tying references; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "cd3wd-en-all",
+      "name": "CD3WD Appropriate Technology for Developing Regions (2026-11, Tier B)",
+      "category": "knowledge_engineering",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-Mixed-NonCommercial",
+      "size_bytes": 572637480,
+      "sha256": "17043a699b43dac79b8a3887c99e67cc754d97cfa8df887c2a746bd0c64ed53c",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/zimit/cd3wdproject.org_en_all_2026-11.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/zimit/cd3wdproject.org_en_all_2026-11.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/zimit/cd3wdproject.org_en_all_2026-11.zim"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/cd3wdproject.org_en_all_2026-11.zim",
+      "priority": 85,
+      "notes": "546.1 MiB rural agriculture, low-tech manufacturing, masonry, and sanitation library; Tier B manifest-only.",
+      "license_evidence_url": "https://www.cd3wdproject.org/",
+      "license_review_note": "Audit B.6 B: Legacy CD3WD archive mixes NGO/publisher materials with non-commercial/unclear clearances; strictly Tier B manifest-only.",
+      "target_kind": "file"
+    },
+    {
+      "id": "open-textbook-library-zh",
+      "name": "Open Textbook Library 中文开源教材 (2026-11, Tier B)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-OpenTextbookLibrary-Mixed",
+      "size_bytes": 44156538,
+      "sha256": "b18618938b0dc50bb6e89ef3bb83a0d5930cd54f988a7e97b797142e2c57f92e",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/open-textbook-library_zh_all_2026-11.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/open-textbook-library_zh_all_2026-11.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/open-textbook-library_zh_all_2026-11.zim"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/open-textbook-library_zh_all_2026-11.zim",
+      "priority": 86,
+      "notes": "42.1 MiB Chinese peer-reviewed open textbooks; contains mixed CC-BY/NC titles -> Tier B manifest-only.",
+      "license_evidence_url": "https://open.umn.edu/opentextbooks/uki/books",
+      "license_review_note": "Audit B.6 B: Open Textbook Library indexes books under varying CC licenses (BY, BY-SA, BY-NC, BY-NC-SA); requires per-book license tracking -> Tier B.",
+      "target_kind": "file"
+    },
+    {
+      "id": "open-textbook-library-en",
+      "name": "Open Textbook Library English Complete (2026-11c, Tier B)",
+      "category": "knowledge_textbook",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "LicenseRef-OpenTextbookLibrary-Mixed",
+      "size_bytes": 3356542613,
+      "sha256": "f2c7984e12e62e3a4777f42a793629c3065ff8990e93bddb214931b9320fe324",
+      "verification": {
+        "type": "meta4_sha256",
+        "meta4_url": "https://lb.download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim.meta4"
+      },
+      "mirrors": [
+        {
+          "name": "kiwix_lb",
+          "region": "global",
+          "url": "https://lb.download.kiwix.org/zim/other/open-textbook-library_en_all_2026-11c.zim"
+        },
+        {
+          "name": "kiwix_fau",
+          "region": "global",
+          "url": "https://ftp.fau.de/kiwix/zim/other/open-textbook-library_en_all_2026-11c.zim"
+        }
+      ],
+      "min_disk_gb": 128,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/wiki/tier-b/open-textbook-library_en_all_2026-11c.zim",
+      "priority": 72,
+      "notes": "3.13 GiB university open textbooks across STEM, medicine, and trades; Tier B manifest-only.",
+      "license_evidence_url": "https://open.umn.edu/opentextbooks/uki/books",
+      "license_review_note": "Audit B.6 B: Open Textbook Library English corpus mixes CC-BY through CC-BY-NC-SA titles; requires per-book license tracking -> Tier B.",
+      "target_kind": "file"
+    },
+    {
+      "id": "maps-protomaps-builds-metadata",
+      "name": "Protomaps Daily Basemap Build Metadata (Range-Extract Source)",
+      "category": "maps",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "ODbL-1.0",
+      "size_bytes": 268435456,
+      "sha256": null,
+      "verification": {
+        "type": "protomaps_builds_metadata",
+        "metadata_url": "https://build-metadata.protomaps.dev/builds.json",
+        "latest_observed_key": "20261225.pmtiles",
+        "latest_observed_b3sum": "b8584be9edaa936ea3e435a9d3715f048dee334129246b3b876fde1ada6e67c4",
+        "range_extract_only": true
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://build-metadata.protomaps.dev/builds.json"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/maps/region-manifest.json",
+      "priority": 92,
+      "notes": "Range-only. Install the authenticated region-manifest.json and every named batch member together.",
+      "license_evidence_url": "https://docs.protomaps.com/basemaps/downloads",
+      "license_review_note": "Audit B.7 A*: Protomaps vector basemap extracts are ODbL-1.0 Produced Works derived from OpenStreetMap Database (requires visible OSM attribution per OSMF Guidelines; 256 MiB is a regional Range-extract budget, not a static file size).",
+      "target_kind": "file"
+    },
+    {
+      "id": "maps-geofabrik-china-osm",
+      "name": "Geofabrik China OSM Extract (china-latest.osm.pbf)",
+      "category": "maps",
+      "redistribution_tier": "tier_a_redistributable",
+      "license_spdx": "ODbL-1.0",
+      "size_bytes": 1676181285,
+      "sha256": null,
+      "verification": {
+        "type": "remote_md5_and_size",
+        "checksum_url": "https://download.geofabrik.de/asia/china-latest.osm.pbf.md5",
+        "observed_md5": "ce1816f3ac813e4eba271d86c9825edd",
+        "observed_date": "2026-12-25"
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://download.geofabrik.de/asia/china-latest.osm.pbf"
+        }
+      ],
+      "min_disk_gb": 32,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "optional_addon": true,
+      "addon_group": "national-osm",
+      "target_path": "resources/maps/china-latest.osm.pbf",
+      "priority": 83,
+      "notes": "Nationwide China OSM extract (1.56 GiB estimate). Requires --include-national-osm at plan and fetch. Independent of the regional extract.",
+      "license_evidence_url": "https://www.openstreetmap.org/copyright",
+      "license_review_note": "Audit B.7 A*: OpenStreetMap raw vector database extract under ODbL-1.0 (Database/Derivative Database share-alike & OSM attribution apply; rolling daily Geofabrik feed verified against live .md5 checksum).",
+      "target_kind": "file"
+    },
+    {
+      "id": "maps-osm-fr-china-province-template",
+      "name": "OpenStreetMap.fr China Provincial Extract (Dynamic by --region)",
+      "category": "maps",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "ODbL-1.0",
+      "size_bytes": 134217728,
+      "sha256": null,
+      "verification": {
+        "type": "remote_md5_and_size",
+        "checksum_url_template": "https://download.openstreetmap.fr/extracts/asia/china/{province_slug}.osm.pbf.md5"
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://download.openstreetmap.fr/extracts/asia/china/{province_slug}-latest.osm.pbf"
+        }
+      ],
+      "min_disk_gb": 4,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/maps/{province_slug}-latest.osm.pbf",
+      "priority": 93,
+      "notes": "33 Chinese provincial/SAR OSM.fr extracts with per-province estimated sizes (e.g. Guangdong 198 MiB, Sichuan 115 MiB, Zhejiang 96 MiB) and verified {slug}.osm.pbf.md5 template; Tier B pending live digest lock.",
+      "license_evidence_url": "https://www.openstreetmap.org/copyright",
+      "license_review_note": "Audit B.7/M-13 Demoted to Tier B: Rolling provincial OSM.fr Database extract (ODbL-1.0) lacks pinned SHA-256 and uses per-province estimated sizes; verify live {slug}.osm.pbf.md5 and actual file size before building.",
+      "size_is_estimated": true,
+      "province_estimated_bytes": {
+        "anhui": 90177536,
+        "beijing": 67108864,
+        "chongqing": 65011712,
+        "fujian": 88080384,
+        "gansu": 71303168,
+        "guangdong": 207618048,
+        "guangxi": 82837504,
+        "guizhou": 71303168,
+        "hainan": 48234496,
+        "hebei": 119537664,
+        "heilongjiang": 79691776,
+        "henan": 102760448,
+        "hong_kong": 44040192,
+        "hubei": 96468992,
+        "hunan": 92274688,
+        "inner_mongolia": 77594624,
+        "jiangsu": 117440512,
+        "jiangxi": 77594624,
+        "jilin": 67108864,
+        "liaoning": 85983232,
+        "macau": 18874368,
+        "ningxia": 39845888,
+        "qinghai": 50331648,
+        "shaanxi": 126877696,
+        "shandong": 127926272,
+        "shanghai": 60817408,
+        "shanxi": 75497472,
+        "sichuan": 120586240,
+        "tianjin": 56623104,
+        "tibet": 54525952,
+        "xinjiang": 89128960,
+        "yunnan": 98566144,
+        "zhejiang": 100663296
+      },
+      "target_kind": "file"
+    },
+    {
+      "id": "maps-comaps-offline-nav",
+      "name": "CoMaps Open-Source Offline Navigation Portal (Android/iOS/Desktop)",
+      "category": "maps",
+      "redistribution_tier": "tier_b_manifest_only",
+      "license_spdx": "Apache-2.0-And-ODbL-1.0-Mixed",
+      "size_bytes": 104857600,
+      "sha256": null,
+      "verification": {
+        "type": "manual_portal_only",
+        "portal_url": "https://www.comaps.app/"
+      },
+      "mirrors": [
+        {
+          "name": "official",
+          "region": "global",
+          "url": "https://www.comaps.app/"
+        }
+      ],
+      "min_disk_gb": 8,
+      "min_ram_gb": 2,
+      "min_vram_gb": 0,
+      "optional_addon": false,
+      "addon_group": null,
+      "target_path": "resources/maps/comaps-nav/",
+      "priority": 86,
+      "notes": "Community-governed Apache-2.0 fork of Organic Maps for offline turn-by-turn GPS navigation on phones (~100 MiB APK + regional .mwm budget).",
+      "license_evidence_url": "https://www.comaps.app/news/2026-01-21/powered-by-open-source-and-openstreetmap/",
+      "license_review_note": "Audit B.7 Demoted to Tier B: CoMaps combines Apache-2.0 application code with ODbL-1.0 OpenStreetMap and additional open map data layers (manual portal); split app and data licensing before Tier A.",
+      "target_kind": "directory"
+    }
+  ],
+  "legacy_profile_mapping": {
+    "boundary_note": "Legacy v0.2 (prepare-ke.py + assets.json + config/profiles.json) uses schema 1 with fixed 16 legacy IDs (including 3-shard Qwen4-35B 33.51 GB and dual b12211+b13267 runtimes). Current v0.3 (scripts/ke_builder.py + config/v03-manifest.json) uses schema 2 with 84 declarative assets, single unified llama.cpp b13267, and 2-shard Qwen4-35B UD-Q4_K_M + mmproj-F16 (36.08 GB) as opt-in addon-35b.",
+    "profile_equivalents": {
+      "rescue": "v03-rescue",
+      "field": "v03-field",
+      "balanced": "v03-balanced",
+      "community": "v03-community (default excludes 35B; add --include-addon-35b for v03-community+addon-35b)",
+      "archive": "v03-archive (add --include-addon-35b for v03-archive+addon-35b)",
+      "qwen4": "addon-35b (opt-in via ke_builder.py plan --include-addon-35b)",
+      "legacy": "v0.2-only (retained in prepare-ke.py for historical Qwen-27B reproduction)",
+      "v03-community": "v03-community (schema 2 native profile in config/v03-manifest.json)",
+      "addon-35b": "addon-35b (schema 2 native opt-in profile in config/v03-manifest.json)"
+    },
+    "legacy_asset_id_to_v03": {
+      "llama-windows-x64-cpu": "llama-cpp-b13267-win-cpu-x64 (superseded legacy b12211)",
+      "llama-windows-x64-cuda": "llama-cpp-b13267-win-cuda-x64 (superseded legacy b12211)",
+      "cudart-windows-x64": "cudart-12.4-win-x64 (unified single CUDA 12.4 runtime)",
+      "qwen4-llama-windows-x64-cpu": "llama-cpp-b13267-win-cpu-x64",
+      "qwen4-llama-windows-x64-cuda": "llama-cpp-b13267-win-cuda-x64",
+      "qwen4-cudart-windows-x64": "cudart-12.4-win-x64",
+      "spark-1.7b": "spark-x26-1.7b-q4km",
+      "spark-4b": "spark-x26-4b-q4km",
+      "qwen-9b": "qwen35-9b-q4km",
+      "qwen-9b-mmproj": "qwen35-9b-mmproj-f16",
+      "qwen-27b": "deprecated_in_v03 (legacy archive-only model in assets.json)",
+      "qwen-27b-mmproj": "deprecated_in_v03 (legacy archive-only projector in assets.json)",
+      "qwen4-35b-a3b-q4_k_m-00001": "qwen4-35b-a3b-ud-q4km-00001 (v0.3 uses Unsloth 2-shard UD-Q4_K_M)",
+      "qwen4-35b-a3b-q4_k_m-00002": "qwen4-35b-a3b-ud-q4km-00002 (v0.3 uses Unsloth 2-shard UD-Q4_K_M)",
+      "qwen4-35b-a3b-q4_k_m-00003": "consolidated_into_2_shard_ud_q4km_in_v03",
+      "qwen4-35b-a3b-mmproj": "qwen4-35b-a3b-mmproj-f16 (v0.3 uses F16 instead of legacy Q8_0)"
+    }
+  }
+}

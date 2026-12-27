@@ -1,8 +1,9 @@
 .map-page { max-width: 90rem; padding-bottom: 2rem; }
-.map-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; }
+.map-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 1rem; }
 .map-heading h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0; }
 .map-heading .eyebrow { color: #775137; margin-bottom: .4rem; }
 .map-heading > p { color: var(--muted); text-align: right; font-size: .9rem; }
+.map-crs-warning { border-left: 4px solid #b45309; background: #fef3e2; color: #5c2808; padding: .65rem .9rem; margin: 0 0 1rem; border-radius: .4rem; font-size: .9rem; line-height: 1.55; }
 .map-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; margin-bottom: .9rem; }
 .map-toolbar > span { color: var(--muted); margin-right: .4rem; }
 .map-toolbar button { border: 1px solid #aabcb2; border-radius: .4rem; padding: .45rem .8rem; background: #fffdf7; color: #174e4c; font: inherit; cursor: pointer; }

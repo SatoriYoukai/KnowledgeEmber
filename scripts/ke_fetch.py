@@ -12,7 +12,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-FILES = ("AGENTS.md", "ke_catalog.py", "ke_fetch.py", "ke_map_text.py", "plans.json")
+FILES = ("AGENTS.md", "LICENSE-MIT.txt", "ke_catalog.py", "ke_fetch.py", "ke_map_text.py", "plans.json")
 MAP_HTML = {"LICENSE-ODbL.html", "SOURCE-Protomaps.html", "SOURCE-OpenStreetMap-copyright.html",
             "LICENSE-NaturalEarth-terms.html"}
 RAW = "raw.githubusercontent.com"

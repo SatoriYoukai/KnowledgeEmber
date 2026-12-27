@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE))
 try:
     import ke_catalog as catalog
     import ke_integrity as fs
-    from ke_practice import checksums, pdf_opener
+    from ke_practice import checksums, mit_notice, pdf_opener
 finally:
     sys.path.pop(0)
 
@@ -33,7 +33,7 @@ def packaging():
     paths = {n: HERE / n for n in SCRIPT_NAMES}
     paths.update({LOCK: HERE.parent / "catalog" / LOCK, "AGENTS.md": HERE.parent / "docs/READINGS.md"})
     require(HERE.name == "scripts" and not (HERE / LOCK).exists(), "Package from a clean source checkout.")
-    data = {}
+    data = {"LICENSE-MIT.txt": mit_notice()}
     for n, path in paths.items():
         src = fs._checked(path)
         require(0 < src.stat().st_size < 400_000, "Unexpected input length")
@@ -52,7 +52,7 @@ def packaging():
 def read_list():
     if (HERE / LOCK).exists():
         files = {}
-        for name in (*SCRIPT_NAMES, LOCK, "AGENTS.md", "SHA256SUMS"):
+        for name in (*SCRIPT_NAMES, LOCK, "AGENTS.md", "LICENSE-MIT.txt", "SHA256SUMS"):
             src = fs._checked(HERE / name)
             require(0 < src.stat().st_size < 400_000, "Unexpected kit input")
             files[name] = src.read_bytes()
@@ -206,7 +206,7 @@ def main(argv=None):
                 report["downloads"] = [dict(r, cache=catalog.cache_name(r)) for r in downloads]
             elif args.mode == "fetch":
                 opener = pdf_opener(catalog)
-                opener.addheaders = [("User-Agent", "KnowledgeEmber/0.2 (personal offline reading; source verification)"),
+                opener.addheaders = [("User-Agent", "KnowledgeEmber/0.3 (personal offline reading; source verification)"),
                                      ("Accept", "text/html,application/pdf")]
                 with redirect_stdout(sys.stderr):
                     report["fetched_bytes"] = catalog.fetch(selection(rows), cache, args.budget_bytes, opener)

@@ -1,0 +1,256 @@
+{
+  "tier_a_redistributable": {
+    "devdocs-bash": "23fae0af3d7dc27a35fcd859b9ff0a4d3587c192ddfd519c1057f0091605e533",
+    "devdocs-gnu-make": "5851ea766e5a108b54342620682a9339769a397a2da38e783550b9048650edac",
+    "devdocs-python": "e96edad6c91e90bfe871762eb0ee8dba3d3607f15f4576123976aa4ce554cfa3",
+    "devdocs-rust": "2bb831619c6f118f538f9b184a3b1dcd882d7b97fe2de3ec8dd273f8225b6d2a",
+    "gemma4-e4b-it-q4km": "46bc227b3339c081e0eb8279ccbb41ea5b0e4e35ffabb4be9c9b52226db3f567",
+    "llama-cpp-b13267-win-cpu-x64": "c74195e681e7b8eab011b47ad66ed6d9332118f1b3b08c00f131438dea444365",
+    "llama-cpp-b13267-win-cuda-x64": "b0bc7117a446fa491c29025905fc96b765ed4f6383d9eae5a9613174200e7b4d",
+    "maps-geofabrik-china-osm": "5600d10a3385dca08afd74c17ff0ebdfaced4ff6a944a9b44f7efa3474fbb357",
+    "maps-protomaps-builds-metadata": "7413c93c560aeb020cd68cef67e067a5d72ebd363e3328a723048bc1dc023d17",
+    "openwrt-en-all": "cfda7d215ea2b6c02892354cd6d7d67e9332e44195ddd7d2ee731e769edcd2de",
+    "qwen35-35b-a3b-q4km": "b68aaacafdf9143e7d652777fc327b4f24f949890197d18ee4529b0d608db4be",
+    "qwen35-35b-a3b-ud-iq4xs": "34ec0d16f086128e86013dcf68b18f3075ea0a985e0069234a816b57bd904a86",
+    "qwen35-4b-mmproj-f16": "555e1abe087e6ea1e98b33aaf22dc67f3851eb29206016435753a99bd8d944a2",
+    "qwen35-4b-q4km": "2e8f1d45e184d2749d4f98825b88f75e883839bb91e015d5f3ddbae7d47e6986",
+    "qwen35-9b-mmproj-f16": "a2a86b469530aa07a056300a6558e0fb6e59d9d0be2abce44c168448e670e6a6",
+    "qwen35-9b-q4km": "1052f824d08c335a13559c46eaa1d34f5af410cca3cd62350b1ea6aa35856c37",
+    "qwen35-9b-ud-q4kxl": "1d9e5568887516f35f604cc30361a0d998266dab9ebe8d9566ab05757d3b8f8a",
+    "qwen4-35b-a3b-mmproj-f16": "f240726beeb3c37416ab8d98fa5dceb46b594d254c24ec931f6c4bf9e7f0354e",
+    "qwen4-35b-a3b-ud-q4km-00001": "b8c0cb12ef8ae4d26e470bd6ab66119d85898211f2f14cc8bf0687e1623436eb",
+    "qwen4-35b-a3b-ud-q4km-00002": "fd0ca19daef6672a2264d4abf313c21b7afda5253dccf2079212c250f16a9e08",
+    "se-diy": "4a631928ca5dab744e47b7f86272b2e71bc9e52420ac220b4f7bb01d48381bcd",
+    "se-electronics": "71e925df89b8cf7f826a8507ea2fbb3e9f6ad9642f954270de4d1c10e6fb449d",
+    "se-engineering": "d6e6403bdebba1301cea289993e911d1aa45d88fe00ccba7c25682b50d80428e",
+    "se-gardening": "ef03b0f61c5e04fb0ee831560e94d7f637b6a9a1e7bcd5b2b69256445d67757e",
+    "se-ham-radio": "bdf7fd3f6cadd5ad57665b82c1e12df4a9ebf4561fe7fd27e22c527171d07f84",
+    "se-outdoors": "1b9b20c4e233b63f494420bfd2a365e9e71af423cd0e1f351937dc71bfd392e8",
+    "se-unix": "1e4da280d19f18357eb28fa5175eb7a839a732a5d8ae7495beb6257c823f1620",
+    "spark-x26-1.7b-q4km": "42dae4b86fe0ff0169faf249517507e87e69222265e94ad1c0e1c68c6ea2b6ae",
+    "spark-x26-4b-q4km": "ec3d17d16111bf84fc4756801930d1679ad01d08cb0e5fa8e883e1006c2231cf",
+    "wikipedia-en-all-nopic": "0b8b8f5648bc8a3d9ad8eb66e3866cac7f121eb9b2bca5546e631e7d436aaae2",
+    "wikipedia-zh-all-nopic": "27cac6a0263686a2e140df2b1e7d41e3c30fa3825eaa9bcd49298c4a1ce3ba7f",
+    "wikipedia-zh-top-mini": "a8451dfdc1f8f0073cfdfec4f1ae4d4a2c92fa52693d16c3186404b942b98e4b",
+    "wiktionary-zh-nopic": "305745189e2e11e8e8e13fd46a975a1b562c549393d7cc05195e72184a72c2f7"
+  },
+  "tier_b_manifest_only": {
+    "appropedia-en-maxi": "46967f4e0697e1b545885d822291ec777ce751138f2d53405dff58b0867dbdd4",
+    "archwiki-en-maxi": "af40d1e6ebbf0be5d8162cf1b38fbe33b60802ae9baadc65500d565d733d7c0c",
+    "beready-uk-en": "9a9641cff363b34cb5d3ebed5e7693ece4f4591370477af43b34edeea863e3de",
+    "borden-field-medicine": "c6fd12d9ad5188312a8a43a476a5b26a6f68d7657ba971be44892cfc12d614fb",
+    "cd3wd-en-all": "a9abd84ba3afb1879a43f2b11786e54ca5b9481370cbe51782c14b6f17b11eab",
+    "cudart-12.4-win-x64": "96bb47fa86d9df0da98e41b237014139eb2dfa7f615cfbdd88bf20d76288733d",
+    "devdocs-c": "cd05900cc65013f9463335216e1985557fe8c41b3c6e496da8addb5b607be20f",
+    "devdocs-cpp": "af3284287af3a21155092b8a86e7ee3e80fb1b5a39d42fbef69e9277f276868d",
+    "devdocs-css": "62b49ededccd9f07da60dabad52d3787f7a1da96e79660e425e2163f347d3fa8",
+    "devdocs-git": "44f247e9dd748d1d05157a7a8c682cef16585a2ee81ed2ee906eef85c56c2450",
+    "devdocs-html": "3f1f034c95f451d278ab2b9897fb70ed30eb0f09005b3c0a69e4c7060ed4e0f0",
+    "devdocs-http": "8d1bedb03505802b2c662523f8061e55e5f84686ebf343b270fe6dc4c69cc8d9",
+    "devdocs-javascript": "25bfa00425e0e6ecc8d2d88df2796bc3a4212c2f7ce43b4b6d5a37b2bfd80382",
+    "devdocs-sqlite": "ba735cdb524e718a4aadb434fbb1aabf78b273e59fd8116f00bad0650363b40f",
+    "doe-hdbk-1011-electrical-science": "64af25ea2af548ec8f9acb3e11fe99c390439d0c8327e736ee49d96e06ff6ba1",
+    "gutenberg-zh-all": "abf17aa7e76c56764b6f726f5d4f932b8e3032e06317cb3de2cd3ea47eae5d9a",
+    "hesperian-wtind-zh": "4f304c65f6720ed8f447abe6a0b424bab18cf2605f68e2aea5476b73c48d70b0",
+    "ifixit-en-all": "e5c5e75fb1c0fecaaa1c1ac66d1bd8b84dd6cfbc458198d6cc90951eae550626",
+    "ifixit-zh-all": "9e128b0d4e33480d292ee3492a22386a42d59582dc226d392b0d54786c31bd86",
+    "libretexts-bio": "c05567242002e8b64c4da9a2d571b050a8e5d74d491c577f93ef0bc074ce3d7a",
+    "libretexts-chem": "a93f2bcd06f7d8dedfa2df7a714e8fe533c46100791d2b02c8266f04e65fa313",
+    "libretexts-eng": "9994959cf54b5fc2942ee2d14d804f8c019242d54921ad1626003a2a749c20ef",
+    "libretexts-math": "629d28048cc8aa4f9b70fd17e47c942eeffe3fdf7411a8e5f9c422b423712bbe",
+    "libretexts-med": "ac61cbea3682b00c3a0f24e53e3676551545280759c80f92c269cb9a68ec0eb6",
+    "libretexts-phys": "a7a948a1c5d0011ead902538a7fc3abb37f0ea09175f3f04960250bc8a34e58c",
+    "libretexts-workforce": "118382e86d312ebe2bb982221fd2224c4d9bd1ac0658810195e2fa628746e377",
+    "mankier-en-all": "4317055c39c4296c56390ed9b88cef6b4db5b6e7bcb6ee8a29bec58f150ef838",
+    "maps-comaps-offline-nav": "70ac59567c6ac8ef36c88f2dd483e8af78e5aac1ee14b71a02f8af8343ac9e6e",
+    "maps-osm-fr-china-province-template": "7385a95fc983874a2ad8baf9ea27cc29b509e57adaa28bc2c253ed6debc7a6a8",
+    "mdn-en-all": "82be1232b3cfef1c6d52691a464bf51891e3d28991cfc95c1efcaf913b694bfa",
+    "open-textbook-library-en": "2de9701035e306df66b8decdf346ea15f7ef51e6024621f83a03dbd50bc80f9e",
+    "open-textbook-library-zh": "c8e5fa082e93644997f5d4c887d02508c1cac08c3f968d0d9eb9b5dc74692111",
+    "phet-zh-cn-all": "7f69b4f3ffa1b0af8d2f3b4e1c6982523ee6ff3573c3235361247d92eacde5d2",
+    "ready-gov-en": "b371751a47a96dd3c6b713f2bb599005777d833da1c4671b4a1cf695ffb10f20",
+    "us-army-fm-21-76": "3e7ffd52d39714fecc7f1078143f49e8ac31fea0e6aee6620123405b4a2581dc",
+    "us-army-fm-4-25-11": "d8c0f69ea4bd3e252a36af39738d6251c342bd6918d5639fd82455a3aa17ba14",
+    "us-navy-neets-mod01": "3b1f2dc7923559166c0c01e472fd5ee6981ef808158ac0d1be00f15cd30aad3e",
+    "us-navy-neets-mod02": "2050e464583cc87bac046800bced14584e83f8ddbef7fb7a772ca7f7bb00d45a",
+    "wikibooks-zh-maxi": "7d7733ba1138239af7782d7a3d51a19c7d943d5552076ffc2809324dbc8106ae",
+    "wikipedia-en-medicine-maxi": "7b184fe0a4d4f9ff870c8cf87bc64ace17da3d6326e20edd7181b1c0cdf6254a",
+    "wikipedia-en-top-maxi": "fbff487077e4dd775c807918ddfcadb177edc81eac87294fe12011d8bed33880",
+    "wikipedia-zh-all-maxi": "7a8794d646995a2659008d607f6d93b7e2a926cd0648f44e1afbed1dfacc074e",
+    "wikipedia-zh-medicine-maxi": "dc34252e2b0825ee3223f4a093c64cd98e48832aaea877eb6c9ebf5a3e44ba7e",
+    "wikisource-zh-nopic": "df00cb5c7299f6e4346859d455eb530db648033e3665968e0ba4447ffdadac6f",
+    "wikiversity-zh-maxi": "e858283b8a1c9442565bfeb480426ea6a024558d94c4c94b63f1133976ac8d19",
+    "wikivoyage-zh-maxi": "5ae58a47abc50e3bed09f93810689be748793b773f349225dd6136f236044d69",
+    "zimgit-food-preparation": "ffe21e2a0166b0cb44def620feb9da9bc9450b050a6e62df20e1144d979f24c6",
+    "zimgit-knots": "1537b1cf0ac5aba5f73de3b7887d9705a9c15ca603b353767612e4f3efed22ab",
+    "zimgit-medicine": "e6cdb58df9b115660f3df3cc4953c3a60299a91fe4711cfed5cc6b44dc9d4bc7",
+    "zimgit-post-disaster": "cc670dfdece2926b8ee393f13e9fcbeeec52adfc9dbf77003c49c9eaabc63439",
+    "zimgit-water": "7e0e154039661cd2a14db9c99246f851e070ebf1b3f5d1ac7f54b4ae87d9f452"
+  },
+  "blocked_sources": [
+    {
+      "id": "blocked-wikihow-zim",
+      "pattern": "wikihow",
+      "match_type": "substring_ci",
+      "reason": "wikiHow ZIM archives have been permanently delisted upstream by Kiwix / publisher takedown; do not reference or attempt to fetch."
+    },
+    {
+      "id": "blocked-tuna-kiwix",
+      "pattern": "mirrors.tuna.tsinghua.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "Tsinghua TUNA Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    },
+    {
+      "id": "blocked-ustc-kiwix",
+      "pattern": "mirrors.ustc.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "USTC Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    },
+    {
+      "id": "blocked-bfsu-kiwix",
+      "pattern": "mirrors.bfsu.edu.cn/kiwix",
+      "match_type": "substring_ci",
+      "reason": "BFSU Kiwix mirror returns HTTP 404 (decommissioned); use lb.download.kiwix.org + .meta4 verified mirrors instead."
+    }
+  ],
+  "blocked_sources_sha256": "ddae24f687a94192dfeae4786a8f038925938058801b137b30e3610f9f05f19b",
+  "profiles": {
+    "v03-pocket": {
+      "description": "4 GB emergency disk (12 grid plans) reserves five hosts (576,812,123 bytes) and fits a 1.7B CPU model on one disk. Model plus runtime <= 50% of usable space only. Tier A has compact Chinese Wikipedia and developer docs. Only Tier A+B is eligible for medicine and STEM. The 4 GB Tier A+B plan fits medicine but omits STEM. Below minimum at 1 GB (12 grid plans), build the seed only with 0% model share and zero direct payload.",
+      "min_disk_gb": 4,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 4096,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.5,
+      "default_models": [
+        "spark-x26-1.7b-q4km"
+      ],
+      "optional_addons": []
+    },
+    "v03-rescue": {
+      "description": "8 and 16 GB rescue drives use llama.cpp b13267 and Spark-X2.6-1.7B. Tier A includes compact Chinese Wikipedia and developer docs. Medicine and STEM are available only on Tier A+B.",
+      "min_disk_gb": 8,
+      "min_ram_gb": 4,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 4096,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.35,
+      "default_models": [
+        "spark-x26-1.7b-q4km"
+      ],
+      "optional_addons": []
+    },
+    "v03-field": {
+      "description": "32 GB with 8 GB RAM and 4 GB VRAM selects Spark-X2.6-1.7B, llama.cpp b13267 and Chinese Wikipedia without pictures on both tracks. On standard 32-256 GB disks (2,700 default grid plans), model plus runtime must be <= 25% of usable space, planned payload and installed direct payload. Current maxima are 22.48%, 24.49% and 24.94%, respectively.",
+      "min_disk_gb": 32,
+      "min_ram_gb": 8,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 8192,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "national-osm"
+      ]
+    },
+    "v03-balanced": {
+      "description": "64 GB with 16 GB RAM and 8 GB VRAM selects 1.7B and Chinese Wikipedia without pictures on Tier A. Tier A+B includes 1.7B, 4B and 9B with illustrated Chinese Wikipedia. Both use llama.cpp b13267.",
+      "min_disk_gb": 64,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "national-osm"
+      ]
+    },
+    "v03-community": {
+      "description": "128 GB with 16 GB RAM and 8 GB VRAM uses llama.cpp b13267 and keeps 35B optional. Model and runtime savings vs legacy community are 31,989,461,146 bytes on Tier A and 31,415,322,266 bytes on Tier A+B.",
+      "min_disk_gb": 128,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "spark-x26-4b-q4km",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "addon-35b",
+        "national-osm"
+      ]
+    },
+    "v03-archive": {
+      "description": "The 256+ GB Tier A plan includes encyclopedias, engineering and developer resources, and consumer models. Tier A+B adds medical titles and expands engineering and developer coverage. Manual portal entries require separate acquisition and review. The 35B addon is optional.",
+      "min_disk_gb": 256,
+      "min_ram_gb": 16,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 32768,
+      "kv_cache_quant": "q8_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.25,
+      "default_models": [
+        "spark-x26-1.7b-q4km",
+        "qwen35-4b-q4km",
+        "qwen35-4b-mmproj-f16",
+        "spark-x26-4b-q4km",
+        "gemma4-e4b-it-q4km",
+        "qwen35-9b-q4km",
+        "qwen35-9b-mmproj-f16"
+      ],
+      "optional_addons": [
+        "addon-35b",
+        "national-osm"
+      ]
+    },
+    "addon-35b": {
+      "description": "Optional Qwen4 35B with two shards and a projector. CPU inference requires 48 GB RAM and the CPU runner. GPU inference requires 48 GB VRAM, 8 GB RAM, the CUDA runner and cudart. Otherwise the addon is carry_only_unverified_on_host.",
+      "min_disk_gb": 128,
+      "min_ram_gb": 48,
+      "gpu_min_ram_gb": 8,
+      "gpu_min_vram_gb": 48,
+      "min_vram_gb": 0,
+      "unified_llama_cpp_release": "b13267",
+      "default_ctx_size": 16384,
+      "kv_cache_quant": "q4_0",
+      "flash_attn": true,
+      "max_model_ratio": 0.45,
+      "default_models": [
+        "qwen4-35b-a3b-ud-q4km-00001",
+        "qwen4-35b-a3b-ud-q4km-00002",
+        "qwen4-35b-a3b-mmproj-f16"
+      ],
+      "optional_addons": []
+    }
+  },
+  "profiles_sha256": "b1bff3d0652bb2e5322f41f56e28fb03f0e456c0bbcc684ab2866394edad5682"
+}

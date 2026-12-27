@@ -38,6 +38,21 @@ def checksums(files):
                    for name, body in sorted(files.items())).encode("ascii")
 
 
+def mit_notice():
+    """Shared by the source-checkout packers. Detached kits already carry these bytes."""
+    path = ROOT.parent / "LICENSE"
+    info = path.lstat()
+    if (ROOT.name != "scripts" or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or
+            getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
+        raise ValueError("Missing or linked LICENSE")
+    text = path.read_text(encoding="utf-8")
+    start = text.index("## 1. Layer 0")
+    notice = (text[start:text.index("\n---", start)].strip() + "\n").encode("utf-8")
+    if hashlib.sha256(notice).hexdigest() != "b87eb149349738efb3350ec8c846e0c85eadf7d2bc86c0c30744fcbe6d98ed2f":
+        raise ValueError("Review changed MIT notice before issuing a kit")
+    return notice
+
+
 def references(cat, files):
     doc = json.loads(files["references.json"], object_pairs_hook=cat.pairs)
     cat.require(doc["schema"] == 1 and doc["reviewed"] == "2026-12-15", "Unknown edition")
@@ -64,7 +79,7 @@ def references(cat, files):
 
 def read_kit(root):
     files = {}
-    for name in (*KIT, "SHA256SUMS"):
+    for name in (*KIT, "LICENSE-MIT.txt", "SHA256SUMS"):
         src = root / name
         for parent in (src, src.parent):
             s = parent.lstat()
@@ -114,7 +129,7 @@ def pdf_opener(cat):
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     opener = build_opener(SameHost())
-    opener.addheaders = [("User-Agent", "KnowledgeEmber/0.2 (personal offline reading; PDF verification)"),
+    opener.addheaders = [("User-Agent", "KnowledgeEmber/0.3 (personal offline reading; PDF verification)"),
                          ("Accept", "application/pdf")]
     return opener
 

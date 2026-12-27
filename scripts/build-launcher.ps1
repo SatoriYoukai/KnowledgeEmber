@@ -28,7 +28,7 @@ $sources = @(
     (Join-Path $projectRoot 'src\ToolServices.cs')
 )
 $flags = @(
-    '/nologo', '/codepage:65001', '/utf8output', '/optimize+', '/platform:anycpu',
+    '/nologo', '/codepage:65001', '/utf8output', '/optimize+', '/platform:x64',
     '/reference:System.Web.Extensions.dll', '/reference:System.Drawing.dll',
     '/reference:System.Windows.Forms.dll',
     "/resource:$(Join-Path $projectRoot 'assets.json'),KnowledgeEmber.Assets"
@@ -37,7 +37,7 @@ $flags = @(
 if ($Test) {
     $testOutput = Join-Path ([IO.Path]::GetTempPath()) ('KE-tests-' + [Guid]::NewGuid().ToString('N'))
     [IO.Directory]::CreateDirectory($testOutput) | Out-Null
-    foreach ($name in 'LauncherTests', 'ToolServicesTests') {
+    foreach ($name in 'LauncherTests', 'ToolServicesTests', 'TranscriptSaveTests') {
         $exe = Join-Path $testOutput "$name.exe"
         $testSource = Join-Path $projectRoot "tests\$name.cs"
         & $compiler @flags '/target:exe' "/main:KnowledgeEmber.$name" "/out:$exe" @sources $testSource

@@ -42,10 +42,11 @@ class PracticeTests(unittest.TestCase):
     def test_whitelist_and_pins(self):
         self.assertEqual(self.z, ke_pack.archive(practice=True))
         with ZipFile(io.BytesIO(self.z)) as src:
-            self.assertEqual(set(src.namelist()), {*pr.KIT, "SHA256SUMS"})
+            self.assertEqual(set(src.namelist()), {*pr.KIT, "LICENSE-MIT.txt", "SHA256SUMS"})
+            self.assertEqual(src.read("LICENSE-MIT.txt"), ke_pack.mit_notice())
             self.assertFalse(any(n.endswith((".pdf", ".asset")) for n in src.namelist()))
             self.assertEqual(src.read("SHA256SUMS"), pr.checksums(self.files))
-        self.assertEqual(len(self.files), 10)
+        self.assertEqual(len(self.files), 11)
         with self.assertRaises(ValueError):
             ke_pack.archive(practice=True, pocket=True)
         self.assertNotIn(b'href="pdf/', self.files["index.html"])
@@ -69,8 +70,11 @@ class PracticeTests(unittest.TestCase):
         self.assertFalse((self.root / "x").exists())
 
     def test_checksum_gate(self):
-        (self.root / "KE.txt").write_bytes(b"edited")
-        self.call("plan", ok=False)
+        for name in ("KE.txt", "LICENSE-MIT.txt"):
+            with self.subTest(name=name):
+                (self.root / name).write_bytes(b"edited")
+                self.call("plan", ok=False)
+                (self.root / name).write_bytes(self.files[name])
 
     def test_reference_limits(self):
         doc = json.loads(self.files["references.json"])

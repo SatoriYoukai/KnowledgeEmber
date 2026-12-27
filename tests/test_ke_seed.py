@@ -77,6 +77,7 @@ class SeedTests(unittest.TestCase):
         self.enable(patch.multiple(sow, TARGET_SHA=sha256(self.source.read_bytes()).hexdigest(),
                                    TARGET_SIZE=self.source.stat().st_size, PDF_TOTAL=self.total,
                                    SUMS_SHA=sha256(self.files["SHA256SUMS"]).hexdigest()))
+        self.enable(patch.object(sow, "GUIDE_SHA", sha256(seed.recipient_guide()).hexdigest()))
         self.summary = seed.make(self.source, self.seed)
         with ZipFile(self.seed) as archive:
             archive.extractall(self.root)
@@ -121,7 +122,7 @@ class SeedTests(unittest.TestCase):
         self.assertEqual(sha256(self.seed.read_bytes()).hexdigest(), self.summary["sha256"])
         with ZipFile(self.seed) as archive:
             self.assertEqual(archive.namelist(), sorted(sow.SEED_FILES))
-            self.assertEqual(len(archive.namelist()), 23)
+            self.assertEqual(len(archive.namelist()), 28)
             self.assertIsNone(archive.testzip())
             self.assertFalse(any(name.endswith(".pdf") for name in archive.namelist()))
             files = {n: archive.read(n) for n in archive.namelist()}
@@ -131,6 +132,29 @@ class SeedTests(unittest.TestCase):
         for row in json.loads(files["seed.json"])["inputs"]:
             self.assertEqual(row.keys(), {"url", "target", "bytes", "sha256"})
         self.assertEqual(self.summary["distribution_status"], "distribution_blocked")
+
+    def test_guide_matches_pinned_direct_edition(self):
+        self.assertEqual(self.seed.read_bytes(), seed.from_direct(self.source))
+        guide = (self.root / "AGENTS.md").read_text(encoding="utf8")
+        self.assertIn(f"{sow.TARGET_SIZE:,} 字节", guide)
+        self.assertIn(sow.TARGET_SHA, guide)
+
+    def test_strict_expanded_size_limit_even_for_compressible_input(self):
+        files = seed.contents(self.source)
+        padding = 350_000 - sum(map(len, files.values()))
+        self.assertGreater(padding, 1)
+        for delta in (-1, 0, 1):
+            with self.subTest(expanded=350_000 + delta):
+                padded = dict(files)
+                padded["ke_sow.py"] += b" " * (padding + delta)
+                padded.pop("SHA256SUMS")
+                padded["SHA256SUMS"] = sow.sums(padded)
+                self.assertEqual(sum(map(len, padded.values())), 350_000 + delta)
+                if delta < 0:
+                    self.assertLess(len(seed._archive(padded)), 350_000)
+                else:
+                    with self.assertRaisesRegex(ValueError, "Expanded seed"):
+                        seed._archive(padded)
 
     def test_no_request_without_explicit_sufficient_budget(self):
         with patch.object(sow, "pdf_opener", side_effect=AssertionError("network attempt")):
@@ -156,7 +180,7 @@ class SeedTests(unittest.TestCase):
         self.assertEqual((len(self.calls), self.calls[0]), (10, (first["url"], 7)))
         self.assertEqual(self.action("plan")["remaining_bytes"], 0)
         self.assertEqual(self.action("verify")["verified_count"], 10)
-        result = self.action("build", out=self.out)
+        result = sow.build(self.root, self.cache, self.out)
         self.assertEqual(result["sha256"], sow.TARGET_SHA)
         self.assertEqual(self.source.read_bytes(), self.out.read_bytes())
         with self.assertRaises(ValueError):

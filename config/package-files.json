@@ -1,9 +1,13 @@
 {
   "schema": 1,
   "files": [
+    "LICENSE",
     "THIRD-PARTY.md",
+    "config/tier-a-rules.json",
     "core/KE.txt",
     "core/index.html",
+    "core/locale-cn-card.html",
+    "examples/powercalc/index.html",
     "licenses/SOURCES.json",
     "licenses/cuda-12.4/EULA.html",
     "licenses/llama.cpp-b12211/LICENSE",
@@ -28,6 +32,8 @@
     "licenses/spark-4b/GGUF-repository.json",
     "licenses/spark-4b/LICENSE",
     "licenses/wiki/CC-BY-SA-4.0-legalcode.txt",
+    "offgrid-power/OFFGRID-POWER.txt",
+    "offgrid-power/index.html",
     "package/Start-KE-Code.cmd",
     "package/Start-KE-Codex.cmd",
     "package/Start-KE.command",

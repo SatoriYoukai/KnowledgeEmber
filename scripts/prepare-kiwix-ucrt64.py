@@ -261,8 +261,8 @@ def signature_details(status):
 class SignatureVerifier:
     def __init__(self, directory, gpg, keyring, revoked):
         self.directory = directory
-        self.gpg = gpg
-        self.gpgv = gpg.with_name("gpgv.exe")
+        self.gpg, self.gpgv = validate_gpg_tools(gpg)
+        gpg = self.gpg
         self.revoked = {value.upper() for value in re.findall(r"\b[A-Fa-f0-9]{40,64}\b", revoked.read_text(encoding="utf-8"))}
         self.checked = {}
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -1553,6 +1553,50 @@ def snapshot_recipe(inputs_path, plan, staging, builder):
     write_json(staging / "build-source-files.json", records)
 
 
+def default_gpg_path():
+    """Locate gpg.exe (with sibling gpgv.exe preferred) without hardcoding a drive letter or install prefix."""
+    env_gpg = os.environ.get("KE_GPG", "").strip()
+    if env_gpg:
+        return Path(env_gpg)
+    candidates = []
+    for name in ("gpg.exe", "gpg"):
+        found = shutil.which(name)
+        if found:
+            candidates.append(Path(found))
+    git_bin = shutil.which("git.exe") or shutil.which("git")
+    if git_bin:
+        git_path = Path(git_bin).resolve()
+        for parent in git_path.parents:
+            candidate = parent / "usr" / "bin" / "gpg.exe"
+            if candidate.is_file():
+                candidates.append(candidate)
+    for env_key in ("ProgramFiles", "ProgramFiles(x86)"):
+        base = os.environ.get(env_key, "").strip()
+        if base:
+            candidate = Path(base) / "Git" / "usr" / "bin" / "gpg.exe"
+            if candidate.is_file():
+                candidates.append(candidate)
+    for cand in candidates:
+        if cand.is_file() and cand.with_name("gpgv.exe" if cand.suffix.lower() == ".exe" else "gpgv").is_file():
+            return cand
+    if candidates:
+        return candidates[0]
+    return Path("gpg.exe")
+
+
+def validate_gpg_tools(gpg_path):
+    """Verify both gpg and its sibling gpgv binary exist before starting signature verification."""
+    gpg_path = Path(gpg_path).absolute()
+    gpgv_path = gpg_path.with_name("gpgv.exe" if gpg_path.suffix.lower() == ".exe" else "gpgv")
+    if not gpg_path.is_file():
+        raise RuntimeError(f"The maker needs GnuPG gpg executable (not found: {gpg_path}).")
+    if not gpgv_path.is_file():
+        raise RuntimeError(
+            f"The maker needs sibling GnuPG verifier gpgv next to gpg (not found: {gpgv_path})."
+        )
+    return gpg_path, gpgv_path
+
+
 def main():
     global STAGING_ROOT
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1560,7 +1604,7 @@ def main():
     parser.add_argument("--destination", type=Path, default=WORK / "assets-derived/kiwix-ucrt64")
     parser.add_argument("--asset-store", type=Path, default=WORK / "assets")
     parser.add_argument("--staging", type=Path, default=STAGING_ROOT)
-    parser.add_argument("--gpg", type=Path, default=Path(r"C:\Program Files\Git\usr\bin\gpg.exe"))
+    parser.add_argument("--gpg", type=Path, default=default_gpg_path())
     parser.add_argument("--phase", choices=["acquire", "configure", "build"], default="build")
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
@@ -1593,8 +1637,9 @@ def main():
     tar = Path(os.environ["SystemRoot"]) / "System32" / "tar.exe"
     curl = shutil.which("curl.exe")
     git = shutil.which("git.exe")
-    if not curl or not git or not args.gpg.is_file() or not tar.is_file():
+    if not curl or not git or not tar.is_file():
         raise RuntimeError("The maker needs Windows bsdtar, curl, and the existing Git/GnuPG tools.")
+    validate_gpg_tools(args.gpg)
     identity = hashlib.sha256(args.inputs.read_bytes()).hexdigest()
     with builder.prepare_locks(destination, asset_store, staging):
         marker = staging / "input-plan.json"

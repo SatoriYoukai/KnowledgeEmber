@@ -33,7 +33,7 @@ def checked_path(value):
         raise ValueError(f"A dedicated absolute path is required: {path}")
     for part in path.parts[1:]:
         PREPARE.safe_path(part)
-    for ancestor in [path, *path.parents]:
+    for ancestor in reversed([path, *path.parents]):
         try:
             information = ancestor.lstat()
         except FileNotFoundError:

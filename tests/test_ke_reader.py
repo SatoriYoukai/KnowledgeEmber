@@ -78,6 +78,7 @@ class ReaderTests(unittest.TestCase):
         actual = {p.relative_to(self.dest).as_posix() for p in self.dest.rglob("*") if p.is_file()}
         self.assertEqual(actual, {*reader.SOURCES, "release-manifest.json", "find.html",
                                   "resources/manuals/catalog.json", "runtimes/test/file.bin"})
+        self.assertEqual((self.dest / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertEqual((self.dest / "find.html").read_bytes(), b"reader search")
         self.assertIn(b"--open-reader", (self.dest / "Read-KE.cmd").read_bytes())
         self.assertFalse(any("coding" in name or name.endswith(".gguf") for name in actual))

@@ -1,4 +1,13 @@
-"""Prepare a pinned KE drive while online. The end-user launcher runs offline."""
+"""Prepare a pinned legacy v0.2 KE drive (schema 1 assets.json + config/profiles.json) while online.
+
+Boundary note (M-19A):
+- This script manages the legacy v0.2 schema-1 workflow (`assets.json` + v0.2 profiles:
+  rescue, field, balanced, qwen4, community, archive, legacy).
+- For v0.3 schema-2 adaptive drives (`config/v03-manifest.json`, profiles `v03-pocket`..`v03-archive`
+  and opt-in `addon-35b`, multi-mirror failover, and same-volume hardlink assembly), use
+  `scripts/ke_builder.py plan / fetch / assemble` instead.
+The end-user launcher runs offline.
+"""
 
 import argparse
 import importlib.util
@@ -277,7 +286,7 @@ def package_list():
     seen = set()
     for item in [*spec["files"], "package/Start-KE.exe"]:
         rel = safe_path(item)
-        if item != "THIRD-PARTY.md" and rel.parts[0] not in {"package", "core", "licenses"}:
+        if item not in {"LICENSE", "THIRD-PARTY.md", "config/tier-a-rules.json"} and rel.parts[0] not in {"package", "core", "licenses", "offgrid-power", "examples"}:
             raise ValueError(f"Unrecognized package source {item}")
         name = rel.relative_to("package").as_posix() if rel.parts[0] == "package" else item
         if name.casefold() in seen or name.casefold().startswith("resources/manuals/"):
@@ -383,7 +392,14 @@ def evaluation_assets(name):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog=(
+            "Version boundary: prepare-ke.py handles legacy v0.2 schema-1 assets.json profiles only. "
+            "For v0.3 schema-2 profiles (v03-community, addon-35b, etc.), run "
+            "`python -B scripts/ke_builder.py plan|fetch|assemble`."
+        ),
+    )
     parser.add_argument("--destination", type=Path, default=HERE / ".ke" / "preview-v0.2")
     parser.add_argument("--asset-store", type=Path, default=HERE / ".ke" / "assets")
     parser.add_argument("--staging", type=Path, default=HERE / ".ke" / "staging")

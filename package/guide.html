@@ -91,48 +91,48 @@ details p { margin-top: .7rem; }
   <header class="hero">
     <p class="eyebrow">KE / KNOWLEDGE EMBER</p>
     <h1>智识火种</h1>
-    <p>插上移动硬盘，从这页开始。应急原文可以直接打开，地图、百科、图片文字和本地助手通过盘内启动器展开。</p>
+    <p>插上移动硬盘，从这页开始。小册可直接阅读。地图、百科、图片文字和本地助手需配齐对应资源后从盘内启动器打开。</p>
   </header>
-  <p class="callout">v0.2 私有工程候选。各模块按需安装，实际内容以本盘清单为准。当前发行状态为 <code>distribution_blocked</code>，第三方脚本授权及整盘发行验收仍待完成。对外分发包括私发第三方及共享链接，详见盘根目录 <code>THIRD-PARTY.md</code> 与发布清单。</p>
+  <p class="callout">v0.3 离线工程版 · 医疗急救、毒理、净水和用药请查阅机构原件，换算卡仅作辅助。打开盘根的 <a href="release-manifest.json">发布清单</a> 核对已装内容和缺件。<a href="LICENSE">LICENSE</a> 说明 KE 的许可范围，<a href="THIRD-PARTY.md">THIRD-PARTY.md</a> 列出第三方来源与使用条件。整盘尚未获准对外分发。</p>
   <div class="tasks" aria-label="主要任务">
     <a class="task primary" href="core/index.html"><strong>打开随身小册</strong><span>家庭联络、物资台账、纸笔教学。无需启动助手，可直接打印。</span></a>
-    <a class="task" href="#start"><strong>问离线助手与编程工具</strong><span>运行 <code class="filename">Start-KE.exe</code>，支持聊天、编程工作台及随盘 Codex CLI。</span></a>
+    <a class="task primary" href="offgrid-power/index.html"><strong>真断电了怎么开机？</strong><span>直流直驱、光伏×磷酸铁锂两档配比、纯铜线径/保险丝与硬盘冷存维护。</span></a>
+    <a class="task" href="examples/powercalc/index.html"><strong>离网电力与续航计算器</strong><span>估算电池续航、光伏潜力和逆变损耗，查看温度限制及选线示例。</span></a>
+    <a class="task" href="#start"><strong>问离线助手与编程工具</strong><span>本盘配有启动器和模型时，运行 <code class="filename">Start-KE.exe</code> 打开聊天或编程工作台。</span></a>
   </div>
-  <p class="note"><a href="find.html">按问题查资料</a> · <a href="core/KE.txt">纯文本版</a> · 若本盘含原文包，可在 <code>resources/manuals/index.html</code> 查看来源、适用地区和使用限制。</p>
+  <p class="note"><a href="find.html">按问题查资料（分级检索）</a> · <a href="core/locale-cn-card.html">本土应急电话与单位换算卡（120/°F/加仑）</a> · <a href="offgrid-power/OFFGRID-POWER.txt">离网电力纯文本</a> · <a href="core/KE.txt">小册纯文本</a> · 若本盘含原文包，可在 <code>resources/manuals/index.html</code> 查看来源、适用地区和使用限制。</p>
   <section class="section" id="start" aria-labelledby="start-title">
     <h2 id="start-title">先打开启动器</h2>
     <div class="platforms">
-      <article class="platform"><h3>Windows x64</h3><p>双击本页同目录的 <code class="filename">Start-KE.exe</code>。</p><p>点击「开始使用」打开助手。点击「查应急资料」直接读小册，点击「百科与工具」打开资料服务。</p></article>
+      <article class="platform"><h3>Windows x64</h3><p>双击本页同目录的 <code class="filename">Start-KE.exe</code>。</p><p>点击「开始使用」打开助手，点击「查应急资料」直接读小册，点击「百科与工具」打开资料服务（含盘内引用问答 <code>/ask/</code>），点击「手机局域网共享」开启只读二维码共享（<code>/lan/</code>）。</p></article>
       <article class="platform"><h3>macOS 候选入口</h3><p><code class="filename">Start-KE.command</code> 的支持状态以盘内验收清单为准。制作者须配齐对应的原生运行器并完成该平台实测。</p></article>
       <article class="platform"><h3>Ubuntu 候选入口</h3><p><code class="filename">Start-KE.command</code> 的支持状态以盘内验收清单为准。制作者须配齐对应的原生运行器并完成该平台实测。</p></article>
     </div>
     <ol class="steps"><li>启动器从当前硬盘读取运行器与模型，并检查可用资源。</li><li>加载期间保留窗口。硬盘读取可能需要数分钟，可用「停止助手」取消。</li><li>本机聊天页打开后，输入一句中文。结束使用时点击「停止助手」。</li></ol>
-    <details><summary>选择模型、图片与编程增强模式</summary><p>在「高级选项」中选择自动、1.7B、4B、9B、27B 或手动选择 35B-A3B 试验档，再选自动、CPU 或 CUDA 后端，并可勾选「编程增强上下文」以扩大上下文（8192–16384 token）并启用 q8_0 KV 缓存量化。9B、27B 和 35B-A3B 需对应视觉组件方可使用图片。</p><p>遇到 GPU 启动问题，查看中文原因，点击「CPU 保底」使用 1.7B 纯 CPU 档。</p></details>
+    <details><summary>选择模型、图片与编程增强模式</summary><p>在「高级选项」中按本盘配置选择模型和后端。35B 属于选装项，部分设备只能携带。图片功能须有匹配的视觉投影和运行器，UD 9B 仅支持文字。上下文长度和缓存量化以实际启动配置为准。</p><p>遇到 GPU 启动问题，查看中文原因。若已装 CPU 运行器及 1.7B 权重，可点击「CPU 保底」。</p></details>
   </section>
   <section class="section" id="coding" aria-labelledby="coding-title">
-    <h2 id="coding-title">离线编程双引擎（Web 工作台 + 终端 CLI）</h2>
-    <p>启动本地模型后，可在启动器直接点击 <strong>「编程工作台」</strong>（<code>/coding/</code>）或 <strong>「Codex 终端」</strong>，亦可在硬盘根目录手动运行命令行入口：</p>
-    <ul>
-      <li><strong>KE 内置编程工作台与 CLI</strong>（适配 1.7B / 4B / 9B / 27B 全档位及纯 CPU）：请仅在可信工作区运行命令。功能包括RepoMap 索引、四级容错文件补丁、自动执行测试验证闭环与单轮检查点一键回滚；命令行可运行 <code class="filename">Start-KE-Code.cmd</code>。</li>
-      <li><strong>选装 OpenAI Codex CLI <code>0.169.0</code></strong>（建议 9B / 27B 档位使用）：配置与临时目录全数留在盘内 <code class="filename">user\codex-home</code> 与 <code class="filename">work\codex-temp</code>，支持运行 <code class="filename">Start-KE-Codex.cmd</code> 连接本机模型 <code>/v1/responses</code>。</li>
-    </ul>
+    <h2 id="coding-title">离线编程工作台</h2>
+    <p>启动本地模型后，在本机启动器点击 <strong>「编程工作台」</strong>（<code>/coding/</code>）。只在可信工作区运行命令。v0.3 的标准组装清单不含独立的 Codex CLI。</p>
   </section>
-  <section class="section" aria-labelledby="tools-title">
+  <section class="section" id="tools" aria-labelledby="tools-title">
     <h2 id="tools-title">展开盘内工具</h2>
-    <p>在启动器点击「百科与工具」或「编程工作台」，从本机首页选择下列入口。运行期间保持启动器打开。</p>
+    <p>在启动器点击「百科与工具」、「手机局域网共享」或「编程工作台」，从本机首页选择下列入口。运行期间保持启动器打开。</p>
     <div class="tools">
-      <article class="tool"><h3>浙江地图</h3><p>平移缩放查看道路、水系与居民点，按中文地名辨认位置。资料日期和覆盖范围显示在地图页。</p></article>
-      <article class="tool"><h3>中文维基</h3><p>通过本机 Kiwix 服务检索条目，打开正文与图片。每条资料保留来源和许可说明。</p></article>
-      <article class="tool"><h3>图片文字</h3><p>选择 PNG 或 JPEG，识别简体中文与英文，再导出文字。图片在本机浏览器处理。</p></article>
-      <article class="tool"><h3>录音转写</h3><p>在启动器点击「转写录音」，选择普通话 WAV，完成后保存 UTF-8 文本。</p></article>
+      <article class="tool"><h3>盘内引用问答（/ask/）</h3><p>零向量库离线 BM25 检索小册、离网能源与机构原文；未启动模型时直接返回原文证据卡，连接本机模型后带 <code>[证据N]</code> 出处回答并触发 Tier A 警示。</p></article>
+      <article class="tool"><h3>手机局域网共享（/lan/）</h3><p>启动器一键或 <code>ke-web --lan-readonly</code> 生成纯离线本地二维码，供手机只读浏览小册、地图、原文与检索，彻底阻断写入与 <code>/api/coding/*</code> 接口。</p></article>
+      <article class="tool"><h3>地区离线地图（WGS-84）</h3><p>4 GB 档不含地区底图。其他档位请先确认发布清单中的 <code>map_status</code> 为 <code>ready</code>，再按已装范围查地名和打印纸图。WGS-84 与 GCJ-02 坐标不可直接混用。</p></article>
+      <article class="tool"><h3>中文维基（按需懒启动）</h3><p>未点击百科前不占后台内存与电量；点击后按需启动本机 Kiwix 阅读器检索条目与图片，保留来源和许可说明。</p></article>
+      <article class="tool"><h3>图片文字（离线 OCR）</h3><p>选择 PNG 或 JPEG，识别简体中文与英文，再导出文字。图片在本机浏览器处理。</p></article>
+      <article class="tool"><h3>录音转写（需另装）</h3><p>v0.3 标准组装清单不含 Whisper 运行器及权重。只有另行配齐并通过验证的版本才能转写录音。</p></article>
     </div>
-    <p class="note">不能启动应用时，请打开根目录的 <a href="core/index.html">随身小册</a> 或 <a href="core/KE.txt">纯文本版</a>。</p>
+    <p class="note">不能启动应用时，请直接打开 <a href="core/index.html">随身小册</a>、<a href="offgrid-power/index.html">离网电力手册</a>、<a href="examples/powercalc/index.html">电力续航计算器</a>、<a href="core/locale-cn-card.html">本土应急电话与单位换算卡</a> 或 <a href="core/KE.txt">小册纯文本</a>。</p>
   </section>
   <section class="section" id="recover" aria-labelledby="recover-title">
     <h2 id="recover-title">遇到问题时</h2>
     <h3>模型加载或 GPU 启动失败</h3><p>查看启动器「运行详情」中的具体原因。可点击「CPU 保底」重试，或直接打开上方应急资料目录。可用内存不足时，先保存工作并关闭暂时不用的程序。</p>
     <h3>浏览器没有自动打开</h3><p>若启动器已显示本机地址，将 <code>http://127.0.0.1:端口/</code> 地址复制到浏览器。地址随本次启动生成，以窗口中显示的值为准。</p>
-    <h3>提示缺少文件或资料</h3><p>保留提示中的文件名，按发布清单检查该盘是否复制完整。查阅 盘根目录的 <code class="filename">THIRD-PARTY.md</code> 上游来源与条款说明及盘内资产清单。</p>
+    <h3>提示缺少文件或资料</h3><p>保留文件名，核对 <a href="release-manifest.json">发布清单</a> 的缺件记录。<code>complete=false</code> 表示组装尚不完整。查阅盘根 <a href="THIRD-PARTY.md">THIRD-PARTY.md</a> 和 <a href="LICENSE">LICENSE</a> 确认来源与许可范围。下载或验盘成功不代表已取得再分发授权。</p>
     <h3>准备拔出硬盘</h3><p>先停止正在运行的助手、转写和资料服务，关闭启动器，再使用系统的安全弹出功能。</p>
   </section>
   <section class="section" aria-labelledby="record-title">

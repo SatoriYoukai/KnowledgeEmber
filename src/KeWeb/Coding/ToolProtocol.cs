@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using KnowledgeEmber.Web;
 
 namespace KnowledgeEmber.Coding;
 
@@ -14,10 +15,11 @@ internal sealed record LlmEndpointInfo(bool Reachable, string Endpoint, string M
 
 internal static class ToolProtocol
 {
-    private static readonly Regex ThinkRegex = new(@"<think>(.*?)</think>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex QwenToolCallRegex = new(@"<tool_call>\s*(\{.*?\})\s*</tool_call>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex KeToolRegex = new(@"<ke_tool\s+name=[""']([a-zA-Z0-9_]+)[""']\s*>\s*(\{.*?\})\s*</ke_tool>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex KeEditRegex = new(@"<ke_edit\s+path=[""']([^""']+)[""']\s*>\s*<search>(.*?)</search>\s*<replace>(.*?)</replace>\s*</ke_edit>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly TimeSpan ParseTimeout = TimeSpan.FromSeconds(1);
+    private static readonly Regex ThinkRegex = new(@"<think>(.*?)</think>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled, ParseTimeout);
+    private static readonly Regex QwenToolCallRegex = new(@"<tool_call>\s*(\{.*?\})\s*</tool_call>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled, ParseTimeout);
+    private static readonly Regex KeToolRegex = new(@"<ke_tool\s+name=[""']([a-zA-Z0-9_]+)[""']\s*>\s*(\{.*?\})\s*</ke_tool>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled, ParseTimeout);
+    private static readonly Regex KeEditRegex = new(@"<ke_edit\s+path=[""']([^""']+)[""']\s*>\s*<search>(.*?)</search>\s*<replace>(.*?)</replace>\s*</ke_edit>", RegexOptions.Singleline | RegexOptions.IgnoreCase | RegexOptions.Compiled, ParseTimeout);
 
     internal static JsonArray BuildToolSchemas(bool allowEdit, bool allowShell)
     {
@@ -117,10 +119,13 @@ internal static class ToolProtocol
         }
     };
 
-    internal static async Task<LlmEndpointInfo> ProbeEndpointAsync(HttpClient http, string endpoint, CancellationToken ct)
+    internal static async Task<LlmEndpointInfo> ProbeEndpointAsync(
+        HttpClient http, string endpoint, CancellationToken ct, int? contextLimit = null)
     {
+        ct.ThrowIfCancellationRequested();
+        int fallback = contextLimit ?? 4096;
         if (!TryNormalizeLoopbackEndpoint(endpoint, out string baseUrl, out string error))
-            return new LlmEndpointInfo(false, endpoint, "", 4096, error);
+            return new LlmEndpointInfo(false, "", "", fallback, error);
 
         try
         {
@@ -130,11 +135,13 @@ internal static class ToolProtocol
                 string json = await propsResp.Content.ReadAsStringAsync(ct);
                 using var doc = JsonDocument.Parse(json);
                 var root = doc.RootElement;
-                int nCtx = 4096;
+                int nCtx = fallback;
                 if (root.TryGetProperty("default_generation_settings", out var dgs)
-                    && dgs.TryGetProperty("n_ctx", out var ctxProp) && ctxProp.TryGetInt32(out int parsedCtx) && parsedCtx > 0)
+                    && dgs.TryGetProperty("n_ctx", out var ctxProp) && ctxProp.TryGetInt32(out int parsedCtx))
                 {
-                    nCtx = parsedCtx;
+                    if (!ModelBinding.ValidContext(parsedCtx))
+                        return new LlmEndpointInfo(false, baseUrl, "", fallback, "模型上下文大小无效。");
+                    nCtx = Math.Min(contextLimit ?? parsedCtx, parsedCtx);
                 }
                 string alias = root.TryGetProperty("model_alias", out var ma) && ma.ValueKind == JsonValueKind.String
                     ? ma.GetString() ?? "local-model"
@@ -144,16 +151,22 @@ internal static class ToolProtocol
                     string mpVal = mp.GetString() ?? "";
                     if (!string.IsNullOrEmpty(mpVal)) alias = Path.GetFileName(mpVal);
                 }
+                if (string.IsNullOrWhiteSpace(alias) || alias.Length > 120
+                    || alias.IndexOfAny(['/', '\\', ':']) >= 0 || alias.Any(char.IsControl))
+                    alias = "local-model";
                 return new LlmEndpointInfo(true, baseUrl, alias, nCtx, $"已连接 ({alias}, n_ctx={nCtx})");
             }
+            if ((int)propsResp.StatusCode is >= 300 and < 400)
+                return new LlmEndpointInfo(false, baseUrl, "", fallback, "模型服务不允许重定向。");
             using var healthResp = await http.GetAsync(baseUrl + "/health", ct);
             if (healthResp.IsSuccessStatusCode)
-                return new LlmEndpointInfo(true, baseUrl, "local-model", 4096, "已连接 (/health 正常)");
-            return new LlmEndpointInfo(false, baseUrl, "", 4096, $"模型服务返回状态 {(int)healthResp.StatusCode}");
+                return new LlmEndpointInfo(true, baseUrl, "local-model", fallback, "已连接 (/health 正常)");
+            return new LlmEndpointInfo(false, baseUrl, "", fallback, $"模型服务返回状态 {(int)healthResp.StatusCode}");
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+        catch (Exception ex) when (!ct.IsCancellationRequested &&
+            ex is HttpRequestException or OperationCanceledException or JsonException or InvalidOperationException or IOException)
         {
-            return new LlmEndpointInfo(false, baseUrl, "", 4096, $"无法连接本地模型：{ex.Message}");
+            return new LlmEndpointInfo(false, baseUrl, "", fallback, "无法连接本机模型或读取其状态。");
         }
     }
 
@@ -163,22 +176,20 @@ internal static class ToolProtocol
         error = string.Empty;
         if (string.IsNullOrWhiteSpace(endpoint))
         {
-            error = "请提供本地模型服务地址（如 http://127.0.0.1:8080）。";
+            error = "未绑定本机模型，请在启动器中启动模型或为命令行指定 --endpoint。";
             return false;
         }
-        if (!Uri.TryCreate(endpoint.Trim(), UriKind.Absolute, out var uri)
-            || uri.Scheme != Uri.UriSchemeHttp
-            || uri.Host != "127.0.0.1"
-            || uri.Port <= 0
-            || !string.IsNullOrEmpty(uri.UserInfo))
+        // Keep the explicit /v1 spelling accepted by the CLI, with the same authority
+        // checks as the web launcher and no DNS or client-controlled path prefix.
+        string candidate = endpoint.Trim();
+        if (candidate.EndsWith("/v1/", StringComparison.OrdinalIgnoreCase)) candidate = candidate[..^4];
+        else if (candidate.EndsWith("/v1", StringComparison.OrdinalIgnoreCase)) candidate = candidate[..^3];
+        normalized = OfflineRagEndpoints.NormalizeLoopbackLlamaUrl(candidate) ?? "";
+        if (normalized.Length == 0)
         {
             error = "出于安全限制，仅允许访问 http://127.0.0.1:<端口>/ 本地模型端点。";
             return false;
         }
-        string cleanPath = uri.AbsolutePath.TrimEnd('/');
-        if (cleanPath.EndsWith("/v1", StringComparison.OrdinalIgnoreCase))
-            cleanPath = cleanPath[..^3];
-        normalized = $"{uri.Scheme}://{uri.Host}:{uri.Port}{cleanPath}";
         return true;
     }
 
@@ -189,8 +200,8 @@ internal static class ToolProtocol
         JsonArray tools,
         int maxTokens,
         bool sendNativeTools,
-        Action<string>? onTextDelta,
-        Action<string>? onReasoningDelta,
+        Func<string, Task>? onTextDelta,
+        Func<string, Task>? onReasoningDelta,
         CancellationToken ct)
     {
         var payload = new JsonObject
@@ -214,11 +225,8 @@ internal static class ToolProtocol
         req.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("text/event-stream"));
 
         using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
-        if (!resp.IsSuccessStatusCode)
-        {
-            string errBody = await resp.Content.ReadAsStringAsync(ct);
-            throw new InvalidOperationException($"模型接口错误 ({(int)resp.StatusCode})：{errBody}");
-        }
+        // Never include an upstream error body in exceptions, tool results or SSE.
+        resp.EnsureSuccessStatusCode();
 
         var contentSb = new StringBuilder();
         var reasoningSb = new StringBuilder();
@@ -228,6 +236,11 @@ internal static class ToolProtocol
         await using var stream = await resp.Content.ReadAsStreamAsync(ct);
         using var reader = new StreamReader(stream, Encoding.UTF8);
 
+        // The UI concatenates these channels separately. Neither a channel
+        // switch nor an intervening tool fragment ends the other channel's
+        // line. Dispose both tails even on cancellation or invalid JSON.
+        await using var text = new CodingTools.PathDeltaBuffer(onTextDelta);
+        await using var reasoning = new CodingTools.PathDeltaBuffer(onReasoningDelta);
         string? line;
         while ((line = await reader.ReadLineAsync(ct)) is not null)
         {
@@ -247,13 +260,13 @@ internal static class ToolProtocol
             {
                 string chunk = rc.GetString() ?? "";
                 reasoningSb.Append(chunk);
-                onReasoningDelta?.Invoke(chunk);
+                await reasoning.AppendAsync(chunk);
             }
             if (delta.TryGetProperty("content", out var ctEl) && ctEl.ValueKind == JsonValueKind.String)
             {
                 string chunk = ctEl.GetString() ?? "";
                 contentSb.Append(chunk);
-                onTextDelta?.Invoke(chunk);
+                await text.AppendAsync(chunk);
             }
             if (delta.TryGetProperty("tool_calls", out var tcs) && tcs.ValueKind == JsonValueKind.Array)
             {
@@ -276,6 +289,8 @@ internal static class ToolProtocol
             }
         }
 
+        await reasoning.FlushAsync();
+        await text.FlushAsync();
         string rawContent = contentSb.ToString();
         string extractedReasoning = reasoningSb.ToString();
         // Extract <think>...</think> if model embedded reasoning in content
@@ -297,9 +312,8 @@ internal static class ToolProtocol
             }
             catch (JsonException)
             {
-                // Preserve malformed payload inside _raw so caller sees diagnostic error instead of crash
-                using var errDoc = JsonDocument.Parse(JsonSerializer.Serialize(new { _parse_error = argText }));
-                parsedCalls.Add(new ParsedToolCall(entry.Id, entry.Name.Trim(), errDoc.RootElement.Clone()));
+                parsedCalls.Add(new ParsedToolCall(entry.Id, entry.Name.Trim(),
+                    JsonSerializer.SerializeToElement(new { _parse_error = true })));
             }
         }
 

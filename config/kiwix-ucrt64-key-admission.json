@@ -2,7 +2,7 @@
   "keyring_commit": "5d249077a0cfeec9dbf51515e5e01da413d28859",
   "keyring_sha256": "1257d4ccc536c53333445a618039af4c3ea3f56b96601de9af89151ea529c19a",
   "verification_time_utc": "2026-11-10T05:27:24.498548+00:00",
-  "gpg": "C:\\Program Files\\Git\\usr\\bin\\gpg.exe",
+  "gpg": "gpg.exe",
   "weak_key_signatures_enabled": false,
   "master_fingerprints": [
     "69985C5EB351011C78DF7F6D755B8182ACD22879",

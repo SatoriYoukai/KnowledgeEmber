@@ -21,6 +21,12 @@ SOURCES = {
     "resources/index.html": "reader/home.html",
     "core/index.html": "core/index.html",
     "core/KE.txt": "core/KE.txt",
+    "core/locale-cn-card.html": "core/locale-cn-card.html",
+    "offgrid-power/index.html": "offgrid-power/index.html",
+    "offgrid-power/OFFGRID-POWER.txt": "offgrid-power/OFFGRID-POWER.txt",
+    "examples/powercalc/index.html": "examples/powercalc/index.html",
+    "config/tier-a-rules.json": "config/tier-a-rules.json",
+    "LICENSE": "LICENSE",
     "THIRD-PARTY.md": "THIRD-PARTY.md",
 }
 for directory, names in (

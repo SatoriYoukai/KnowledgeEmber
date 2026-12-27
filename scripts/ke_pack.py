@@ -2,10 +2,12 @@
 
 import argparse
 import hashlib
+from html.parser import HTMLParser
 import importlib.util
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 import sys
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
 
@@ -18,6 +20,7 @@ else:
 
 HERE = Path(__file__).resolve().parent
 catalog = ke_plan.catalog
+mit_notice = ke_practice.mit_notice
 
 GUIDE = """# KE 公开输入取件封套
 
@@ -123,6 +126,7 @@ def contents():
                       f"| {r['download_count']} | {r['download_bytes']:,} |" for r in doc["plans"])
     modules = "、".join(sorted({a["module"] for a in doc["assets"].values()}))
     files = {
+        "LICENSE-MIT.txt": mit_notice(),
         "AGENTS.md": GUIDE.format(table=table, modules=modules).encode("utf-8"),
         "plans.json": (json.dumps(doc, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii"),
     }
@@ -158,13 +162,69 @@ FIRST = """智识火种 · 随身版
 """
 
 
+COMPANION_NAV_RE = re.compile(
+    r'\n?[ \t]*<nav\b[^>]*aria-label="同盘配套入口"[^>]*>.*?</nav>',
+    re.S,
+)
+
+
+class _HrefCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        mapping = dict(attrs)
+        if "id" in mapping:
+            self.ids.add(mapping["id"])
+        if tag == "a" and "href" in mapping:
+            self.hrefs.append(mapping["href"])
+
+
+def pocket_booklet(data):
+    """Strip full-drive companion links not present in the standalone pocket ZIP."""
+    text = data.replace(b"\r\n", b"\n").decode("utf-8")
+    return COMPANION_NAV_RE.sub("", text).encode("utf-8")
+
+
+def _verify_pocket_links(files):
+    """Ensure no HTML member in the standalone pocket ZIP links to a missing local file."""
+    members = set(files)
+    for name, payload in files.items():
+        if not name.endswith(".html"):
+            continue
+        parser = _HrefCollector()
+        parser.feed(payload.decode("utf-8"))
+        parser.close()
+        base = PurePosixPath(name).parent
+        for href in parser.hrefs:
+            if href.startswith("#"):
+                catalog.require(href[1:] in parser.ids, f"Broken fragment in pocket {name}: {href}")
+                continue
+            target_part = href.split("#", 1)[0].split("?", 1)[0]
+            resolved = []
+            for part in (base / target_part).parts:
+                if part in ("", "."):
+                    continue
+                if part == "..":
+                    catalog.require(bool(resolved), f"Broken relative link in pocket {name}: {href}")
+                    resolved.pop()
+                else:
+                    resolved.append(part)
+            joined = "/".join(resolved)
+            catalog.require(joined in members, f"Broken local link in pocket {name}: {href}")
+
+
 def pocket_contents():
     # Fixed paths only. Never walk a directory that could contain a person's completed ledgers.
     files = {"先读我.txt": FIRST.encode("utf-8")}
     for target, relative in POCKET.items():
         path = HERE.parent / relative
         catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked pocket input")
-        files[target] = path.read_bytes().replace(b"\r\n", b"\n")
+        raw = path.read_bytes().replace(b"\r\n", b"\n")
+        files[target] = pocket_booklet(raw) if target == "core/index.html" else raw
+    _verify_pocket_links(files)
     files["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {name}\n" for name, data in sorted(files.items())
     ).encode("utf-8")
@@ -172,7 +232,7 @@ def pocket_contents():
 
 
 def practice_contents():
-    files = {}
+    files = {"LICENSE-MIT.txt": mit_notice()}
     for name, relative in ke_practice.KIT.items():
         path = HERE.parent / relative
         catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked practice input")
@@ -208,7 +268,7 @@ def repair_contents():
     spec = importlib.util.spec_from_file_location("ke_ranges", HERE / "ke_ranges.py")
     ke_ranges = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ke_ranges)
-    files = {"AGENTS.md": REPAIR.encode("utf-8")}
+    files = {"AGENTS.md": REPAIR.encode("utf-8"), "LICENSE-MIT.txt": mit_notice()}
     for name, digest in ke_ranges.LOCKS.items():
         path = HERE.parent / name
         catalog.require(catalog.regular(path) and path.stat().st_nlink == 1, "Missing or linked source lock")

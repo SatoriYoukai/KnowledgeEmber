@@ -1,11 +1,14 @@
 """Offline tests for deterministic export and isolated operation of a KE fetch kit."""
 
 from contextlib import redirect_stderr, redirect_stdout
+import base64
 import copy
 import hashlib
+from html.parser import HTMLParser
 import io
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 import subprocess
 import sys
 import tempfile
@@ -51,7 +54,41 @@ class PocketTests(unittest.TestCase):
             self.assertEqual(pins, {n: hashlib.sha256(z.read(n)).hexdigest()
                                     for n in z.namelist() if n != "SHA256SUMS"})
             for target, relative in ke_pack.POCKET.items():
-                self.assertEqual(z.read(target), (ROOT / relative).read_bytes().replace(b"\r\n", b"\n"))
+                expected = (ROOT / relative).read_bytes().replace(b"\r\n", b"\n")
+                if target == "core/index.html":
+                    expected = ke_pack.pocket_booklet(expected)
+                self.assertEqual(z.read(target), expected)
+            booklet_html = z.read("core/index.html").decode("utf-8")
+            self.assertIn("KE v0.3", booklet_html)
+            self.assertNotIn("KE v0.2", booklet_html)
+            for missing_companion in ("locale-cn-card.html", "offgrid-power", "powercalc", "find.html"):
+                self.assertNotIn(missing_companion, booklet_html)
+            # Verify 0 broken links across all HTML members in pocket ZIP and intact CSP SHA-256.
+            members = set(z.namelist())
+            for html_name in (n for n in members if n.endswith(".html")):
+                doc = z.read(html_name).decode("utf-8")
+                parser = ke_pack._HrefCollector()
+                parser.feed(doc)
+                parser.close()
+                base = PurePosixPath(html_name).parent
+                for href in parser.hrefs:
+                    if href.startswith("#"):
+                        self.assertIn(href[1:], parser.ids, (html_name, href))
+                    else:
+                        parts = []
+                        for part in (base / href.split("#", 1)[0]).parts:
+                            if part in ("", "."):
+                                continue
+                            if part == "..":
+                                self.assertTrue(parts, (html_name, href))
+                                parts.pop()
+                            else:
+                                parts.append(part)
+                        self.assertIn("/".join(parts), members, (html_name, href))
+            script = re.findall(r"<script>(.*?)</script>", booklet_html, re.S)
+            self.assertEqual(len(script), 1)
+            csp_digest = base64.b64encode(hashlib.sha256(script[0].encode("utf-8")).digest()).decode("ascii")
+            self.assertIn(f"script-src 'sha256-{csp_digest}'", booklet_html)
             self.assertIn("不自动存档", z.read("先读我.txt").decode("utf-8"))
 
     def test_only_named_sources_are_included_and_existing_outputs_stay_untouched(self):
@@ -106,7 +143,7 @@ class FetchKitTests(unittest.TestCase):
             ke_pack.export(other)
         self.assertEqual(hashlib.sha256(other.read_bytes()).hexdigest(), self.meta["sha256"])
         with ZipFile(other) as z:
-            self.assertEqual(z.namelist(), sorted(["AGENTS.md", "SHA256SUMS", "plans.json",
+            self.assertEqual(z.namelist(), sorted(["AGENTS.md", "LICENSE-MIT.txt", "SHA256SUMS", "plans.json",
                                                    "ke_fetch.py", "ke_catalog.py", "ke_map_text.py"]))
             self.assertIsNone(z.testzip())
             for name in z.namelist():
@@ -267,7 +304,9 @@ class RepairKitTests(unittest.TestCase):
         self.assertEqual(raw, ke_pack.archive(repair=True))
         self.assertLess(len(raw), 500000)
         with ZipFile(io.BytesIO(raw)) as kit:
-            expected = {"AGENTS.md", "assets.json", "config/wiki-content-windows-x64.json", "SHA256SUMS"}
+            expected = {"AGENTS.md", "assets.json", "config/wiki-content-windows-x64.json", "SHA256SUMS",
+                        "LICENSE-MIT.txt"}
+            self.assertEqual(kit.read("LICENSE-MIT.txt"), ke_pack.mit_notice())
             expected.update("check/" + n + ".md" for n in
                             ("BLOCKS", "RANGES", "INTEGRITY", "RECOVER", "SALVAGE", "SALVAGE-XOR", "PARITY"))
             expected.update("check/ke_" + n + ".py" for n in

@@ -84,7 +84,8 @@ class EvalTests(unittest.TestCase):
         with patch.object(Path, "open", observed):
             report = EVAL.run(self.root, self.out)
             EVAL.run(self.root, second)
-        self.assertEqual(opened, {"core/KE.txt", "core/index.html", "find.html"})
+        # v0.3 core/ also contains the verified neutral China locale companion card.
+        self.assertEqual(opened, {"core/KE.txt", "core/index.html", "core/locale-cn-card.html", "find.html"})
         self.assertIsNone(report["service"])
         self.assertEqual(report["summary"]["state"], {"baseline": 12, "missing": 8})
         self.assertEqual(report["summary"]["retrieval"], {"passed": 8, "scored": 8})

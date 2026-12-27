@@ -1,6 +1,4 @@
-using System.Runtime.InteropServices;
 using System.Text;
-using Microsoft.Win32.SafeHandles;
 
 namespace KnowledgeEmber.Coding;
 
@@ -10,29 +8,40 @@ internal sealed class WorkspaceSandbox
     {
         "CON", "CONIN$", "CONOUT$", "PRN", "AUX", "NUL",
         "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
-        "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"
+        "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+        "COM¹", "COM²", "COM³", "LPT¹", "LPT²", "LPT³"
     };
 
     private static readonly string[] ImmutableKeDirs =
-        ["models", "runtimes", "resources", "licenses", "build-records", "sources"];
+        ["models", "runtimes", "resources", "licenses", "build-records", "sources",
+         "core", "config", "examples", "offgrid-power"];
 
     private readonly string keRoot;
     private readonly string defaultWorkspaceRoot;
     private string activeWorkspace;
+    private string? lastCustomWorkspace;
+    private int customSequence;
+    private long workspaceVersion = 1;
     private readonly object sync = new();
 
     internal WorkspaceSandbox(string keRoot, string? initialWorkspace = null)
     {
         this.keRoot = Path.TrimEndingDirectorySeparator(Path.GetFullPath(keRoot));
         defaultWorkspaceRoot = Path.Combine(this.keRoot, "user", "workspace");
-        Directory.CreateDirectory(defaultWorkspaceRoot);
+        CreateCheckedDirectory(defaultWorkspaceRoot);
         if (!string.IsNullOrWhiteSpace(initialWorkspace))
         {
             activeWorkspace = ValidateWorkspaceRoot(initialWorkspace);
+            if (!IsSameOrSubpath(activeWorkspace, defaultWorkspaceRoot))
+            {
+                lastCustomWorkspace = activeWorkspace;
+                customSequence++;
+            }
         }
         else
         {
             string starter = Path.Combine(defaultWorkspaceRoot, "demo-python-cli");
+            ValidateWorkspaceRoot(starter);
             if (!Directory.Exists(starter))
                 SeedStarterFiles(starter, "python-cli");
             activeWorkspace = starter;
@@ -41,18 +50,104 @@ internal sealed class WorkspaceSandbox
 
     internal string KeRoot => keRoot;
     internal string DefaultWorkspaceRoot => defaultWorkspaceRoot;
+    internal long WorkspaceVersion { get { lock (sync) return workspaceVersion; } }
     internal string ActiveWorkspace
-    {
-        get { lock (sync) return activeWorkspace; }
-    }
-
-    internal string TempWorkDir
     {
         get
         {
-            string dir = Path.Combine(keRoot, "work", "coding-exec-temp");
-            Directory.CreateDirectory(dir);
-            return dir;
+            string current;
+            lock (sync) current = activeWorkspace;
+            return CheckedRoot(current);
+        }
+    }
+
+    private static string CheckedRoot(string path)
+    {
+        // The workspace or checkpoint directory may have become a junction.
+        CheckNoReparsePoints(Path.Combine(path, ".ke-harness", "checkpoints"));
+        return path;
+    }
+
+    internal Context Capture() => new(this);
+
+    // No reference to the selector survives construction. Every operation rechecks
+    // the same absolute root, even if the active project has since changed.
+    internal sealed class Context
+    {
+        private readonly string workspaceRoot;
+        internal string KeRoot { get; }
+
+        internal string WorkspaceId { get; }
+        internal long WorkspaceVersion { get; }
+
+        internal Context(WorkspaceSandbox sandbox)
+        {
+            KeRoot = sandbox.KeRoot;
+            lock (sandbox.sync)
+            {
+                workspaceRoot = CheckedRoot(sandbox.activeWorkspace);
+                WorkspaceId = sandbox.WorkspaceId(workspaceRoot);
+                WorkspaceVersion = sandbox.workspaceVersion;
+            }
+        }
+
+        internal string WorkspaceRoot => CheckedRoot(workspaceRoot);
+        internal string CheckpointsRoot => Path.Combine(WorkspaceRoot, ".ke-harness", "checkpoints");
+
+        internal string TempWorkDir
+        {
+            get
+            {
+                string dir = Path.Combine(KeRoot, "work", "coding-exec-temp");
+                CreateCheckedDirectory(dir);
+                return dir;
+            }
+        }
+
+        internal (string RelativePath, string FullPath) ResolveSafePath(string relativePath, bool allowMissingLeaf = false)
+        {
+            if (string.IsNullOrWhiteSpace(relativePath))
+                throw new ArgumentException("路径不能为空。");
+            string cleaned = relativePath.Trim().Replace('\\', '/').TrimStart('/');
+            if (cleaned == "." || cleaned == "./")
+                return (".", WorkspaceRoot);
+            if (cleaned.Contains(':') || Path.IsPathRooted(relativePath.Trim()))
+                throw new ArgumentException($"仅允许工作区内的相对路径：{relativePath}");
+            string[] segments = cleaned.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length == 0)
+                return (".", WorkspaceRoot);
+            foreach (string seg in segments)
+            {
+                if (seg == "." || seg == ".." || !ValidSegment(seg))
+                    throw new ArgumentException($"非法路径片段：{seg}");
+            }
+            if (segments[0].Equals(".ke-harness", StringComparison.OrdinalIgnoreCase))
+                throw new UnauthorizedAccessException("禁止直接读写内部检查点目录 .ke-harness。");
+
+            string root = WorkspaceRoot;
+            CreateCheckedDirectory(root);
+            string full = Path.GetFullPath(Path.Combine([root, .. segments]));
+            if (!IsSameOrSubpath(full, root))
+                throw new UnauthorizedAccessException("路径越界，超出工作区。");
+
+            CheckNoReparsePoints(full);
+            if (!allowMissingLeaf && !File.Exists(full) && !Directory.Exists(full))
+                throw new FileNotFoundException($"路径不存在：{cleaned}", full);
+            return (string.Join('/', segments), full);
+        }
+    }
+
+    // The browser can reselect the last custom folder, but never needs its host path.
+    // ':' cannot be part of a Windows directory name, so IDs cannot shadow a local project.
+    internal string WorkspaceId(string path)
+    {
+        if (IsSameOrSubpath(path, defaultWorkspaceRoot))
+            return Path.GetRelativePath(defaultWorkspaceRoot, path).Replace('\\', '/');
+        lock (sync)
+        {
+            if (!path.Equals(lastCustomWorkspace, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("自定义工作区已切换。");
+            return $"自定义:{customSequence}";
         }
     }
 
@@ -60,37 +155,51 @@ internal sealed class WorkspaceSandbox
     {
         if (string.IsNullOrWhiteSpace(pathOrName))
             throw new ArgumentException("工作区路径不能为空。");
-        string candidate = Path.IsPathRooted(pathOrName.Trim())
-            ? pathOrName.Trim()
-            : Path.Combine(defaultWorkspaceRoot, pathOrName.Trim());
+        string target = pathOrName.Trim();
+        if (target.StartsWith("自定义:", StringComparison.Ordinal))
+        {
+            lock (sync)
+            {
+                if (lastCustomWorkspace is null || target != $"自定义:{customSequence}")
+                    throw new ArgumentException("自定义工作区已切换。");
+                target = lastCustomWorkspace;
+            }
+        }
+        string candidate = Path.IsPathRooted(target) ? target : Path.Combine(defaultWorkspaceRoot, target);
         string validated = ValidateWorkspaceRoot(candidate);
-        Directory.CreateDirectory(validated);
-        lock (sync) activeWorkspace = validated;
+        CreateCheckedDirectory(validated);
+        lock (sync)
+        {
+            if (!IsSameOrSubpath(validated, defaultWorkspaceRoot) &&
+                !validated.Equals(lastCustomWorkspace, StringComparison.OrdinalIgnoreCase))
+            {
+                lastCustomWorkspace = validated;
+                customSequence++;
+            }
+            workspaceVersion = checked(workspaceVersion + 1);
+            activeWorkspace = validated;
+        }
         return validated;
     }
 
     internal List<object> ListWorkspaces()
     {
-        Directory.CreateDirectory(defaultWorkspaceRoot);
+        CreateCheckedDirectory(defaultWorkspaceRoot);
         string current = ActiveWorkspace;
         var list = new List<object>();
+        bool listed = false;
         foreach (string dir in Directory.GetDirectories(defaultWorkspaceRoot).OrderBy(d => d, StringComparer.OrdinalIgnoreCase))
         {
             string name = Path.GetFileName(dir);
-            if (name.StartsWith('.')) continue;
-            list.Add(new
-            {
-                name,
-                path = dir,
-                active = dir.Equals(current, StringComparison.OrdinalIgnoreCase)
-            });
+            if (name.StartsWith('.') || (File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0) continue;
+            bool active = dir.Equals(current, StringComparison.OrdinalIgnoreCase);
+            list.Add(new { name, path = name, active });
+            listed |= active;
         }
-        if (!list.Any() || !current.StartsWith(defaultWorkspaceRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        if (!listed)
         {
-            if (!current.StartsWith(defaultWorkspaceRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
-            {
-                list.Insert(0, new { name = Path.GetFileName(current) + " (自定义)", path = current, active = true });
-            }
+            string id = WorkspaceId(current);
+            list.Insert(0, new { name = id, path = id, active = true });
         }
         return list;
     }
@@ -108,13 +217,17 @@ internal sealed class WorkspaceSandbox
         if (Directory.Exists(dir) && Directory.EnumerateFileSystemEntries(dir).Any())
             throw new InvalidOperationException($"目录已存在且非空：{cleanName}");
         SeedStarterFiles(dir, templateId);
-        lock (sync) activeWorkspace = dir;
+        lock (sync)
+        {
+            workspaceVersion = checked(workspaceVersion + 1);
+            activeWorkspace = dir;
+        }
         return dir;
     }
 
     private static void SeedStarterFiles(string dir, string templateId)
     {
-        Directory.CreateDirectory(dir);
+        CreateCheckedDirectory(dir);
         switch ((templateId ?? "python-cli").Trim().ToLowerInvariant())
         {
             case "web-tool":
@@ -159,13 +272,7 @@ namespace KeStarterApp
     }
 }
 """);
-                WriteUtf8AtomicStatic(Path.Combine(dir, "build-and-test.cmd"),
-"""
-@echo off
-setlocal
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe -nologo -out:app.exe Program.cs || exit /b 1
-app.exe || exit /b 1
-""");
+                WriteUtf8AtomicStatic(Path.Combine(dir, "build-and-test.cmd"), FrameworkBuildScript());
                 break;
 
             default:
@@ -196,9 +303,33 @@ if __name__ == "__main__":
     unittest.main()
 """);
                 WriteUtf8AtomicStatic(Path.Combine(dir, "README.md"),
-                    "# 离线 Python 示例工作区\n\n运行测试：`python -m unittest discover`\n");
+                    "# 离线 Python 示例工作区\n\n运行测试：`python -B -m unittest discover`\n");
                 break;
         }
+    }
+
+    private static string FrameworkBuildScript()
+    {
+        // Resolve the system directory when creating the project. Neither the
+        // working directory, PATH nor an environment override can supply csc.
+        const string header = "@echo off\r\nsetlocal DisableDelayedExpansion\r\n";
+        string windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+        if (Path.IsPathFullyQualified(windows) && windows.IndexOfAny(['%', '"', '\r', '\n']) < 0)
+        {
+            foreach (string relative in new[]
+            {
+                @"Microsoft.NET\Framework64\v4.0.30319\csc.exe",
+                @"Microsoft.NET\Framework\v4.0.30319\csc.exe"
+            })
+            {
+                string compiler = Path.Combine(windows, relative);
+                if (!File.Exists(compiler)) continue;
+                CheckNoReparsePoints(compiler);
+                return header + $"\"{compiler}\" -nologo -out:app.exe Program.cs || exit /b 1\r\n"
+                    + @".\app.exe || exit /b 1" + "\r\n";
+            }
+        }
+        return header + "echo System .NET Framework 4 compiler unavailable.\r\nexit /b 1\r\n";
     }
 
     internal string ValidateWorkspaceRoot(string candidate)
@@ -207,91 +338,78 @@ if __name__ == "__main__":
         string? root = Path.GetPathRoot(full);
         if (string.IsNullOrEmpty(root) || full.Equals(Path.TrimEndingDirectorySeparator(root), StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("不能直接将磁盘根目录作为工作区。");
+        if (full.StartsWith(@"\\?\", StringComparison.Ordinal) || full.StartsWith(@"\\.\", StringComparison.Ordinal)
+            || full[root.Length..].Split(Path.DirectorySeparatorChar).Any(seg => !ValidSegment(seg)))
+            throw new ArgumentException("工作区路径无效。");
         string winDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
         if (!string.IsNullOrEmpty(winDir) && IsSameOrSubpath(full, winDir))
             throw new UnauthorizedAccessException("禁止将系统 Windows 目录作为工作区。");
         string progFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         if (!string.IsNullOrEmpty(progFiles) && IsSameOrSubpath(full, progFiles))
             throw new UnauthorizedAccessException("禁止将 Program Files 目录作为工作区。");
-        if (full.Equals(keRoot, StringComparison.OrdinalIgnoreCase))
-            throw new UnauthorizedAccessException("禁止将 KE 根目录直接作为可写工作区，请使用 user/workspace 子目录。");
+        if (IsSameOrSubpath(keRoot, full))
+            throw new UnauthorizedAccessException("禁止将 KE 根目录或其上级作为可写工作区，请使用 user/workspace 子目录。");
         foreach (string imm in ImmutableKeDirs)
         {
             string immPath = Path.Combine(keRoot, imm);
             if (IsSameOrSubpath(full, immPath))
                 throw new UnauthorizedAccessException($"禁止修改 KE 受保护的盘内目录：{imm}");
         }
-        CheckNoReparsePoints(full);
+        CheckNoReparsePoints(Path.Combine(full, ".ke-harness", "checkpoints"));
         return full;
     }
 
-    internal (string RelativePath, string FullPath) ResolveSafePath(string relativePath, bool allowMissingLeaf = false)
+    internal static string ReadUtf8(string fullPath) =>
+        RetryUsb(() =>
+        {
+            CheckNoReparsePoints(fullPath);
+            return File.ReadAllText(fullPath, new UTF8Encoding(false));
+        });
+
+    internal static byte[] ReadBytes(string fullPath) =>
+        RetryUsb(() =>
+        {
+            CheckNoReparsePoints(fullPath);
+            return File.ReadAllBytes(fullPath);
+        });
+
+    // File.Exists hides access and I/O failures. Those must never be recorded
+    // as a new file, since undo would then delete the original.
+    internal static byte[]? ReadOptionalBytes(string fullPath)
     {
-        if (string.IsNullOrWhiteSpace(relativePath))
-            throw new ArgumentException("路径不能为空。");
-        string cleaned = relativePath.Trim().Replace('\\', '/').TrimStart('/');
-        if (cleaned == "." || cleaned == "./")
-            return (".", ActiveWorkspace);
-        if (cleaned.Contains(':') || Path.IsPathRooted(relativePath.Trim()))
-            throw new ArgumentException($"仅允许工作区内的相对路径：{relativePath}");
-        string[] segments = cleaned.Split('/', StringSplitOptions.RemoveEmptyEntries);
-        if (segments.Length == 0)
-            return (".", ActiveWorkspace);
-        foreach (string seg in segments)
-        {
-            if (seg == "." || seg == ".." || !ValidSegment(seg))
-                throw new ArgumentException($"非法路径片段：{seg}");
-        }
-        if (segments[0].Equals(".ke-harness", StringComparison.OrdinalIgnoreCase))
-            throw new UnauthorizedAccessException("禁止直接读写内部检查点目录 .ke-harness。");
-
-        string root = ActiveWorkspace;
-        Directory.CreateDirectory(root);
-        CheckNoReparsePoints(root);
-        string full = Path.GetFullPath(Path.Combine([root, .. segments]));
-        if (!IsSameOrSubpath(full, root))
-            throw new UnauthorizedAccessException("路径越界，超出工作区。");
-
-        string current = root;
-        for (int i = 0; i < segments.Length; i++)
-        {
-            current = Path.Combine(current, segments[i]);
-            bool isLast = i == segments.Length - 1;
-            if (File.Exists(current) || Directory.Exists(current))
-            {
-                if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
-                    throw new UnauthorizedAccessException("工作区内禁止跟踪符号链接或目录联接。");
-            }
-            else if (!allowMissingLeaf || !isLast)
-            {
-                if (!allowMissingLeaf)
-                    throw new FileNotFoundException($"路径不存在：{cleaned}", full);
-            }
-        }
-        return (string.Join('/', segments), full);
+        try { return ReadBytes(fullPath); }
+        catch (FileNotFoundException) { return null; }
+        catch (DirectoryNotFoundException) { return null; }
     }
 
-    internal static string ReadUtf8(string fullPath) =>
-        RetryUsb(() => File.ReadAllText(fullPath, new UTF8Encoding(false)));
+    internal static void WriteUtf8Atomic(string fullPath, string content, bool retryAllIo = false) =>
+        RetryUsb(() => WriteUtf8AtomicStatic(fullPath, content), retryAllIo);
 
-    internal static void WriteUtf8Atomic(string fullPath, string content) =>
-        RetryUsb(() => WriteUtf8AtomicStatic(fullPath, content));
+    internal static void WriteUtf8AtomicStatic(string fullPath, string content) =>
+        WriteAtomic(fullPath, file => file.Write(Encoding.UTF8.GetBytes(content)));
 
-    internal static void WriteUtf8AtomicStatic(string fullPath, string content)
+    internal static void WriteBytesAtomic(string fullPath, byte[] bytes) =>
+        RetryUsb(() => WriteAtomic(fullPath, file => file.Write(bytes)));
+
+    // A journal generation is immutable, including if another writer races creation.
+    internal static void CreateBytesAtomic(string fullPath, byte[] bytes) =>
+        RetryUsb(() => WriteAtomic(fullPath, file => file.Write(bytes), replaceExisting: false));
+
+    private static void WriteAtomic(string fullPath, Action<FileStream> write, bool replaceExisting = true)
     {
         string? parent = Path.GetDirectoryName(fullPath);
         if (!string.IsNullOrEmpty(parent))
-            Directory.CreateDirectory(parent);
+            CreateCheckedDirectory(parent);
+        CheckNoReparsePoints(fullPath);
         string tmp = Path.Combine(parent ?? ".", $".{Path.GetFileName(fullPath)}.{Guid.NewGuid():N}.ke-tmp");
         try
         {
-            byte[] bytes = new UTF8Encoding(false).GetBytes(content);
             using (var fs = new FileStream(tmp, FileMode.CreateNew, FileAccess.Write, FileShare.None, 64 * 1024, FileOptions.WriteThrough))
             {
-                fs.Write(bytes, 0, bytes.Length);
+                write(fs);
                 fs.Flush(true);
             }
-            if (File.Exists(fullPath))
+            if (replaceExisting && File.Exists(fullPath))
                 File.Replace(tmp, fullPath, null, ignoreMetadataErrors: true);
             else
                 File.Move(tmp, fullPath);
@@ -302,40 +420,51 @@ if __name__ == "__main__":
         }
     }
 
-    internal static T RetryUsb<T>(Func<T> action)
+    internal static T RetryUsb<T>(Func<T> action, bool retryAllIo = false)
     {
-        int[] delaysMs = [250, 750, 2000];
+        int[] delaysMs = [50, 250, 750, 2000];
         for (int attempt = 0; ; attempt++)
         {
             try { return action(); }
-            catch (IOException ex) when (attempt < delaysMs.Length && IsTransientUsbHResult(ex.HResult))
+            catch (IOException ex) when (attempt < delaysMs.Length && (retryAllIo || IsTransientUsbHResult(ex.HResult)))
             {
                 Thread.Sleep(delaysMs[attempt]);
             }
         }
     }
 
-    internal static void RetryUsb(Action action) => RetryUsb<int>(() => { action(); return 0; });
+    internal static void RetryUsb(Action action, bool retryAllIo = false) =>
+        RetryUsb<int>(() => { action(); return 0; }, retryAllIo);
 
     private static bool IsTransientUsbHResult(int hr)
     {
         int win32 = hr & 0xFFFF;
-        return win32 is 21 or 55 or 64 or 433 or 1117;
+        return win32 is 21 or 32 or 33 or 55 or 64 or 433 or 1117 or 1175;
     }
 
-    private static void CheckNoReparsePoints(string path)
+    private static void CreateCheckedDirectory(string path)
     {
-        string? cur = path;
-        while (!string.IsNullOrEmpty(cur))
+        CheckNoReparsePoints(path);
+        Directory.CreateDirectory(path);
+        CheckNoReparsePoints(path);
+    }
+
+    internal static void CheckNoReparsePoints(string path)
+    {
+        // Inspect parents first. File.Exists would hide a dangling link and
+        // could traverse a parent junction before we get to inspect it.
+        string full = Path.GetFullPath(path);
+        string current = Path.GetPathRoot(full)!;
+        foreach (string part in full[current.Length..].Split(Path.DirectorySeparatorChar))
         {
-            if (Directory.Exists(cur) || File.Exists(cur))
+            current = Path.Combine(current, part);
+            try
             {
-                if ((File.GetAttributes(cur) & FileAttributes.ReparsePoint) != 0)
-                    throw new UnauthorizedAccessException($"路径包含符号链接或联接点：{cur}");
+                if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+                    throw new UnauthorizedAccessException("工作区禁止使用符号链接或目录联接。");
             }
-            string? parent = Path.GetDirectoryName(cur);
-            if (parent == cur) break;
-            cur = parent;
+            catch (FileNotFoundException) { return; }
+            catch (DirectoryNotFoundException) { return; }
         }
     }
 

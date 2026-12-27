@@ -20,6 +20,8 @@ else:
         sys.path.pop(0)
 
 
+SEED_LIMIT = 350_000
+
 GUIDE = """# 智识火种 · 静态直取版复原种子
 
 先比对你从可信渠道另存的种子 ZIP SHA-256。只有整包摘要一致且来源可信时才解压和运行脚本。
@@ -32,7 +34,7 @@ GUIDE = """# 智识火种 · 静态直取版复原种子
 python -I -B seed/ke_sow.py plan --cache assets
 python -I -B seed/ke_sow.py fetch --cache assets --budget-bytes 37903022
 python -I -B seed/ke_sow.py verify --cache assets
-python -I -B seed/ke_sow.py build --cache assets --out KE-v0.2-static-direct.zip
+python -I -B seed/ke_sow.py build --cache assets --out KE-v0.3-static-direct.zip
 ~~~
 
 1. plan 只读。先确认十件公开 PDF 的来源、用途、授权、remaining_bytes 和可用空间。
@@ -41,15 +43,19 @@ python -I -B seed/ke_sow.py build --cache assets --out KE-v0.2-static-direct.zip
    预算限制本次读取的文件载荷，网络协议、代理和重试另计。中断后再 plan，按剩余授权预算续传。
    不要并发操作，不要关闭 TLS 验证或更改 URL、哈希和大小。无法取得原版本就按缺失处理。
 3. 已有完好输入时可跳过 fetch。缓存仅放这十项，命名见 plan 的 cache，文件内容均须通过 verify。
-4. build 全程离线，把已有的 18 份模板和十件原文组合为 28 项 ZIP。输出必须是尚不存在的新文件。
-   成品应为 38,069,767 字节，SHA-256 应为
-   1066b6f4b247c424e2ceb0d8c448c99d075f171805e44f619aa18393d24cbb1f。
+4. build 全程离线，把已有的 22 份模板（含小册、本土换算卡、离网电力手册与计算器）和十件原文组合为 32 项 ZIP。输出必须是尚不存在的新文件。
+   成品应为 {size:,} 字节，SHA-256 应为
+   {digest}。
    独立复核后再解压，在新目录里从 index.html 或 KE.txt 开始。不要执行下载件。
 
 若有未知文件、锁、错误摘要或不可续传的断点，保留现场并换干净目录核实。
 种子只还原固定的 static-direct 个人副本，未包含另行生成的印刷附件。内容适用性、许可和分发资格另行复核。
 distribution_blocked 表示未放行对外分发。不要将成品上传或分享给第三方。
 """
+
+
+def recipient_guide():
+    return GUIDE.format(size=sow.TARGET_SIZE, digest=sow.TARGET_SHA).encode("utf-8")
 
 
 def source_templates(path):
@@ -63,7 +69,7 @@ def source_templates(path):
         sow.require(digest.hexdigest() == sow.TARGET_SHA, "Untrusted direct ZIP digest")
         with ZipFile(source) as archive:
             sow.require(not archive.comment and archive.namelist() == sorted(sow.MEMBERS),
-                        "Expected exactly the 28 direct-edition members in canonical order")
+                        "Expected exactly the 32 direct-edition members in canonical order")
             for info in archive.infolist():
                 sow.require(info.orig_filename == info.filename and not info.extra and not info.comment and
                             info.flag_bits == 0 and info.compress_type == ZIP_STORED and
@@ -116,7 +122,9 @@ def _checkout_templates():
     manuals = _checkout_module("prepare-manuals.py")
     search = _checkout_module("ke_search.py")
     templates = {name: _direct_page(name) for name in ("index.html", "KE.txt")}
-    for name in ("core/index.html", "core/KE.txt"):
+    for name in ("core/index.html", "core/KE.txt", "core/locale-cn-card.html",
+                 "offgrid-power/index.html", "offgrid-power/OFFGRID-POWER.txt",
+                 "examples/powercalc/index.html"):
         templates[name] = sow.read_small(HERE.parent / name)
 
     pages, catalog = manuals.pdf_only_templates()
@@ -151,7 +159,13 @@ def _checkout_templates():
 
 def _seed_files(templates, doc):
     files = {"template/" + name: data for name, data in templates.items()}
-    files["AGENTS.md"] = GUIDE.encode("utf-8")
+    license_text = sow.read_small(HERE.parent / "LICENSE").decode("utf-8").replace("\r\n", "\n")
+    start = license_text.index("## 1. Layer 0")
+    files["LICENSE-MIT.txt"] = (license_text[start:license_text.index("\n---", start)].strip() + "\n").encode()
+    notice = files["LICENSE-MIT.txt"]
+    sow.require(len(notice) == 1_491 and sha256(notice).hexdigest() ==
+                "b87eb149349738efb3350ec8c846e0c85eadf7d2bc86c0c30744fcbe6d98ed2f", "Untrusted MIT notice")
+    files["AGENTS.md"] = recipient_guide()
     sow.require(sha256(files["AGENTS.md"]).hexdigest() == sow.GUIDE_SHA,
                 "Review the changed recipient instructions before exporting.")
     files["seed.json"] = sow.encode(doc)
@@ -169,17 +183,25 @@ def contents(direct):
 
 
 def _archive(files):
+    sow.require(sum(map(len, files.values())) < SEED_LIMIT, "Expanded seed must be < 350,000 B")
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as archive:
         for name, data in sorted(files.items()):
             archive.writestr(sow.zip_info(name), data, compress_type=ZIP_DEFLATED, compresslevel=9)
-    return buffer.getvalue()
+    raw = buffer.getvalue()
+    sow.require(len(raw) < SEED_LIMIT, "Seed ZIP must be < 350,000 B")
+    return raw
 
 
 def from_source() -> bytes:
     """Return the pinned seed recipe, without accessing or verifying any of its ten PDFs."""
     templates = _checkout_templates()
     return _archive(_seed_files(templates, sow.recipe(templates)))
+
+
+def from_direct(direct) -> bytes:
+    """Return the same seed from a verified, complete direct edition."""
+    return _archive(contents(direct))
 
 
 def _publish(raw, target):
@@ -196,16 +218,15 @@ def _publish(raw, target):
 def make(direct, out=None):
     direct = sow.local(direct)
     target = sow.new_zip(out, direct) if out is not None else None
-    files = contents(direct)
-    raw = _archive(files)
+    raw = from_direct(direct)
     digest = _publish(raw, target)
-    return dict(files=len(files), bytes=len(raw), sha256=digest, download_count=len(sow.PDFS),
+    return dict(files=len(sow.SEED_FILES), bytes=len(raw), sha256=digest, download_count=len(sow.PDFS),
                 download_bytes=sow.PDF_TOTAL, target_sha256=sow.TARGET_SHA,
                 distribution_status="distribution_blocked")
 
 
 def _source_report(out):
-    inputs = [HERE, *(HERE.parent / name for name in ("static-reader", "core", "practice", "examples"))]
+    inputs = [HERE, *(HERE.parent / name for name in ("static-reader", "core", "practice", "examples", "offgrid-power"))]
     target = sow.new_zip(out, *inputs) if out is not None else None
     raw = from_source()
     digest = _publish(raw, target)

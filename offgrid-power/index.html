@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>离网电力与冷存韧性手册 · 智识火种 KE</title>
+<style>*{box-sizing:border-box}:root{color-scheme:light;--bg:#f1f0e9;--paper:#fffef9;--ink:#182e2c;--muted:#4a5f59;--pine:#13584b;--pine-soft:#e8f1ec;--ember:#9a3e17;--ember-soft:#f9efe1;--danger:#9f1d1d;--danger-bg:#fdf1f0;--line:#b4c4bc}html{background:var(--bg);color:var(--ink);font:100%/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}body{max-width:68rem;margin:auto;padding:1.8rem 1.5rem 3.5rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}h1,h2,h3,p,ul,ol{margin:0}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;line-height:1.3}h1{font-size:clamp(1.85rem,4.5vw,2.55rem);margin:.35rem 0 .45rem}h2{font-size:1.48rem;color:var(--ink);margin-bottom:.6rem}h3{font-size:1.08rem;color:var(--pine);margin:1.15rem 0 .4rem}p+p,p+ul,p+ol,ul+p,ol+p,table+p,.callout+p{margin-top:.65rem}ul,ol{padding-left:1.45rem}li{margin:.32rem 0}a{color:var(--pine);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}code{font:.93em/1.45 Consolas,ui-monospace,monospace;background:#eceee7;padding:.08em .32em;border-radius:.2rem}.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem 1.1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);font-size:.92rem}.mast strong{color:var(--ember);letter-spacing:.16em;font-size:1.05rem}.mast nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.mast a{text-decoration:none;font-weight:600}.mast a:hover{text-decoration:underline}.hero{margin-top:1.1rem;background:#163c37;color:#fffdf5;padding:1.5rem 1.7rem;border-radius:.75rem}.hero .eyebrow{color:#ffd3a1;font:700 .83rem/1.4 Consolas,monospace;letter-spacing:.08em}.hero p{margin-top:.5rem;color:#e8f1ed;max-width:54rem}.toc{margin:1.1rem 0;padding:.95rem 1.15rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem}.toc strong{display:block;margin-bottom:.45rem;font-size:.95rem;color:var(--muted)}.toc nav{display:flex;flex-wrap:wrap;gap:.45rem .7rem}.toc a{display:inline-block;padding:.28rem .72rem;border:1px solid #96ada3;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:600;background:#fafbf7}.toc a:hover{background:var(--pine-soft)}.danger-box{margin:1.2rem 0;padding:1.1rem 1.3rem;background:var(--danger-bg);border:2px solid var(--danger);border-left-width:6px;border-radius:.5rem}.danger-box h2{color:var(--danger);font-size:1.25rem;margin-bottom:.45rem}.danger-box li strong{color:#7a1414}.callout{margin:.9rem 0;padding:.85rem 1.05rem;background:var(--ember-soft);border-left:4px solid var(--ember);border-radius:.3rem}.callout.tip{background:var(--pine-soft);border-left-color:var(--pine)}.callout strong{display:block;margin-bottom:.2rem}section.chapter{margin-top:1.45rem;padding:1.45rem 1.7rem;background:var(--paper);border-top:4px solid var(--pine);border-radius:.35rem}.formula{margin:.75rem 0;padding:.7rem .95rem;background:#f2f5f2;border:1px solid var(--line);border-radius:.35rem;font:600 .95rem/1.6 Consolas,ui-monospace,monospace}.table-wrap{overflow-x:auto;margin:.8rem 0;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;min-width:38rem;font-size:.92rem}th,td{border:1px solid #9eb2aa;padding:.4rem .45rem;text-align:left;vertical-align:top}th{background:#e8f0eb;font-weight:700;color:#163732}tbody tr:nth-child(even){background:#fafbf7}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.85rem 0}.card{padding:1rem 1.15rem;background:#f8faf6;border:1px solid var(--line);border-radius:.45rem}.card h3{margin-top:0}footer{margin-top:1.8rem;padding-top:.9rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}@media (max-width:720px){body{padding:1rem .75rem 2.2rem}.hero,section.chapter{padding:1.1rem .95rem}.grid-2{grid-template-columns:1fr}table{font-size:.85rem;min-width:30rem}th,td{padding:.35rem .4rem}}@page{size:A4 portrait;margin:13mm 14mm}@media print{html,body{background:#fff;color:#000;font-size:10.2pt;line-height:1.5;max-width:none;padding:0}.mast,.toc,.no-print{display:none !important}.hero{background:#fff;color:#000;border:2px solid #000;border-radius:0;padding:.7rem .9rem}.hero .eyebrow,.hero p{color:#000}.danger-box{background:#fff;border:2px solid #000;border-left-width:6px}.danger-box h2,.danger-box li strong{color:#000}section.chapter{border-top:2pt solid #000;padding:.7rem 0;background:#fff;break-inside:auto}.card,.callout,.formula,tr{break-inside:avoid;page-break-inside:avoid}table{min-width:0;font-size:8.6pt}.table-wrap{overflow:visible}th,td{padding:2pt 3pt}h2,h3{break-after:avoid}.grid-2{display:block}.card+.card{margin-top:.5rem}th{background:#eee !important;color:#000}}</style>
+</head>
+<body><header class="mast" id="top">
+<strong>智识火种 · 离网能源</strong><nav aria-label="配套入口">
+<a href="../find.html">盘内查找</a>
+<a href="../examples/powercalc/index.html">电力续航计算器</a>
+<a href="../core/locale-cn-card.html">本土应急电话与单位卡</a>
+<a href="../core/index.html">随身小册</a>
+<a href="OFFGRID-POWER.txt">纯文本版 TXT</a></nav></header><section class="hero"><p class="eyebrow">KE v0.3 · Tier B 工程物理参考 · CC0 公共领域原创</p><h1>离网电力与冷存韧性手册</h1><p>停电时先估算手机和电脑需要多少电，再核对光伏、电池和线路。文中参数均为演示假设，仅供初步估算，施工与运行须以所购设备铭牌与专业标准为准。</p></section>
+<noscript><p class="callout tip">本页无需脚本，可按 A4 打印。同目录另有纯文本版 OFFGRID-POWER.txt。</p></noscript>
+<details class="no-print"><summary>怎样查盘内资料和地图？</summary>
+<p id="catalog-help">在智识火种 KE 的盘内查找页，查家庭应急物资清单可搜“急救包”或“急救箱”。查国家预案可搜“防汛”，查法律原文可搜“中华人民共和国”。请核对本盘实际收录的标题、版本和适用地区。</p>
+<p id="map-help">若已安装离线地图，核对 PMTiles 底图的坐标系。盘内使用 WGS-84，请勿直接叠加 GCJ-02 坐标。</p>
+</details>
+<aside class="danger-box" id="redlines" aria-labelledby="ch0-title">
+<h2 id="ch0-title">00 开工前的五条安全红线</h2>
+<ol>
+<li><strong>低温严禁充电。</strong>磷酸铁锂（LiFePO4）在 0°C（32°F）以下充电有析锂、内短路及起火风险。部分型号下限为 +5°C。以电芯本体温度为准，不能用室温代替。核对电池规格书、BMS 温度保护和限流要求，确认电芯处于允许范围才可充电。计算器对 0°C 至不足 +5°C 保守按不入池估算。</li>
+<li><strong>严禁用铜包铝（CCA）承载直流大电流。</strong>选合规多股纯铜软线，核对实标截面积、绝缘、端子及接头额定值。</li>
+<li><strong>电池正极近端必装直流熔断器。</strong>为保护线路，距正极接线柱须小于 15 cm。严禁用家用交流空开替代。</li>
+<li><strong>燃油发电机只可在室外空旷处使用。</strong><strong>距住宅本体和任何可进入建筑本体（含无窗外墙）以及所有门窗、通风口均须 ≥ 6.5 m（6.5 米）。</strong>保守距离超过 20 英尺（&gt; 20 ft，20 ft = 6.096 m），严禁向下近似为 6 米。<strong>排气口朝向远离住宅和其他建筑的方向，绝不置于向住宅吹风的上风侧。</strong>一氧化碳（CO）无色无味，可致命。严禁在室内、地下室、车库、车棚、楼道、阳台或半封闭处运行。依据美国 CDC、FEMA（2020-11-20）与 CPSC 468，遵守当地更严规定。优先查阅盘内已审机构原件 <a href="../find.html">cdc-140835.pdf</a>《甚麼是一氧化碳？》（美国情境，盘内路径 resources/manuals/originals/cdc-140835.pdf）。精简副本若未含机构原件，须按正式包补齐 cdc-140835.pdf 原件。</li>
+<li><strong>严禁短接电池或盲接极性。</strong>摘除金属手表、戒指、项链。连接前按第 03 节核对标识、接头和万用表实测值。</li>
+</ol>
+</aside>
+<div class="toc no-print"><strong>快速跳转</strong><nav aria-label="章节目录"><a href="#redlines">00 安全红线</a> <a href="#dc-direct">01 直流直驱</a> <a href="#solar-battery">02 光伏与电池</a> <a href="#dc-safety">03 线径与保险丝</a> <a href="#low-power">04 终端功耗</a> <a href="#cold-storage">05 冷存维护</a> <a href="#references">06 资料索引</a> </nav></div>
+<section class="chapter" id="dc-direct" aria-labelledby="ch1-title">
+<h2 id="ch1-title">01 直流直驱与逆变器耗电</h2>
+<p>手机、平板、笔记本、树莓派和 LED 灯用直流电。把电池直流电逆变为 220V 交流电，再经电源适配器转回直流电，两级转换可能损失 <strong>20%–30%</strong>（示例综合效率约 70%–78%）。另计逆变器空载 10–25 W，开机 24 小时就会消耗 240–600 Wh。用毕关机，实际按设备曲线核算，避免重复计算空载。</p>
+<p><strong>优先直流直驱。</strong>12V/24V 电池经熔断器接适配的 100W 直流 USB-C PD 升降压模块。示例效率 90%–94%，空载低于 0.2 W。核对输入范围、设备支持的 PD 档位和线缆额定电流。</p>
+<p class="formula">日耗电量 = 负载净能耗 ÷ 转换效率 + 独立空载功率 × 开机时长</p>
+<p>例用 12.8 V × 50 Ah = 640 Wh，室温放电深度（DoD）85%，可用 544 Wh。15 W 设备每天用 10 小时，净需 150 Wh。</p>
+<ul>
+<li>直流直驱按效率 92%、空载 0 W 算，每日 150 ÷ 0.92 ≈ <strong>163.0 Wh</strong>，纯电池可用约 3.3 天。</li>
+<li>逆变器按效率 75%、空载 15 W 算，每日 150 ÷ 0.75 + 15 × 10 = <strong>350.0 Wh</strong>，纯电池可用约 1.55 天。</li>
+</ul>
+<p class="callout"><strong>逆变器须同时满足连续有功功率 W、视在功率 VA 和启动浪涌（含时长）。</strong>按负载功率因数 PF 算视在功率 S(VA) = P(W)/PF。例如 300 W、PF = 0.6 的设备需要 500 VA。还要核对铭牌降额曲线和电池、BMS、导线限流。</p>
+</section>
+<section class="chapter" id="solar-battery" aria-labelledby="ch2-title">
+<h2 id="ch2-title">02 太阳能板、LiFePO4、MPPT 与两档家庭配比</h2>
+<h3>估算光伏潜力</h3>
+<p class="formula">日理论光伏潜力 (Wh) = 标称瓦数 (W) × 峰值日照小时 PSH (h) × 天气系数</p>
+<p>折叠板（常见 60–200 W）的标称功率按标准测试条件测得（电池片 25°C，辐照度 1000 W/m²）。面板升温、角度偏差、积尘和局部遮挡都会降低输出。示例晴天取 0.70，多云取 0.35，阴雨取 0.15。PSH 应查当地当季数据，可用每日 3–5 小时和冬季或连阴雨 2–3 小时做情景比较。已扣损的数据勿再重复折减。</p>
+<h3>先查阵列与控制器电压</h3>
+<p>按串并联后的阵列核对最大功率点电压 Vmp、开路电压 Voc 及控制器最高允许开路耐压。串联电压相加，并联同规格板电压不变、电流相加。<strong>绝不凭瓦数猜测接法。</strong></p>
+<ul>
+<li>计算器对普通降压型 MPPT 暂以满电电压 +2 V 为 Vmp 下限，另查控制器说明书的启动电压余量、热态工作电压、允许短路电流、额定输出限流与熔断器规格。例如 Victron SmartSolar 100/30 第 9.1 节要求启动时 Vpv &gt; Vbat +5 V。</li>
+<li>冷态开路电压按 <strong>Voc × 1.15</strong>（+15%）初筛，须 ≤ 控制器耐压。实装须按当地最低温、组件温度系数及公差另算，留足余量。若超压，严禁接入，以免烧毁控制器。若 Voc &lt; Vmp，先纠正参数。</li>
+<li>缺 Vmp、Voc 或控制器耐压任一项，均只能估算理论光伏潜力。通过电压初筛也不保证实际入池量。</li>
+<li>12V 系统（4S，满电约 14.4–14.6 V）用单块 Vmp 17–18 V、Voc 21–22 V 板时，须另核启动余量。24V 系统（8S，约 28.8–29.2 V）用这种板一块不足，两块串联约 34–36 V、Voc 42–44 V，或另核专用升压 MPPT。</li>
+<li>48V 系统（16S，标称 51.2 V，满电约 57.6–58.4 V）用两块 18 V 板串联仍不足。可先核算四块同规格板串联，重新校验低温 Voc 与控制器上限。</li>
+</ul>
+<h3>电池温度和维护</h3>
+<ul>
+<li><strong>分清充电和放电范围。</strong>例见 Victron Lithium Battery Smart 第 7 节，放电 −20°C 至 +50°C，充电 +5°C 至 +50°C。计算器对 LiFePO4 与三元锂（NMC）采用这一演示放电范围。60°C 属高温放电超限，应停机散热，核对电池规格书和降额条件。具体型号可能更严。</li>
+<li>低温会降低可用容量。计算器示例 LiFePO4 在 0°C 剩 85%，−10°C 剩 70%，实际随型号和倍率而变。铅酸电池大电流放电还受 Peukert 效应影响。<strong>铅酸在极寒（如 −40°C）有容量剧降、电解液结冰和壳体开裂风险，亏电时尤甚。</strong>冻结时切勿充电（参见 Trojan Battery 维护指南）。</li>
+<li>循环寿命依放电深度、温度和测试条件而变。例如上述 Smart 在 80% DoD 下标称 2500 次，其他型号所标 3000–6000 次须核对条件。月自放电率可用 2%–3% 做估算，另计 BMS 和控制器静态功耗。</li>
+<li>长期存放按厂商要求断开充电器与负载。示例在 10–25°C 阴凉干燥处保持 40%–60% 荷电状态（SOC），每 3–6 个月检查并按需补电。</li>
+<li>连接顺序按控制器手册。需先识别电池电压的 MPPT 先接电池、再接光伏板，拆线先断光伏板、再断电池。辐照良好且组件 Vmp 明显高于电池电压时，MPPT 比 PWM 多收 15%–30% 仅为情景估计。</li>
+</ul>
+<h3>两档家庭配比与电力计算器预设</h3>
+<p>均按 25°C、85% DoD、直流效率 92%、晴天 PSH 4h × 0.70 估算，控制器设 LiFePO4 档并核对 BMS 保护。日均理论净盈余 = 理论光伏潜力 − 电池侧日耗，未另扣线路及充电损耗，也未模拟夜间 SOC 和连续阴雨。布线仅限第 03 节基准工况，实际安装须核对设备说明书和当地电气标准。</p>
+<div class="grid-2"><div class="card">
+<h3>A 档 · 个人阅读与通信</h3>
+<ul>
+<li>1 × 100 W 折叠板，Vmp 20 V，Voc 24 V，冷态估计 27.6 V。晴天 <strong>280.0 Wh/日</strong>，多云 140.0 Wh/日。</li>
+<li>12.8 V × 50 Ah LiFePO4，标称 <strong>640.0 Wh</strong>，可用 <strong>544.0 Wh</strong>，电池端最低截止电压 11.2 V。</li>
+<li>20A MPPT（耐压 75 V），电池侧 10 AWG 纯铜线 + 30 A 直流熔断器。100 W 直流 USB-C PD 支路用 14 AWG 纯铜线 + 15 A 直流熔断器。</li>
+<li>手机 4W×4h + ARM 轻薄本 5W×6h + LED 灯 5W×4h = 净 <strong>66.0 Wh</strong>。电池侧 66 ÷ 0.92 ≈ <strong>71.7 Wh/日</strong>，纯电池约 <strong>7.6 天</strong>，晴天日均净盈余约 +208.3 Wh/日。</li>
+<li>复算值依次为 71.7391 Wh/日、7.583 天、+208.2609 Wh/日。</li>
+<li>按晴天折减功率 70 W 估算，补回当日用电、544 Wh 可用窗口、640 Wh 标称电量，分别需 1.0、<strong>7.8 等效 PSH</strong> 和 <strong>9.1 等效 PSH</strong>。若另计 90% 充电效率，约需 1.14、8.6、10.2 等效 PSH，按每日 4 PSH 折算日数。</li>
+</ul>
+</div><div class="card">
+<h3>B 档 · 家庭通信与离线 AI</h3>
+<ul>
+<li>2 × 100 W 折叠板串联，Vmp 36 V，Voc 44 V，冷态估计 50.6 V。晴天 <strong>560.0 Wh/日</strong>，多云 280.0 Wh/日。</li>
+<li>24V 系统用 25.6 V × 50 Ah LiFePO4，标称 <strong>1280.0 Wh</strong>，可用 <strong>1088.0 Wh</strong>，电池端最低截止电压 22.4 V。另选 12.8 V × 100 Ah 时容量相同，但须重算接法、电流及保护。</li>
+<li>200 W 阵列的实际充电电流取决于辐照、效率、电池电压及限流。例按 200 W、28.8 V、忽略损耗计算约 6.94 A。</li>
+<li><strong>30A MPPT 电池侧按满额输出保护，1.25 × 30 A = 37.5 A。</strong>选 <strong>8 AWG 纯铜线（NEC 310.16 60°C 40 A）+ 40 A 直流熔断器</strong>。例用 Victron SmartSolar 100/30，耐压 100 V，说明书第 4.2 节要求电池侧熔断器 35–40 A。</li>
+<li>2 × 100 W USB-C PD 模块和独立直流照明。ARM 本跑 AI 25W×3h + 浏览 5W×5h + 树莓派局域网 3.5W×12h + 两手机 8W×3h + 照明 10W×4h = 净 <strong>206.0 Wh</strong>。电池侧 206 ÷ 0.92 ≈ <strong>223.9 Wh/日</strong>，纯电池约 <strong>4.9 天</strong>，晴天日均净盈余约 +336.1 Wh/日。</li>
+<li>复算值依次为 223.9130 Wh/日、4.859 天、+336.0870 Wh/日。</li>
+</ul>
+</div></div>
+</section>
+<section class="chapter" id="dc-safety" aria-labelledby="ch3-title">
+<h2 id="ch3-title">03 热态纯铜线径、近电池端保险丝与防反接</h2>
+<h3>12V 直流短线表</h3>
+<p>按已知实测持续电流查表。12V LiFePO4 电池端最低截止电压 Vmin = 11.2 V。铜线单程长度 L ≤ 1.5 m，往返 ≤ 3.0 m。美国 NEC 310.16 60°C 铜线基准按环境温度 ≤ 30°C、载流导体不超过 3 根。用 75°C 电阻率保守估算压降，不能据此超温使用线缆。</p>
+<p>表中电池侧功率为 11.2 V × 电流向下取整，包含线路损耗。压降按单程 1.5 m 计算。国标截面仅供比对，另查实际线材载流量。</p>
+<div class="table-wrap"><table aria-label="12V 直流保守工况纯铜线径与保险丝对照表"><thead><tr><th>美标 AWG</th><th>铜线面积</th><th>国标常用</th><th>60°C 载流</th><th>持续电流</th><th>电池侧功率</th><th>保险丝</th><th>热态压降</th></tr></thead><tbody><tr><td>14 AWG</td><td>2.08 mm²</td><td>2.5 mm²</td><td>15 A</td><td>≤ 11 A</td><td>≤ 123 W</td><td>15 A</td><td>2.97%</td></tr><tr><td>12 AWG</td><td>3.31 mm²</td><td>4 mm²</td><td>20 A</td><td>≤ 16 A</td><td>≤ 179 W</td><td>20 A</td><td>2.72%</td></tr><tr><td>10 AWG</td><td>5.26 mm²</td><td>6 mm²</td><td>30 A</td><td>≤ 24 A</td><td>≤ 268 W</td><td>30 A</td><td>2.56%</td></tr><tr><td>8 AWG</td><td>8.37 mm²</td><td>10 mm²</td><td>40 A</td><td>≤ 32 A</td><td>≤ 358 W</td><td>40 A</td><td>2.15%</td></tr><tr><td>6 AWG</td><td>13.30 mm²</td><td>16 mm²</td><td>55 A</td><td>≤ 40 A</td><td>≤ 448 W</td><td>50 A</td><td>1.69%</td></tr><tr><td>4 AWG</td><td>21.20 mm²</td><td>25 mm²</td><td>70 A</td><td>≤ 56 A</td><td>≤ 627 W</td><td>70 A</td><td>1.48%</td></tr><tr><td>2 AWG</td><td>33.60 mm²</td><td>35 mm²</td><td>95 A</td><td>≤ 72 A</td><td>≤ 806 W</td><td>90 A</td><td>1.20%</td></tr></tbody></table></div>
+<h3>恒功率负载的选线与保护</h3>
+<p><strong>恒功率负载须计入线路压降反馈。</strong>线路压降使负载端电压降低，电流随之增大。Pin 是负载经效率换算后、未含线路损耗的输入功率。逐档按截面积 A（mm²）解二次方程。</p>
+<p class="formula">ρ = 0.02097 Ω·mm²/m，R = ρ × 2L / A，I(Vmin − IR) = Pin</p>
+<p class="formula">Δ = Vmin² − 4R × Pin。Δ &lt; 0 时淘汰，否则取 I = (Vmin − √Δ)/(2R)。</p>
+<p><strong>热态压降 IR / Vmin 必须严格 &lt; 3%</strong>，等于 3.0% 也淘汰。用同一电流核对 <strong>1.25 × I ≤ 保险丝额定值 ≤ 导线降额后载流量</strong>。若无标准熔断器同时满足，换下一档。七档均失败时不推荐线径或保险丝。</p>
+<p>例如 360 W 直流负载按效率 92% 算，Pin ≈ 391.3 W。单程 1.5 m、25°C、6 AWG 时，I ≈ 35.47 A，热态压降约 1.50%，1.25 × I ≈ 44.34 A，可初选 50 A 直流保险丝。</p>
+<p class="callout"><strong>仅供初步估算。</strong>线长超过 1.5 m 须重新计算。勿把 6 AWG 套用于 12V 600–800 W 逆变器，应由专业人员核算更高电压系统或专用母线。实装须复核绝缘、端子、成束、环境温度、敷设、持续工作制、负载端欠压和浪涌。</p>
+<h3>近端保护与防反接</h3>
+<p>电池正极近端串联直流熔断器，距离 &lt; 15 cm（6 in = 15.24 cm）。按回路最大电压和预期短路电流核对直流额定电压与分断能力（AIC）。MRBF、Class-T、MIDI、ANL 等均须查具体型号。</p>
+<ol>
+<li><strong>看标识。</strong>正极用红线或红套标 +，负极用黑线或黑套标 −。</li>
+<li><strong>选防呆接头。</strong>光伏可用匹配的 MC4，电池或负载可用 XT60、XT90 或安德森接头。核对额定值与极性，不凭公母外观判断。</li>
+<li><strong>万用表实测。</strong>接入设备前用 DCV 直流电压档，红表笔测标称正极、黑表笔测负极，确认读数为正且在允许范围内。</li>
+</ol>
+</section>
+<section class="chapter" id="low-power" aria-labelledby="ch4-title">
+<h2 id="ch4-title">04 低功耗计算终端与停电省电策略</h2>
+<p>以下为终端功耗示例，1 度电按 1000 Wh 直接到达终端计算，未计转换损耗和外设额外用电。</p>
+<div class="table-wrap"><table aria-label="低功耗计算终端参考功耗表"><thead><tr><th>终端</th><th>轻载</th><th>AI / 重载</th><th>1 度电约可运行</th><th>停电建议</th></tr></thead><tbody><tr><td>智能手机（低亮度）</td><td>3–5 W</td><td>8–12 W</td><td>轻载 200–330 h</td><td>优先查阅</td></tr><tr><td>树莓派 + 移动硬盘</td><td>3.5–6 W</td><td>8–12 W</td><td>轻载 160–280 h</td><td>局域网共享</td></tr><tr><td>ARM 笔记本</td><td>3–5 W</td><td>15–30 W</td><td>浏览 200 h / AI 40 h</td><td>阅读与本地 AI</td></tr><tr><td>x86 轻薄本</td><td>8–15 W</td><td>30–65 W</td><td>浏览 70–120 h / AI 20 h</td><td>开启省电模式</td></tr><tr><td>台式机 / 游戏本（含屏）</td><td>80–150 W</td><td>200–450 W</td><td>重载 2–5 h</td><td>尽量关机</td></tr></tbody></table></div>
+<ol>
+<li><strong>个人查档。</strong>日耗预算 &lt; 40 Wh 时先用手机或 ARM 笔记本，降低屏幕亮度，用 OTG 读取 U 盘，或预存 HTML、TXT、PDF。无需通信时再开飞行模式。</li>
+<li><strong>多人共享。</strong>日耗预算 50–100 Wh 时，用一台 3.5 W 树莓派或 ARM 本挂盘，作局域网只读知识库服务器，全家用手机查阅。另计路由器和手机用电。</li>
+<li><strong>限时运行 AI。</strong>需要推理、翻译或编程时再开 1.7B / 4B 等小模型，用完点「停止助手」释放 CPU/GPU。</li>
+</ol>
+</section>
+<section class="chapter" id="cold-storage" aria-labelledby="ch5-title">
+<h2 id="ch5-title">05 离线冷存介质与维护周期</h2>
+<h3>NAND 闪存与固态硬盘</h3>
+<p>JEDEC JESD218B.01 给出寿末断电保持测试要求，JESD219 定义工作负载。</p>
+<ul>
+<li>Client（消费级）SSD 在 40°C、每日 8 小时工况寿末，要求 30°C 断电保持 <strong>1 年</strong>。</li>
+<li>Enterprise（企业级）SSD 在 55°C、每日 24 小时工况寿末，要求 40°C 断电保持 <strong>3 个月</strong>。</li>
+</ul>
+<p>这些测试不规定实际保质上限，也不保证 U 盘、TF 卡保持时间。高温和擦写磨损会增加闪存丢失数据的风险。避免暴晒和闷热车厢。建议每 6 个月全盘读取、核对副本并定期迁移，单靠通电无法保证数据完好。</p>
+<h3>机械硬盘与档案光盘</h3>
+<ul>
+<li><strong>机械硬盘（HDD）</strong> 分清 CMR（传统磁记录，相邻磁道不重叠）与 SMR（叠瓦磁记录，相邻磁道部分重叠）。低温干燥、避震条件下约 5–10 年属经验估计。建议每 1–2 年通电全盘校验、核对 SMART。防震、防潮、远离强磁体，发现异常及时迁移。</li>
+<li><strong>M-DISC 或档案级蓝光光盘（BD-R HTL）</strong> 采用一次写入介质。加速老化标称寿命受刻录质量和环境限制。刻录后逐扇区校验，装入硬盒<strong>避光竖直存放</strong>，勿重压平叠。另备兼容的 USB 外置光驱和 Type-A/C 转接头，建议备两台不同品牌光驱。</li>
+</ul>
+<h3>物理防护、纠错与独立副本</h3>
+<ul>
+<li>硬盘装入防静电屏蔽袋（ESD），外套铝箔防潮袋并放变色硅胶干燥剂。示例存储条件为 10–25°C、相对湿度 RH &lt; 40%，按介质手册核对。</li>
+<li>可为档案增加 5%–10% 的 PAR2 冗余，或用 KE 内置 XOR 校验文件。<strong>XOR 每组最多修复单个受损数据块。</strong>同组多个数据块损坏时无法恢复。另存可信分块清单、盘外校验文件及其独立摘要，见 docs/PARITY.md 与 docs/SALVAGE-XOR.md。</li>
+<li>保留异地独立副本与纸质 SHA-256 校验卡，定期复验、迁移并实际演练恢复。</li>
+</ul>
+</section>
+<section class="chapter" id="references" aria-labelledby="ch6-title">
+<h2 id="ch6-title">06 进阶工程资料索引</h2>
+<p>联网时可按编号另查以下资料。美国标准及设备手册示例的适用条件须单独核对。</p>
+<ul>
+<li>DOE-HDBK-1011，美国能源部《电气科学基础手册》，涵盖直流电路、欧姆定律、电池与电气安全。</li>
+<li>US Navy NEETS，美国海军《电力与电子训练系列》。Module 1 介绍物质、能量与直流电，Module 2 介绍交流电与变压器，Module 3 介绍电路保护、控制与测量。</li>
+<li>Appropedia 开源离网光伏与微电网百科，可查 Kiwix 离线 ZIM，另核对条目来源和 CC BY-SA 等许可条件。</li>
+<li>Ready.gov 美国国土安全部停电防灾清单。中国大陆应急电话与计量单位见随盘换算卡。</li>
+</ul>
+</section>
+<footer>
+<span>智识火种 KE v0.3 · 离网电力与冷存韧性手册（CC0 公共领域原创 · Tier B 工程物理参考）</span>
+<span><a href="#top">返回顶部</a> · <a href="../examples/powercalc/index.html">打开电力计算器</a> · <a href="OFFGRID-POWER.txt">纯文本版</a></span></footer>
+</body>
+</html>

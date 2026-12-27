@@ -12,7 +12,9 @@ python -B scripts/ke_pack.py --out .ke/KE-Fetch.zip
 
 脚本离线读取[现有计划锁](PLAN.md)，输出整包 `bytes` 和 `sha256` 的 JSON。ZIP 不提交 Git，脚本不会上传文件。将 SHA-256 保存在包外，并通过接收者信任的独立渠道核对。制作时未联网，不能据此承诺上游可达。
 
-只导出六个固定名称的文件。中文 `AGENTS.md` 提供操作顺序，`ke_fetch.py` 提供入口，`ke_catalog.py` 复用缓存验证和串行取件逻辑，`ke_map_text.py` 单独提取和核验地图来源正文，`plans.json` 保存公开直取项和九种组合，`SHA256SUMS` 记录前五项的内容摘要。文件顺序、时间戳和权限固定，使用无压缩 ZIP。同一版本可重复生成相同字节。封套不包含个人目录、仓库地址、构建步骤、第三方原件或程序二进制。
+v0.3 取件包仅含七项。`AGENTS.md` 说明顺序，`ke_fetch.py` 提供入口，`ke_catalog.py` 验缓存和串行取件，`ke_map_text.py` 提取与核验地图来源正文，`plans.json` 保存九种组合，`LICENSE-MIT.txt` 保留代码的完整版权和 MIT 许可，`SHA256SUMS` 登记其余六项。固定元数据、无压缩，未随附原件或二进制程序。
+
+本轮离线重建的独立 Fetch 包仍为 194,229 B，展开 193,511 B。ZIP SHA-256 为 `623e0bb6fcafbe2b606dfab29e73bab186e40e87171680734ac01c3675342f22`，根表 SHA-256 为 `6392ecb8d3c08f4a516807101d035b68c152c077485b8a0c254142c65a6e31fe`。下文旧下载记录只对应当时版本。
 
 ## 接收端
 
@@ -84,7 +86,7 @@ python -I -B ke_fetch.py verify --capacity 128 --module manuals
 
 ## 2026 年 12 月 15 日的实测记录
 
-本次 v0.2 下载包更新后共 192,531 字节，整包 SHA-256 为 `f8ed7aa7c680f95d9af1d3c412e9fb9fe8bec213ae35315b869b3d406f730ed8`。更新脚本、输入或计划后请重新生成并另存新摘要。早期 176,119 字节版本没有镜像与文本选项，两版内的 `plans.json` 字节相同。
+历史 v0.2 下载包为 192,531 B，整包 SHA-256 为 `f8ed7aa7c680f95d9af1d3c412e9fb9fe8bec213ae35315b869b3d406f730ed8`。更早的 176,119 B 版本没有镜像与文本选项，两版内的 `plans.json` 字节相同。
 
 在独立目录测试了四份 PDF 的首次取件与全量复验，共 3,239,125 字节。另先取得 Qwen4 第一片的 262,144 字节再交给下载工具，续传 10,685,888 字节，整片 10,948,032 字节通过哈希校验。两组再次以零字节预算运行均复用已验缓存。新版独立 ZIP 从空目录取回四份正文及另两件制图输入，后两件共 17,843,767 字节。再次零预算复用、仓库端复读和预置成功。含地图的五档直取件清单与源码生成的对应计划完全一致。
 
@@ -102,3 +104,44 @@ python -I -B ke_fetch.py verify --capacity 128 --module manuals
 | 未取得旧 HTML，只有交付文本匹配 | 2 | 59,327 |
 
 这不代表从零重新下载了 95 GB。本轮另外对 69 项在线前缀与对应本地完整文件做了 4,096 字节对照，均匹配。包括 63 个只需另核本机既有文件的项目，其余 6 项接着实际下载了整件。默认百科入口当时转向一个返回 403 的站点。两处备选分别实取并验证了第 0 块和第 3,171 块，共 8,388,608 + 780,153 字节每站。其余分块的全量验证来自本机实物。抽样只证明对应区段，不能保证他人当天可以取到整件。未重新请求全球底图或改动传输账本。
+
+---
+
+## v0.3 升级：多镜像故障切换、ModelScope 直链与 `.meta4` 校验引擎
+
+为彻底解决 v0.2 在国内网络环境下 `huggingface.co` / `download.kiwix.org` 单点主机名死锁的问题，v0.3 新增统一镜像与校验模块 [scripts/ke_mirrors.py](../scripts/ke_mirrors.py) 及自助装盘编排器 [scripts/ke_builder.py](../scripts/ke_builder.py)，并配套 `< 1 MiB` 零私有仓库依赖自举包（详见 [AGENT-START.md](../AGENT-START.md)）。
+
+### 1. 国内加速与全球多镜像自动故障切换
+
+- **GGUF 模型权重（换站后仍须匹配同一 SHA-256）**：
+  - `--mirror-preset cn`（国内默认）：优先走 **ModelScope 魔搭直链** `https://modelscope.cn/models/<owner>/<repo>/resolve/master/<file>` → 自动回退 `https://hf-mirror.com/...` → 最终回退 `https://huggingface.co/...`。
+  - `--mirror-preset global`：优先 HuggingFace 直链，ModelScope 与 `hf-mirror` 作为容错备选。
+  - `--lan-mirror <URL>`：支持显式指定局域网缓存镜像前缀，优先级最高。
+- **Kiwix ZIM 知识库（`.meta4` RFC 5854 驱动）**：
+  - 58 个 ZIM 均列 Kiwix 入口、`.meta4` 与 FAU 备选。先以 HTTPS 获取元数据，按清单核对整件长度和 SHA-256。超时、解析失败和摘要冲突均中止。只有元数据给出可验证分片时才另做分片校验，以 `pieces_verified` 的实测值为准。
+  - 其中 16 项配置 `https://dumps.wikimedia.org/kiwix/zim/` 回退地址。按清单分别为七个 Wikipedia 项（含两项医学百科）、Wikibooks、Wikiversity、Wiktionary、Wikisource、Wikivoyage、Borden、Appropedia、PhET、Gutenberg。地址只表示候选镜像，不能据此推断项目归属或实时可用性。其余 42 项无该回退。
+  - **永久黑名单拦截（`blocked_sources`）**：校验器与下载器自动拒绝已 404 停运的清华 TUNA / 中科大 USTC / 北外 BFSU Kiwix 镜像，以及上游永久下架的 `wikiHow` ZIM。`config/v03-license-lock.json` 固定七档完整策略、全部四条禁源及规范化摘要，程序另保留最低禁源集合。候选排序、发出请求前及每次跳转都检查主机和路径。主机统一 IDNA、大小写、尾点和默认端口，拒绝用户信息和百分号主机。路径核对原文、解码与消除点段后的结果，拒绝歧义分隔符。删除、替换清单禁源或改写锁都会阻止规划和取件。
+- **Archive.org 第三方公版托管镜像（`archive_org`）**：
+  - 4 份美国陆军/海军公版手册（`us-army-fm-21-76`、`us-army-fm-4-25-11`、`us-navy-neets-mod01`、`us-navy-neets-mod02`）仅登记 `archive_org` 和历史 SHA-1、MD5 及长度，归入 Tier B 的 `manual_portal_only`。独立强摘要核准前禁止自动直取。84 项中 76 项能走自动直取，7 项只列手工入口，1 项须另走地区提取。
+
+### 2. 安全校验、资产池命名与同卷硬链接
+
+九区预设和自定义框默认均排除全国 OSM。取全国件必须在 `plan` 和对应的 `fetch` 两步都传 `--include-national-osm`。以浙江 128/16/8 为例，默认 A 轨直取 23 件，取完其中的 `devdocs-gnu-make` 后剩余 22 件。完整直取池 96,584,392,907 B，含元数据 96,615,850,202 B。A+B 轨直取 64 件，池 97,258,992,035 B，含元数据 97,372,242,394 B。没有直取件时省略取件步骤。以上数字只适用于 v0.3 Builder，独立 Fetch 包沿用前述清单。
+
+- 公网仅 HTTPS。显式 `--lan-mirror` 可优先使用私网或回环 HTTP。`ke_builder.py fetch` 强制要求批准的正整数 `--max-bytes`。建议预算 `fetch_budget_bytes` 为池下载量加元数据上界，每份 `.meta4` 加 2,097,153 B，每份每日校验单加 4,097 B，均含探读余量。请求不使用系统代理。逐字节读取 HTTP 状态行和响应头，避免预读正文。随后在底层流按剩余额度限读并立即扣费，含元数据、错误响应、短读、续传重试及分块传输帧。跳转时关闭旧流，不为重定向排空正文。预算不含响应头、TLS 或网络层开销。余量耗尽即停，分块或重试可能需要另行核准预算。坏件用独占文件名分别隔离。Geofabrik 每日文件以当次 HTTPS 校验单绑定 MD5、实测长度和本地 SHA-256。另存 `pool_index_sha256`，下次复用该池或离线组装时传 `--pool-index-sha256`。仅有池内可改写的收据不能证明来源。
+- **HTTP 206 幂等断点续传与算法前缀命名规则（`ke_mirrors.pool_filename`）**：所有下载先落入 `<pool>/.staging/<algo>-<digest>.part`，支持中断后精确续传并在全量校验通过后原子入池：
+  - SHA-256 锁定资产以 **`<pool>/<sha256>.asset`** 存放；
+  - 滚动地图按 `<pool>/md5-<32位十六进制>.asset` 存放，验收另核盘外收据中的 SHA-256 和实测长度。仅有历史 SHA-1、MD5 和字节长度的固定件不进入自动取件池。
+- **同卷硬链接零拷贝**：通过 `ke_mirrors.link_or_copy_from_pool` 与 `ke_builder.py assemble` 将已校验的大文件（GGUF/ZIM）同卷硬链接到发布目录（前提：共享池验证后保持只读不可变；压缩包仍需按完整解压体积与池内原包双份核算）。
+- 33 项 Tier A 中 31 项锁定 SHA-256，另两项为 Protomaps 区域提取及 Geofabrik 每日快照。51 项 Tier B 仅个人按清单选取。其中八项没有预先锁定的 SHA-256，含四个仅留手工入口的 PDF、三个只列人工入口的目录和一个 OSM.fr 省级滚动模板。滚动模板与 Geofabrik 同样需要独立保管收据摘要。`audit-license` 对照 84 项冻结身份与证据，不授予分发许可。
+
+```powershell
+# 生成 <1 MiB 独立自举种子包（本版 24 件共 894,995 B，无需私有仓库权限）
+python -I -B scripts/ke_builder.py assemble-seed --out .ke/v03-seed --json
+
+# 规划 128 GB 国内镜像方案（始终使用 --json --out 写纯 UTF-8，避免 PowerShell > 写出 UTF-16LE）
+python -I -B scripts/ke_builder.py plan --disk-gb 128 --ram-gb 16 --vram-gb 8 --region 浙江 --mirror-preset cn --tier tier_a_only --json --out .ke/plan-128.json
+python -I -B scripts/ke_builder.py fetch --plan .ke/plan-128.json --pool <SAME_VOLUME_POOL_DIR> --only-ids devdocs-gnu-make --max-bytes 2710807 --json
+# 若空池只取 devdocs-gnu-make 一项，还缺 22 个直取件，另缺地图和宿主。这里只检查部分产物。
+python -I -B scripts/ke_builder.py assemble --plan .ke/plan-128.json --pool <SAME_VOLUME_POOL_DIR> --out <RELEASE_DIR> --allow-partial --verify --json
+```

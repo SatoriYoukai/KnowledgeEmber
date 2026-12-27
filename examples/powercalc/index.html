@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fpuSm9waIwL7FGVf39dTfAfx0budEmBlNZQTMzHbT6Y='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>离网电力与续航计算器 · 智识火种 KE</title>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light;--bg:#f1f0e9;--ink:#182e2c;--pine:#13584b;--muted:#4a605a;--line:#a8bbb2;--ember:#9a3e17;--paper:#fffef9;--danger:#9f1d1d;--danger-bg:#fdf1f0;--warn-bg:#faf0dc}html{background:var(--bg);color:var(--ink);font:100%/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}body{max-width:76rem;margin:auto;padding:1.8rem 1.6rem 3rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}h1,h2,h3,p,ol,ul,dl,dd{margin:0}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;line-height:1.3}h1{font-size:clamp(1.8rem,4.2vw,2.35rem);margin:.3rem 0}h2{font-size:1.38rem}h3{font-size:1.05rem}ol,ul{padding-left:1.45rem}li{margin:.26rem 0}a{color:var(--pine);text-underline-offset:.2em}small,.help,footer{font-size:.9rem;color:var(--muted)}.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.55rem 1rem;padding-bottom:.75rem;margin-bottom:1.1rem;border-bottom:1px solid var(--line);font-size:.92rem}.mast strong{color:var(--ember);letter-spacing:.15em;font-size:1.04rem}.mast nav{display:flex;flex-wrap:wrap;gap:.5rem .95rem}.mast a{text-decoration:none;font-weight:600}.mast a:hover{text-decoration:underline}header.top{display:flex;flex-wrap:wrap;gap:.9rem;align-items:end;justify-content:space-between;margin-bottom:1.1rem}.brand{font:700 .88rem/1.5 Consolas,monospace;color:var(--ember);letter-spacing:.08em}.actions{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}button,input,select{border:1px solid var(--pine);border-radius:.3rem;padding:.45rem .66rem;font:inherit;min-height:2.75rem;max-width:100%;color:var(--ink)}button{background:var(--pine);color:#fff;font-weight:600;cursor:pointer}button.light{color:var(--pine);background:var(--paper)}button.danger{color:var(--danger);border-color:#c26a62;background:var(--paper)}button:hover{filter:brightness(.94)}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #b14a1c;outline-offset:3px}label{display:block;min-width:0;font-size:.91rem;font-weight:600}input,select{display:block;background:#fff;width:100%;font-size:1rem;font-weight:400;margin-top:.18rem;border-color:#759488}input[aria-invalid="true"],select[aria-invalid="true"]{border:2px solid var(--danger)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.78rem}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.78rem}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(18rem,1fr);gap:1.15rem;align-items:start}.stack{display:grid;gap:1.1rem;min-width:0}.panel,#paper{background:var(--paper);padding:1.25rem 1.45rem;border-top:3px solid var(--pine);min-width:0}.panel>*+*,#paper>*+*{margin-top:.82rem}.panel h2{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem}.index{font:700 .86rem/1.5 Consolas,monospace;color:var(--ember)}.alert-red{background:var(--danger-bg);color:#7b1212;border:2px solid var(--danger);border-left-width:6px;padding:.85rem 1rem;border-radius:.35rem;font-weight:600}.alert-warn{background:var(--warn-bg);color:#6e3610;border-left:4px solid var(--ember);padding:.72rem .95rem;border-radius:.25rem}.alert-ok{background:#e4f0e8;color:#124b3f;border-left:4px solid var(--pine);padding:.72rem .95rem;border-radius:.25rem}#testResult{font-weight:700;padding:.72rem .95rem;border-left:4px solid var(--pine);background:#e4eee5;margin-bottom:1rem}#testResult.error{background:var(--danger-bg);color:#7b1212;border-left-color:var(--danger)}.results{background:#143f37;color:#fff;padding:1.35rem 1.45rem;min-width:0;border-radius:.25rem}.results h2{color:#fff}.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}.totals div{min-width:0;border-top:1px solid #6e9287;padding-top:.45rem}dt{font-size:.88rem;color:#d6ebe2}dd{font-size:1.22rem;line-height:1.38;font-weight:700}#statusBanner{margin-top:.6rem;padding:.65rem .8rem;border-radius:.25rem;background:#20544a;font-weight:600;color:#fff}#statusBanner.deficit{background:#7d3316}#statusBanner.blocked{background:#8c1919}#devices{list-style:none;padding:0;display:grid;gap:.65rem}.dev-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.85fr) minmax(0,.85fr) auto;gap:.55rem;align-items:end;padding:.65rem;border:1px solid var(--line);border-radius:.25rem;background:#fbfcf8}.dev-row button{min-height:2.55rem;padding:.35rem .6rem;font-size:.88rem}#message{padding:.68rem .8rem;background:#e4eee5;min-height:2.8rem;border-radius:.25rem}#message.error{background:var(--danger-bg);color:#7b1212}#breakdown{display:grid;gap:.36rem;font-size:.92rem}#stamp{font:700 1.05rem/1.4 Consolas,monospace;letter-spacing:.07em}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.89rem}th,td{border:1px solid #8ea39a;padding:.36rem .44rem;text-align:left;vertical-align:top}th{background:#eaf1ec;font-weight:700}.paper-only{display:none}footer{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}@media(max-width:860px){body{max-width:50rem;padding:1.15rem}.layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){body{padding:.8rem .58rem 2rem}.panel,.results,#paper{padding:.95rem .78rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.grid-2{grid-template-columns:minmax(0,1fr)}.dev-row{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-row .dev-name{grid-column:1/3}.dev-row .dev-del{grid-column:1/3}dd{font-size:1.1rem}.actions button{flex:1 1 7.2rem}}@media(max-width:340px){.grid,.totals{grid-template-columns:minmax(0,1fr)}}@page{size:A4 portrait;margin:13mm 14mm}@media print{html,body{background:#fff;color:#000;font:10pt/1.5 sans-serif;max-width:none;padding:0;margin:0}*{color:#000!important;background:#fff!important;border-color:#333!important}.mast,.no-print,#tools,#workspace-actions{display:none!important}#paper.paper-only{display:block!important;border:0;padding:0;margin-top:1rem}.layout{display:block}.results{border:2px solid #000;margin-top:.8rem}.panel,.alert-red,.alert-warn,tr{break-inside:avoid}}</style>
+</head>
+<body><div class="mast no-print">
+<strong>智识火种 · 离网电力计算器</strong><nav aria-label="配套入口">
+<a href="../../find.html">盘内查找</a>
+<a href="../../offgrid-power/index.html">离网电力手册</a>
+<a href="../../offgrid-power/OFFGRID-POWER.txt">手册纯文本</a>
+<a href="../../core/locale-cn-card.html">本土应急电话与单位卡</a>
+<a href="../../core/index.html">随身小册</a></nav></div><header class="top"><div><p class="brand">KE v0.3 · TIER B 离线工程估算工具 · 零外部依赖</p><h1>离网电力与续航计算器</h1><p>按电池端最低截止电压和 75°C 热铜电阻率估算。网页不会控制硬件 BMS 或充电器，施工与运行须按设备说明书与专业标准复核。</p></div><div id="tools" class="actions" hidden><button type="button" id="presetA" class="light">A 档：轻装阅读</button><button type="button" id="presetB" class="light">B 档：家庭+AI</button><button type="button" id="presetCold" class="light">寒冬 −5°C 警示</button><button type="button" id="selfTestBtn" class="light">物理算例自检</button></div></header><main>
+<noscript><p class="alert-warn"><strong>脚本已关闭（无脚本安全降级模式）：</strong>下方为保守工况手算公式与速查表，可直接使用纸笔估算或按 A4 打印随盘携带。</p>
+</noscript><p id="fallback" class="alert-warn no-print" hidden></p><div id="workspace" hidden><p id="testResult" role="status" hidden></p><div id="chargeAlert" class="alert-red" role="alert" hidden></div><div id="cautionAlert" class="alert-warn" role="status" hidden></div><div class="layout"><div class="stack"><section class="panel"><h2>电池、温度与保守导线工况 <span class="index">01 / 03</span></h2><div class="grid"><label>电池输入方式
+<select id="capMode"><option value="vah">电压 (V) × 容量 (Ah)</option><option value="wh">直接输入标称 Wh</option></select></label><label>电芯类型（演示默认 DoD）
+<select id="chemistry"><option value="lifepo4">磷酸铁锂 LiFePO4（演示 85% DoD）</option><option value="nmc">三元锂 NMC（演示 80% DoD）</option><option value="leadacid">铅酸 / AGM（演示 50% DoD）</option></select></label><label>环境温度（°C，非芯温）
+<input id="tempC" type="text" inputmode="decimal" autocomplete="off" value="25"></label></div><div class="grid-2" id="vahRow"><label>电池标称电压（V）
+<input id="battV" type="text" inputmode="decimal" autocomplete="off" value="12.8"></label><label>电池标称容量（Ah）
+<input id="battAh" type="text" inputmode="decimal" autocomplete="off" value="50"></label></div><div class="grid-2" id="whRow" hidden><label>电池标称容量（Wh）
+<input id="battWh" type="text" inputmode="decimal" autocomplete="off" value="640"></label><label>直流系统标称电压（V）
+<input id="sysVWh" type="text" inputmode="decimal" autocomplete="off" value="12.8"></label></div><div class="grid" id="wireRow"><label>电池端最低截止电压（V，留空自动）
+<input id="minV" type="text" inputmode="decimal" autocomplete="off" placeholder="如 11.2 / 22.4 / 44.8"></label><label>单程导线长度（m，双模式通用）
+<input id="wireMeters" type="text" inputmode="decimal" autocomplete="off" value="1.5"></label><label>导线敷设/绝缘基准（≤3 根成束）
+<select id="wireSpec"><option value="nec60">NEC 310.16 60°C 护套内铜线（最保守默认）</option><option value="nec75">NEC 310.16 75°C 绝缘/端子（含小线径保护上限）</option><option value="abyc105_eng">ABYC E-11 105°C 机舱护套工况（50°C 基准）</option></select></label></div><p class="help">LiFePO4 默认截止电压 12.8→11.2 V、25.6→22.4 V、51.2→44.8 V。温度系数与 DoD 仅供演示，须实测芯温并核对规格书。</p></section><section class="panel"><h2>光伏发电与供电模式 <span class="index">02 / 03</span></h2><div class="grid"><label>太阳能板标称瓦数（W）
+<input id="solarWatts" type="text" inputmode="decimal" autocomplete="off" value="100"></label><label>阵列热态最低 Vmp（V，可选）
+<input id="panelVmp" type="text" inputmode="decimal" autocomplete="off" value="20" placeholder="留空仅算理论潜力"></label><label>峰值日照小时 PSH（h/日）
+<input id="psh" type="text" inputmode="decimal" autocomplete="off" value="4"></label></div><div class="grid"><label>组件/阵列开路电压 Voc（V，可选）
+<input id="panelVoc" type="text" inputmode="decimal" autocomplete="off" value="24"></label><label>控制器最高允许开路耐压（V，可选）
+<input id="ctrlMaxVoc" type="text" inputmode="decimal" autocomplete="off" value="75"></label><label>天气状况（经验折减系数）
+<select id="weather"><option value="sunny">晴天（0.70）</option><option value="cloudy">多云（0.35）</option><option value="overcast">阴雨（0.15）</option></select></label></div><label>降压 MPPT 估算条件
+<select id="pvProfile"><option value="">实际设备，控制器待核定</option><option value="demo12">12 V 算例 · 75 V / 20 A，至多 100 W</option><option value="demo24">24 V 算例 · 100 V / 30 A，至多 200 W</option><option value="demo48">48 V 算例 · 150 V / 20 A，至多 400 W</option></select></label><div class="grid-2"><label>供电模式
+<select id="driveMode"><option value="dc">直流直驱 DC / USB-C PD（推荐 · 效率 92%，0W 空载）</option><option value="inverter">交流逆变器（独立 75% 效率 + 15W 固定空载）</option></select></label><label id="invHoursWrap" hidden>逆变器开机时长（h，须 ≥ 最长设备时长）
+<input id="invHours" type="text" inputmode="decimal" autocomplete="off" placeholder="留空按最长设备时长"></label></div><p id="modeHint" class="help"></p><p class="help">实机请选择“实际设备”，仅列理论潜力。算例假定热态 Vmp / Voc 分别为 18 / 22 或 20 / 24、36 / 44、72 / 88 V，短路电流与降压比均已另核。仅凭耐压不能确认可接入。</p></section><section class="panel"><h2>多设备每日用电清单 <span class="index">03 / 03</span></h2><ul id="devices" aria-label="每日设备清单"></ul><div class="actions"><button type="button" id="addDev" class="light">＋ 添加自定义设备</button></div><p class="help">峰值假设所有启用设备同时运行。日耗电未计线损与浪涌。数值最多 4 位小数。</p></section></div><aside class="stack"><section class="results" aria-live="polite" aria-atomic="true"><h2>实时工程复算结果（初步估算）</h2><dl class="totals"><div><dt>电池可用有效电量（演示）</dt><dd id="outUsable">—</dd></div><div><dt>日总耗电（电池侧）</dt><dd id="outLoad">—</dd></div><div><dt>理论潜力 / 估算入池发电</dt><dd id="outSolar">—</dd></div><div><dt>日均能量收支 / 续航天数</dt><dd id="outAutonomy">—</dd></div><div><dt>负载回路峰值电流</dt><dd id="outCurrent">—</dd></div><div><dt>负载线 &amp; 近电池保险丝（不含 MPPT 回路）</dt><dd id="outWire">—</dd></div></dl><p id="statusBanner">等待计算…</p></section><section class="panel"><h2>逐项物理算式与边界核查</h2><div id="breakdown"></div><p id="compareBox" class="alert-ok" hidden></p><p id="volt24Box" class="alert-warn" role="alert" hidden></p></section><section class="panel" id="workspace-actions"><h2>配置存档与打印</h2><p>核对码　<span id="stamp">—</span></p><p id="message" role="status" aria-live="polite">修改任意参数即时重算。本页纯本地内存运算，不联网、不上传。</p><div class="actions"><button type="button" id="exportBtn">导出 JSON</button><button type="button" id="importBtn" class="light">导入 JSON</button><input type="file" id="fileInput" accept=".json,application/json" autocomplete="off" hidden><button type="button" id="printBtn" class="light">打印方案 / 速查表</button></div><p class="help"><code>KE-powercalc-1</code> 使用 8 位 FNV-1a 核对码检查误改。</p></section></aside></div></div><section id="paper" aria-labelledby="paperTitle"><h2 id="paperTitle">离网电力保守手算公式与工程速查表（无脚本 / 打印版）</h2><p>下表按已知实测电流核算，勿用标称功率直接选线。熔断器优先按表中电流分档，小负载另设 5/10 A，降额不适用时另选合规标准件。须同时满足设备保护要求。</p><ol>
+<li><strong>电池可用电量</strong> = 标称 Wh（或 V × Ah）× DoD × 温度系数。演示 DoD 为 LiFePO4 0.85、三元锂 0.80、铅酸 0.50。
+LiFePO4 在 15°C 及以上取 1，0–15°C 取 0.85 + 0.01T，−20–0°C 取 0.85 + 0.015T。超出演示放电温区 −20 至 +50°C 保守计零，按规格书与实测芯温复核。极寒铅酸防电解液结冰、壳体开裂及容量剧降。</li>
+<li><strong>日理论光伏潜力</strong> = 瓦数 × 峰值日照小时 PSH × 天气系数（晴 0.70、多云 0.35、阴雨 0.15）。降压 MPPT 初筛要求 Voc ≥ 电池标称电压 +5 V、热态 Vmp ≥ 估算满电电压 +2 V、Voc ≥ Vmp、冷态 Voc = Voc × 1.15 ≤ 控制器最高耐压。+15% 仅作演示，按当地最低温与组件温度系数复算。实机须另核启动时端电压（如 Vpv &gt; 实际 Vbat +5 V）、工作窗、降压比、短路电流、功率与输出限流。</li>
+<li><strong>日耗电</strong> = Σ(设备 W × 每日 h) ÷ 效率。直流直驱取 0.92，逆变器取 0.75 并另加 15 W × 开机小时（至少覆盖最长设备时长）。逆变器须同时满足连续 W、视在功率 S(VA) = P(W)/PF（功率因数）和启动浪涌要求。</li>
+<li><strong>日净收支</strong> = 入池 Wh − 日耗电 Wh。亏空时续航天数 ≈ 可用 Wh ÷ 每日亏空 Wh，无光照按日耗电作分母。盈余不保证夜间储能充足，未模拟分时段 SOC、连续阴雨与限流。</li>
+<li><strong>恒功率负载须计线路压降反馈</strong>。电池端最低截止电压为 Vmin，负载输入功率为 P（含转换损耗），75°C 铜线回路 R = 0.02097 × 2L / A（单程 m，截面 mm²）。逐档解二次方程 I(Vmin − IR) = P，Δ = Vmin² − 4RP ≥ 0，I = 2P / (Vmin + √Δ)。须满足 IR / Vmin &lt; 3% 且 1.25 × I ≤ 直流熔断器额定值 ≤ 导线降额载流量。</li></ol><div class="table-wrap"><table aria-label="12V 直流短距保守工况纯铜线径速查表"><thead><tr><th>纯铜线规格</th><th>截面积 (mm²)</th><th>国标常用</th><th>NEC 60°C 保守载流</th><th>11.2V 持续电流上限</th><th>电池侧功率 (11.2V)</th><th>正极直流保险丝</th><th>75°C 热态压降 (1.5m)</th></tr></thead><tbody><tr><td>14 AWG</td><td>2.08</td><td>2.5 mm²</td><td>15 A</td><td>≤ 11 A</td><td>≤ 123 W</td><td>15 A</td><td>2.97%</td></tr><tr><td>12 AWG</td><td>3.31</td><td>4 mm²</td><td>20 A</td><td>≤ 16 A</td><td>≤ 179 W</td><td>20 A</td><td>2.72%</td></tr><tr><td>10 AWG</td><td>5.26</td><td>6 mm²</td><td>30 A</td><td>≤ 24 A</td><td>≤ 268 W</td><td>30 A</td><td>2.56%</td></tr><tr><td>8 AWG</td><td>8.37</td><td>10 mm²</td><td>40 A</td><td>≤ 32 A</td><td>≤ 358 W</td><td>40 A</td><td>2.15%</td></tr><tr><td>6 AWG</td><td>13.3</td><td>16 mm²</td><td>55 A</td><td>≤ 40 A</td><td>≤ 448 W</td><td>50 A</td><td>1.69%</td></tr><tr><td>4 AWG</td><td>21.2</td><td>25 mm²</td><td>70 A</td><td>≤ 56 A</td><td>≤ 627 W</td><td>70 A</td><td>1.48%</td></tr><tr><td>2 AWG</td><td>33.6</td><td>35 mm²</td><td>95 A</td><td>≤ 72 A</td><td>≤ 806 W</td><td>90 A</td><td>1.20%</td></tr></tbody></table></div><p class="alert-red">安全底线复述：锂电池须以电芯本体温度与厂商铭牌为准（&lt; 0°C 严禁充电，0–5°C 不直接承诺安全入池）；本表仅供初步估算，施工须核定线缆绝缘等级、端子耐温、成束数量、环境温度降额及直流分断能力；严禁铜包铝（CCA）；正极近电池 &lt; 15 cm 装直流专用熔断器；通电前红黑标识 + 防呆接头 + 万用表实测极性！</p></section></main><footer>
+<span>智识火种 KE v0.3 · 离网电力与续航计算器（Tier B · CC0 原创 · 零外部依赖）</span>
+<span>纯本地计算，不会控制硬件 BMS，关闭页面不保留用户输入。</span></footer>
+<script>
+(function(){"use strict";
+const MAX_DEVICES=20,MAX_FILE_BYTES=65536;
+const DC_EFF=0.92,INV_EFF=0.75,INV_IDLE_W=15,RHO_CU_75=0.02097,DROP_LIMIT=0.03;
+const CHEM={lifepo4:{name:"磷酸铁锂 (LiFePO4)",dod:0.85,lithium:true,minVRatio:11.2 / 12.8,chargeRatio:[146,128],chargeMinC:5,chargeHardMinC:0,chargeMaxC:50,dischargeMinC:-20
+},nmc:{name:"三元锂 (NMC)",dod:0.80,lithium:true,minVRatio:3.0 / 3.6,chargeRatio:[42,36],chargeMinC:5,chargeHardMinC:0,chargeMaxC:45,dischargeMinC:-20
+},leadacid:{name:"铅酸 / AGM",dod:0.50,lithium:false,minVRatio:10.5 / 12.0,chargeRatio:[144,120],chargeMinC:0,chargeHardMinC:-20,chargeMaxC:50,dischargeMinC:-20
+}
+};
+const WEATHER={sunny:{name:"晴天",factor:0.70},cloudy:{name:"多云",factor:0.35},overcast:{name:"阴雨",factor:0.15}
+};
+// Prefer the quick-card current bands, with 5/10 A options for small loads.
+// If derating excludes that choice, still check the full set of standard sizes.
+const BANDS=[[4,5],[8,10],[11,15],[16,20],[24,30],[32,40],[40,50],[56,70],[72,90]];
+const FUSES=[5,10,15,20,25,30,35,40,50,60,70,80,90,100,125];
+const WIRES=[
+{awg:"14 AWG",mm2:2.08,gb:"2.5 mm²"},{awg:"12 AWG",mm2:3.31,gb:"4 mm²"},{awg:"10 AWG",mm2:5.26,gb:"6 mm²"},{awg:"8 AWG",mm2:8.37,gb:"10 mm²"},{awg:"6 AWG",mm2:13.3,gb:"16 mm²"},{awg:"4 AWG",mm2:21.2,gb:"25 mm²"},
+{awg:"2 AWG",mm2:33.6,gb:"35 mm²"}
+];
+const WIRE_SPECS={nec60:{name:"NEC 310.16 60°C 护套内铜线（最保守）",amps:{"14 AWG":15,"12 AWG":20,"10 AWG":30,"8 AWG":40,"6 AWG":55,"4 AWG":70,"2 AWG":95}
+},nec75:{name:"NEC 310.16 75°C 绝缘/端子（含 240.4(D) 上限）",amps:{"14 AWG":15,"12 AWG":20,"10 AWG":30,"8 AWG":50,"6 AWG":65,"4 AWG":85,"2 AWG":115}
+},abyc105_eng:{name:"ABYC E-11 105°C 机舱护套（50°C 基准）",amps:{"14 AWG":21,"12 AWG":27,"10 AWG":36,"8 AWG":48,"6 AWG":71,"4 AWG":95,"2 AWG":125}
+}
+};
+function reject(msg,field){const err=new Error(msg);
+err.field=field||"";
+throw err;
+}
+function quantize4(n){const q=Number(n.toFixed(4));
+return Object.is(q,-0)?0:q;
+}
+function parseNum(value,field,label,min,max,optional){if(typeof value==="number"){if(!Number.isFinite(value))reject(label+"必须是有限数字。",field);
+if(Math.abs(value)>0&&Math.abs(value)<0.0001){reject(label+"最多保留 4 位小数且不支持科学计数法。",field);
+}
+const q=quantize4(value);
+if(Math.abs(q-value)>1e-12)reject(label+"最多保留 4 位小数。",field);
+if(value<min||value>max)reject(label+"须在 "+min +" 至 "+max+" 之间。",field);
+return value;
+}
+const text=String(value===undefined||value===null?"":value)
+.trim().replace(/[０-９．－]/g,function(c){if(c==="－")return "-";
+return String.fromCharCode(c.charCodeAt(0)-65248);
+});
+if(!text){if(optional)return null;
+reject("请填写"+label+"。",field);
+}
+if(!/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text))reject(label+"必须是有效数字（不支持科学计数法）。",field);
+if(!/^-?(?:\d+(?:\.\d{1,4})?|\.\d{1,4})$/.test(text))reject(label+"最多保留 4 位小数。",field);
+const num=Number(text);
+if(!Number.isFinite(num)||num<min||num>max){reject(label+"须在 "+min +" 至 "+max+" 之间。",field);
+}
+return num;
+}
+function cleanName(value,field,idx){const text=String(value===undefined||value===null?"":value).trim();
+if(!text)return "设备 "+(idx+1);
+if(text.length>32)reject("第 "+(idx+1)+" 项设备名称最多 32 字。",field);
+if(/[<>]/.test(text))reject("设备名称不能包含尖括号。",field);
+return text;
+}
+function tempFactor(chemistry,tempC){if(chemistry==="lifepo4"){if(tempC>=15)return 1.0;
+if(tempC>=0)return 0.85+0.01*tempC;
+if(tempC>=-20)return 0.85+0.015*tempC;
+return 0.55;
+}
+if(chemistry==="nmc"){if(tempC>=15)return 1.0;
+if(tempC>=0)return 0.88+0.008*tempC;
+if(tempC>=-20)return 0.88+0.014*tempC;
+return 0.60;
+}
+if(tempC>=20)return 1.0;
+if(tempC>=0)return 0.80+0.01*tempC;
+if(tempC>=-20)return 0.80+0.015*tempC;
+return 0.50;
+}
+function ambientDerate(wireSpec,tempC){if(wireSpec==="nec60"){if(tempC<=30)return 1.00;
+if(tempC<=35)return 0.91;
+if(tempC<=40)return 0.82;
+if(tempC<=45)return 0.71;
+if(tempC<=50)return 0.58;
+if(tempC<=55)return 0.41;
+return 0;
+}
+if(wireSpec==="nec75"){if(tempC<=30)return 1.00;
+if(tempC<=35)return 0.94;
+if(tempC<=40)return 0.88;
+if(tempC<=45)return 0.82;
+if(tempC<=50)return 0.75;
+if(tempC<=55)return 0.67;
+return 0.58;
+}
+if(tempC<=50)return 1.00;
+if(tempC<=55)return 0.95;
+return 0.90;
+}
+function defaultMinVoltage(chemistry,systemV){const chem=CHEM[chemistry];
+return systemV*chem.minVRatio;
+}
+// Five arguments use measured current. With P, solve the low-current root for each wire.
+function sizeWireAndFuse(amps,minV,L,wireSpec,tempC,P){
+const derateFactor=ambientDerate(wireSpec,tempC),rhoL=RHO_CU_75*2*L;
+const reqAreaMm2=rhoL*(P===undefined?amps:P/(minV*(1-DROP_LIMIT)))/(DROP_LIMIT*minV);
+const base={specKey:wireSpec,derateFactor,reqAreaMm2,tempExceeded:derateFactor<=0};
+if(amps<=0)return {...base,wire:null,fuseA:null,currentA:0,vDropV:0,vDropPct:0,upgradeVoltage:false};
+for(const w of WIRES){
+const R=rhoL/w.mm2;
+let currentA=amps;
+if(P!==undefined){
+const delta=minV*minV-4*R*P;
+if(delta<0)continue;
+currentA=2*P/(minV+Math.sqrt(delta));
+}
+const vDropV=currentA*R,vDropPct=100*vDropV/minV;
+if(!(vDropPct<DROP_LIMIT*100-1e-9))continue;
+const baseAmp=WIRE_SPECS[wireSpec].amps[w.awg],amp=baseAmp*derateFactor;
+const allowed=f=>1.25*currentA<=f&&f<=amp;
+const preferred=BANDS.find(([limit])=>currentA<=limit);
+const fuseA=preferred&&allowed(preferred[1])?preferred[1]:FUSES.find(allowed);
+if(fuseA)return {...base,wire:{...w,baseAmp,amp},fuseA,currentA,vDropV,vDropPct,upgradeVoltage:false};
+}
+return {...base,wire:null,fuseA:null,currentA:null,vDropV:null,vDropPct:null,upgradeVoltage:true};
+}
+// Only these educational examples assume a checked array, Isc and buck ratio.
+// Never infer an actual controller's power or current limits from its Voc rating.
+const PV_DEMOS={
+demo12:{battery:[12,12.8],pairs:[[18,22],[20,24]],maxVoc:75,watts:100,amps:20},
+demo24:{battery:[25.6],pairs:[[36,44]],maxVoc:100,watts:200,amps:30},
+demo48:{battery:[51.2],pairs:[[72,88]],maxVoc:150,watts:400,amps:20}
+};
+function calculate(raw){if(!raw||typeof raw!=="object")reject("配置格式无效。");
+const capMode=raw.capMode==="wh"?"wh":"vah";
+if(!Object.prototype.hasOwnProperty.call(CHEM,raw.chemistry))reject("不支持的电芯类型。","chemistry");
+if(!Object.prototype.hasOwnProperty.call(WEATHER,raw.weather))reject("不支持的天气选项。","weather");
+const wireSpec=raw.wireSpec===undefined||raw.wireSpec===""?"nec60":raw.wireSpec;
+if(!Object.prototype.hasOwnProperty.call(WIRE_SPECS,wireSpec))reject("不支持的导线敷设/绝缘基准。","wireSpec");
+const driveMode=raw.driveMode==="inverter"?"inverter":"dc";
+const tempC=parseNum(raw.tempC,"tempC","环境温度",-40,60,false);
+const wireMeters=parseNum(raw.wireMeters===undefined?1.5:raw.wireMeters,"wireMeters","单程导线长度",0.2,20,false);
+let nominalWh,systemV,battV=null,battAh=null;
+if(capMode==="wh"){nominalWh=parseNum(raw.battWh,"battWh","电池标称容量 (Wh)",1,1000000,false);
+systemV=parseNum(raw.sysVWh,"sysVWh","直流系统标称电压 (V)",3.2,120,false);
+}else{battV=parseNum(raw.battV,"battV","电池标称电压 (V)",3.2,120,false);
+battAh=parseNum(raw.battAh,"battAh","电池标称容量 (Ah)",0.5,10000,false);
+nominalWh=battV*battAh;
+systemV=battV;
+}
+const minVInput=parseNum(raw.minV,"minV","电池端最低截止电压 (V)",2.5,120,true);
+if(minVInput!==null&&minVInput>systemV){reject("电池端最低截止电压（"+minVInput+" V）不能高于标称电压（"+systemV+" V）。","minV");
+}
+const minV=minVInput!==null?minVInput:defaultMinVoltage(raw.chemistry,systemV);
+const solarWatts=parseNum(raw.solarWatts,"solarWatts","太阳能板标称瓦数",0,20000,false);
+const panelVmp=parseNum(raw.panelVmp,"panelVmp","阵列工作电压 Vmp",5,600,true);
+const panelVoc=parseNum(raw.panelVoc,"panelVoc","阵列开路电压 Voc",0.0001,1500,true);
+const ctrlMaxVoc=parseNum(raw.ctrlMaxVoc,"ctrlMaxVoc","控制器最高允许开路耐压",0.0001,1500,true);
+if(panelVoc!==null&&panelVmp!==null&&panelVoc<panelVmp)reject("阵列 Voc 不能低于 Vmp。","panelVoc");
+const psh=parseNum(raw.psh,"psh","峰值日照小时 PSH",0,14,false);
+const invHoursInput=driveMode==="inverter"
+?parseNum(raw.invHours,"invHours","逆变器开机时长",0,24,true)
+:null;
+if(!Array.isArray(raw.devices)||raw.devices.length>MAX_DEVICES){reject("设备清单最多 20 项。");
+}
+const devices=[];
+let deviceRawWh=0,peakDeviceWatts=0,maxActiveHours=0;
+for(let i=0;i<raw.devices.length;i++){const d=raw.devices[i]||{};
+const name=cleanName(d.name,"dev-name-"+i,i);
+const watts=parseNum(d.watts,"dev-w-"+i,name+" 功率",0,5000,false);
+const hours=parseNum(d.hours,"dev-h-"+i,name+" 每日时长",0,24,false);
+devices.push({name,watts,hours});
+deviceRawWh+=watts*hours;
+if(hours>0&&watts>0){peakDeviceWatts+=watts;
+if(hours>maxActiveHours)maxActiveHours=hours;
+}
+}
+if(driveMode==="inverter"&&maxActiveHours>0&&invHoursInput!==null&&invHoursInput<maxActiveHours){reject("逆变器开机时长（"+invHoursInput+" h）不能小于已启用设备的最长工作时长（"+maxActiveHours+" h）；留空则按 "+maxActiveHours+" h（设备时段完全重叠假设）估算。","invHours");
+}
+const chem=CHEM[raw.chemistry];
+const weather=WEATHER[raw.weather];
+const tf=tempFactor(raw.chemistry,tempC);
+const dischargeOutOfSpec=tempC<chem.dischargeMinC||tempC>50;
+const usableWh=dischargeOutOfSpec?0:nominalWh*chem.dod*tf;
+const chargeBlocked=tempC<chem.chargeHardMinC;
+const chargeCaution=!chargeBlocked&&tempC<chem.chargeMinC;
+const chargeHighTempBlocked=tempC>chem.chargeMaxC;
+const chargeTempAllowed=!chargeBlocked&&!chargeHighTempBlocked&&!(chem.lithium&&chargeCaution);
+// Inputs have at most four decimal places. Compare integer cross products
+// (at most 1500 * 10000 * 146) and divide only for display.
+const units=v=>v===null?null:Math.round(v*10000);
+const [num,den]=chem.chargeRatio;
+const battery=units(systemV),mp=units(panelVmp),oc=units(panelVoc),limit=units(ctrlMaxVoc);
+const minMp=battery*num+20000*den,minOc=battery+50000;
+const requiredVmp=minMp/(10000*den),requiredVoc=minOc/10000;
+const solarPotentialWh=solarWatts*psh*weather.factor;
+const coldVoc=oc===null?null:oc*115/1000000;
+const over=limit!==null&&((mp!==null&&mp>limit)||(oc!==null&&oc*115>limit*100));
+const pvProfile=raw.pvProfile??"";
+if(typeof pvProfile!=="string"||(pvProfile&&!Object.prototype.hasOwnProperty.call(PV_DEMOS,pvProfile)))
+reject("未知的控制器算例。","pvProfile");
+const demo=PV_DEMOS[pvProfile];
+const withinDemo=demo&&demo.battery.includes(systemV)&&ctrlMaxVoc===demo.maxVoc
+&&demo.pairs.some(([mp,oc])=>mp===panelVmp&&oc===panelVoc)
+&&solarWatts<=demo.watts&&solarWatts/minV<=demo.amps;
+const pvMatchStatus=!solarWatts?"none":over?"overvoltage"
+:oc!==null&&oc<minOc?"startup_insufficient"
+:mp===null?"unverified":mp*den<minMp?"insufficient"
+:withinDemo?"matched":"unverified_controller";
+const pvVoltageInsufficient=pvMatchStatus==="insufficient"||pvMatchStatus==="startup_insufficient";
+const pvVoltageUnverified=pvMatchStatus==="unverified"||pvMatchStatus==="unverified_controller";
+const solarUsableWh=!chargeTempAllowed?0:pvVoltageUnverified?null:pvMatchStatus==="matched"?solarPotentialWh:0;
+const invHoursUsed=driveMode==="inverter"
+?(invHoursInput!==null?invHoursInput:maxActiveHours)
+:0;
+const inverterIdleWh=driveMode==="inverter"?INV_IDLE_W*invHoursUsed:0;
+const dailyLoadWh=driveMode==="inverter"
+?(deviceRawWh / INV_EFF+inverterIdleWh)
+:(deviceRawWh / DC_EFF);
+const conversionLossWh=driveMode==="inverter"
+?(deviceRawWh / INV_EFF-deviceRawWh)
+:(deviceRawWh / DC_EFF-deviceRawWh);
+const peakBatteryWatts=driveMode==="inverter"
+?(peakDeviceWatts / INV_EFF+(peakDeviceWatts>0||invHoursUsed>0?INV_IDLE_W:0))
+:(peakDeviceWatts / DC_EFF);
+const dcCompareDailyWh=deviceRawWh / DC_EFF;
+const dcCompareDays=dcCompareDailyWh>0?usableWh / dcCompareDailyWh:null;
+const netDailyWh=solarUsableWh!==null?(solarUsableWh-dailyLoadWh):null;
+const batteryOnlyDays=dailyLoadWh>0?usableWh / dailyLoadWh:null;
+const dailyEnergySurplus=dailyLoadWh>0&&netDailyWh!==null&&netDailyWh>=0;
+const insufficientDailyStorage=dailyLoadWh>0&&usableWh<dailyLoadWh;
+const netDays=(dailyLoadWh>0&&netDailyWh!==null&&netDailyWh<0)
+?usableWh /(dailyLoadWh-solarUsableWh)
+:null;
+const nominalCurrentA=peakBatteryWatts / systemV;
+const sizing=sizeWireAndFuse(peakBatteryWatts/minV,minV,wireMeters,wireSpec,tempC,peakBatteryWatts);
+const maxCurrentA=sizing.currentA;
+const normalized={capMode,chemistry:raw.chemistry,tempC,battV:systemV,
+battAh:capMode==="vah"?battAh:quantize4(nominalWh/systemV),battWh:capMode==="wh"?nominalWh:quantize4(nominalWh),
+sysVWh:systemV,minV:minVInput??"",wireSpec,wireMeters,solarWatts,panelVmp:panelVmp??"",
+panelVoc:panelVoc??"",ctrlMaxVoc:ctrlMaxVoc??"",pvProfile,psh,weather:raw.weather,driveMode,invHours:invHoursInput??"",devices};
+return{config:normalized,coldVoc,nominalWh,systemV,minV,requiredVmp,requiredVoc,dod:chem.dod,tempFactor:tf,usableWh,dischargeOutOfSpec,chargeBlocked,chargeCaution,chargeHighTempBlocked,chargeTempAllowed,
+pvMatchStatus,pvVoltageUnverified,pvVoltageInsufficient,solarPotentialWh,solarUsableWh,deviceRawWh,conversionLossWh,inverterIdleWh,invHoursUsed,dailyLoadWh,dcCompareDailyWh,dcCompareDays,
+netDailyWh,dailyEnergySurplus,insufficientDailyStorage,batteryOnlyDays,netDays,peakDeviceWatts,peakBatteryWatts,nominalCurrentA,maxCurrentA,sizing:sizing
+};
+}
+function checkCode(text){let h=2166136261;
+for(let i=0;i<text.length;i++)h=Math.imul(h ^ text.charCodeAt(i),16777619);
+return("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();
+}
+function encode(result){const data={format:"KE-powercalc-1",config:result.config};
+const code=checkCode(JSON.stringify(data));
+return{code,text:JSON.stringify({data,code},null,2)+"\n"};
+}
+function decode(text){if(typeof text!=="string"||text.length>MAX_FILE_BYTES)reject("文件超过 64 KiB 上限。");
+const src=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").trim();
+const env=JSON.parse(src);
+if(!env||!env.data||env.data.format!=="KE-powercalc-1")reject("文件格式不是 KE-powercalc-1。");
+const cfg=env.data.config;
+if(checkCode(JSON.stringify(env.data))!==env.code)reject("核对码不符，文件可能被改动或损坏。");
+const res=calculate(cfg);
+const legacy=cfg.pvProfile===undefined||(cfg.panelVoc===undefined&&cfg.ctrlMaxVoc===undefined);
+if(!legacy&&encode(res).code!==env.code)reject("配置与规范核对码不符。");
+return {config:res.config,code:env.code,legacy};
+}
+function presetConfig(kind){
+const b=kind==="B",cold=kind==="cold",V=b?25.6:12.8;
+return {capMode:"vah",chemistry:"lifepo4",tempC:cold?-5:25,battV:V,battAh:cold?100:50,
+battWh:b||cold?1280:640,sysVWh:V,minV:"",wireSpec:"nec60",wireMeters:1.5,
+pvProfile:b?"demo24":"demo12",solarWatts:b||cold?200:100,panelVmp:b?36:20,panelVoc:b?44:24,ctrlMaxVoc:b?100:75,
+psh:4,weather:"sunny",driveMode:"dc",invHours:"",devices:b?[
+{name:"智能手机（两部轮充）",watts:8,hours:3},{name:"ARM 笔记本（浏览阅读）",watts:5,hours:5},
+{name:"ARM 笔记本（本地 AI）",watts:25,hours:3},{name:"树莓派局域网知识库",watts:3.5,hours:12},{name:"LED 直流照明",watts:10,hours:4}
+]:[
+{name:"智能手机阅读/通信",watts:4,hours:4},{name:"ARM 笔记本 / 平板",watts:5,hours:6},
+{name:"x86 轻薄笔记本",watts:12,hours:0},{name:"树莓派局域网知识库",watts:3.5,hours:0},{name:"LED 直流照明",watts:5,hours:4}
+]};
+}
+function near(actual,expected,relTol){if(expected===0)return Math.abs(actual)<1e-6;
+return Math.abs(actual-expected)/ Math.abs(expected)<(relTol||0.01);
+}
+function selfCheck(){const c1=calculate(presetConfig("A"));
+if(!near(c1.usableWh,544)||!near(c1.solarUsableWh,280)||!near(c1.dailyLoadWh,66 / 0.92)||
+!near(c1.minV,11.2)||!c1.dailyEnergySurplus||c1.chargeBlocked||c1.insufficientDailyStorage){reject("算例 1（室温直流直驱 A 档）复算不符。");
+}
+const p2=presetConfig("A");
+p2.driveMode="inverter";
+const c2=calculate(p2);
+if(!near(c2.dailyLoadWh,66 / 0.75+90)||!(c2.dailyLoadWh>c1.dailyLoadWh*2)){reject("算例 2（逆变器损耗与空载）复算不符。");
+}
+let invZeroRejected=false;
+try{calculate(Object.assign({},p2,{invHours:0}));}
+catch(e){invZeroRejected=true;}
+if(!invZeroRejected)reject("算例 2（逆变器 0 小时开机拦截）复算不符。");
+const c3=calculate(presetConfig("cold"));
+const p3b=presetConfig("A");
+p3b.tempC=4.5;
+const c3b=calculate(p3b);
+if(!c3.chargeBlocked||!near(c3.tempFactor,0.775)||!near(c3.usableWh,843.2)||
+c3.solarUsableWh!==0||!near(c3.solarPotentialWh,560)||
+!c3b.chargeCaution||c3b.solarUsableWh!==0){reject("算例 3（−5°C 与 0–5°C 低温充电边界）复算不符。");
+}
+const c4=calculate({pvProfile:"demo12",capMode:"vah",chemistry:"leadacid",tempC:20,battV:12,battAh:100,wireSpec:"nec60",wireMeters:1.5,solarWatts:100,panelVmp:18,panelVoc:22,ctrlMaxVoc:75,psh:3,weather:"overcast",driveMode:"dc",
+devices:[{name:"设备组",watts:20,hours:5}]
+});
+const expLoad4=100 / 0.92;
+if(!near(c4.usableWh,600)||!near(c4.solarUsableWh,45)||c4.dailyEnergySurplus||
+!near(c4.netDays,600 /(expLoad4-45))){reject("算例 4（铅酸阴雨天亏空）复算不符。");
+}
+const c5=calculate({capMode:"wh",chemistry:"lifepo4",tempC:25,battWh:1280,sysVWh:12.8,wireSpec:"nec60",wireMeters:1.5,solarWatts:200,panelVmp:18,panelVoc:22,ctrlMaxVoc:75,psh:4,weather:"sunny",driveMode:"dc",
+devices:[{name:"高功直流负载",watts:360,hours:1}]
+});
+if(!near(c5.maxCurrentA*(11.2-c5.sizing.vDropV),360/0.92,1e-8)||!c5.sizing.wire||
+c5.sizing.wire.awg!=="6 AWG"||c5.sizing.fuseA!==50||
+c5.sizing.fuseA>c5.sizing.wire.amp||c5.sizing.vDropPct>=3.0){reject("算例 5（11.2V 热态 75°C 保守线径与保险丝）复算不符。");
+}
+const c6a=calculate({capMode:"vah",chemistry:"lifepo4",tempC:25,battV:51.2,battAh:50,wireSpec:"nec60",wireMeters:1.5,solarWatts:200,panelVmp:36,panelVoc:44,ctrlMaxVoc:100,psh:4,weather:"sunny",driveMode:"dc",
+devices:[{name:"设备",watts:25,hours:4}]
+});
+const c6b=calculate({pvProfile:"demo24",capMode:"vah",chemistry:"nmc",tempC:25,battV:25.6,battAh:50,wireSpec:"nec60",wireMeters:1.5,solarWatts:100,panelVmp:36,panelVoc:44,ctrlMaxVoc:100,psh:4,weather:"cloudy",driveMode:"dc",devices:[{name:"笔记本",watts:25,hours:4}]
+});
+const saved=encode(c6b);
+const restored=decode(saved.text);
+if(!c6a.pvVoltageInsufficient||c6a.solarUsableWh!==0||
+!near(c6b.usableWh,1024)||!near(c6b.solarUsableWh,140)||
+restored.code!==saved.code){reject("算例 6（51.2V 光伏电压边界、25.6V NMC 与 JSON 往返）复算不符。");
+}
+return "物理算例自检全部通过（6/6，误差 < 1%）：A 档直驱统一、逆变损耗与 0h 拦截、低温 < 5°C 保守入池、铅酸阴雨亏空、11.2V/75°C/NEC 60°C 保守选线、51.2V 光伏边界与 JSON 往返均校验一致。";
+}
+if(typeof globalThis!=="undefined"&&globalThis.__KE_POWERCALC_HOOK__){Object.assign(globalThis.__KE_POWERCALC_HOOK__,{calculate,selfCheck,encode,decode,tempFactor,presetConfig,sizeWireAndFuse,
+defaultMinVoltage,RHO_CU_75,WIRE_SPECS:WIRE_SPECS
+});
+}
+function fmt(n,digits){if(n===null||n===undefined||!Number.isFinite(n))return "—";
+return Number(n).toFixed(digits===undefined?1:digits);
+}
+function volts(n){return Number(fmt(n,8));}
+function launch(){if(typeof document==="undefined"||!document.getElementById("workspace"))return;
+const get=function(id){return document.getElementById(id);};
+const el=function(tag,text){const node=document.createElement(tag);
+if(text!==undefined)node.textContent=text;
+return node;
+};
+let devRows=[];
+function tell(msg,isError){const node=get("message");
+node.className=isError?"error":"";
+node.textContent=msg;
+}
+function renderDevices(list){const container=get("devices");
+container.textContent="";
+devRows=[];
+list.forEach(function(dev,idx){const li=el("li");
+li.className="dev-row";
+const lName=el("label","设备名称");
+lName.className="dev-name";
+const iName=el("input");
+iName.id="dev-name-"+idx;
+iName.type="text";
+iName.autocomplete="off";
+iName.value=dev.name;
+const lW=el("label","功率 (W)");
+const iW=el("input");
+iW.id="dev-w-"+idx;
+iW.type="text";
+iW.inputMode="decimal";
+iW.autocomplete="off";
+iW.value=String(dev.watts);
+const lH=el("label","每日小时 (h)");
+const iH=el("input");
+iH.id="dev-h-"+idx;
+iH.type="text";
+iH.inputMode="decimal";
+iH.autocomplete="off";
+iH.value=String(dev.hours);
+const del=el("button","删除");
+del.type="button";
+del.className="danger dev-del";
+del.addEventListener("click",function(){const cur=readForm().devices;
+cur.splice(idx,1);
+renderDevices(cur);
+update();
+});
+[iName,iW,iH].forEach(function(inp){inp.addEventListener("input",update);
+});
+lName.appendChild(iName);
+lW.appendChild(iW);
+lH.appendChild(iH);
+li.appendChild(lName);
+li.appendChild(lW);
+li.appendChild(lH);
+li.appendChild(del);
+container.appendChild(li);
+devRows.push({name:iName,watts:iW,hours:iH});
+});
+get("addDev").disabled=devRows.length>=MAX_DEVICES;
+}
+const choices=["capMode","chemistry","weather","driveMode","wireSpec","pvProfile"];
+const numbers=["tempC","battV","battAh","battWh","sysVWh","minV","wireMeters","solarWatts","panelVmp","panelVoc","ctrlMaxVoc","psh","invHours"];
+const fields=choices.concat(numbers);
+function readForm(){
+const config={devices:devRows.map(r=>({name:r.name.value,watts:r.watts.value,hours:r.hours.value}))};
+for(const id of fields)config[id]=get(id).value;
+return config;
+}
+function applyConfig(cfg){
+for(const id of fields)get(id).value=String(cfg[id]??"");
+renderDevices(cfg.devices);
+syncModeVisibility();
+update();
+}
+function syncModeVisibility(){const isWh=get("capMode").value==="wh";
+get("vahRow").hidden=isWh;
+get("whRow").hidden=!isWh;
+const isInv=get("driveMode").value==="inverter";
+get("invHoursWrap").hidden=!isInv;
+get("modeHint").textContent=isInv
+?"逆变效率 75%，空载 15 W。按功率因数 PF 换算视在功率 S(VA) = P(W)/PF，同时核对连续 W、视在 VA 与启动浪涌。"
+:"直流直驱按 92% 效率、0 W 空载估算。";
+}
+function clearInvalid(){
+for(const id of fields)get(id).removeAttribute("aria-invalid");
+for(const row of devRows)for(const node of Object.values(row))node.removeAttribute("aria-invalid");
+}
+function update(){clearInvalid();
+const chargeAlert=get("chargeAlert");
+const cautionAlert=get("cautionAlert");
+const compareBox=get("compareBox");
+const volt24Box=get("volt24Box");
+const breakdown=get("breakdown");
+for(const box of [chargeAlert,cautionAlert,compareBox,volt24Box,get("testResult")]){
+box.hidden=true;
+box.textContent="";
+}
+volt24Box.className="alert-warn";
+breakdown.textContent="";
+let r;
+try{r=calculate(readForm());
+}catch(err){["outUsable","outLoad","outSolar","outAutonomy","outCurrent","outWire","stamp"].forEach(function(id){get(id).textContent="—";
+});
+get("statusBanner").className="deficit";
+get("statusBanner").textContent=err.message;
+tell(err.message,true);
+if(err.field&&get(err.field))get(err.field).setAttribute("aria-invalid","true");
+return null;
+}
+const enc=encode(r);
+get("stamp").textContent=enc.code;
+get("outUsable").textContent=fmt(r.usableWh,1)+" Wh";
+get("outLoad").textContent=fmt(r.dailyLoadWh,1)+" Wh/日";
+const cfg=r.config,chem=CHEM[cfg.chemistry],pv=r.pvMatchStatus;
+const potential=fmt(r.solarPotentialWh)+" Wh";
+get("outSolar").textContent=pv==="none"?"0 Wh（未配光伏）"
+:r.solarUsableWh===null?"仅理论潜力 "+potential
+:!r.solarUsableWh?"潜力 "+potential+" / 入池估算 0 Wh":"算例 "+fmt(r.solarUsableWh)+" Wh/日";
+const banner=get("statusBanner"),days=fmt(r.batteryOnlyDays)+" 天";
+const blocked=r.dischargeOutOfSpec||!r.chargeTempAllowed||pv==="overvoltage";
+banner.className=blocked?"blocked":r.insufficientDailyStorage||r.netDailyWh<0?"deficit":"";
+let summary,autonomy;
+if(r.dischargeOutOfSpec){
+summary="放电温度超限，按 0 Wh 可用容量估算。";
+autonomy="超温区，停用";
+}else if(!r.dailyLoadWh){
+summary="设备日用电为零，请核对用电时长。";
+autonomy="未启用设备";
+}else if(r.solarUsableWh===null){
+summary="光伏未核定，仅列理论潜力。";
+autonomy="纯电池约 "+days;
+}else if(r.dailyEnergySurplus){
+const surplus="净盈余 +"+fmt(r.netDailyWh)+" Wh";
+autonomy=r.insufficientDailyStorage?"储能不足单日":surplus;
+summary="仅限演示算例。日均理论能量"+surplus+"，未模拟分时段 SOC、限流与连续阴雨。";
+}else{
+summary="日均理论亏空 "+fmt(-r.netDailyWh)+" Wh。";
+autonomy=r.solarUsableWh?"约 "+fmt(r.netDays)+" 天":"纯电池约 "+days;
+}
+get("outAutonomy").textContent=autonomy;
+if(!r.dischargeOutOfSpec&&r.dailyLoadWh){
+if(r.solarUsableWh)summary+="无光照纯电池约可撑 "+days+"。";
+if(r.insufficientDailyStorage)summary+="储能容量不足以覆盖整日/夜间用电！";
+}
+banner.textContent=summary;
+const s=r.sizing;
+get("outCurrent").textContent=r.maxCurrentA===null?"无合规线径":fmt(r.maxCurrentA,2)+" A（@"+volts(r.minV)+" V）";
+get("outWire").textContent=s.wire?s.wire.awg+"（"+s.wire.mm2+" mm² / "+s.wire.gb+"）· 保险丝 "+s.fuseA+" A"
+:!r.peakBatteryWatts?"无负载电流":s.tempExceeded?"超温限，须重新核定绝缘":"超 2 AWG 保守表，升压或专设";
+function warn(box,msg){
+box.textContent=msg;
+box.hidden=false;
+}
+if(r.chargeBlocked)warn(chargeAlert,chem.lithium
+?"严禁低温充电警报！低于 0°C 有析锂及热失控风险，入池计零。网页不会控制硬件 BMS，请实测芯温并按电池说明书核对。"
+:"极寒铅酸电池有电解液结冰、壳体开裂和容量剧降风险，停止充放电并核对电池规格书。");
+if(r.chargeHighTempBlocked)warn(chargeAlert,"高温充电超限，超过演示上限 "+chem.chargeMaxC+"°C。入池计零，须停充散热并核对规格书。");
+if(r.chargeCaution)warn(cautionAlert,chem.lithium
+?"低温充电临界警示：0 至不足 5°C 不直接承诺安全入池，先按 0 Wh 估算。实测芯温并核对电池及 BMS 允许温区。"
+:"低温铅酸充电须按铭牌核对温度补偿，防电解液结冰。");
+if(r.dischargeOutOfSpec)warn(cautionAlert,(cfg.tempC>50?"高温放电超限，停机散热。":"极寒放电超限，停止使用。")
++chem.name+" 超出典型放电温度规格（演示 −20 至 +50°C），可用容量计零，须按实测温度与电池规格书核对降额。");
+if(cfg.driveMode==="inverter"&&r.deviceRawWh&&!r.dischargeOutOfSpec)
+warn(compareBox,"若可改用直流直驱，每日估计节省 "+fmt(r.dailyLoadWh-r.dcCompareDailyWh)+" Wh，纯电池约可撑 "+fmt(r.dcCompareDays)+" 天。");
+if(pv==="overvoltage"){
+volt24Box.className="alert-red";
+warn(volt24Box,"高危！光伏超压，"+(r.coldVoc===null?"Vmp "+cfg.panelVmp:"冷态 Voc "+volts(r.coldVoc))+" V 超出控制器最高允许开路耐压 "+cfg.ctrlMaxVoc+" V，可能烧毁控制器。禁止接入，入池计 0 Wh。");
+}else if(pv==="startup_insufficient")warn(volt24Box,"阵列 Voc 低于 "+volts(r.requiredVoc)+" V，无法启动 MPPT，入池计 0 Wh。");
+else if(pv==="unverified_controller")warn(volt24Box,"控制器尚未核定或超出演示范围。核对 Voc、启动和工作窗、降压比、短路电流、功率及输出限流。仅列理论潜力，核定前严禁接入。");
+else if(pv==="unverified")warn(volt24Box,"未填阵列 Vmp，不凭瓦数猜测串联与充电可行性，仅列理论潜力。");
+else if(pv==="insufficient")warn(volt24Box,"光伏热态 Vmp 低于降压 MPPT 演示下限 "+volts(r.requiredVmp)+" V，入池计 0 Wh。");
+const lines=[
+r.dischargeOutOfSpec?"放电温度超限，可用容量计零。":"可用 "+fmt(r.usableWh)+" Wh = 标称 "+fmt(r.nominalWh)+" Wh × DoD "+Math.round(r.dod*100)+"% × 温度系数 "+fmt(r.tempFactor,3),
+"光伏 "+cfg.solarWatts+" W × "+cfg.psh+" h × "+WEATHER[cfg.weather].factor+" = 理论潜力 "+potential+"，入池估算 "+(r.solarUsableWh===null?"未核定":fmt(r.solarUsableWh)+" Wh"),
+"启动初筛 Voc ≥ "+volts(r.requiredVoc)+" V（标称 +5 V），热态 Vmp ≥ "+volts(r.requiredVmp)+" V（估算满电 +2 V）。冷态 Voc（+15%）"+(r.coldVoc===null?"待核":"= "+cfg.panelVoc+" × 1.15 = "+volts(r.coldVoc)+" V")+"，控制器耐压 "+(cfg.ctrlMaxVoc?cfg.ctrlMaxVoc+" V":"待核")+"。请按最低气温与温度系数复算。",
+...(pv==="matched"?["仅演示。阵列 "+cfg.solarWatts+" W ≤ "+PV_DEMOS[cfg.pvProfile].watts+" W，按截止电压理想折算 "+fmt(cfg.solarWatts/r.minV,2)+" A ≤ "+PV_DEMOS[cfg.pvProfile].amps+" A。实机仍需按铭牌核定。"]:[]),
+"设备净耗 "+fmt(r.deviceRawWh)+" Wh + 转换损耗 "+fmt(r.conversionLossWh)+" Wh"+(cfg.driveMode==="inverter"?" + 空载 15 W × "+r.invHoursUsed+" h":"")+" = "+fmt(r.dailyLoadWh)+" Wh/日",
+"负载回路线径按电池端最低截止电压 "+volts(r.minV)+" V、峰值 "+fmt(r.peakBatteryWatts)+" W，逐档解恒功率压降反馈二次方程 I(Vmin − IR) = P。按 75°C 铜线往返 "+fmt(cfg.wireMeters*2,2)+" m，"+WIRE_SPECS[cfg.wireSpec].name+" × "+s.derateFactor+" 降额。"
++(s.wire?"压降 "+fmt(s.vDropV,3)+" V（"+(s.vDropPct>=2.995?"<3":fmt(s.vDropPct,2))+"%），1.25 × "+fmt(s.currentA,3)+" A ≤ "+s.fuseA+" A ≤ "+Number(fmt(s.wire.amp,2))+" A。正极距电池 < 15 cm 装直流熔断器，核对端子、成束与分断能力。":"")
+];
+lines.forEach(function(text){breakdown.appendChild(el("p",text));});
+tell("已复算（仅供初步估算），核对码 "+enc.code+"。");
+return enc;
+}
+choices.forEach(function(id){get(id).addEventListener("change",function(){syncModeVisibility();update();});
+});
+numbers.forEach(function(id){get(id).addEventListener("input",update);
+});
+get("addDev").addEventListener("click",function(){const cur=readForm().devices;
+if(cur.length>=MAX_DEVICES)return;
+cur.push({name:"自定义设备",watts:10,hours:2});
+renderDevices(cur);
+update();
+});
+get("presetA").addEventListener("click",function(){applyConfig(presetConfig("A"));});
+get("presetB").addEventListener("click",function(){applyConfig(presetConfig("B"));});
+get("presetCold").addEventListener("click",function(){applyConfig(presetConfig("cold"));});
+get("selfTestBtn").addEventListener("click",function(){const box=get("testResult");
+box.hidden=false;
+try{box.className="";
+box.textContent=selfCheck();
+}catch(err){box.className="error";
+box.textContent="自检失败："+err.message;
+}
+});
+get("exportBtn").addEventListener("click",function(){const enc=update();
+if(!enc)return;
+let url;
+try{const a=el("a");
+url=URL.createObjectURL(new Blob([enc.text],{type:"application/json;charset=utf-8"}));
+a.href=url;
+a.download="KE-powercalc-"+enc.code+".json";
+document.body.appendChild(a);
+try{a.click();}finally{a.remove();}
+tell("已导出 KE-powercalc-"+enc.code+".json。");
+}catch(err){tell("浏览器无法下载，请使用打印功能保存。",true);
+}finally{if(url)window.setTimeout(function(){URL.revokeObjectURL(url);},10000);
+}
+});
+get("importBtn").addEventListener("click",function(){get("fileInput").click();});
+get("fileInput").addEventListener("change",function(){const file=get("fileInput").files[0];
+get("fileInput").value="";
+if(!file)return;
+if(!file.size||file.size>MAX_FILE_BYTES){return tell("请选择不超过 64 KiB 的 JSON 配置文件。",true);
+}
+const reader=new FileReader();
+reader.onload=function(){try{const res=decode(reader.result);
+applyConfig(res.config);
+tell(res.legacy?"旧版核对码已通过，已按原存档数值重算。实机参数待核定，请核对后重新导出。":"已导入配置，核对码 "+res.code+" 校验一致。");
+}catch(err){tell("导入失败："+err.message,true);
+}
+};
+reader.onerror=function(){tell("读取文件失败。",true);};
+reader.readAsText(file,"UTF-8");
+});
+get("printBtn").addEventListener("click",function(){window.print();});
+selfCheck();
+applyConfig(presetConfig("A"));
+get("paper").className="paper-only";
+get("workspace").hidden=false;
+get("tools").hidden=false;
+}
+try{launch();}
+catch(err){if(typeof document!=="undefined"&&document.getElementById("fallback")){const fb=document.getElementById("fallback");
+fb.hidden=false;
+fb.textContent="计算器初始化未通过自检，请使用下方手算公式与速查表。";
+}
+}
+}());
+</script>
+</body>
+</html>

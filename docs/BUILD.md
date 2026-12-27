@@ -17,7 +17,7 @@ node --test tests/test_ocr_history_state.cjs
 
 ## Windows 启动器
 
-系统需提供 .NET Framework 4.x 的 64 位 C# 编译器。构建命令会运行模拟测试并产生 `package\Start-KE.exe`。用 `-OutputDirectory` 可改到独立的测试目录。正式制盘用默认目录。编译产生的时间戳可能变化，准备预览后请保留这次编译的文件，直至整盘校验完成。
+系统需提供 .NET Framework 4.x 的 64 位 C# 编译器。`-Test` 会运行启动器、工具服务和转写保存恢复三套测试，全部通过后产生 `package\Start-KE.exe`。用 `-OutputDirectory` 可改到独立的测试目录。正式制盘用默认目录。编译产生的时间戳可能变化，准备预览后请保留这次编译的文件，直至整盘校验完成。
 
 ```powershell
 .\scripts\build-launcher.ps1 -Test
@@ -34,9 +34,9 @@ node --test tests/test_ocr_history_state.cjs
 python -B tests/test_ke_web.py
 ```
 
-发布目录默认是 `.ke\staging\publish\ke-web`。测试需要本机 Python 在 PATH 中，以便编程工作区的验证用例执行示例命令。测试使用临时样本，记录位于 `.ke\staging\ke-web-tests\http-results.json`。单独运行测试但缺少可执行文件时会报错，使用 unittest 自动发现时则跳过该组。
+发布目录默认是 `.ke\staging\publish\ke-web`。测试需要本机 Python 在 PATH 中，以便编程工作区的验证用例执行示例命令。若只允许服务监听 `127.0.0.1`，请设置 `$env:KE_WEB_PRIMARY_LOOPBACK_ONLY = "1"` 和 `$env:KE_WEB_ALLOW_WILDCARD_BIND = "0"`。测试使用临时样本，记录位于 `.ke\staging\ke-web-tests\http-results.json`。单独运行测试但缺少可执行文件时会报错，使用 unittest 自动发现时则跳过该组。
 
-`-Plan` 和成品 `ke-publish-manifest.json` 中的 `source_files` 以仓库根为起点，记录每项构建输入的相对路径、字节数和 SHA-256。范围包括 `src/KeWeb/` 下的 C# 源码（跳过 `bin`、`obj` 与点开头的目录）、`KeWeb.csproj`、`global.json`、`NuGet.Config` 和 `scripts/` 里的 `build-ke-web.ps1` 与 `dev-env.ps1`。构建前后会比对该清单。内容或行尾发生改变时要重新构建。组装按当前源码副本重新计算摘要，缺失来源清单的旧产物需要重新生成。SDK 压缩包单独按 SHA-512 检查，发布目录其余文件按 `files` 校验。
+`-Plan` 和成品 `ke-publish-manifest.json` 中的 `source_files` 以仓库根为起点，记录每项构建输入的相对路径、字节数和 SHA-256。范围包括 `src/KeWeb/` 下的 C# 源码（跳过 `bin`、`obj` 与点开头的目录）、`KeWeb.csproj`、`global.json` 和 `scripts/` 里的 `build-ke-web.ps1` 与 `dev-env.ps1`。另含 `config/tier-a-rules.json` 和 `KeWeb.csproj` 的六份 `ReviewedText` 正文。发布时将规则原文与正文指纹表分别嵌入 `ke-web.dll` 的 `KE.ReviewedRules`、`KE.ReviewedCorpus`。构建前后会比对该清单。编译器使用独立目录中的清单副本和临时生成的空包源配置，只从两份验过摘要的本地运行包还原。项目目录的本机包源配置不参与清单、复制或还原。内容或行尾发生改变时要重新构建。组装按当前源码副本重新计算摘要，缺失来源清单的旧产物需要重新生成。SDK 压缩包单独按 SHA-512 检查，发布目录其余文件按 `files` 校验。
 
 已保留 SDK 压缩包和 NuGet 缓存的制盘电脑可在断网下使用以下命令。先用 `-VerifyInputs` 核对三份归档的大小和摘要，此步骤不解压、不联网、不调用 .NET。两份 NuGet 包可预置在 `.ke/staging/nuget/packages/` 根目录，文件名见 `-Plan` 的 `runtime_packages`。已还原到包名和版本子目录中的同名归档也会校验。两种构建模式均从本地包源恢复，缺少固定包时仅联网模式会从锁定 URL 下载。发布前再次核对运行包缓存。
 
@@ -45,7 +45,7 @@ python -B tests/test_ke_web.py
 .\scripts\build-ke-web.ps1 -Offline
 ```
 
-支持自定义 `-MotherRoot`、`-ScratchRoot` 或 `-PublishDirectory`。`-MotherRoot` 下的 `staging` 保存 SDK、NuGet 包和默认发布物。`-ScratchRoot` 只改变临时文件、构建中间产物和可丢弃的缓存。建议在专用 PowerShell 会话中构建，开发环境脚本会更改本会话的临时目录等环境变量。
+支持自定义 `-MotherRoot`、`-ScratchRoot` 或 `-PublishDirectory`。`-MotherRoot` 下的 `staging` 保存 SDK、NuGet 包和默认发布物。`-ScratchRoot` 指定临时文件、构建中间产物和可写缓存的位置。配合 `-Offline` 借用只读母本时，母本须已有解开的 SDK，另指明本地 `-PublishDirectory`。建议在专用 PowerShell 会话中构建，开发环境脚本会更改本会话的临时目录等环境变量。
 
 要验证另一份已构建的服务，可传入 `python -B tests/test_ke_web.py --exe "完整路径\ke-web.exe"`。组装时应复制**整个**发布目录到 `runtimes/windows-x64-ke-web/`，包括可执行文件、运行环境、许可声明和 `ke-publish-manifest.json`。
 

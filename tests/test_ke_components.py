@@ -42,6 +42,14 @@ class Tests(unittest.TestCase):
         # requests WindowsDesktop, even though the service does not use it.
         project = ElementTree.parse(ROOT / "src/KeWeb/KeWeb.csproj")
         self.assertEqual(project.findtext("./PropertyGroup/DisableTransitiveFrameworkReferenceDownloads"), "true")
+        corpus = {(ROOT / "src/KeWeb" / name).resolve().relative_to(ROOT).as_posix()
+                  for item in project.findall("./ItemGroup/ReviewedText") for name in item.get("Include").split(";")}
+        self.assertEqual(len(corpus), 6)
+        sources = kc._web_sources()
+        self.assertTrue(corpus <= sources.keys())
+        self.assertNotIn("src/keweb/nuget.config", {p.casefold() for p in sources})
+        self.assertIn("scripts/build-ke-web.ps1", sources)
+        self.assertIn("config/tier-a-rules.json", sources)
         packages = kc._web_packages(kc.checks.read_catalog()["ke-web"])
         self.assertEqual({r["package"] for r in packages}, {
             "microsoft.netcore.app.runtime.win-x64", "microsoft.aspnetcore.app.runtime.win-x64"})

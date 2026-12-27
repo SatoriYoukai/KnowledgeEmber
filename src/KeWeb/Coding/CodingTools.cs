@@ -5,20 +5,82 @@ using System.Text.RegularExpressions;
 
 namespace KnowledgeEmber.Coding;
 
-internal sealed record ToolExecutionResult(bool Ok, string Output, bool ModifiedFiles, string? Diff = null);
+internal sealed record ToolExecutionResult(bool Ok, string Output, bool ModifiedFiles, string? Diff = null)
+{
+    internal string? Error => Ok ? null : "tool_failed";
+    public string Output { get; } = CodingTools.RedactPaths(Output);
+    public string? Diff { get; } = Diff is null ? null : CodingTools.RedactPaths(Diff);
+}
 
 internal sealed class CodingTools
 {
+    // Compiler and child-process diagnostics can include spaces and quotes in local
+    // paths. Omit the entire affected line instead of leaking a suffix after a space.
+    private static readonly Regex LocalPathLine = new(
+        @"^[^\r\n]*(?:[a-zA-Z]:\\|(?:^|[^a-zA-Z\r\n])[a-zA-Z]:/|\\\\[^\\\r\n]+\\|(?:^|[ \t'""(=])/+[^\s/]+/)[^\r\n]*",
+        RegexOptions.Multiline | RegexOptions.NonBacktracking, TimeSpan.FromMilliseconds(250));
+
+    internal static string RedactPaths(string text)
+    {
+        // Multiline ^ only recognizes LF. Handle bare CR too, retaining CRLF.
+        static string Filter(string block) => LocalPathLine.Replace(block, "[已隐藏本机路径]");
+        try
+        {
+            return text.Contains('\r') ? string.Join('\r', text.Split('\r').Select(Filter)) : Filter(text);
+        }
+        catch (RegexMatchTimeoutException) { return "[已隐藏本机路径]"; }
+    }
+
+    // RedactPaths masks entire lines, including paths containing spaces. Keep
+    // the unfinished line: even its final letter can start a drive prefix.
+    internal sealed class PathDeltaBuffer(Func<string, Task>? sink) : IAsyncDisposable
+    {
+        private readonly StringBuilder tail = new();
+
+        internal async Task AppendAsync(string chunk)
+        {
+            if (chunk.Length == 0 || sink is null) return;
+
+            int end = chunk.LastIndexOfAny(['\r', '\n']) + 1;
+            if (end > 0)
+            {
+                tail.Append(chunk, 0, end);
+                await FlushAsync();
+            }
+            tail.Append(chunk, end, chunk.Length - end);
+        }
+
+        internal Task FlushAsync()
+        {
+            if (tail.Length == 0 || sink is null) return Task.CompletedTask;
+            string safe = RedactPaths(tail.ToString());
+            tail.Clear();
+            return sink(safe);
+        }
+
+        public ValueTask DisposeAsync() => new(FlushAsync());
+    }
+
+    internal static JsonElement DisplayArguments(JsonElement arguments)
+    {
+        try
+        {
+            if (!LocalPathLine.IsMatch(arguments.GetRawText())) return arguments;
+        }
+        catch (RegexMatchTimeoutException) { /* Unable to rule out a local path. */ }
+        return JsonSerializer.SerializeToElement(new { redacted = true });
+    }
+
     private static readonly HashSet<string> SkipDirs = new(StringComparer.OrdinalIgnoreCase)
     {
         ".git", ".ke-harness", "node_modules", "bin", "obj", "__pycache__", ".venv", "venv"
     };
 
-    private readonly WorkspaceSandbox sandbox;
+    private readonly WorkspaceSandbox.Context workspace;
 
-    internal CodingTools(WorkspaceSandbox sandbox)
+    internal CodingTools(WorkspaceSandbox.Context workspace)
     {
-        this.sandbox = sandbox;
+        this.workspace = workspace;
     }
 
     internal async Task<ToolExecutionResult> ExecuteAsync(
@@ -49,19 +111,21 @@ internal sealed class CodingTools
                 "verify_workspace" => allowShell
                     ? await VerifyWorkspaceAsync(GetString(args, "command", ""), onCommandOutput, ct)
                     : new ToolExecutionResult(false, "当前模式禁止执行测试验证命令，请切换到 Agent 全自动模式。", false),
-                _ => new ToolExecutionResult(false, $"未知工具：{toolName}", false)
+                _ => new ToolExecutionResult(false, "不支持此工具。", false)
             };
         }
-        catch (Exception ex) when (ex is ArgumentException or UnauthorizedAccessException or FileNotFoundException or DirectoryNotFoundException or IOException or InvalidDataException)
+        catch (CheckpointException) { throw; }
+        catch (Exception ex) when (ex is ArgumentException or UnauthorizedAccessException or IOException
+            or InvalidDataException or InvalidOperationException or RegexMatchTimeoutException or System.ComponentModel.Win32Exception)
         {
-            return new ToolExecutionResult(false, $"工具 {toolName} 失败：{ex.Message}", false);
+            return new ToolExecutionResult(false, "工具执行失败，请检查参数、工作区相对路径和权限。", false);
         }
     }
 
     internal ToolExecutionResult ListFiles(string path = ".", int maxDepth = 3)
     {
         maxDepth = Math.Clamp(maxDepth, 1, 6);
-        var (rel, full) = sandbox.ResolveSafePath(string.IsNullOrWhiteSpace(path) ? "." : path, allowMissingLeaf: false);
+        var (rel, full) = workspace.ResolveSafePath(string.IsNullOrWhiteSpace(path) ? "." : path, allowMissingLeaf: false);
         if (!Directory.Exists(full))
             return new ToolExecutionResult(false, $"目录不存在：{rel}", false);
         var sb = new StringBuilder();
@@ -100,7 +164,7 @@ internal sealed class CodingTools
     {
         if (string.IsNullOrWhiteSpace(path))
             return new ToolExecutionResult(false, "read_file 缺少 path 参数。", false);
-        var (rel, full) = sandbox.ResolveSafePath(path, allowMissingLeaf: false);
+        var (rel, full) = workspace.ResolveSafePath(path, allowMissingLeaf: false);
         if (!File.Exists(full))
             return new ToolExecutionResult(false, $"文件不存在：{rel}", false);
         var info = new FileInfo(full);
@@ -128,7 +192,7 @@ internal sealed class CodingTools
     {
         if (string.IsNullOrEmpty(query))
             return new ToolExecutionResult(false, "search_files 缺少 query 参数。", false);
-        var (rel, full) = sandbox.ResolveSafePath(string.IsNullOrWhiteSpace(path) ? "." : path, allowMissingLeaf: false);
+        var (rel, full) = workspace.ResolveSafePath(string.IsNullOrWhiteSpace(path) ? "." : path, allowMissingLeaf: false);
         Regex? regex = isRegex ? new Regex(query, RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)) : null;
         var matches = new List<string>();
         var files = File.Exists(full) ? [full] : Directory.EnumerateFiles(full, filePattern == "" ? "*" : filePattern, SearchOption.AllDirectories);
@@ -136,7 +200,7 @@ internal sealed class CodingTools
         foreach (string file in files)
         {
             if (matches.Count >= 60) break;
-            string relative = Path.GetRelativePath(sandbox.ActiveWorkspace, file).Replace('\\', '/');
+            string relative = Path.GetRelativePath(workspace.WorkspaceRoot, file).Replace('\\', '/');
             if (relative.Split('/').Any(seg => seg.StartsWith('.') || SkipDirs.Contains(seg))) continue;
             if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0) continue;
             if (new FileInfo(file).Length > 1024 * 1024) continue;
@@ -157,29 +221,38 @@ internal sealed class CodingTools
                 }
             }
         }
-        return new ToolExecutionResult(true, matches.Count == 0 ? $"未找到匹配 \"{query}\" 的结果。" : string.Join('\n', matches), false);
+        return new ToolExecutionResult(true, matches.Count == 0 ? "未找到匹配的结果。" : string.Join('\n', matches), false);
     }
 
     internal ToolExecutionResult WriteFile(string path, string content, TurnCheckpointSession? checkpoint)
     {
         if (string.IsNullOrWhiteSpace(path))
             return new ToolExecutionResult(false, "write_file 缺少 path 参数。", false);
-        var (rel, full) = sandbox.ResolveSafePath(path, allowMissingLeaf: true);
-        string before = File.Exists(full) ? WorkspaceSandbox.ReadUtf8(full) : string.Empty;
-        checkpoint?.SnapshotBeforeWrite(rel, full);
-        WorkspaceSandbox.WriteUtf8Atomic(full, content);
-        string diff = CheckpointManager.ComputeUnifiedDiff(rel, before, content);
+        var (rel, full) = workspace.ResolveSafePath(path, allowMissingLeaf: true);
+        byte[]? before = WorkspaceSandbox.ReadOptionalBytes(full);
+        byte[] after = Encoding.UTF8.GetBytes(content);
+        if (CheckpointManager.SameBytes(before, after))
+            return new ToolExecutionResult(true, $"文件 {rel} 内容未发生变化。", false);
+        Save(rel, full, before, after, checkpoint);
+        string diff = CheckpointManager.DescribeChange(rel, before, after);
         string sanity = QuickSanityNote(rel, content);
-        string note = string.IsNullOrEmpty(diff) ? $"文件 {rel} 内容未发生变化。" : $"已写入 {rel}（{content.Replace("\r\n", "\n").Split('\n').Length} 行）。\n{diff}";
+        string note = $"已写入 {rel}（{content.Replace("\r\n", "\n").Split('\n').Length} 行）。\n{diff}";
         if (!string.IsNullOrEmpty(sanity)) note += "\n" + sanity;
-        return new ToolExecutionResult(true, note, !string.IsNullOrEmpty(diff), diff);
+        return new ToolExecutionResult(true, note, true, diff);
+    }
+
+    private static void Save(string rel, string full, byte[]? before, byte[] after, TurnCheckpointSession? checkpoint)
+    {
+        if (checkpoint is null) throw new InvalidOperationException("文件修改必须有检查点。");
+        checkpoint.SnapshotBeforeWrite(rel, full, before);
+        WorkspaceSandbox.WriteBytesAtomic(full, after);
     }
 
     internal ToolExecutionResult EditFile(string path, JsonElement args, TurnCheckpointSession? checkpoint)
     {
         if (string.IsNullOrWhiteSpace(path))
             return new ToolExecutionResult(false, "edit_file 缺少 path 参数。", false);
-        var (rel, full) = sandbox.ResolveSafePath(path, allowMissingLeaf: false);
+        var (rel, full) = workspace.ResolveSafePath(path, allowMissingLeaf: false);
         if (!File.Exists(full))
             return new ToolExecutionResult(false, $"edit_file 目标不存在：{rel}（如需新建请使用 write_file）", false);
 
@@ -196,8 +269,8 @@ internal sealed class CodingTools
         if (pairs.Count == 0 || pairs.All(p => string.IsNullOrEmpty(p.Search)))
             return new ToolExecutionResult(false, "edit_file 缺少 search 匹配文本。", false);
 
-        string before = WorkspaceSandbox.ReadUtf8(full);
-        string updated = before;
+        byte[] before = WorkspaceSandbox.ReadBytes(full);
+        string updated = CheckpointManager.Text(before);
         string matchMode = "exact";
         foreach (var (search, replace) in pairs)
         {
@@ -207,9 +280,11 @@ internal sealed class CodingTools
             matchMode = mode;
         }
 
-        checkpoint?.SnapshotBeforeWrite(rel, full);
-        WorkspaceSandbox.WriteUtf8Atomic(full, updated);
-        string diff = CheckpointManager.ComputeUnifiedDiff(rel, before, updated);
+        byte[] after = Encoding.UTF8.GetBytes(updated);
+        if (CheckpointManager.SameBytes(before, after))
+            return new ToolExecutionResult(true, $"文件 {rel} 内容未发生变化。", false);
+        Save(rel, full, before, after, checkpoint);
+        string diff = CheckpointManager.DescribeChange(rel, before, after);
         return new ToolExecutionResult(true, $"已修改 {rel}（匹配模式：{matchMode}）。\n{diff}", true, diff);
     }
 
@@ -323,9 +398,9 @@ internal sealed class CodingTools
         if (string.IsNullOrWhiteSpace(command))
             return new ToolExecutionResult(false, "run_command 缺少 command 参数。", false);
         timeoutSec = Math.Clamp(timeoutSec, 2, 120);
-        string workDir = sandbox.ActiveWorkspace;
+        string workDir = workspace.WorkspaceRoot;
         Directory.CreateDirectory(workDir);
-        string tempDir = sandbox.TempWorkDir;
+        string tempDir = workspace.TempWorkDir;
 
         var psi = new ProcessStartInfo
         {
@@ -353,7 +428,7 @@ internal sealed class CodingTools
         psi.Environment["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1";
         psi.Environment["NUGET_HTTP_CACHE_PATH"] = Path.Combine(tempDir, "nuget-http");
         psi.Environment["NPM_CONFIG_CACHE"] = Path.Combine(tempDir, "npm-cache");
-        psi.Environment["CODEX_HOME"] = Path.Combine(sandbox.KeRoot, "user", "codex-home");
+        psi.Environment["CODEX_HOME"] = Path.Combine(workspace.KeRoot, "user", "codex-home");
         psi.Environment.Remove("HTTP_PROXY");
         psi.Environment.Remove("HTTPS_PROXY");
         psi.Environment.Remove("ALL_PROXY");
@@ -366,7 +441,7 @@ internal sealed class CodingTools
         void AppendLine(string? line, bool isErr)
         {
             if (line is null) return;
-            string formatted = isErr ? $"[err] {line}" : line;
+            string formatted = RedactPaths(isErr ? $"[err] {line}" : line);
             lock (bufLock)
             {
                 if (buffer.Length < 256 * 1024) buffer.AppendLine(formatted);
@@ -412,16 +487,16 @@ internal sealed class CodingTools
         string cmd = explicitCommand.Trim();
         if (string.IsNullOrEmpty(cmd))
         {
-            string ws = sandbox.ActiveWorkspace;
+            string ws = workspace.WorkspaceRoot;
             if (File.Exists(Path.Combine(ws, "build-and-test.cmd")))
                 cmd = "cmd.exe /c build-and-test.cmd";
             else if (Directory.EnumerateFiles(ws, "test_*.py", SearchOption.AllDirectories).Any())
-                cmd = "python -m unittest discover -v";
+                cmd = "python -B -m unittest discover -v";
             else if (Directory.EnumerateFiles(ws, "*.test.js", SearchOption.AllDirectories).Any()
                      || Directory.EnumerateFiles(ws, "*.test.mjs", SearchOption.AllDirectories).Any())
                 cmd = "node --test";
             else
-                return new ToolExecutionResult(true, "未检测到默认测试入口，可手动填写验证命令（如 python -m unittest）。", false);
+                return new ToolExecutionResult(true, "未检测到默认测试入口，可手动填写验证命令（如 python -B -m unittest）。", false);
         }
         return await RunCommandAsync(cmd, 60, onOutput, ct);
     }
@@ -431,8 +506,8 @@ internal sealed class CodingTools
         string ext = Path.GetExtension(rel).ToLowerInvariant();
         if (ext == ".json")
         {
-            try { JsonDocument.Parse(content); }
-            catch (JsonException ex) { return $"[警告] JSON 语法检查未通过：{ex.Message}"; }
+            try { using var document = JsonDocument.Parse(content); }
+            catch (JsonException) { return "[警告] JSON 语法检查未通过。"; }
         }
         return string.Empty;
     }

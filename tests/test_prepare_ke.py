@@ -41,10 +41,11 @@ class PrepareTests(unittest.TestCase):
         (self.project / "package").mkdir()
         (self.project / "package" / "Start-KE.exe").write_bytes(b"test launcher")
         (self.project / "package" / "guide.html").write_text("指南", encoding="utf-8")
+        (self.project / "LICENSE").write_bytes(b"test notice")
         (self.project / "THIRD-PARTY.md").write_text("许可证", encoding="utf-8")
         (self.project / "config").mkdir()
         (self.project / "config/package-files.json").write_text(json.dumps({
-            "schema": 1, "files": ["package/guide.html", "THIRD-PARTY.md"]
+            "schema": 1, "files": ["package/guide.html", "LICENSE", "THIRD-PARTY.md"]
         }), encoding="utf-8")
         self.destination = self.root / "发布 中文 空格"
         self.store = self.root / "已校验 资产"
@@ -157,6 +158,7 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual((self.destination / self.asset["target"]).read_bytes(), self.data)
         self.assertEqual((self.store / f"{self.asset['sha256']}.asset").read_bytes(), self.data)
         self.assertTrue((self.destination / "THIRD-PARTY.md").is_file())
+        self.assertEqual((self.destination / "LICENSE").read_bytes(), b"test notice")
         self.assertEqual(list(self.staging.iterdir()), [])
         self.assertFalse((self.store / ".prepare.lock").exists())
         self.assertEqual(len(list(self.store.iterdir())), 1)
@@ -263,15 +265,24 @@ class PrepareTests(unittest.TestCase):
         self.assertEqual(copy_mode.call_args.args[1].parent, output.parent)
         self.assertEqual(output.read_bytes(), self.data)
 
-    @unittest.skipIf(os.name == "nt", "requires POSIX executable permission bits")
-    def test_atomic_copy_keeps_posix_script_executable(self):
+    def test_atomic_copy_keeps_posix_execute_or_windows_read_only_mode(self):
         self.prepare_directories()
         source = self.root / "Start-KE.command"
         source.write_bytes(self.data)
-        source.chmod(0o755)
+        # Windows chmod only exposes the read-only flag. Exercise an actual
+        # non-default mode on either platform, including the final rename.
+        mode = 0o444 if os.name == "nt" else 0o755
+        source.chmod(mode)
         output = self.destination / source.name
-        ke.atomic_copy(source, output, self.asset["sha256"], len(self.data))
-        self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o755)
+        try:
+            ke.atomic_copy(source, output, self.asset["sha256"], len(self.data))
+            self.assertEqual(stat.S_IMODE(output.stat().st_mode), mode)
+            self.assertEqual(output.read_bytes(), self.data)
+        finally:
+            if os.name == "nt":
+                for path in (source, output):
+                    if path.exists():
+                        path.chmod(0o666)
 
     def test_locks_protect_shared_cache_across_destinations_and_staging(self):
         with ke.prepare_locks(self.destination, self.store, self.staging):

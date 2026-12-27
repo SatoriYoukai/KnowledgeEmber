@@ -21,12 +21,12 @@ finally:
 
 # Pin the canonical member lists, independent of zlib and outer ZIP metadata.
 KITS = {
-    "pocket": (6, "a0e1380b288bad46c5c9dac2d2e380f75ffea453772322f5613e0b4f9bdd5275"),
-    "practice": (11, "73a5330c6b7015d0bd2919e7a2ccfac795b70d1f2647123dbfe551119d685fa4"),
-    "readings": (7, "d5f7430526f0096c31f5d9527a7e75e6c1afa4752abf740ca625b8e45fd7fa8d"),
-    "seed": (23, "29a458302786f2bee3ff19f67b2bdafcec5e7dc18257d84fd5f9d4e5dc342440"),
-    "take": (6, "ad083a225957728a9d7dac29dd107d8bf2450db7e67640318bcdea59c76c3c0a"),
-    "repair": (17, "c0468772d2ecd64dc07b1958577d6878fe4f9bf781572f36f2e6964fafdbb37f"),
+    "pocket": (6, "f5afde88b91b92d7df007f40388b738ebf89fda4b3664064d7114d0dbad44327"),
+    "practice": (12, "756fbadda0a234b16ff4aab99a4318ca677b5bc9078cfb406e620d80a22d55e5"),
+    "readings": (8, "e42aa71461caef42a6448c3e37f9190deec6d6cd0041fdf8b8e69e959255f010"),
+    "seed": (28, "d3d5f0f7b48965be2c7f32b8627738e990c74ff5f7050b625cc199cdeaa3ffcf"),
+    "take": (7, "6392ecb8d3c08f4a516807101d035b68c152c077485b8a0c254142c65a6e31fe"),
+    "repair": (18, "2adffa8140f826d4764dc5d651c647fc14d64851aad6576ca4972fad040bbff1"),
 }
 LONE = {
     "capacity.html": ("examples/capacity/index.html", "6cd4a71cc62a356912ef0d9b0562061f6a23b467f36bba596f51dcaf9b162b3f"),
@@ -120,6 +120,7 @@ def routes():
 
 def contents():
     files = {target: read(name) for target, name in UI.items()}
+    files["LICENSE-MIT.txt"] = pack.mit_notice()
     for target, (path, pin) in LONE.items():
         raw = read(path)
         require(digest(raw) == pin, "Recheck input: " + path)
@@ -134,9 +135,9 @@ def contents():
         require(r["entry"] in files and r["instructions"] in files and
                 all(args[3] in files and args[4] == "plan" for args in r["plan_argv"]),
                 "Unresolved offline entry")
-    files["routes.json"] = (json.dumps(doc, ensure_ascii=False, indent=2)+"\n").encode("utf8")
+    files["routes.json"] = (json.dumps(doc, ensure_ascii=False, separators=(",", ":"))+"\n").encode("utf8")
     files["SHA256SUMS"] = sums(files)
-    require(len(files) == 78 and sum(map(len, files.values())) < LIMIT, "Review changed member set")
+    require(len(files) == 88 and sum(map(len, files.values())) < LIMIT, "Review changed member set")
     return files
 
 
@@ -149,7 +150,7 @@ def build():
             info.create_system, info.external_attr = 3, 0o100644 << 16
             z.writestr(info, data[name])
     raw = buf.getvalue()
-    require(len(raw) <= LIMIT, "Starter exceeded one decimal MB")
+    require(len(raw) < LIMIT, "Starter exceeded one decimal MB")
     with ZipFile(io.BytesIO(raw)) as z:
         require(z.namelist() == sorted(data) and all(z.read(k) == v for k, v in data.items()),
                 "ZIP readback differed")

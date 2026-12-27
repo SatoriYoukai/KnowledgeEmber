@@ -14,4 +14,26 @@
     <DebugType>none</DebugType>
     <EnableDefaultContentItems>false</EnableDefaultContentItems>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../config/tier-a-rules.json" LogicalName="KE.ReviewedRules" />
+    <ReviewedText Include="../../core/KE.txt;../../core/index.html;../../core/locale-cn-card.html" />
+    <ReviewedText Include="../../offgrid-power/index.html;../../offgrid-power/OFFGRID-POWER.txt" />
+    <ReviewedText Include="../../examples/powercalc/index.html" />
+  </ItemGroup>
+  <!-- Recalculate even on incremental publishes. A changed input invalidates the
+       embedded manifest and CoreCompile, without writing to the checkout. -->
+  <Target Name="GenerateReviewedCorpus" BeforeTargets="AssignTargetPaths">
+    <GetFileHash Files="@(ReviewedText)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="_ReviewedHash" />
+    </GetFileHash>
+    <ItemGroup>
+      <_ReviewedHash Update="@(_ReviewedHash)">
+        <BundlePath>$([System.IO.Path]::GetRelativePath('$(MSBuildProjectDirectory)/../..', '%(FullPath)').Replace('\', '/'))</BundlePath>
+        <Bytes>$([System.IO.Directory]::GetParent('%(FullPath)').GetFiles('%(Filename)%(Extension)').GetValue(0).Length)</Bytes>
+      </_ReviewedHash>
+      <EmbeddedResource Include="$(IntermediateOutputPath)ReviewedCorpus.txt" LogicalName="KE.ReviewedCorpus" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)ReviewedCorpus.txt" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="@(_ReviewedHash->'%(FileHash) %(Bytes) %(BundlePath)')" />
+  </Target>
 </Project>

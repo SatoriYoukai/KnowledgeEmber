@@ -161,7 +161,13 @@ def _kiwix(info, spec, locked):
 def _web_sources():
     """Match build-ke-web.ps1 on this checkout, with original file bytes."""
     root = ROOT / "src/KeWeb"
-    paths = [root / name for name in ("global.json", "NuGet.Config", "KeWeb.csproj")]
+    paths = [root / name for name in ("global.json", "KeWeb.csproj")]
+    paths.append(ROOT / "config/tier-a-rules.json")
+    # Inputs to the KE.ReviewedCorpus embedded resource are part of the build.
+    paths += [ROOT / name for name in (
+        "core/KE.txt", "core/index.html", "core/locale-cn-card.html",
+        "offgrid-power/index.html", "offgrid-power/OFFGRID-POWER.txt", "examples/powercalc/index.html",
+    )]
     paths += [ROOT / "scripts" / name for name in ("dev-env.ps1", "build-ke-web.ps1")]
     paths += [item for item in root.rglob("*.cs") if not any(
         name.startswith(".") or name.casefold() in {"bin", "obj"}

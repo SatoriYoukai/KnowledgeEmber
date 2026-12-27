@@ -17,15 +17,17 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).absolute().parent
-TARGET_NAME = "KE-v0.2-static-direct.zip"
-TARGET_SIZE = 38_069_767
-TARGET_SHA = "1066b6f4b247c424e2ceb0d8c448c99d075f171805e44f619aa18393d24cbb1f"
-SUMS_SHA = "69d9c85a9a62da9c81ae1e845633031d24243c0d72a8fc9a4b9690887bcc7839"
+TARGET_NAME = "KE-v0.3-static-direct.zip"
+TARGET_SIZE = 38_203_173
+TARGET_SHA = "03aeeb5b8a0e5ae3a17ab921b4a09f7485685050a1ffd44a845a5485431eda35"
+SUMS_SHA = "d53f2aa8e5f69f3ca9af73c0115cf23031d2bb6826f34aaeefcc3f3c181132e6"
 CATALOG_SHA = "ac5455140a05b8fcf8d935c84f0306a241e1b2470b3728e9e0b5f90e605f3f54"
-GUIDE_SHA = "4e9fea3f13eba5a3db87d18ed2a4ce3696ea109bdae86565e69f70562be44ab3"
+GUIDE_SHA = "57ed31aaeec47c460a18695f89c136987f9eb3da4edd28b3aaf54c38f2893127"
 PDF_TOTAL = 37_903_022
 TEMPLATES = frozenset({
-    "KE.txt", "SHA256SUMS", "core/KE.txt", "core/index.html", "find.html", "index.html",
+    "KE.txt", "SHA256SUMS", "core/KE.txt", "core/index.html", "core/locale-cn-card.html",
+    "examples/powercalc/index.html", "find.html", "index.html",
+    "offgrid-power/OFFGRID-POWER.txt", "offgrid-power/index.html",
     "practice/KE.txt", "practice/SHA256SUMS", "practice/index.html", "practice/references.json",
     "practice/parity-lesson/KE.txt", "practice/parity-lesson/index.html",
     "practice/stockbook/README.txt", "practice/stockbook/index.html",
@@ -37,7 +39,7 @@ LESSONS = ("cards", "classic", "hk", "record", "sort", "zj")
 PDFS = {key: "resources/manuals/originals/" + key + ".pdf" for key in MANUALS}
 PDFS.update({key: "practice/pdf/" + key + ".pdf" for key in LESSONS})
 MEMBERS = TEMPLATES | set(PDFS.values())
-SEED_FILES = {"AGENTS.md", "ke_sow.py", "ke_catalog.py", "seed.json", "SHA256SUMS"} | {
+SEED_FILES = {"AGENTS.md", "LICENSE-MIT.txt", "ke_sow.py", "ke_catalog.py", "seed.json", "SHA256SUMS"} | {
     "template/" + name for name in TEMPLATES}
 
 
@@ -88,7 +90,7 @@ def sums(files):
 
 
 def recipe(templates):
-    """Authenticate the original 27 member digests before trusting either PDF index."""
+    """Authenticate the original 31 member digests before trusting either PDF index."""
     require(templates.keys() == TEMPLATES, "Unexpected template set")
     raw = templates["SHA256SUMS"]
     require(sha256(raw).hexdigest() == SUMS_SHA, "Wrong edition of the template checksums")
@@ -177,7 +179,7 @@ def pdf_opener(cat):
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     opener = build_opener(SameHost())
-    opener.addheaders = [("User-Agent", "KnowledgeEmber/0.2 (personal offline reading; PDF verification)"),
+    opener.addheaders = [("User-Agent", "KnowledgeEmber/0.3 (personal offline reading; PDF verification)"),
                          ("Accept", "application/pdf")]
     return opener
 
@@ -263,6 +265,11 @@ def run(root, action, cache, budget=None, out=None):
         rebuild(cat, templates, inputs, cache, new_zip(out, root, cache))
         report.update(bytes=TARGET_SIZE, sha256=TARGET_SHA)
     return report
+
+
+def build(root, cache, out):
+    """Run the same offline verification and rebuild as the CLI."""
+    return run(root, "build", cache, out=out)
 
 
 def main(argv=None):

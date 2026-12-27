@@ -3,10 +3,55 @@ import { promises as fs } from 'node:fs';
 import { createRequire } from 'node:module';
 import { constants as osConstants, setPriority } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
-const INPUT = 'E:\\KnowledgeEmber\\staging\\glyphs\\inputs';
-const OUTPUT = 'E:\\KnowledgeEmber\\staging\\glyphs-nonbmp';
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(SCRIPT_DIR, '..');
+
+function resolveArg(flag) {
+  const args = process.argv.slice(2);
+  let found = null;
+  const prefix = `${flag}=`;
+  for (let i = 0; i < args.length; i++) {
+    const token = args[i];
+    if (token === flag) {
+      const next = args[i + 1];
+      if (next === undefined || next === '' || next.startsWith('--')) {
+        throw new Error(`Missing value for option ${flag}`);
+      }
+      if (found !== null) throw new Error(`Duplicate option ${flag}`);
+      found = next;
+      i++;
+    }
+    if (token.startsWith(prefix)) {
+      const value = token.slice(prefix.length);
+      if (!value) {
+        throw new Error(`Missing value for option ${flag}`);
+      }
+      if (found !== null) throw new Error(`Duplicate option ${flag}`);
+      found = value;
+    }
+  }
+  return found;
+}
+
+const WORK_ROOT = process.env.KE_WORK_DIR
+  ? path.resolve(process.env.KE_WORK_DIR)
+  : path.join(REPO_ROOT, '.ke');
+let INPUT;
+let OUTPUT;
+try {
+  INPUT = path.resolve(
+    resolveArg('--input') ?? process.env.KE_GLYPH_INPUT ?? path.join(WORK_ROOT, 'staging', 'glyphs', 'inputs')
+  );
+  OUTPUT = path.resolve(
+    resolveArg('--output') ?? process.env.KE_GLYPH_OUTPUT ?? path.join(WORK_ROOT, 'staging', 'glyphs-nonbmp')
+  );
+} catch (error) {
+  console.error(error.message);
+  process.exit(2);
+}
 const FONTSTACK = 'NotoSansCJKsc-Regular';
 const START = 181248;
 const EXPECTED_IDS = [181384, 181396, 181399];

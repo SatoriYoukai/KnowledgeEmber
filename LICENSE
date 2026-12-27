@@ -1,0 +1,80 @@
+# Knowledge Ember (KE) License
+
+Knowledge Ember separates its **Layer 0 Public Open Base** (authored and distributed
+in this repository) from **Layer 1 Third-Party Assets** (fetched separately by end
+users under their own upstream licenses and NEVER bundled in this repository).
+
+---
+
+## 1. Layer 0 First-Party Software, Build Scripts, and Configuration — MIT License
+
+Unless explicitly marked otherwise inside a specific file, all first-party source
+code, build/verification scripts, desktop/web launcher code, configuration schemas,
+and manifests in this repository (including `scripts/`, `src/`, `prepare-ke.py`,
+`config/`, `Make-KE-on-E.cmd`, and `tests/`) are licensed under the **MIT License**:
+
+Copyright (c) 2026 Knowledge Ember Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Layer 0 First-Party Offline Booklets, Companions, Calculators, and Plain-Text Tools — CC0 1.0 Universal
+
+The self-authored offline booklets, printable blank templates, emergency conversion
+companions, off-grid energy references, calculators, and plain-text survival tools
+authored by the Knowledge Ember project — specifically:
+
+- `core/index.html` and `core/KE.txt`
+- `core/locale-cn-card.html`
+- `offgrid-power/index.html` and `offgrid-power/OFFGRID-POWER.txt`
+- `examples/powercalc/index.html`
+- `examples/stockbook/index.html`
+- `examples/capacity/index.html`
+
+are dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0) Public Domain
+Dedication** (https://creativecommons.org/publicdomain/zero/1.0/).
+
+To the extent possible under law, the authors have waived all copyright and related
+or neighboring rights to those specific Layer 0 offline booklets, templates, and
+standalone plain-text/HTML tools. They are provided "AS IS", without warranty of
+any kind, express or implied.
+
+---
+
+## 3. Layer 1 Third-Party Assets — Not Distributed With This Repository
+
+This repository does **NOT** bundle or redistribute third-party AI model weights
+(`.gguf`), Kiwix encyclopedia/manual archives (`.zim`), OpenStreetMap/Protomaps
+offline map extracts (`.pmtiles`, `.osm.pbf`), third-party runtime binaries
+(`llama.cpp`, `kiwix-serve`, NVIDIA `cudart`), or external government/NGO PDFs.
+
+When end users or agents fetch Layer 1 assets listed in `config/v03-manifest.json`
+or `assets.json`:
+
+- **Tier A (`tier_a_redistributable`)**: Open-licensed third-party assets with
+  documented upstream license evidence URLs and review notes in
+  `config/v03-manifest.json`. Downstream users must still satisfy each upstream
+  license's attribution, notice, share-alike, or ODbL database/produced-work
+  obligations (see `THIRD-PARTY.md` and `licenses/`).
+- **Tier B (`tier_b_manifest_only`)**: Non-commercial (`CC-BY-NC*`, Hesperian NC),
+  proprietary (`NVIDIA CUDA EULA`), mixed-copyright, illustrated/non-free-exception,
+  trademark-restricted, or unverified-hash third-party collections. Listed strictly
+  as manifest references for independent end-user evaluation and personal fetch;
+  they are NOT authorized for public redistribution as part of Knowledge Ember.

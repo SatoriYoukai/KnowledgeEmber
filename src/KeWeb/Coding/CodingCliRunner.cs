@@ -1,4 +1,5 @@
 using System.Text;
+using KnowledgeEmber.Web;
 
 namespace KnowledgeEmber.Coding;
 
@@ -11,7 +12,7 @@ internal static class CodingCliRunner
 
         string? keRoot = null;
         string? workspace = null;
-        string endpoint = "http://127.0.0.1:8080";
+        string endpoint = "";
         string? task = null;
         string mode = "agent";
         string verifyCmd = "";
@@ -30,7 +31,8 @@ internal static class CodingCliRunner
                     workspace = Path.GetFullPath(args[++i]);
                     break;
                 case "--endpoint" or "-e" when i + 1 < args.Length:
-                    endpoint = args[++i];
+                    if (!ToolProtocol.TryNormalizeLoopbackEndpoint(args[++i], out endpoint, out string endpointError))
+                        throw new ArgumentException(endpointError);
                     break;
                 case "--task" or "-t" when i + 1 < args.Length:
                     task = args[++i];
@@ -49,24 +51,30 @@ internal static class CodingCliRunner
                     PrintHelp();
                     return 0;
                 default:
-                    throw new ArgumentException($"无法识别 CLI 参数：{args[i]}");
+                    throw new ArgumentException("无法识别 CLI 参数，请检查 --help。");
             }
         }
 
+        if (!string.IsNullOrWhiteSpace(task) && endpoint.Length == 0)
+        {
+            Console.Error.WriteLine("model_unavailable 请用 --endpoint 指定本机模型服务地址。");
+            return 1;
+        }
         string resolvedRoot = keRoot ?? Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", ".."));
         if (!Directory.Exists(resolvedRoot))
             resolvedRoot = Directory.GetCurrentDirectory();
 
         var sandbox = new WorkspaceSandbox(resolvedRoot, workspace);
-        var checkpoints = new CheckpointManager(sandbox);
-        var tools = new CodingTools(sandbox);
-        var agent = new CodingAgentLoop(sandbox, checkpoints, tools);
+        var context = sandbox.Capture();
+        var checkpoints = new CheckpointManager(context);
+        var tools = new CodingTools(context);
+        var agent = new CodingAgentLoop(context);
 
         if (!string.IsNullOrWhiteSpace(task))
             return await ExecuteTaskAsync(agent, endpoint, task, mode, verifyCmd, maxSteps, CancellationToken.None);
 
         Console.WriteLine($"=== 智识火种 KE Coding CLI ===");
-        Console.WriteLine($"工作区：{sandbox.ActiveWorkspace}");
+        Console.WriteLine($"工作区：{context.WorkspaceRoot}");
         Console.WriteLine($"模型端点：{endpoint}（可用 /endpoint http://127.0.0.1:端口 修改）");
         Console.WriteLine($"当前模式：{mode} | 输入 /help 查看命令，输入 /exit 退出\n");
 
@@ -87,15 +95,20 @@ internal static class CodingCliRunner
             }
             if (line.Equals("/status", StringComparison.OrdinalIgnoreCase))
             {
-                using var probeClient = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+                using var probeClient = LocalHttpClientFactory.CreateLocalClient(TimeSpan.FromSeconds(5));
                 var info = await ToolProtocol.ProbeEndpointAsync(probeClient, endpoint, CancellationToken.None);
                 Console.WriteLine($"端点：{info.Detail}");
-                Console.WriteLine($"工作区：{sandbox.ActiveWorkspace} | 模式：{mode}");
+                Console.WriteLine($"工作区：{context.WorkspaceRoot} | 模式：{mode}");
                 continue;
             }
             if (line.StartsWith("/endpoint ", StringComparison.OrdinalIgnoreCase))
             {
-                endpoint = line[10..].Trim();
+                if (!ToolProtocol.TryNormalizeLoopbackEndpoint(line[10..], out string nextEndpoint, out string error))
+                {
+                    Console.WriteLine(error);
+                    continue;
+                }
+                endpoint = nextEndpoint;
                 Console.WriteLine($"已设置端点：{endpoint}");
                 continue;
             }
@@ -197,9 +210,19 @@ internal static class CodingCliRunner
                 await Task.CompletedTask;
             }, ct);
         }
-        catch (Exception ex)
+        catch (CheckpointException ex)
         {
-            Console.Error.WriteLine($"\n[错误] {ex.Message}");
+            Console.Error.WriteLine($"{ex.Code} {ex.Message}");
+            ok = false;
+        }
+        catch (HttpRequestException)
+        {
+            Console.Error.WriteLine("model_error 请核对 --endpoint 及本机模型运行状态。");
+            ok = false;
+        }
+        catch (Exception)
+        {
+            Console.Error.WriteLine("internal_error 请检查任务参数及工作区权限。");
             ok = false;
         }
         return ok ? 0 : 1;
@@ -208,6 +231,7 @@ internal static class CodingCliRunner
     private static void PrintHelp()
     {
         Console.WriteLine("用法：ke-web.exe --cli [--root KE根目录] [--workspace 工作区目录] [--endpoint http://127.0.0.1:端口] [--task \"任务\"] [--mode agent|edit|ask] [--verify-cmd \"命令\"]");
+        Console.WriteLine("使用 --task 时需要指定 --endpoint。交互模式可用 /endpoint 设置。");
     }
 
     private static void PrintReplHelp()

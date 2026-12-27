@@ -343,6 +343,9 @@ class SignatureVerifierTests(OfflineTests):
         self.temporary = CheckedTemporaryDirectory(dir=TEST_ROOT, prefix="kiwix-ucrt-unit-")
         self.addCleanup(self.temporary.cleanup)
         self.root = assert_test_path(self.temporary.name)
+        (self.root / "git").mkdir()
+        for exe in ("gpg.exe", "gpgv.exe", "gpg", "gpgv"):
+            (self.root / "git" / exe).touch()
         self.keyring = self.root / "keyring.gpg"
         self.keyring.write_bytes(b"synthetic keyring; tool execution is mocked")
         self.revoked = self.root / "revoked.txt"
@@ -366,6 +369,13 @@ class SignatureVerifierTests(OfflineTests):
     def verifier(self):
         return PRODUCER.SignatureVerifier(self.root / "verification", self.root / "git" / "gpg.exe",
                                           self.keyring, self.revoked)
+
+    def test_posix_preflight_verifier_is_used(self):
+        gpg, gpgv = PRODUCER.validate_gpg_tools(self.root / "git/gpg")
+        with mock.patch.object(PRODUCER, "run", side_effect=self.fake_run), mock.patch.object(PRODUCER.time, "time", return_value=NOW):
+            verifier = PRODUCER.SignatureVerifier(self.root / "verification", gpg, self.keyring, self.revoked)
+            verifier.verify(self.payload, self.signature, "posix")
+        self.assertIn(gpgv, [cmd[0] for cmd, _, _ in self.commands])
 
     def test_verification_uses_relative_artifacts_and_caches_certification(self):
         with mock.patch.object(PRODUCER, "run", side_effect=self.fake_run), \

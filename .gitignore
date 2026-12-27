@@ -33,7 +33,7 @@ docs/OCR_MODULE.md
 user/
 work/
 logs/
-Make-KE-on-E.cmd
+!Make-KE-on-E.cmd
 !config/kiwix-ucrt64-repository.db
 !config/kiwix-ucrt64-repository.db.sig
 !docs/KIWIX_UCRT64_BUILD.md

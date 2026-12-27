@@ -21,11 +21,14 @@ finally:
     sys.path.pop(0)
 
 sow = seed.sow
-# Hash of the original seed's 22-line inventory. Independent of the zlib version.
-SEED_SUMS = "29a458302786f2bee3ff19f67b2bdafcec5e7dc18257d84fd5f9d4e5dc342440"
+# Hash of the original seed's 27-line inventory. Independent of the zlib version.
+SEED_SUMS = "d3d5f0f7b48965be2c7f32b8627738e990c74ff5f7050b625cc199cdeaa3ffcf"
 SOURCES = (
+    "LICENSE", "config/tier-a-rules.json",
     "scripts/ke_seed.py", "scripts/ke_sow.py", "scripts/ke_catalog.py", "scripts/ke_practice.py",
     "scripts/ke_search.py", "scripts/prepare-manuals.py", "core/index.html", "core/KE.txt",
+    "core/locale-cn-card.html", "offgrid-power/index.html", "offgrid-power/OFFGRID-POWER.txt",
+    "examples/powercalc/index.html",
     "static-reader/index.html", "static-reader/KE.txt", *practice.READER.values(),
 )
 
@@ -72,13 +75,17 @@ sys.stdout.buffer.write(ke_seed.from_source())
                          set(SOURCES))
         with ZipFile(io.BytesIO(result.stdout)) as archive:
             self.assertEqual(archive.namelist(), sorted(sow.SEED_FILES))
-            self.assertEqual(len(archive.namelist()), 23)
+            self.assertEqual(len(archive.namelist()), 28)
             for info in archive.infolist():
                 self.assertEqual(info.compress_type, ZIP_DEFLATED)
                 self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
                 self.assertEqual(info.external_attr, 0o100644 << 16)
                 self.assertFalse(info.filename.endswith(".pdf"))
             files = {name: archive.read(name) for name in archive.namelist()}
+        self.assertLess(len(result.stdout), 350_000)
+        self.assertLess(sum(map(len, files.values())), 350_000)
+        self.assertIn(f"{sow.TARGET_SIZE:,} 字节", files["AGENTS.md"].decode())
+        self.assertIn(sow.TARGET_SHA.encode(), files["AGENTS.md"])
         inventory = files.pop("SHA256SUMS")
         self.assertEqual(sha256(inventory).hexdigest(), SEED_SUMS)
         self.assertEqual(sow.sums(files), inventory)
@@ -88,7 +95,7 @@ sys.stdout.buffer.write(ke_seed.from_source())
 
     def test_cli_explicit_scope_and_no_replacement(self):
         report = self.cli("--from-source")
-        self.assertEqual((report["files"], report["verified_templates"]), (23, 18))
+        self.assertEqual((report["files"], report["verified_templates"]), (28, 22))
         self.assertEqual((report["required_pdfs"], report["required_pdf_bytes"]), (10, sow.PDF_TOTAL))
         self.assertEqual((report["verified_pdfs"], report["downloaded_pdfs"], report["downloaded_bytes"]), (0, 0, 0))
         self.assertFalse(report["target_verified"])
@@ -113,7 +120,7 @@ sys.stdout.buffer.write(ke_seed.from_source())
         self.addCleanup(setattr, sys, "dont_write_bytecode", previous)
         sys.dont_write_bytecode = True
         cat, templates, doc = sow.load(folder)
-        self.assertEqual(len(templates), 18)
+        self.assertEqual(len(templates), 22)
         missing = self.work / "no-cache"
         plan = sow.cache_plan(cat, doc["inputs"], missing)
         self.assertEqual(sum(row["remaining_bytes"] for row in plan), sow.PDF_TOTAL)
@@ -145,6 +152,13 @@ sys.stdout.buffer.write(ke_seed.from_source())
         except OSError as error:
             self.skipTest(str(error))
         self.cli("--from-source", success=False)
+
+    def test_changed_mit_notice_cannot_be_resealed(self):
+        path = self.checkout / "LICENSE"
+        data = path.read_bytes()
+        self.assertIn(b"Permission is hereby granted", data)
+        path.write_bytes(data.replace(b"Permission is hereby granted", b"Permission is hereby revoked"))
+        self.assertIn("Untrusted MIT notice", self.cli("--from-source", success=False))
 
     def test_changed_helper_fails_closed(self):
         with (self.checkout / "scripts/ke_catalog.py").open("ab") as src:

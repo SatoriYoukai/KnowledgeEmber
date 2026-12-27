@@ -16,6 +16,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+LEGACY_PROFILES = ("rescue", "field", "balanced", "qwen4", "community", "archive", "legacy")
 MODULES = ("web", "wiki", "maps", "ocr", "whisper", "codex")
 
 
@@ -33,10 +34,16 @@ def inputs(work, modules):
     return comp.inputs(work, requested)
 
 
+def _require_legacy_profile(profile):
+    if profile not in LEGACY_PROFILES:
+        raise ValueError("Schema 1 profiles only. Use ke_builder.py plan for v0.3.")
+
+
 def check_preview(preview, profile):
+    _require_legacy_profile(profile)
     if not (preview / "Start-KE.exe").is_file():
         raise ValueError("Build launcher and run prepare-ke.py first")
-    for path in ("guide.html", "find.html", "core/index.html", "core/KE.txt", "THIRD-PARTY.md"):
+    for path in ("guide.html", "find.html", "core/index.html", "core/KE.txt", "LICENSE", "THIRD-PARTY.md"):
         if not (preview / path).is_file():
             raise ValueError(f"Missing preview file {path}")
     receipt = read(preview / "assets.json")
@@ -93,6 +100,7 @@ def locked_files(preview, assets):
 
 
 def make_config(work, preview, destination, profile, modules, limit):
+    _require_legacy_profile(profile)
     work, preview, destination = [asm.checked_path(str(p.absolute())) for p in (work, preview, destination)]
     if asm.overlap(preview, destination):
         raise ValueError("Preview and release must be independent")
@@ -110,7 +118,7 @@ def main():
     p.add_argument("--work", type=Path, default=ROOT / ".ke")
     p.add_argument("--preview", type=Path)
     p.add_argument("--destination", required=True, type=Path)
-    p.add_argument("--profile", choices=list(read(ROOT / "config/profiles.json")), required=True)
+    p.add_argument("--profile", choices=LEGACY_PROFILES, required=True)
     p.add_argument("--modules", nargs="*", choices=MODULES, default=[])
     p.add_argument("--limit-gb", type=int, default=112)
     p.add_argument("--out", type=Path, required=True)

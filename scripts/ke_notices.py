@@ -20,7 +20,9 @@ else:
 
 
 INDEX = "THIRD-PARTY.md"
-PIN = "5bec97a727a93ada89871bd6e21460e678f5fbf75619ae272931f7fbbeaca46e"
+LEGACY_PIN = "5bec97a727a93ada89871bd6e21460e678f5fbf75619ae272931f7fbbeaca46e"
+PIN = "2edff83ffb8bcdd1e6638f7a97ed441c13f28b9d7ba28c793c74f22ebea48724"
+LICENSE_PIN = "3e8d9fec7313ad85418e0a352a4f438f49c3dd8770809c91916a92737603672e"
 LIMIT = 128 * 1024
 LINK = re.compile(r"\[([^\[\]\r\n]+)\]\(([a-zA-Z0-9_.+/\-]+)\)")
 TEXT = {".md", ".txt", ".json"}
@@ -41,11 +43,20 @@ MARKERS = {
     "35B 三片权重": tuple(f"models/qwen4-35b-a3b/Qwen4-35B-A3B-Q4_K_M-0000{i}-of-00003.gguf"
                          for i in range(1, 4)),
 }
+CURRENT_MARKERS = {
+    "机构原文目录": ("resources/manuals/catalog.json",),
+    "区域地图收据": ("resources/maps/region-manifest.json",),
+    "五类宿主收据": ("runtimes/windows-x64-ke-web/ke-publish-manifest.json",
+                  "resources/ocr/manifest.json", "resources/vendor/map-ui-manifest.json",
+                  "resources/glyphs/glyph-manifest.json", "kiwix-manifest.json"),
+    "Qwen4 35B 双分片": tuple(f"models/addon-35b/Qwen4-35B-A3B-UD-Q4_K_M-0000{i}-of-00002.gguf"
+                           for i in (1, 2)),
+}
 
 
-def declared(entries):
+def declared(entries, markers=MARKERS):
     states = {"all_listed": [], "some_listed": [], "none_listed": []}
-    for label, paths in MARKERS.items():
+    for label, paths in markers.items():
         count = sum(path in entries for path in paths)
         key = "all_listed" if count == len(paths) else "some_listed" if count else "none_listed"
         states[key].append(label)
@@ -58,8 +69,9 @@ def require(ok, message):
 
 
 def references(data):
-    # This is a parser for exactly one reviewed local index, not for arbitrary Markdown.
-    require(sha256(data).hexdigest() == PIN, "Unrecognized notices index")
+    # Parse local paths in these two reviewed editions only. Never follow external URLs.
+    digest = sha256(data).hexdigest()
+    require(digest in (PIN, LEGACY_PIN), "Unrecognized notices index")
     text = data.decode("utf8")
     result = {}
     group = ""
@@ -72,8 +84,12 @@ def references(data):
             row = result.setdefault(path, dict(group=group, path=path, labels=[]))
             require(row["group"] == group, "Unexpected cross-reference")
             row["labels"].append(label)
-    require(len(result) == 97 and sum(len(r["labels"]) for r in result.values()) == 98
-            and text.count("](") == 98, "Check the reference inventory")
+    if digest == PIN:
+        require(list(result) == ["LICENSE"] and result["LICENSE"]["labels"] == ["LICENSE"]
+                and text.count("](") == 8 and text.count("](https://") == 7, "Check the reference inventory")
+    else:
+        require(len(result) == 97 and sum(len(r["labels"]) for r in result.values()) == 98
+                and text.count("](") == 98, "Check the reference inventory")
     return result
 
 
@@ -84,16 +100,21 @@ def audit(root, manifest, pin):
     files, meta = fs._load(manifest, pin)
     entries = {row["path"]: row for row in files}
     index = entries.get(INDEX)
-    require(index and index["sha256"] == PIN and 0 < index["bytes"] <= LIMIT,
+    require(index and index["sha256"] in (PIN, LEGACY_PIN) and 0 < index["bytes"] <= LIMIT,
             "No matching notices index in inventory")
     require(fs._check_file(root, index) is None, "Index does not match inventory")
     with fs._checked(root / INDEX).open("rb") as stream:
-        records = references(stream.read(LIMIT+1))
+        data = stream.read(LIMIT+1)
+    require(sha256(data).hexdigest() == index["sha256"], "Index changed during verification")
+    records = references(data)
+    current = index["sha256"] == PIN
     normalized = {fs._key(k): k for k in entries}
     checked_bytes = 0
     for key, ref in records.items():
         require(normalized.get(fs._key(key), key) == key, "Different spelling in inventory: " + key)
         entry = entries.get(key)
+        if current and key == "LICENSE":
+            require(entry and entry["sha256"] == LICENSE_PIN, "Missing or unrecognized root LICENSE")
         if entry is None:
             ref["status"] = "not_listed"
             continue
@@ -102,10 +123,11 @@ def audit(root, manifest, pin):
         checked_bytes += entry["bytes"]
     checked = [r for r in records.values() if r["status"] == "verified"]
     return dict(schema="ke-notices-v1", scope="index_and_listed_links_only",
-                distribution_status="distribution_blocked", index_sha256=PIN,
+                distribution_status="distribution_blocked", index_sha256=index["sha256"],
                 manifest_sha256=meta["manifest_sha256"], inventory_files=meta["files"],
-                inventory_markers=declared(entries),
-                total_links=98, checked_links=sum(len(r["labels"]) for r in checked),
+                inventory_markers=declared(entries, CURRENT_MARKERS if current else MARKERS),
+                total_links=sum(len(r["labels"]) for r in records.values()),
+                checked_links=sum(len(r["labels"]) for r in checked),
                 checked_attachments=len(checked), checked_attachment_bytes=checked_bytes,
                 not_listed=len(records)-len(checked), references=list(records.values()))
 
@@ -136,7 +158,7 @@ h2{break-after:avoid}
 def html(folder, doc):
     def link(path, title):
         # Keep archives, code and active HTML as plain locators. Do not launch any files.
-        if Path(path).suffix.lower() in TEXT:
+        if path == "LICENSE" or Path(path).suffix.lower() in TEXT:
             return f'<a href="{quote(folder, safe="")}/{quote(path)}">{escape(title)}</a>'
         return f'<b>{escape(title)}</b>'
 
@@ -186,7 +208,7 @@ def html(folder, doc):
 <header><strong>智识火种　/　随盘附件</strong>{link(INDEX, '查看原始总索引')}</header>
 <main>
 <h1>本版核对了 {doc["checked_attachments"]} 件附件</h1>
-<p>总索引有 98 处本地引用，指向 97 件不同文件。其中 {doc["checked_links"]} 处指向本版清单中已核对的附件。</p>
+<p>总索引有 {doc["total_links"]} 处本地引用，指向 {len(doc["references"])} 件不同文件。其中 {doc["checked_links"]} 处指向本版清单中已核对的附件。</p>
 <aside>{hint}
 <p>上面只查清单中的指定文件名。附有许可或界面，不能说明已有数据、程序或运行条件。此页只复验索引和对应附件，不能替代整盘校验或许可复核。</p></aside>
 <p>路径从 <bdi>{escape(folder)}</bdi> 目录起算。下划线可打开文本，其他文件只标位置。保留原始声明，不要运行附件中的脚本。</p>

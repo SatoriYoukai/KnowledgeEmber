@@ -142,13 +142,16 @@ class LeafTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 leaf.from_folder(src)
 
-    @unittest.skipIf(os.name == "nt", "Ordinary Windows users may lack symlink privileges")
     def test_symlink_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             src = self._load(root)
             alias = root/"alias"
-            alias.symlink_to(src, target_is_directory=True)
+            if os.name == "nt":
+                import _winapi
+                _winapi.CreateJunction(str(src), str(alias))
+            else:
+                alias.symlink_to(src, target_is_directory=True)
             with self.assertRaises(ValueError):
                 leaf.from_folder(alias)
 

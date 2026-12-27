@@ -127,7 +127,7 @@ class Profiles(unittest.TestCase):
             (p/"assets.json").write_text(json.dumps(dict(schema=1,assets=a)),encoding="utf8")
             import shutil
             shutil.copytree(ROOT/"core",p/"core")
-            for name in ("guide.html","THIRD-PARTY.md"):
+            for name in ("guide.html","LICENSE","THIRD-PARTY.md"):
                 (p/name).write_text("test",encoding="utf8")
             (p/"find.html").write_bytes(ke.search_bytes(p))
             with patch.object(ke,"load_assets",return_value=a):

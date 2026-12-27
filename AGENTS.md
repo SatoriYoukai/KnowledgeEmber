@@ -12,11 +12,11 @@
 8. 仅需交付公开下载清单时，使用[独立下载包](docs/FETCH.md)与可信的整包摘要。它只取件，不给接收者仓库权限。完整交接另按[交接演练](docs/HANDOFF.md)检查实际设备、可读内容和失败回退。
 9. 只需要独立小册和空白台账时，用 `python -B scripts/ke_pack.py --pocket --out .ke/KE-Pocket.zip`。在干净副本中运行。随身版和取件包用途不同，均需在包外核对摘要。
 10. 恢复完整副本时，先看[接收者说明](docs/INTEGRITY.md)。Windows 可用[单独恢复器](docs/RECOVER.md)，遇到只有一份受损盘和可信校验文件的情况，可试[局部纠错](docs/PARITY.md)。保留所有原件，复验新目标。
-11. 接收者不具备 Git 权限又只需静态资料时，使用[静态版重建包](docs/SEED.md)。先独立核对种子 ZIP，再读包内 AGENTS.md。十件 PDF 实测合计 37,903,022 字节。组包检查成品预定摘要。交接干净副本时可用新版 Windows 验盘器的第 4 项排查多余目录和旧版手册。
+11. 接收者不具备 Git 权限又只需静态资料时，使用[静态版重建包](docs/SEED.md)。先独立核对种子 ZIP，再读包内 AGENTS.md。十件 PDF 实测合计 37,903,022 字节。组包检查成品预定摘要。静态种子现为 140,395 B，静态成品为 38,203,173 B，核对[四路重封记录](docs/SEED.md)及包外摘要。交接干净副本时可用新版 Windows 验盘器的第 4 项排查多余目录和旧版手册。
 12. 当前重新制作含地图的档位时，优先读[冻结正文计划](docs/PLAN.md)。32 GB 加 `--map-text`，64 GB 以上可再加 `--wiki-mirror kiwix`。未经核验不能把动态网页冒充原档。独立包用 `--omit-map-pages`，另交四份已验 TXT。若只需从损坏副本取回小册，使用[局部取回](docs/SALVAGE.md)，不要把选中项通过说成整盘合格。
 13. [选取小册或原文并纠错](docs/SALVAGE-XOR.md)要先核验完整的盘外 XOR 文件。工具可能读取同组未选项目，只写选中内容。严格只读指定原件时，使用普通的局部取回工具。
 14. [异地补块](docs/BLOCKS.md)仅传指定单件所需的 8 MiB 块和末块。制作独立包用 `python -B scripts/ke_pack.py --repair --out .ke/KE-Repair.zip`。需求单能透露原件身份，勿擅自外发。只有 [ke_ranges.py fetch](docs/RANGES.md) 会联网补块。先按单件核对来源、区段、需求单摘要和字节预算，恢复到新目录并另验。
 15. 需要精确保留现有版本，先核对该版本的分块清单和计划，按[原版保留包](docs/KEEP.md)分开保存难重做的内容和普通取件。只在指定的已验安装包内按内容比对。`stored`、`base` 只恢复部分项目。借原盘做 `check --scope all` 时要说明直取件仍来自原盘。切勿把这项检查当成全盘异地备份或已写出的完整副本。
 16. 一张纸保留小册用[扫码正文](docs/PAPER.md)。只接受锁定的空白小册。交付前用独立解码器核对各码，并用单独的 `ke_leaf.py` 试还原。验收卡仅记录摘要，两张纸用途不同。
 17. [补充阅读](docs/READINGS.md)独立于封存盘和静态重建包。用 `python -I -B scripts/ke_readings.py plan` 列出直取件和预算。按需选择 `box`、`cup`、`bike`。不可跳过配套公告。只在指定用途内保存原件，交接空白取件包。未经复核的图解只用来练习查证。
-18. 未确定收件人只需要哪一件时，可用[统一交接包](docs/STARTER.md)。先运行 `python -I -B scripts/ke_starter.py`，核对预期摘要后生成。解压后从 `routes.json` 读取计划，不能把计划命令当作下载授权。操作前另复制所选子目录。若只需[静态重建包](docs/SEED.md)，`python -I -B scripts/ke_seed.py --from-source` 无需已有成品，只核对模板。
+18. 未确定收件人只需要哪一件时，可用[统一交接包](docs/STARTER.md)。本版 Starter 为 994,359 B，重封后须严格小于 995,000 B，格式上限为 1,000,000 B。先运行 `python -I -B scripts/ke_starter.py`，核对预期摘要后生成。解压后从 `routes.json` 读取计划，不能把计划命令当作下载授权。操作前另复制所选子目录。若只需[静态重建包](docs/SEED.md)，`python -I -B scripts/ke_seed.py --from-source` 无需已有成品，只核对模板。

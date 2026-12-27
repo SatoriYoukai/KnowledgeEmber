@@ -73,6 +73,7 @@ function Confirm-KeWebRuntimePackages([switch]$Download, [switch]$Restored) {
         $seed = Join-Path $packageRoot $record.file
         $cache = Join-Path $packageRoot "$($record.package)\$runtimeVersion\$($record.file)"
         if ($Restored) {
+            $cache = Join-Path $env:NUGET_PACKAGES "$($record.package)\$runtimeVersion\$($record.file)"
             Assert-KeWebFile $cache $record.bytes 'SHA256' $record.sha256
             continue
         }
@@ -114,8 +115,13 @@ function Get-KeWebSourceInventory {
         Join-Path $PSScriptRoot 'build-ke-web.ps1'
         Join-Path $PSScriptRoot 'dev-env.ps1'
         Join-Path $projectRoot 'global.json'
-        Join-Path $projectRoot 'NuGet.Config'
         Join-Path $projectRoot 'KeWeb.csproj'
+        Join-Path $repositoryRoot 'config\tier-a-rules.json'
+        foreach ($item in $project.SelectNodes('/Project/ItemGroup/ReviewedText')) {
+            foreach ($name in $item.Include.Split(';')) {
+                [IO.Path]::GetFullPath((Join-Path $projectRoot $name))
+            }
+        }
         Get-KeWebSourcePaths $projectRoot
     )
     foreach ($path in $files | Sort-Object) {
@@ -131,9 +137,9 @@ function Get-KeWebSourceInventory {
     }
 }
 
-$sourceFiles = @(Get-KeWebSourceInventory)
 $globalJson = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'global.json') | ConvertFrom-Json
 [xml]$project = Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'KeWeb.csproj')
+$sourceFiles = @(Get-KeWebSourceInventory)
 if ($globalJson.sdk.version -ne $sdkVersion -or $globalJson.sdk.rollForward -ne 'disable' -or
     $project.Project.PropertyGroup.RuntimeFrameworkVersion -ne '10.0.14' -or
     $project.Project.PropertyGroup.RuntimeIdentifier -ne 'win-x64') {
@@ -170,12 +176,14 @@ if ($VerifyInputs) {
     } | ConvertTo-Json -Depth 5
     return
 }
-$buildDirectories = @($toolchainPath, $buildPath, $PublishDirectory)
+$isolated = $Offline -and $ScratchRoot
+$buildDirectories = @($buildPath, $PublishDirectory)
+if (-not $isolated) { $buildDirectories += $toolchainPath }
+$cacheRoot = Join-Path $workStagingPath 'nuget\packages'
 foreach ($directory in $buildDirectories) { New-Item -ItemType Directory -Path $directory -Force | Out-Null }
 
-& (Join-Path $PSScriptRoot 'dev-env.ps1') -ScratchRoot $workStagingPath -SdkRoot $sdkRoot -NuGetPackages $packageRoot
+& (Join-Path $PSScriptRoot 'dev-env.ps1') -ScratchRoot $workStagingPath -SdkRoot $sdkRoot -NuGetPackages $cacheRoot
 $env:DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE = 'true'
-$restoreOptions = @('--source', $packageRoot, '-p:NuGetAudit=false')
 
 if (-not $hasArchive) {
     $partial = $archive + '.part'
@@ -189,7 +197,9 @@ if (-not $hasArchive) {
 }
 Assert-KeWebFile $archive $sdkBytes 'SHA512' $sdkSha512
 Confirm-KeWebRuntimePackages -Download:(-not $Offline)
-$sdkReceipt = Join-Path $toolchainPath "dotnet-sdk-$sdkVersion.json"
+# With a separate scratch root the offline toolchain is an immutable input.
+$receiptRoot = if ($Offline -and $ScratchRoot) { $buildPath } else { $toolchainPath }
+$sdkReceipt = Join-Path $receiptRoot "dotnet-sdk-$sdkVersion.json"
 [ordered]@{
     version = $sdkVersion
     source = $sdkUrl
@@ -201,6 +211,7 @@ $sdkReceipt = Join-Path $toolchainPath "dotnet-sdk-$sdkVersion.json"
 
 $dotnet = Join-Path $sdkRoot 'dotnet.exe'
 if (-not (Test-Path -LiteralPath $dotnet)) {
+    if ($isolated) { throw "Read-only SDK must already be installed at $sdkRoot" }
     if (Test-Path -LiteralPath $sdkRoot) { throw "SDK destination already exists. Review $sdkRoot before installing." }
     $installing = Join-Path $stagingPath ('dotnet.installing-' + [guid]::NewGuid().ToString('N'))
     Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -215,19 +226,51 @@ if (-not (Test-Path -LiteralPath $dotnet)) {
     Move-Item -LiteralPath $resolvedInstalling -Destination $resolvedSdkRoot
 }
 
-Push-Location -LiteralPath $projectRoot
+# Give MSBuild a verified snapshot without machine-local package settings.
+$inputRoot = Join-Path $buildPath ('inputs-' + [guid]::NewGuid().ToString('N'))
+$feed = Join-Path $inputRoot 'feed'
+New-Item -ItemType Directory -Path $feed | Out-Null
 try {
-    $actualSdk = (& $dotnet --version).Trim()
-    if ($LASTEXITCODE -ne 0 -or $actualSdk -ne $sdkVersion) { throw "Expected SDK $sdkVersion. Found $actualSdk" }
-    $objectPath = (Join-Path $buildPath 'obj') + '\'
-    $binaryPath = (Join-Path $buildPath 'bin') + '\'
-    & $dotnet publish '.\KeWeb.csproj' -c Release -r win-x64 --self-contained true `
-        --disable-build-servers --nologo -v minimal -o $PublishDirectory `
-        "-p:BaseIntermediateOutputPath=$objectPath" "-p:MSBuildProjectExtensionsPath=$objectPath" `
-        "-p:BaseOutputPath=$binaryPath" "-p:RestoreConfigFile=$(Join-Path $projectRoot 'NuGet.Config')" @restoreOptions
-    if ($LASTEXITCODE -ne 0) { throw "ke-web publish failed with exit $LASTEXITCODE" }
+    foreach ($row in $sourceFiles) {
+        $dest = Join-Path $inputRoot $row.path
+        New-Item -ItemType Directory -Path (Split-Path -Parent $dest) -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $repositoryRoot $row.path) -Destination $dest
+        Assert-KeWebFile $dest $row.bytes 'SHA256' $row.sha256
+    }
+    foreach ($record in $runtimeLocks) {
+        $seed = Join-Path $packageRoot $record.file
+        if (-not (Test-Path -LiteralPath $seed)) {
+            $seed = Join-Path $packageRoot "$($record.package)\$runtimeVersion\$($record.file)"
+        }
+        $dest = Join-Path $feed $record.file
+        Copy-Item -LiteralPath $seed -Destination $dest
+        Assert-KeWebFile $dest $record.bytes 'SHA256' $record.sha256
+    }
+    $restoreConfig = Join-Path $inputRoot 'offline.config'
+    Set-Content -LiteralPath $restoreConfig -Encoding ascii -Value '<configuration><packageSources><clear/></packageSources></configuration>'
+    $restoreOptions = @('--source', $feed, '-p:NuGetAudit=false', "-p:RestoreConfigFile=$restoreConfig")
+    Push-Location -LiteralPath (Join-Path $inputRoot 'src\KeWeb')
+    try {
+        $actualSdk = (& $dotnet --version).Trim()
+        if ($LASTEXITCODE -ne 0 -or $actualSdk -ne $sdkVersion) { throw "Expected SDK $sdkVersion. Found $actualSdk" }
+        $objectPath = (Join-Path $inputRoot 'obj') + '\'
+        $binaryPath = (Join-Path $inputRoot 'bin') + '\'
+        & $dotnet publish '.\KeWeb.csproj' -c Release -r win-x64 --self-contained true `
+            --disable-build-servers --nologo -v minimal -o $PublishDirectory `
+            "-p:BaseIntermediateOutputPath=$objectPath" "-p:MSBuildProjectExtensionsPath=$objectPath" `
+            "-p:BaseOutputPath=$binaryPath" @restoreOptions
+        if ($LASTEXITCODE -ne 0) { throw "ke-web publish failed with exit $LASTEXITCODE" }
+    }
+    finally { Pop-Location }
 }
-finally { Pop-Location }
+finally {
+    $resolved = [IO.Path]::GetFullPath($inputRoot)
+    if ([IO.Path]::GetDirectoryName($resolved) -ine [IO.Path]::GetFullPath($buildPath) -or
+        [IO.Path]::GetFileName($resolved) -cnotmatch '^inputs-[a-f0-9]{32}$') {
+        throw 'Unexpected scratch directory'
+    }
+    Remove-Item -LiteralPath $resolved -Recurse -Force
+}
 
 $licenseDirectory = Join-Path $PublishDirectory 'licenses'
 New-Item -ItemType Directory -Path $licenseDirectory -Force | Out-Null

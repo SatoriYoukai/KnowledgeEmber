@@ -5,13 +5,28 @@
   let currentFilePath = "";
   let savedFileContent = "";
   let lastDiffText = "";
-  let activeRunId = "";
+  let activeWorkspace = "";
+  let activeWorkspaceVersion = 0;
+  let currentFileWorkspace = "";
+  let currentFileWorkspaceVersion = 0;
+  let openRequest = 0;
+  let saveRequest = 0;
+  let editorRevision = 0;
+  let activeRun = null;
   let activeAbortController = null;
 
   const $ = id => document.getElementById(id);
 
   function headers(extra = {}) {
     return Object.assign({ "X-KE-Coding-Token": token }, extra);
+  }
+
+  function workspaceRef() {
+    return { workspaceId: activeWorkspace, workspaceVersion: activeWorkspaceVersion };
+  }
+
+  function isCurrent(ref) {
+    return ref.workspaceId === activeWorkspace && ref.workspaceVersion === activeWorkspaceVersion;
   }
 
   async function api(path, options = {}) {
@@ -21,7 +36,15 @@
       headers: headers(options.headers || {})
     });
     const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) throw new Error(data.error || `请求失败 (${resp.status})`);
+    if (!resp.ok) {
+      if (resp.status === 409 && data.error === "workspace_mismatch") {
+        throw new Error("工作区、版本或运行任务已变化，操作未执行。请先复制未保存的草稿，再刷新并核对工作区。");
+      }
+      if (data.error === "workspace_busy" || (resp.status === 409 && !data.error && path.startsWith("/api/coding/workspaces/"))) {
+        throw new Error("任务正在运行，请结束任务后再切换工作区或创建模板项目。");
+      }
+      throw new Error(data.message || data.error || `请求失败 (${resp.status})`);
+    }
     return data;
   }
 
@@ -54,7 +77,7 @@
     const detected = detectChatEndpoint();
     if (detected) $("endpoint-input").value = detected;
 
-    await Promise.all([loadWorkspaces(), loadFiles(), loadCheckpoints(), probeModel()]);
+    await Promise.all([refreshWorkspace(), probeModel()]);
   }
 
   async function probeModel() {
@@ -77,23 +100,85 @@
     }
   }
 
-  async function loadWorkspaces() {
+  function lockWorkspace(locked) {
+    for (const id of ["workspace-select", "btn-custom-ws", "btn-new-project", "new-proj-name",
+                      "new-proj-template", "btn-run-agent"]) {
+      $(id).disabled = locked;
+    }
+    for (const button of document.querySelectorAll("#form-new-project [type=submit]")) {
+      button.disabled = locked;
+    }
+  }
+
+  async function refreshWorkspace(onlyIfChanged = false, discardRevision = null) {
     const data = await api("/api/coding/workspaces");
+    if (data.workspaceVersion < activeWorkspaceVersion) return;
+    const changed = !isCurrent(data);
     const select = $("workspace-select");
+    if (changed && $("dirty-indicator").hidden === false && discardRevision !== editorRevision) {
+      select.value = activeWorkspace;
+      throw new Error("工作区已切换。草稿仍在原工作区，请先复制草稿，再切换工作区。");
+    }
+    activeWorkspace = data.workspaceId;
+    activeWorkspaceVersion = data.workspaceVersion;
     select.innerHTML = "";
     for (const ws of data.workspaces) {
       const opt = document.createElement("option");
-      opt.value = ws.path;
+      opt.value = ws.active ? activeWorkspace : ws.path;
       opt.textContent = ws.name;
       opt.selected = Boolean(ws.active);
       select.append(opt);
     }
-    $("workspace-path-label").textContent = data.active;
+    select.value = activeWorkspace;
+    $("workspace-path-label").textContent = activeWorkspace;
+    if (!changed && onlyIfChanged) return;
+    if (changed) {
+      ++openRequest;
+      ++editorRevision;
+      currentFilePath = "";
+      currentFileWorkspace = "";
+      currentFileWorkspaceVersion = 0;
+      savedFileContent = "";
+      $("active-file-name").textContent = "未打开文件";
+      $("code-editor").value = "";
+      $("dirty-indicator").hidden = true;
+      $("btn-save-file").disabled = true;
+      showDiff("");
+    }
+    await Promise.all([loadFiles(), loadCheckpoints()]);
+  }
+
+  async function changeWorkspace(action, body) {
+    const select = $("workspace-select");
+    if (select.disabled || ($("dirty-indicator").hidden === false &&
+        !confirm("切换工作区会放弃未保存的草稿，确定继续吗？"))) {
+      select.value = activeWorkspace;
+      return;
+    }
+    const discardRevision = editorRevision;
+    lockWorkspace(true);
+    try {
+      await api("/api/coding/workspaces/" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, ...workspaceRef() })
+      });
+      if (action === "template") $("modal-new-project").close();
+      await refreshWorkspace(false, discardRevision);
+    } catch (err) {
+      // Revert before the round trip. Another tab might also have switched.
+      select.value = activeWorkspace;
+      try { await refreshWorkspace(true); }
+      catch { appendMessage("error", "工作区状态同步失败，请在连接恢复后刷新。"); }
+      alert(err.message);
+    } finally {
+      lockWorkspace(false);
+    }
   }
 
   async function loadFiles() {
-    const data = await api("/api/coding/files");
-    $("workspace-path-label").textContent = data.workspace;
+    const data = await api("/api/coding/files?" + new URLSearchParams(workspaceRef()));
+    if (!isCurrent(data)) return;
     const ul = $("file-list");
     ul.innerHTML = "";
     if (!data.files.length) {
@@ -109,18 +194,29 @@
       btn.type = "button";
       btn.textContent = rel;
       if (rel === currentFilePath) btn.classList.add("active");
-      btn.addEventListener("click", () => openFile(rel));
+      btn.addEventListener("click", () => {
+        if (isCurrent(data)) return openFile(rel).catch(err => alert(err.message));
+      });
       li.append(btn);
       ul.append(li);
     }
-    if (!currentFilePath && data.files.length > 0) {
+    if (!currentFilePath && $("dirty-indicator").hidden && data.files.length > 0) {
       await openFile(data.files[0]);
     }
   }
 
   async function openFile(rel) {
-    const data = await api(`/api/coding/file?path=${encodeURIComponent(rel)}`);
+    if ($("dirty-indicator").hidden === false &&
+        !confirm("打开文件会放弃未保存的草稿，确定继续吗？")) return;
+    const request = ++openRequest;
+    const revision = editorRevision;
+    const data = await api("/api/coding/file?" + new URLSearchParams({ path: rel, ...workspaceRef() }));
+    if (!isCurrent(data) || request !== openRequest || revision !== editorRevision) return;
+    ++editorRevision;
+    ++saveRequest;
     currentFilePath = data.path;
+    currentFileWorkspace = data.workspaceId;
+    currentFileWorkspaceVersion = data.workspaceVersion;
     savedFileContent = data.content;
     $("active-file-name").textContent = data.path;
     $("code-editor").value = data.content;
@@ -135,22 +231,35 @@
   async function saveCurrentFile() {
     if (!currentFilePath) return;
     const content = $("code-editor").value;
+    const file = { path: currentFilePath, workspaceId: currentFileWorkspace, workspaceVersion: currentFileWorkspaceVersion };
+    const request = ++saveRequest;
     const res = await api("/api/coding/file", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path: currentFilePath, content })
+      body: JSON.stringify({ ...file, content })
     });
+    if (!res.ok) throw new Error(res.message || "保存失败。");
+    if (!isCurrent(file) || currentFilePath !== file.path || request !== saveRequest) return;
     savedFileContent = content;
-    $("dirty-indicator").hidden = true;
+    $("dirty-indicator").hidden = $("code-editor").value === content;
     if (res.diff) showDiff(res.diff);
     await loadCheckpoints();
   }
 
   async function loadCheckpoints() {
-    const data = await api("/api/coding/checkpoints");
+    const ref = workspaceRef();
+    const data = await api("/api/coding/checkpoints?" + new URLSearchParams(ref));
+    if (!isCurrent(data)) return;
     const ul = $("checkpoint-list");
     ul.innerHTML = "";
+    for (const id of data.damaged || []) {
+      const li = document.createElement("li");
+      li.className = "cp-item warn";
+      li.textContent = `检查点 ${id} 损坏或无法读取，已禁止恢复。请保留原件并检查备份。`;
+      ul.append(li);
+    }
     if (!data.items || !data.items.length) {
+      if (data.damaged?.length) return;
       const li = document.createElement("li");
       li.className = "muted";
       li.textContent = "改码后将自动生成检查点。";
@@ -174,6 +283,7 @@
       btnDiff.className = "btn small";
       btnDiff.textContent = "看 Diff";
       btnDiff.addEventListener("click", () => {
+        if (!isCurrent(ref)) return;
         const joined = (cp.files || []).map(f => f.unifiedDiff || f.UnifiedDiff || "").filter(Boolean).join("\n\n");
         showDiff(joined || "（该检查点没有行级文本差异）");
         setViewMode("diff");
@@ -185,16 +295,18 @@
       btnUndo.textContent = "回滚到此版前";
       btnUndo.addEventListener("click", async () => {
         if (!confirm(`确认回滚检查点 ${cp.id} 吗？该次改动涉及的 ${cp.fileCount} 个文件将恢复原状。`)) return;
-        await api("/api/coding/checkpoints/restore", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id: cp.id })
-        });
-        await loadFiles();
-        if (currentFilePath) {
-          try { await openFile(currentFilePath); } catch { currentFilePath = ""; }
-        }
-        appendMessage("system", `已回滚检查点 ${cp.id}`);
+        try {
+          await api("/api/coding/checkpoints/restore", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: cp.id, ...ref })
+          });
+          if (!isCurrent(ref)) return;
+          await loadFiles();
+          if (!isCurrent(ref)) return;
+          if (currentFilePath && $("dirty-indicator").hidden) await openFile(currentFilePath);
+          appendMessage("system", `已回滚检查点 ${cp.id}`);
+        } catch (err) { alert(err.message); }
       });
 
       acts.append(btnDiff, btnUndo);
@@ -273,24 +385,26 @@
 
     appendMessage("user", task);
     $("task-input").value = "";
-    $("btn-run-agent").disabled = true;
+    lockWorkspace(true);
     $("btn-stop-agent").disabled = false;
     $("agent-run-state").textContent = "运行中...";
 
+    const ref = workspaceRef();
     activeAbortController = new AbortController();
     let currentCard = null;
     let combinedDiffs = [];
+    let receivedTerminal = false;
 
     try {
       const resp = await fetch("/api/coding/agent/run", {
         method: "POST",
         headers: headers({ "Content-Type": "application/json" }),
-        body: JSON.stringify({ endpoint, task, mode, verifyCommand, maxSteps: 10, autoVerify: true }),
+        body: JSON.stringify({ ...ref, endpoint, task, mode, verifyCommand, maxSteps: 10, autoVerify: true }),
         signal: activeAbortController.signal
       });
       if (!resp.ok) {
         const err = await resp.json().catch(() => ({}));
-        throw new Error(err.error || `启动失败 (${resp.status})`);
+        throw new Error(err.message || err.error || `启动失败 (${resp.status})`);
       }
 
       const reader = resp.body.getReader();
@@ -302,7 +416,7 @@
         let data = {};
         try { data = JSON.parse(rawData); } catch {}
         if (ev === "run_started") {
-          activeRunId = data.runId || "";
+          if (data.runId) activeRun = { ...ref, runId: data.runId };
         } else if (ev === "status") {
           $("llm-status").textContent = `${data.model} (n_ctx=${data.contextLength})`;
           $("llm-status").className = "pill ok";
@@ -340,9 +454,11 @@
         } else if (ev === "checkpoint") {
           appendMessage("system", `已保存回滚检查点：${data.Id || data.id}（${data.FileCount ?? data.fileCount} 个文件）`);
         } else if (ev === "done") {
+          receivedTerminal = true;
           if (combinedDiffs.length) showDiff(combinedDiffs.join("\n\n"));
           $("agent-run-state").textContent = "已完成";
         } else if (ev === "error") {
+          receivedTerminal = true;
           appendMessage("error", data.message || "执行出错");
           $("agent-run-state").textContent = "已中断";
         }
@@ -365,18 +481,23 @@
           if (dataLines.length) handleEvent(evName, dataLines.join("\n"));
         }
       }
-      await Promise.all([loadFiles(), loadCheckpoints()]);
-      if (currentFilePath) {
-        try { await openFile(currentFilePath); } catch {}
-      }
+      if (!receivedTerminal) throw new Error("任务连接中断，请核对工作区和检查点。");
     } catch (err) {
       if (err.name !== "AbortError") appendMessage("error", err.message);
       $("agent-run-state").textContent = "已停止";
     } finally {
-      activeRunId = "";
+      activeRun = null;
       activeAbortController = null;
-      $("btn-run-agent").disabled = false;
       $("btn-stop-agent").disabled = true;
+      try {
+        const previous = currentFilePath;
+        await refreshWorkspace();
+        if (previous && currentFilePath === previous && $("dirty-indicator").hidden) await openFile(previous);
+      } catch (err) {
+        appendMessage("error", "请刷新工作区状态。" + err.message);
+      } finally {
+        lockWorkspace(false);
+      }
     }
   }
 
@@ -388,13 +509,18 @@
     bootstrap().catch(err => appendMessage("error", err.message));
 
     $("btn-probe").addEventListener("click", probeModel);
-    $("btn-refresh-files").addEventListener("click", loadFiles);
-    $("btn-refresh-cp").addEventListener("click", loadCheckpoints);
+    const resync = () => {
+      if (!$("workspace-select").disabled) return refreshWorkspace().catch(err => appendMessage("error", err.message));
+    };
+    $("btn-refresh-files").addEventListener("click", resync);
+    globalThis.addEventListener?.("online", resync);
+    $("btn-refresh-cp").addEventListener("click", () => loadCheckpoints().catch(err => alert(err.message)));
     $("btn-view-code").addEventListener("click", () => setViewMode("code"));
     $("btn-view-diff").addEventListener("click", () => setViewMode("diff"));
     $("btn-save-file").addEventListener("click", () => saveCurrentFile().catch(e => alert(e.message)));
 
     $("code-editor").addEventListener("input", () => {
+      ++editorRevision;
       $("dirty-indicator").hidden = ($("code-editor").value === savedFileContent);
     });
     $("code-editor").addEventListener("keydown", e => {
@@ -404,91 +530,71 @@
       }
     });
 
-    $("workspace-select").addEventListener("change", async () => {
-      try {
-        await api("/api/coding/workspaces/select", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ path: $("workspace-select").value })
-        });
-        currentFilePath = "";
-        await Promise.all([loadFiles(), loadCheckpoints()]);
-      } catch (err) { alert(err.message); }
-    });
+    $("workspace-select").addEventListener("change", () =>
+      changeWorkspace("select", { path: $("workspace-select").value }));
 
-    $("btn-custom-ws").addEventListener("click", async () => {
-      const target = prompt("输入本地已有项目文件夹的完整路径：", $("workspace-path-label").textContent);
-      if (!target) return;
-      try {
-        await api("/api/coding/workspaces/select", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ path: target })
-        });
-        currentFilePath = "";
-        await Promise.all([loadWorkspaces(), loadFiles(), loadCheckpoints()]);
-      } catch (err) { alert(err.message); }
+    $("btn-custom-ws").addEventListener("click", () => {
+      const target = prompt("输入本地已有项目文件夹的完整路径：");
+      if (target) return changeWorkspace("select", { path: target });
     });
 
     $("btn-new-file").addEventListener("click", async () => {
       const rel = prompt("输入新文件相对路径（如 src/helper.py）：");
       if (!rel) return;
+      const ref = workspaceRef();
       try {
-        await api("/api/coding/file", {
+        const res = await api("/api/coding/file", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ path: rel, content: "" })
+          body: JSON.stringify({ ...ref, path: rel, content: "" })
         });
+        if (!isCurrent(ref)) return;
+        if (!res.ok) throw new Error(res.message || "新建失败。");
         await loadFiles();
-        await openFile(rel);
+        if (isCurrent(ref)) await openFile(rel);
       } catch (err) { alert(err.message); }
     });
 
     $("btn-new-project").addEventListener("click", () => $("modal-new-project").showModal());
     $("btn-cancel-proj").addEventListener("click", () => $("modal-new-project").close());
-    $("form-new-project").addEventListener("submit", async e => {
+    $("form-new-project").addEventListener("submit", e => {
       e.preventDefault();
-      try {
-        await api("/api/coding/workspaces/template", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: $("new-proj-name").value.trim(),
-            template: $("new-proj-template").value
-          })
-        });
-        $("modal-new-project").close();
-        currentFilePath = "";
-        await Promise.all([loadWorkspaces(), loadFiles(), loadCheckpoints()]);
-      } catch (err) { alert(err.message); }
+      return changeWorkspace("template", {
+        name: $("new-proj-name").value.trim(),
+        template: $("new-proj-template").value
+      });
     });
 
     $("btn-run-exec").addEventListener("click", async () => {
       const command = $("exec-input").value.trim();
       if (!command) return;
+      const ref = workspaceRef();
       $("exec-output").textContent = `$ ${command}\n运行中...\n`;
       try {
         const res = await api("/api/coding/exec", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ command })
+          body: JSON.stringify({ ...ref, command })
         });
+        if (!isCurrent(ref)) return;
         $("exec-output").textContent = `$ ${command}\n${res.output}`;
       } catch (err) {
-        $("exec-output").textContent = `错误：${err.message}`;
+        if (isCurrent(ref)) $("exec-output").textContent = `错误：${err.message}`;
       }
     });
 
     $("btn-run-agent").addEventListener("click", runAgentTask);
     $("btn-stop-agent").addEventListener("click", async () => {
-      if (activeAbortController) activeAbortController.abort();
-      if (activeRunId) {
-        await api("/api/coding/agent/cancel", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ runId: activeRunId })
-        }).catch(() => {});
+      // Before run_started we can only disconnect our own pending request.
+      if (!activeRun) {
+        activeAbortController?.abort();
+        return;
       }
+      await api("/api/coding/agent/cancel", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(activeRun)
+      }).catch(err => alert(err.message));
     });
 
     $("task-input").addEventListener("keydown", e => {

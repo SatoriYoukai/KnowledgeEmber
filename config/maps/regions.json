@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "crs": "WGS-84",
+  "epsg": "EPSG:4326",
+  "gcj02_warning": "本离线底图使用国际标准 WGS-84，与手机原生 GPS 吻合；请勿直接叠加高德/腾讯 GCJ-02 坐标，否则会偏移 300–500 米。",
+  "poi_scope_notice": "预置条目仅为少量公开参考地标（coord_precision=landmark_reference），非精确出入口坐标，亦非全区应急避难场所或医疗设施全集。",
+  "default_pmtiles_url": "https://build.protomaps.com/20261225.pmtiles",
+  "default_maxzoom": 14,
+  "range_budget_limit_bytes": 1073741824,
+  "regions": [
+    {
+      "id": "zhejiang",
+      "name": "浙江省",
+      "en_name": "Zhejiang",
+      "bbox": [118.022407, 27.0449372, 123.3936224, 31.1825784],
+      "center": [120.65, 29.25],
+      "zoom": 6.7,
+      "recommended_maxzoom": 14,
+      "recommended_maxzoom_reason": "浙江省域 z14 估算约 1.01 GiB 以内，可落在 1 GiB HTTP Range 预算内。",
+      "boundary_geojson": "config/maps/zhejiang-region.geojson",
+      "presets": [
+        { "id": "province", "label": "浙江全省", "aliases": ["浙江省", "全省", "浙江", "Zhejiang"], "center": [120.65, 29.25], "zoom": 6.7, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "hangzhou", "label": "杭州", "aliases": ["杭州市", "Hangzhou"], "center": [120.155, 30.274], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "jinhua", "label": "金华", "aliases": ["金华市", "Jinhua"], "center": [119.65, 29.079], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "zhoushan", "label": "舟山", "aliases": ["舟山市", "Zhoushan"], "center": [122.207, 29.985], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "shengsi", "label": "嵊泗", "aliases": ["嵊泗县", "Shengsi"], "center": [122.45, 30.726], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "杭州市", "aliases": ["杭州", "Hangzhou"], "category": "city", "category_label": "城市", "lng": 120.1551, "lat": 30.2741, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙江省省会公开参考点（WGS-84）" },
+        { "name": "宁波市", "aliases": ["宁波", "Ningbo"], "category": "city", "category_label": "城市", "lng": 121.5440, "lat": 29.8683, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙东港口城市公开参考点（WGS-84）" },
+        { "name": "温州市", "aliases": ["温州", "Wenzhou"], "category": "city", "category_label": "城市", "lng": 120.6994, "lat": 27.9943, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙南中心城市公开参考点（WGS-84）" },
+        { "name": "嘉兴市", "aliases": ["嘉兴", "Jiaxing"], "category": "city", "category_label": "城市", "lng": 120.7555, "lat": 30.7461, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙北城市公开参考点（WGS-84）" },
+        { "name": "湖州市", "aliases": ["湖州", "Huzhou"], "category": "city", "category_label": "城市", "lng": 120.0868, "lat": 30.8943, "zoom": 11, "coord_precision": "landmark_reference", "note": "太湖南岸城市公开参考点（WGS-84）" },
+        { "name": "绍兴市", "aliases": ["绍兴", "Shaoxing"], "category": "city", "category_label": "城市", "lng": 120.5802, "lat": 30.0302, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙东历史名城公开参考点（WGS-84）" },
+        { "name": "金华市", "aliases": ["金华", "Jinhua"], "category": "city", "category_label": "城市", "lng": 119.6474, "lat": 29.0791, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙中枢纽城市公开参考点（WGS-84）" },
+        { "name": "衢州市", "aliases": ["衢州", "Quzhou"], "category": "city", "category_label": "城市", "lng": 118.8595, "lat": 28.9701, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙西交通节点公开参考点（WGS-84）" },
+        { "name": "舟山市", "aliases": ["舟山", "Zhoushan"], "category": "city", "category_label": "城市", "lng": 122.2072, "lat": 29.9853, "zoom": 11, "coord_precision": "landmark_reference", "note": "群岛城市公开参考点（WGS-84）" },
+        { "name": "台州市", "aliases": ["台州", "Taizhou"], "category": "city", "category_label": "城市", "lng": 121.4208, "lat": 28.6564, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙东南沿海城市公开参考点（WGS-84）" },
+        { "name": "丽水市", "aliases": ["丽水", "Lishui"], "category": "city", "category_label": "城市", "lng": 119.9229, "lat": 28.4676, "zoom": 11, "coord_precision": "landmark_reference", "note": "浙西南山地城市公开参考点（WGS-84）" },
+        { "name": "浙江大学医学院附属第一医院（庆春院区）", "aliases": ["浙大一院", "浙一医院"], "category": "hospital", "category_label": "医院", "lng": 120.1782, "lat": 30.2588, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "浙江省人民医院（朝晖院区）", "aliases": ["省人民医院"], "category": "hospital", "category_label": "医院", "lng": 120.16381, "lat": 30.28758, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "杭州东站", "aliases": ["杭州火车东站"], "category": "transport", "category_label": "交通枢纽", "lng": 120.2077, "lat": 30.2934, "zoom": 14, "coord_precision": "landmark_reference", "note": "铁路综合交通枢纽公开参考地标（非精确入口，WGS-84）" },
+        { "name": "黄龙体育中心", "aliases": ["黄龙体育场"], "category": "landmark", "category_label": "开阔地标", "lng": 120.1304, "lat": 30.2673, "zoom": 14, "coord_precision": "landmark_reference", "note": "杭州大型体育场馆参考地标；是否开放为应急避难场所及出入口以现场官方标识为准（WGS-84）" }
+      ]
+    },
+    {
+      "id": "beijing",
+      "name": "北京市",
+      "en_name": "Beijing",
+      "bbox": [115.42, 39.44, 117.51, 41.06],
+      "center": [116.4074, 39.9042],
+      "zoom": 9.2,
+      "recommended_maxzoom": 14,
+      "recommended_maxzoom_reason": "北京市域 z14 估算约 183 MiB，落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "北京全市", "aliases": ["北京市", "北京", "全市", "Beijing"], "center": [116.4074, 39.9042], "zoom": 9.2, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "central", "label": "中心城区", "aliases": ["天安门"], "center": [116.3913, 39.9075], "zoom": 12, "coord_precision": "landmark_reference", "note": "天安门一带的地图视图，仅供浏览。" },
+        { "id": "haidian", "label": "海淀", "aliases": ["海淀区", "Haidian"], "center": [116.2981, 39.9599], "zoom": 12, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "chaoyang", "label": "朝阳", "aliases": ["朝阳区", "Chaoyang"], "center": [116.4431, 39.9215], "zoom": 12, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "tongzhou", "label": "通州", "aliases": ["通州区", "Tongzhou"], "center": [116.6564, 39.9099], "zoom": 12, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "yanqing", "label": "延庆", "aliases": ["延庆区", "Yanqing"], "center": [115.9749, 40.4567], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "东城区", "aliases": ["东城"], "category": "district", "category_label": "行政区", "lng": 116.4100, "lat": 39.9288, "zoom": 12, "coord_precision": "landmark_reference", "note": "北京市核心区公开参考点（WGS-84）" },
+        { "name": "西城区", "aliases": ["西城"], "category": "district", "category_label": "行政区", "lng": 116.3600, "lat": 39.9122, "zoom": 12, "coord_precision": "landmark_reference", "note": "北京市核心区公开参考点（WGS-84）" },
+        { "name": "海淀区", "aliases": ["海淀"], "category": "district", "category_label": "行政区", "lng": 116.2981, "lat": 39.9599, "zoom": 12, "coord_precision": "landmark_reference", "note": "高校与科研集中区公开参考点（WGS-84）" },
+        { "name": "朝阳区", "aliases": ["朝阳"], "category": "district", "category_label": "行政区", "lng": 116.4431, "lat": 39.9215, "zoom": 12, "coord_precision": "landmark_reference", "note": "北京东部城区公开参考点（WGS-84）" },
+        { "name": "丰台区", "aliases": ["丰台"], "category": "district", "category_label": "行政区", "lng": 116.2869, "lat": 39.8585, "zoom": 12, "coord_precision": "landmark_reference", "note": "北京西南城区公开参考点（WGS-84）" },
+        { "name": "通州区", "aliases": ["通州"], "category": "district", "category_label": "行政区", "lng": 116.6564, "lat": 39.9099, "zoom": 12, "coord_precision": "landmark_reference", "note": "北京城市副中心公开参考点（WGS-84）" },
+        { "name": "昌平区", "aliases": ["昌平"], "category": "district", "category_label": "行政区", "lng": 116.2312, "lat": 40.2207, "zoom": 11, "coord_precision": "landmark_reference", "note": "北京北部城区公开参考点（WGS-84）" },
+        { "name": "大兴区", "aliases": ["大兴"], "category": "district", "category_label": "行政区", "lng": 116.3414, "lat": 39.7269, "zoom": 11, "coord_precision": "landmark_reference", "note": "北京南部城区公开参考点（WGS-84）" },
+        { "name": "房山区", "aliases": ["房山"], "category": "district", "category_label": "行政区", "lng": 116.1433, "lat": 39.7488, "zoom": 11, "coord_precision": "landmark_reference", "note": "北京西南山区与平原过渡带公开参考点（WGS-84）" },
+        { "name": "门头沟区", "aliases": ["门头沟"], "category": "district", "category_label": "行政区", "lng": 116.1014, "lat": 39.9403, "zoom": 11, "coord_precision": "landmark_reference", "note": "永定河流域山区公开参考点（WGS-84）" },
+        { "name": "怀柔区", "aliases": ["怀柔"], "category": "district", "category_label": "行政区", "lng": 116.6319, "lat": 40.3160, "zoom": 11, "coord_precision": "landmark_reference", "note": "北京东北部公开参考点（WGS-84）" },
+        { "name": "密云区", "aliases": ["密云"], "category": "district", "category_label": "行政区", "lng": 116.8430, "lat": 40.3768, "zoom": 11, "coord_precision": "landmark_reference", "note": "密云城区公开参考点（非密云水库坝区，WGS-84）" },
+        { "name": "北京协和医院（东单院区）", "aliases": ["协和医院", "北京协和", "PUMCH"], "category": "hospital", "category_label": "医院", "lng": 116.4106, "lat": 39.9114, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "北京大学第三医院", "aliases": ["北医三院"], "category": "hospital", "category_label": "医院", "lng": 116.3536, "lat": 39.9822, "zoom": 14, "coord_precision": "landmark_reference", "note": "海淀区三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "首都医科大学附属北京朝阳医院", "aliases": ["朝阳医院"], "category": "hospital", "category_label": "医院", "lng": 116.4472, "lat": 39.9227, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "解放军总医院（301医院）", "aliases": ["301医院", "解放军总医院"], "category": "hospital", "category_label": "医院", "lng": 116.2712, "lat": 39.9038, "zoom": 14, "coord_precision": "landmark_reference", "note": "海淀区大型综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "元大都城垣遗址公园", "aliases": ["元大都公园"], "category": "landmark", "category_label": "开阔地标", "lng": 116.4033, "lat": 39.9746, "zoom": 14, "coord_precision": "landmark_reference", "note": "北京带状城市公园参考地标；应急避难分区与出入口请以北京市应急管理局现场标识为准（WGS-84）" },
+        { "name": "北京西站", "aliases": ["北京西客站"], "category": "transport", "category_label": "交通枢纽", "lng": 116.3156, "lat": 39.8949, "zoom": 14, "coord_precision": "landmark_reference", "note": "铁路综合枢纽公开参考地标（非精确入口，WGS-84）" },
+        { "name": "北京南站", "aliases": ["南站"], "category": "transport", "category_label": "交通枢纽", "lng": 116.3728, "lat": 39.8651, "zoom": 14, "coord_precision": "landmark_reference", "note": "高铁综合枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "shanghai",
+      "name": "上海市",
+      "en_name": "Shanghai",
+      "bbox": [120.85, 30.67, 122.12, 31.87],
+      "center": [121.4737, 31.2304],
+      "zoom": 9.5,
+      "recommended_maxzoom": 14,
+      "recommended_maxzoom_reason": "上海市域 z14 估算约 74 MiB，落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "上海全市", "aliases": ["上海市", "上海", "全市", "Shanghai"], "center": [121.4737, 31.2304], "zoom": 9.5, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "puxi", "label": "浦西中心", "aliases": ["浦西"], "center": [121.4692, 31.2317], "zoom": 12, "coord_precision": "landmark_reference", "note": "浦西中心一带的地图视图，不代表各区位置。" },
+        { "id": "pudong", "label": "浦东", "aliases": ["浦东新区", "Pudong"], "center": [121.5397, 31.2215], "zoom": 12, "coord_precision": "landmark_reference", "note": "行政区参考点，车站与入口请另查。" },
+        { "id": "hongqiao", "label": "虹桥枢纽", "aliases": ["虹桥"], "center": [121.3189, 31.1942], "zoom": 12, "coord_precision": "landmark_reference", "note": "综合交通枢纽参考点，各站点与航站楼入口请另查。" },
+        { "id": "chongming", "label": "崇明", "aliases": ["崇明区", "崇明岛"], "center": [121.3975, 31.6229], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "黄浦区", "aliases": ["黄浦"], "category": "district", "category_label": "行政区", "lng": 121.4692, "lat": 31.2317, "zoom": 12, "coord_precision": "landmark_reference", "note": "上海中心城区公开参考点（WGS-84）" },
+        { "name": "徐汇区", "aliases": ["徐汇"], "category": "district", "category_label": "行政区", "lng": 121.4320, "lat": 31.1883, "zoom": 12, "coord_precision": "landmark_reference", "note": "浦西核心城区公开参考点（WGS-84）" },
+        { "name": "浦东新区", "aliases": ["浦东"], "category": "district", "category_label": "行政区", "lng": 121.5397, "lat": 31.2215, "zoom": 12, "coord_precision": "landmark_reference", "note": "浦东行政区公开参考点（非陆家嘴站位置，WGS-84）" },
+        { "name": "闵行区", "aliases": ["闵行"], "category": "district", "category_label": "行政区", "lng": 121.3774, "lat": 31.1128, "zoom": 12, "coord_precision": "landmark_reference", "note": "上海西南城区公开参考点（WGS-84）" },
+        { "name": "松江区", "aliases": ["松江"], "category": "district", "category_label": "行政区", "lng": 121.2232, "lat": 31.0322, "zoom": 11, "coord_precision": "landmark_reference", "note": "上海西南新城公开参考点（WGS-84）" },
+        { "name": "嘉定区", "aliases": ["嘉定"], "category": "district", "category_label": "行政区", "lng": 121.2610, "lat": 31.3747, "zoom": 11, "coord_precision": "landmark_reference", "note": "上海西北新城公开参考点（WGS-84）" },
+        { "name": "宝山区", "aliases": ["宝山"], "category": "district", "category_label": "行政区", "lng": 121.4852, "lat": 31.4045, "zoom": 11, "coord_precision": "landmark_reference", "note": "上海北部港区公开参考点（WGS-84）" },
+        { "name": "崇明区", "aliases": ["崇明", "崇明岛"], "category": "district", "category_label": "行政区", "lng": 121.3975, "lat": 31.6229, "zoom": 11, "coord_precision": "landmark_reference", "note": "长江口岛屿区公开参考点（WGS-84）" },
+        { "name": "上海交通大学医学院附属瑞金医院", "aliases": ["瑞金医院"], "category": "hospital", "category_label": "医院", "lng": 121.4631, "lat": 31.2121, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "复旦大学附属华山医院", "aliases": ["华山医院"], "category": "hospital", "category_label": "医院", "lng": 121.4412, "lat": 31.2194, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "复旦大学附属中山医院", "aliases": ["中山医院"], "category": "hospital", "category_label": "医院", "lng": 121.4488, "lat": 31.1984, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "世纪公园", "aliases": ["上海世纪公园"], "category": "landmark", "category_label": "开阔地标", "lng": 121.5476, "lat": 31.2156, "zoom": 14, "coord_precision": "landmark_reference", "note": "浦东大型城市公园参考地标；应急避难功能及出入口请以现场官方标识为准（WGS-84）" },
+        { "name": "上海虹桥站", "aliases": ["虹桥火车站"], "category": "transport", "category_label": "交通枢纽", "lng": 121.3145, "lat": 31.1941, "zoom": 14, "coord_precision": "landmark_reference", "note": "铁路航空综合枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "guangdong",
+      "name": "广东省",
+      "en_name": "Guangdong",
+      "bbox": [109.66, 20.22, 117.31, 25.52],
+      "center": [113.2644, 23.1291],
+      "zoom": 6.6,
+      "recommended_maxzoom": 12,
+      "recommended_maxzoom_reason": "广东省域跨度广，z14 估算约 1.71 GiB 超出 1 GiB 预算；默认推荐 z12 以确保 100% 落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "广东全省", "aliases": ["广东省", "广东", "全省", "Guangdong"], "center": [113.2644, 23.1291], "zoom": 6.6, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "guangzhou", "label": "广州", "aliases": ["广州市", "Guangzhou"], "center": [113.2644, 23.1291], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "shenzhen", "label": "深圳", "aliases": ["深圳市", "Shenzhen"], "center": [114.0579, 22.5431], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "zhuhai", "label": "珠海", "aliases": ["珠海市", "Zhuhai"], "center": [113.5767, 22.2707], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "shantou", "label": "汕头", "aliases": ["汕头市", "Shantou"], "center": [116.6820, 23.3535], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "zhanjiang", "label": "湛江", "aliases": ["湛江市", "Zhanjiang"], "center": [110.3594, 21.2707], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "广州市", "aliases": ["广州", "Guangzhou"], "category": "city", "category_label": "城市", "lng": 113.2644, "lat": 23.1291, "zoom": 11, "coord_precision": "landmark_reference", "note": "广东省省会公开参考点（WGS-84）" },
+        { "name": "深圳市", "aliases": ["深圳", "Shenzhen"], "category": "city", "category_label": "城市", "lng": 114.0579, "lat": 22.5431, "zoom": 11, "coord_precision": "landmark_reference", "note": "珠三角中心城市公开参考点（WGS-84）" },
+        { "name": "佛山市", "aliases": ["佛山", "Foshan"], "category": "city", "category_label": "城市", "lng": 113.1214, "lat": 23.0215, "zoom": 11, "coord_precision": "landmark_reference", "note": "广佛都市圈公开参考点（WGS-84）" },
+        { "name": "东莞市", "aliases": ["东莞", "Dongguan"], "category": "city", "category_label": "城市", "lng": 113.7518, "lat": 23.0207, "zoom": 11, "coord_precision": "landmark_reference", "note": "珠江口东岸城市公开参考点（WGS-84）" },
+        { "name": "珠海市", "aliases": ["珠海", "Zhuhai"], "category": "city", "category_label": "城市", "lng": 113.5767, "lat": 22.2707, "zoom": 11, "coord_precision": "landmark_reference", "note": "珠江口西岸沿海城市公开参考点（WGS-84）" },
+        { "name": "惠州市", "aliases": ["惠州", "Huizhou"], "category": "city", "category_label": "城市", "lng": 114.4168, "lat": 23.1115, "zoom": 11, "coord_precision": "landmark_reference", "note": "粤东门户城市公开参考点（WGS-84）" },
+        { "name": "汕头市", "aliases": ["汕头", "Shantou"], "category": "city", "category_label": "城市", "lng": 116.6820, "lat": 23.3535, "zoom": 11, "coord_precision": "landmark_reference", "note": "粤东沿海城市公开参考点（WGS-84）" },
+        { "name": "湛江市", "aliases": ["湛江", "Zhanjiang"], "category": "city", "category_label": "城市", "lng": 110.3594, "lat": 21.2707, "zoom": 11, "coord_precision": "landmark_reference", "note": "雷州半岛沿海城市公开参考点（WGS-84）" },
+        { "name": "韶关市", "aliases": ["韶关", "Shaoguan"], "category": "city", "category_label": "城市", "lng": 113.5975, "lat": 24.8104, "zoom": 11, "coord_precision": "landmark_reference", "note": "粤北山区城市公开参考点（WGS-84）" },
+        { "name": "中山大学附属第一医院", "aliases": ["中山一院"], "category": "hospital", "category_label": "医院", "lng": 113.2857, "lat": 23.1282, "zoom": 14, "coord_precision": "landmark_reference", "note": "广州三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "深圳市人民医院", "aliases": ["深圳人民医院"], "category": "hospital", "category_label": "医院", "lng": 114.1228, "lat": 22.5567, "zoom": 14, "coord_precision": "landmark_reference", "note": "深圳三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "天河体育中心", "aliases": ["广州天河体育中心"], "category": "landmark", "category_label": "开阔地标", "lng": 113.3186, "lat": 23.1369, "zoom": 14, "coord_precision": "landmark_reference", "note": "广州大型体育场馆参考地标；应急避难功能及出入口请以现场官方标识为准（WGS-84）" },
+        { "name": "广州南站", "aliases": ["南站"], "category": "transport", "category_label": "交通枢纽", "lng": 113.2642, "lat": 22.9888, "zoom": 14, "coord_precision": "landmark_reference", "note": "华南高铁枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "sichuan",
+      "name": "四川省",
+      "en_name": "Sichuan",
+      "bbox": [97.35, 26.05, 108.55, 34.31],
+      "center": [104.0665, 30.5728],
+      "zoom": 6.1,
+      "recommended_maxzoom": 12,
+      "recommended_maxzoom_reason": "四川省域幅员辽阔，z14 估算约 4.16 GiB 远超 1 GiB 预算；默认推荐 z12 以确保 100% 落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "四川全省", "aliases": ["四川省", "四川", "全省", "Sichuan"], "center": [104.0665, 30.5728], "zoom": 6.1, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "chengdu", "label": "成都", "aliases": ["成都市", "Chengdu"], "center": [104.0665, 30.5728], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "mianyang", "label": "绵阳", "aliases": ["绵阳市", "Mianyang"], "center": [104.6791, 31.4675], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "yibin", "label": "宜宾", "aliases": ["宜宾市", "Yibin"], "center": [104.6433, 28.7518], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "kangding", "label": "康定", "aliases": ["康定市", "Kangding"], "center": [101.9623, 30.0507], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "xichang", "label": "西昌", "aliases": ["西昌市", "Xichang"], "center": [102.2641, 27.8945], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "成都市", "aliases": ["成都", "Chengdu"], "category": "city", "category_label": "城市", "lng": 104.0665, "lat": 30.5728, "zoom": 11, "coord_precision": "landmark_reference", "note": "四川省省会公开参考点（WGS-84）" },
+        { "name": "绵阳市", "aliases": ["绵阳", "Mianyang"], "category": "city", "category_label": "城市", "lng": 104.6791, "lat": 31.4675, "zoom": 11, "coord_precision": "landmark_reference", "note": "川北重镇公开参考点（WGS-84）" },
+        { "name": "德阳市", "aliases": ["德阳", "Deyang"], "category": "city", "category_label": "城市", "lng": 104.3979, "lat": 31.1269, "zoom": 11, "coord_precision": "landmark_reference", "note": "成德绵轴线城市公开参考点（WGS-84）" },
+        { "name": "乐山市", "aliases": ["乐山", "Leshan"], "category": "city", "category_label": "城市", "lng": 103.7656, "lat": 29.5521, "zoom": 11, "coord_precision": "landmark_reference", "note": "岷江大渡河交汇城市公开参考点（WGS-84）" },
+        { "name": "雅安市", "aliases": ["雅安", "Yaan"], "category": "city", "category_label": "城市", "lng": 103.0010, "lat": 29.9805, "zoom": 11, "coord_precision": "landmark_reference", "note": "川西门户城市公开参考点（WGS-84）" },
+        { "name": "宜宾市", "aliases": ["宜宾", "Yibin"], "category": "city", "category_label": "城市", "lng": 104.6433, "lat": 28.7518, "zoom": 11, "coord_precision": "landmark_reference", "note": "长江起点城市公开参考点（WGS-84）" },
+        { "name": "泸州市", "aliases": ["泸州", "Luzhou"], "category": "city", "category_label": "城市", "lng": 105.4423, "lat": 28.8717, "zoom": 11, "coord_precision": "landmark_reference", "note": "川南港口城市公开参考点（WGS-84）" },
+        { "name": "南充市", "aliases": ["南充", "Nanchong"], "category": "city", "category_label": "城市", "lng": 106.1107, "lat": 30.8378, "zoom": 11, "coord_precision": "landmark_reference", "note": "川东北中心城市公开参考点（WGS-84）" },
+        { "name": "攀枝花市", "aliases": ["攀枝花", "Panzhihua"], "category": "city", "category_label": "城市", "lng": 101.7186, "lat": 26.5823, "zoom": 11, "coord_precision": "landmark_reference", "note": "金沙江河谷城市公开参考点（WGS-84）" },
+        { "name": "都江堰市", "aliases": ["都江堰"], "category": "city", "category_label": "城市", "lng": 103.6470, "lat": 30.9888, "zoom": 12, "coord_precision": "landmark_reference", "note": "成都西北城市公开参考点（WGS-84）" },
+        { "name": "汶川县", "aliases": ["汶川"], "category": "county", "category_label": "县区", "lng": 103.5907, "lat": 31.4768, "zoom": 12, "coord_precision": "landmark_reference", "note": "阿坝州龙门山沿线县城公开参考点（WGS-84）" },
+        { "name": "康定市", "aliases": ["康定"], "category": "city", "category_label": "城市", "lng": 101.9623, "lat": 30.0507, "zoom": 12, "coord_precision": "landmark_reference", "note": "甘孜州州府公开参考点（WGS-84）" },
+        { "name": "西昌市", "aliases": ["西昌"], "category": "city", "category_label": "城市", "lng": 102.2641, "lat": 27.8945, "zoom": 12, "coord_precision": "landmark_reference", "note": "凉山州州府公开参考点（WGS-84）" },
+        { "name": "四川大学华西医院", "aliases": ["华西医院", "华西"], "category": "hospital", "category_label": "医院", "lng": 104.0598, "lat": 30.6427, "zoom": 14, "coord_precision": "landmark_reference", "note": "西南区域医疗中心公开参考地标（非精确入口，WGS-84）" },
+        { "name": "四川省人民医院", "aliases": ["省医院"], "category": "hospital", "category_label": "医院", "lng": 104.0369, "lat": 30.6627, "zoom": 14, "coord_precision": "landmark_reference", "note": "三级甲等综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "成都东站", "aliases": ["成都火车东站"], "category": "transport", "category_label": "交通枢纽", "lng": 104.1391, "lat": 30.6305, "zoom": 14, "coord_precision": "landmark_reference", "note": "西南铁路枢纽公开参考地标（非精确入口，WGS-84）" },
+        { "name": "东湖公园", "aliases": ["成都东湖公园"], "category": "landmark", "category_label": "开阔地标", "lng": 104.0846, "lat": 30.6197, "zoom": 14, "coord_precision": "landmark_reference", "note": "成都市区开阔公园参考地标；应急避难功能及出入口请以现场官方标识为准（WGS-84）" }
+      ]
+    },
+    {
+      "id": "jiangsu",
+      "name": "江苏省",
+      "en_name": "Jiangsu",
+      "bbox": [116.36, 30.76, 121.95, 35.12],
+      "center": [119.45, 32.97],
+      "zoom": 6.8,
+      "recommended_maxzoom": 12,
+      "recommended_maxzoom_reason": "江苏省域 z14 估算约 1.14 GiB 超出 1 GiB 预算；默认推荐 z12 以确保 100% 落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "江苏全省", "aliases": ["江苏省", "江苏", "全省", "Jiangsu"], "center": [119.45, 32.97], "zoom": 6.8, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "nanjing", "label": "南京", "aliases": ["南京市", "Nanjing"], "center": [118.7969, 32.0603], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "suzhou", "label": "苏州", "aliases": ["苏州市", "Suzhou"], "center": [120.5853, 31.2989], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "wuxi", "label": "无锡", "aliases": ["无锡市", "Wuxi"], "center": [120.3119, 31.4912], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "xuzhou", "label": "徐州", "aliases": ["徐州市", "Xuzhou"], "center": [117.2841, 34.2058], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "nantong", "label": "南通", "aliases": ["南通市", "Nantong"], "center": [120.8943, 31.9802], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "南京市", "aliases": ["南京", "Nanjing"], "category": "city", "category_label": "城市", "lng": 118.7969, "lat": 32.0603, "zoom": 11, "coord_precision": "landmark_reference", "note": "江苏省省会公开参考点（WGS-84）" },
+        { "name": "苏州市", "aliases": ["苏州", "Suzhou"], "category": "city", "category_label": "城市", "lng": 120.5853, "lat": 31.2989, "zoom": 11, "coord_precision": "landmark_reference", "note": "苏南中心城市公开参考点（WGS-84）" },
+        { "name": "无锡市", "aliases": ["无锡", "Wuxi"], "category": "city", "category_label": "城市", "lng": 120.3119, "lat": 31.4912, "zoom": 11, "coord_precision": "landmark_reference", "note": "太湖北岸城市公开参考点（WGS-84）" },
+        { "name": "常州市", "aliases": ["常州", "Changzhou"], "category": "city", "category_label": "城市", "lng": 119.9741, "lat": 31.8112, "zoom": 11, "coord_precision": "landmark_reference", "note": "苏南城市公开参考点（WGS-84）" },
+        { "name": "南通市", "aliases": ["南通", "Nantong"], "category": "city", "category_label": "城市", "lng": 120.8943, "lat": 31.9802, "zoom": 11, "coord_precision": "landmark_reference", "note": "长江北岸沿海城市公开参考点（WGS-84）" },
+        { "name": "徐州市", "aliases": ["徐州", "Xuzhou"], "category": "city", "category_label": "城市", "lng": 117.2841, "lat": 34.2058, "zoom": 11, "coord_precision": "landmark_reference", "note": "苏北交通枢纽公开参考点（WGS-84）" },
+        { "name": "扬州市", "aliases": ["扬州", "Yangzhou"], "category": "city", "category_label": "城市", "lng": 119.4129, "lat": 32.3942, "zoom": 11, "coord_precision": "landmark_reference", "note": "运河城市公开参考点（WGS-84）" },
+        { "name": "江苏省人民医院", "aliases": ["南医大一附院"], "category": "hospital", "category_label": "医院", "lng": 118.7652, "lat": 32.0528, "zoom": 14, "coord_precision": "landmark_reference", "note": "南京三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "南京鼓楼医院", "aliases": ["鼓楼医院"], "category": "hospital", "category_label": "医院", "lng": 118.7795, "lat": 32.0558, "zoom": 14, "coord_precision": "landmark_reference", "note": "南京三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "南京南站", "aliases": ["南站"], "category": "transport", "category_label": "交通枢纽", "lng": 118.7924, "lat": 31.9708, "zoom": 14, "coord_precision": "landmark_reference", "note": "华东高铁枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "hubei",
+      "name": "湖北省",
+      "en_name": "Hubei",
+      "bbox": [108.36, 29.03, 116.13, 33.27],
+      "center": [112.27, 30.98],
+      "zoom": 6.8,
+      "recommended_maxzoom": 12,
+      "recommended_maxzoom_reason": "湖北省域 z14 估算约 1.50 GiB 超出 1 GiB 预算；默认推荐 z12 以确保 100% 落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "湖北全省", "aliases": ["湖北省", "湖北", "全省", "Hubei"], "center": [112.27, 30.98], "zoom": 6.8, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "wuhan", "label": "武汉", "aliases": ["武汉市", "Wuhan"], "center": [114.3055, 30.5928], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "yichang", "label": "宜昌", "aliases": ["宜昌市", "Yichang"], "center": [111.2865, 30.6919], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "xiangyang", "label": "襄阳", "aliases": ["襄阳市", "Xiangyang"], "center": [112.1224, 32.0089], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "jingzhou", "label": "荆州", "aliases": ["荆州市", "Jingzhou"], "center": [112.2397, 30.3352], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "shiyan", "label": "十堰", "aliases": ["十堰市", "Shiyan"], "center": [110.7980, 32.6294], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "武汉市", "aliases": ["武汉", "Wuhan"], "category": "city", "category_label": "城市", "lng": 114.3055, "lat": 30.5928, "zoom": 11, "coord_precision": "landmark_reference", "note": "湖北省省会公开参考点（WGS-84）" },
+        { "name": "宜昌市", "aliases": ["宜昌", "Yichang"], "category": "city", "category_label": "城市", "lng": 111.2865, "lat": 30.6919, "zoom": 11, "coord_precision": "landmark_reference", "note": "鄂西门户城市公开参考点（WGS-84）" },
+        { "name": "襄阳市", "aliases": ["襄阳", "Xiangyang"], "category": "city", "category_label": "城市", "lng": 112.1224, "lat": 32.0089, "zoom": 11, "coord_precision": "landmark_reference", "note": "汉江中游重镇公开参考点（WGS-84）" },
+        { "name": "荆州市", "aliases": ["荆州", "Jingzhou"], "category": "city", "category_label": "城市", "lng": 112.2397, "lat": 30.3352, "zoom": 11, "coord_precision": "landmark_reference", "note": "江汉平原城市公开参考点（WGS-84）" },
+        { "name": "十堰市", "aliases": ["十堰", "Shiyan"], "category": "city", "category_label": "城市", "lng": 110.7980, "lat": 32.6294, "zoom": 11, "coord_precision": "landmark_reference", "note": "鄂西北山区城市公开参考点（WGS-84）" },
+        { "name": "恩施市", "aliases": ["恩施"], "category": "city", "category_label": "城市", "lng": 109.4882, "lat": 30.2722, "zoom": 11, "coord_precision": "landmark_reference", "note": "鄂西南山地城市公开参考点（WGS-84）" },
+        { "name": "华中科技大学同济医学院附属同济医院", "aliases": ["武汉同济医院", "同济医院"], "category": "hospital", "category_label": "医院", "lng": 114.2546, "lat": 30.5806, "zoom": 14, "coord_precision": "landmark_reference", "note": "武汉三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "华中科技大学同济医学院附属协和医院", "aliases": ["武汉协和医院", "协和医院"], "category": "hospital", "category_label": "医院", "lng": 114.26926, "lat": 30.58665, "zoom": 14, "coord_precision": "landmark_reference", "note": "武汉三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "武汉站", "aliases": ["武汉火车站"], "category": "transport", "category_label": "交通枢纽", "lng": 114.4192, "lat": 30.6095, "zoom": 14, "coord_precision": "landmark_reference", "note": "华中高铁枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "shaanxi",
+      "name": "陕西省",
+      "en_name": "Shaanxi",
+      "bbox": [105.49, 31.70, 111.24, 39.58],
+      "center": [108.9402, 34.3416],
+      "zoom": 6.3,
+      "recommended_maxzoom": 12,
+      "recommended_maxzoom_reason": "陕西省域南北跨度广，z14 估算约 2.17 GiB 超出 1 GiB 预算；默认推荐 z12 以确保 100% 落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "陕西全省", "aliases": ["陕西省", "陕西", "全省", "Shaanxi"], "center": [108.9402, 34.3416], "zoom": 6.3, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "xian", "label": "西安", "aliases": ["西安市", "Xi'an", "Xian"], "center": [108.9402, 34.3416], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "baoji", "label": "宝鸡", "aliases": ["宝鸡市", "Baoji"], "center": [107.2375, 34.3620], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "yanan", "label": "延安", "aliases": ["延安市", "Yanan"], "center": [109.4898, 36.5854], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "hanzhong", "label": "汉中", "aliases": ["汉中市", "Hanzhong"], "center": [107.0233, 33.0675], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "yulin", "label": "榆林", "aliases": ["榆林市", "Yulin"], "center": [109.7346, 38.2853], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "西安市", "aliases": ["西安", "Xian"], "category": "city", "category_label": "城市", "lng": 108.9402, "lat": 34.3416, "zoom": 11, "coord_precision": "landmark_reference", "note": "陕西省省会公开参考点（WGS-84）" },
+        { "name": "咸阳市", "aliases": ["咸阳", "Xianyang"], "category": "city", "category_label": "城市", "lng": 108.7090, "lat": 34.3296, "zoom": 11, "coord_precision": "landmark_reference", "note": "关中平原城市公开参考点（WGS-84）" },
+        { "name": "宝鸡市", "aliases": ["宝鸡", "Baoji"], "category": "city", "category_label": "城市", "lng": 107.2375, "lat": 34.3620, "zoom": 11, "coord_precision": "landmark_reference", "note": "关中西部交通枢纽公开参考点（WGS-84）" },
+        { "name": "延安市", "aliases": ["延安", "Yanan"], "category": "city", "category_label": "城市", "lng": 109.4898, "lat": 36.5854, "zoom": 11, "coord_precision": "landmark_reference", "note": "陕北中心城市公开参考点（WGS-84）" },
+        { "name": "榆林市", "aliases": ["榆林", "Yulin"], "category": "city", "category_label": "城市", "lng": 109.7346, "lat": 38.2853, "zoom": 11, "coord_precision": "landmark_reference", "note": "陕北能源城市公开参考点（WGS-84）" },
+        { "name": "汉中市", "aliases": ["汉中", "Hanzhong"], "category": "city", "category_label": "城市", "lng": 107.0233, "lat": 33.0675, "zoom": 11, "coord_precision": "landmark_reference", "note": "秦岭以南汉江盆地公开参考点（WGS-84）" },
+        { "name": "西安交通大学第一附属医院", "aliases": ["西交大一附院", "交大一附院"], "category": "hospital", "category_label": "医院", "lng": 108.9325, "lat": 34.2194, "zoom": 14, "coord_precision": "landmark_reference", "note": "西北区域医疗中心公开参考地标（非精确入口，WGS-84）" },
+        { "name": "空军军医大学西京医院", "aliases": ["西京医院"], "category": "hospital", "category_label": "医院", "lng": 108.9838, "lat": 34.2709, "zoom": 14, "coord_precision": "landmark_reference", "note": "西安大型综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "大明宫国家遗址公园", "aliases": ["大明宫公园"], "category": "landmark", "category_label": "开阔地标", "lng": 108.9585, "lat": 34.2901, "zoom": 14, "coord_precision": "landmark_reference", "note": "西安大型遗址公园参考地标；应急避难功能及出入口请以现场官方标识为准（WGS-84）" },
+        { "name": "西安北站", "aliases": ["北客站"], "category": "transport", "category_label": "交通枢纽", "lng": 108.9344, "lat": 34.3782, "zoom": 14, "coord_precision": "landmark_reference", "note": "西北高铁枢纽公开参考地标（非精确入口，WGS-84）" }
+      ]
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆市",
+      "en_name": "Chongqing",
+      "bbox": [105.29, 28.16, 110.19, 32.20],
+      "center": [106.5516, 29.5630],
+      "zoom": 7.5,
+      "recommended_maxzoom": 14,
+      "recommended_maxzoom_reason": "重庆市域 z14 估算约 918 MiB，落在 1 GiB HTTP Range 预算内。",
+      "presets": [
+        { "id": "overview", "label": "重庆全市", "aliases": ["重庆市", "重庆", "全市", "Chongqing"], "center": [106.5516, 29.5630], "zoom": 7.5, "is_overview": true, "coord_precision": "viewport_center", "note": "总览视图中心，不代表行政中心或集合点。" },
+        { "id": "yuzhong", "label": "渝中主城", "aliases": ["渝中区", "渝中"], "center": [106.5690, 29.5528], "zoom": 12, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "wanzhou", "label": "万州", "aliases": ["万州区", "Wanzhou"], "center": [108.4086, 30.8078], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "fuling", "label": "涪陵", "aliases": ["涪陵区", "Fuling"], "center": [107.3901, 29.7029], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" },
+        { "id": "qianjiang", "label": "黔江", "aliases": ["黔江区", "Qianjiang"], "center": [108.7709, 29.5332], "zoom": 11, "coord_precision": "landmark_reference", "note": "地名参考点，不能据此确定入口。" }
+      ],
+      "pois": [
+        { "name": "渝中区", "aliases": ["渝中"], "category": "district", "category_label": "行政区", "lng": 106.5690, "lat": 29.5528, "zoom": 12, "coord_precision": "landmark_reference", "note": "两江交汇核心半岛公开参考点（WGS-84）" },
+        { "name": "万州区", "aliases": ["万州"], "category": "district", "category_label": "行政区", "lng": 108.4086, "lat": 30.8078, "zoom": 11, "coord_precision": "landmark_reference", "note": "三峡库区中心城区公开参考点（WGS-84）" },
+        { "name": "重庆医科大学附属第一医院", "aliases": ["重医附一院"], "category": "hospital", "category_label": "医院", "lng": 106.5105, "lat": 29.5378, "zoom": 14, "coord_precision": "landmark_reference", "note": "重庆三级甲等医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "陆军军医大学西南医院", "aliases": ["西南医院"], "category": "hospital", "category_label": "医院", "lng": 106.4472, "lat": 29.5372, "zoom": 14, "coord_precision": "landmark_reference", "note": "沙坪坝大型综合医院公开参考地标（非精确入口，WGS-84）" },
+        { "name": "重庆北站", "aliases": ["龙头寺站"], "category": "transport", "category_label": "交通枢纽", "lng": 106.54727, "lat": 29.61232, "zoom": 14, "coord_precision": "landmark_reference", "note": "铁路综合枢纽公开参考地标（OSM Node 654769359，非精确入口，WGS-84）" }
+      ]
+    }
+  ]
+}

@@ -1,103 +1,329 @@
-# 第三方组件与原文索引
+# Knowledge Ember v0.3 第三方组件与原文索引
 
-本索引对应 KE 本轮 Windows x64 本机私有工程候选，`release_label` 为 `v0.2-private-candidate`，`distribution_status` 为 `distribution_blocked`。对外交付门禁保持关闭，范围涵盖向第三方私发与共享链接。实际装入的文件、字节数和 SHA-256 以逐盘发布清单及各模块清单为准。许可证原文、版权和随附声明按组件保留，模块验收与发行范围分别记录。
+**本版整盘分发状态为 `distribution_blocked`。** 请勿向他人交付整盘、私发副本或分享下载链接。制作者须逐件核实许可、署名、对应源码、修改记录和地域限制，补齐随附材料后另行审核。下载成功、摘要一致、组装完整均不授予分发许可。
 
-## 模型与推理运行器
+## 怎样查这张盘
 
-| 组件 | 固定内容与条款 | 随盘记录 |
+1. 盘根 `release-manifest.json` 的 `files` 给出实际相对路径、字节和 SHA-256。用 `source_asset_id` 对照下列资产 ID。另查 `host_missing`、`core_missing`、`missing_assets`、`manual_or_range_pending` 和 `map_status`。部分组装也保留本索引，列名不代表已安装。
+2. [LICENSE](LICENSE) 划定 Layer 0 的范围。KE 自编软件、脚本和配置适用 MIT，指定小册、换算卡、计算器等自编内容采用 CC0 1.0。两者均不覆盖 Layer 1 的模型、运行器、书库、地图和第三方原件。
+3. 制作端 `config/v03-manifest.json` 登记 84 项候选资产。按 ID 查 `license_spdx`、`license_evidence_url` 和 `license_review_note`，再对照 `config/v03-license-lock.json` 与实物随附声明。宿主组件和机构原件另表核对。下文的外部链接用于联网复核，离线阅读无需连接网站。
+
+**许可分级**与医疗等内容安全分级分别使用。许可 Tier A 有 33 项，满足各自上游条件并通过发行复核后才可再分发。31 项预锁 SHA-256，两项是按批次核验的地图。Tier B 有 51 项，仅供个人依据清单独立评估和自取，禁止通过 KE 二次分发。无论哪一档，遗漏许可、署名或适用范围未明时均保留缺口。
+
+## 模型与运行器（16 项）
+
+| 分级 | 资产 ID | 来源与随附材料 |
 |---|---|---|
-| llama.cpp `b12211` | Windows CPU 与 CUDA 12.4 运行器采用 MIT。随附 LLVM OpenMP 使用其归档内的许可证与例外条款 | [MIT 原文](licenses/llama.cpp-b12211/LICENSE) · [LLVM OpenMP 声明](licenses/llama.cpp-b12211/LICENSE-LLVM-OpenMP) |
-| Spark-X2.6-1.7B、4B | 原厂 GGUF 的 `Q4_K_M`，采用 Apache-2.0 | [1.7B 许可](licenses/spark-1.7b/LICENSE) · [4B 许可](licenses/spark-4b/LICENSE) |
-| Qwen3.5-9B、Qwen3.8-27B | 9B GGUF 来自 Unsloth，27B GGUF 来自 ggml-org。视觉投影与各自权重锁定同一提交，原厂模型采用 Apache-2.0 | [9B 许可](licenses/qwen-9b/LICENSE) · [27B 许可](licenses/qwen-27b/LICENSE) |
-| Qwen4-35B-A3B | Apache-2.0，ggml-org 三片 Q4_K_M 与同提交 Q8_0 视觉权重。新档独立选装 | [原厂许可](licenses/qwen4-35b-a3b/LICENSE) · [核验记录](licenses/qwen4-license-checks.json) |
-| llama.cpp b13267 | CPU 与 CUDA 12.4，含 LLVM OpenMP | [MIT](licenses/llama.cpp-b13267/LICENSE) · [OpenMP](licenses/llama.cpp-b13267/LICENSE-LLVM-OpenMP) |
-| NVIDIA CUDA 12.4 可分发库 | 适用 NVIDIA CUDA EULA 及其中可分发组件条款。最终装入的 DLL 与归档观察记录逐项核对 | [完整 EULA](licenses/cuda-12.4/EULA.html) |
+| A | `llama-cpp-b13267-win-cpu-x64`、`llama-cpp-b13267-win-cuda-x64` | ggml 作者的 llama.cpp b13267，Windows x64，MIT。保留文末版权及许可全文、归档内第三方通知和适用的 LLVM OpenMP 声明。 |
+| B | `cudart-12.4-win-x64` | NVIDIA CUDA 12.4、cuBLAS 等配套 DLL 与 CUDA 运行器共目录，须单独核查 NVIDIA CUDA EULA 及可分发文件范围。 |
+| A | `spark-x26-1.7b-q4km`、`spark-x26-4b-q4km` | XHToken Spark-X2.6 GGUF，Apache-2.0。 |
+| A | `gemma4-e4b-it-q4km` | Google Gemma 4 E4B IT，本清单记为 Apache-2.0，仅文字。 |
+| A | `qwen35-4b-q4km`、`qwen35-4b-mmproj-f16`、`qwen35-9b-q4km`、`qwen35-9b-mmproj-f16`、`qwen35-9b-ud-q4kxl` | Qwen3.5 与配套投影，Apache-2.0。保留 Unsloth 量化来源。标准权重与投影按版本配对，UD 9B 仅文字。 |
+| A | `qwen35-35b-a3b-ud-iq4xs`、`qwen35-35b-a3b-q4km` | Qwen3.5 选装文字权重，Apache-2.0，与 Qwen4 分开核对。 |
+| A | `qwen4-35b-a3b-ud-q4km-00001`、`qwen4-35b-a3b-ud-q4km-00002`、`qwen4-35b-a3b-mmproj-f16` | Qwen4-35B-A3B 选装双分片及 F16 视觉投影，Apache-2.0，保留 Unsloth 量化来源。 |
 
-各档可独立选装。旧档的[许可来源](licenses/SOURCES.json)和本盘实际选中的[下载清单](assets.json)分别保留。CUDA 声明采用本轮保存的[离线版](licenses/cuda-12.4/EULA.html)。
+各运行器目录的 `runtime-version.json` 用于复核主程序和动态库。分拆副本时保留各组件本身的声明。按 [Apache-2.0 第 4 条](https://www.apache.org/licenses/LICENSE-2.0) 向接收者提供许可副本，标识改动，保留适用的版权、专利、商标及署名信息。上游附有 `NOTICE` 时，衍生作品须保留其中适用的署名声明。文末附一份许可全文，其他模型仍须分别核对原厂和量化发布者的声明。
 
-## 中文 OCR
+## Kiwix 书库（58 项 ZIM）
 
-当前 OCR 模块使用 Tesseract.js `7.0.0`、tesseract.js-core `7.0.0`，以及提交 `806cd9adc8c6e8abc11c782db1818c990576bebc` 的 `4.0.0_best_int` 中英双语数据。五个界面文件采用本轮历史返回修复版本，引擎、语言数据和许可沿用已核验资源。完整模块清单覆盖 54 个文件，记录各文件字节数、SHA-256、上游版本和许可。核心和语言数据采用 Apache-2.0。[OCR 模块清单](resources/ocr/manifest.json) · [上游输入与许可来源](resources/ocr/licenses/UPSTREAM_INPUTS.json)
+按 `resources/wiki/` 及其子目录里的实际版本逐件核对。镜像及阅读器的许可不决定文章、插图、示例代码和商标的使用条件。
 
-已归档 Tesseract.js、core、tessdata 原文及打包依赖的逐件声明，包括 MIT、BSD、Apache、zlib、libjpeg 和 OpenLibm 等条款。具体适用范围按模块清单中的文件与来源核对。[Tesseract.js 许可](resources/ocr/licenses/tesseract-js-LICENSE.txt) · [core 许可](resources/ocr/licenses/tesseract-core-LICENSE.txt) · [语言数据许可](resources/ocr/licenses/tessdata-LICENSE.txt) · [core 内嵌 Tesseract 许可](resources/ocr/licenses/core-tesseract-2a9c1c49c360-LICENSE.txt)
+### Tier A（16 项）
 
-## 地图前端与字体
+| 来源与资产 ID | 须核对的条件 |
+|---|---|
+| Wikimedia · `wikipedia-zh-top-mini`、`wikipedia-zh-all-nopic`、`wikipedia-en-all-nopic`、`wiktionary-zh-nopic` | 按 [Wikimedia 使用条款](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use) 和各页例外核对。保留条目来源、作者或可查编辑历史的链接、许可及修改说明，遵守 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 相同方式共享要求。 |
+| DevDocs · `devdocs-python`、`devdocs-rust` | Python 按 PSF-2.0 及示例附加条件，[Rust](https://rust-lang.org/policies/licenses/) 按本清单选择 MIT。保留作者、许可及 DevDocs 封装层声明。 |
+| DevDocs · `devdocs-bash`、`devdocs-gnu-make` | GNU 手册按 GFDL-1.3-or-later，核对完整许可、版权、不变章节及封面文字等适用要求。 |
+| OpenWrt · `openwrt-en-all` | 清单记录 CC BY-SA 4.0。逐页确认署名、共享条件和例外，例外尚未全部核实。 |
+| Stack Exchange · `se-engineering`、`se-electronics`、`se-diy`、`se-gardening`、`se-ham-radio`、`se-outdoors`、`se-unix` | 按[贡献时间和修订记录](https://stackoverflow.com/help/licensing)核对 CC BY-SA 2.5、3.0 或 4.0，保留作者、原帖链接和修改说明。外部图纸和代码另验。 |
 
-| 组件 | 固定版本与条款 | 随盘原文 |
+### Tier B（42 项）
+
+| 资产 ID | 独立核查事项 |
+|---|---|
+| `wikipedia-zh-all-maxi`、`wikipedia-en-top-maxi`、`wikipedia-zh-medicine-maxi`、`wikipedia-en-medicine-maxi`、`wikibooks-zh-maxi`、`wikiversity-zh-maxi`、`wikisource-zh-nopic`、`wikivoyage-zh-maxi`、`appropedia-en-maxi` | 各页的媒体、引文、原作版权和地域例外。医学百科只作背景阅读。 |
+| `borden-field-medicine`、`ready-gov-en`、`beready-uk-en` | 政府资料中的第三方照片、标识、媒体及英国 OGL 例外。 |
+| `phet-zh-cn-all`、`ifixit-zh-all`、`ifixit-en-all`、`gutenberg-zh-all` | 非商业使用、相同方式共享、古籍公版地域差异和 Gutenberg 商标等限制。 |
+| `devdocs-c`、`devdocs-cpp`、`devdocs-javascript`、`devdocs-html`、`devdocs-css`、`devdocs-http`、`devdocs-git`、`devdocs-sqlite`、`archwiki-en-maxi`、`mankier-en-all`、`mdn-en-all` | 不同版本 CC BY-SA、GPL、GFDL、SQLite 声明及各手册、示例和封装层条款。 |
+| `libretexts-eng`、`libretexts-med`、`libretexts-phys`、`libretexts-chem`、`libretexts-bio`、`libretexts-math`、`libretexts-workforce` | 逐章核查混合授权、非商业和相同方式共享条件。 |
+| `zimgit-medicine`、`zimgit-post-disaster`、`zimgit-water`、`zimgit-food-preparation`、`zimgit-knots`、`cd3wd-en-all`、`open-textbook-library-zh`、`open-textbook-library-en` | 来源和许可随书目变化。逐件复核正文、图片及第三方转载条件。 |
+
+## 手册和人工入口（6 项，均为 Tier B）
+
+- `us-army-fm-21-76`、`us-army-fm-4-25-11`、`us-navy-neets-mod01`、`us-navy-neets-mod02` 来自 Archive.org 第三方镜像。仅登记历史 SHA-1、MD5 和字节长度，未锁定 SHA-256 或 SHA-512。仅列人工入口，禁止自动直取。政府作品标记不能证明镜像版本及全部插图的权利。
+- `doe-hdbk-1011-electrical-science` 须另核四卷的版本与完整性，`hesperian-wtind-zh` 须核对出版方非商业条款。两者都只列人工入口。
+
+## 地图（4 项）
+
+地图显示和导出时保留清晰的 **© OpenStreetMap contributors** 署名、[OpenStreetMap 许可说明](https://www.openstreetmap.org/copyright)及实际数据源标注。按 ODbL-1.0 区分地图成品和数据库，核对衍生数据库的公开提供及相同方式共享义务。边界、地名、兴趣点、样式和图标分别核查。
+
+| 分级 | 资产 ID | 核查依据 |
 |---|---|---|
-| MapLibre GL JS | `6.17.0`，BSD-3-Clause。主模块、共享模块、Worker 和 CSS 按同一版本组装 | [许可证](resources/vendor/maplibre/LICENSE.txt) |
-| PMTiles JavaScript | `4.5.0`，包中记录 BSD-3-Clause 与 MIT。其打包依赖 fflate `0.8.2` 采用 MIT | [PMTiles 许可](resources/vendor/pmtiles/LICENSE) · [fflate 许可](resources/vendor/pmtiles/fflate-LICENSE) |
-| Protomaps basemaps | 制作端使用 `5.7.2` 生成随盘中文样式，保留软件及样式的上游说明 | [许可证](resources/vendor/basemaps/LICENSE.md) · [上游说明](resources/vendor/basemaps/UPSTREAM-README.md) |
-| Protomaps sprites | 固定 `basemaps-assets` 提交 `028c18f713baecad011301ff7a69acc39bcc2ae7` 的 v4 图标，源自 MIT 许可图标 | [图标许可](resources/vendor/sprites/LICENSE.md) · [上游说明](resources/vendor/sprites/UPSTREAM-README.md) |
-| Noto Sans CJK SC Regular PBF | 字体提交 `f8d157532fbfaeda587e826d4cd5b21a49186f7c`，OFL-1.1。制作端通过固定 MapLibre font-maker JS/WASM 生成，随盘字体栈为 `NotoSansCJKsc-Regular` | [OFL 原文](resources/glyphs/licenses/OFL-1.1.txt) · [字体版权](resources/glyphs/licenses/FONT-COPYRIGHT.txt) · [font-maker 许可](resources/glyphs/licenses/font-maker-LICENSE.txt) |
+| A | `maps-protomaps-builds-metadata` | [Protomaps 底图](https://docs.protomaps.com/basemaps/downloads)按地图成品（Produced Work）处理。只提取所选区域。以 `resources/maps/region-manifest.json` 核对边界、批次、署名和文件摘要。 |
+| A | `maps-geofabrik-china-osm` | Geofabrik 中国 OSM 数据库快照，逐批保存校验依据。 |
+| B | `maps-osm-fr-china-province-template` | OSM.fr 省级滚动模板，按地区另验实际版本和收据。 |
+| B | `maps-comaps-offline-nav` | CoMaps 仅列人工入口。应用代码、OSM 数据库和附加图层分别核对。 |
 
-前端清单记录 npm 原包、固定提交、样式和图标的来源与摘要。MapLibre `6.17.0` 的共享模块为上游零字节文件，随主模块和 Worker 一并保留。字形清单记录实际 JS/WASM、字体及每个 PBF 的摘要，本批包含 BMP 的 256 个区段及追加的 `181248–181503` 区段，共 257 个 PBF。[前端模块清单](resources/vendor/map-ui-manifest.json) · [字形清单](resources/glyphs/glyph-manifest.json)
+## 五类强制宿主组件
 
-追加区段包含 U+2C488、U+2C494、U+2C497 三个字形，依据独立字体与浏览器探针纳入。生产 PMTiles/MVT 中“干𬒗镇”的显示已在 Kestrel 集成包检查，GeoJSON 非 BMP 查询值差异保留在该批次诊断中。批次记录给出这次验证的范围及证据摘要。[非 BMP 追加批次](resources/glyphs/batches/nonbmp-181248-181503/batch.json)
+制作端依据 `config/components.json` 逐项对照下表。以下路径为装齐相应组件后的盘内位置，组件缺失时查发布清单。启动器 `Start-KE.exe` 另验。
 
-浙江地区包由 `go-pmtiles 1.31.2` 按省界提取 Protomaps `20261109.pmtiles`，缩放级别为 0–15。地区、源标识、边界快照和成品 SHA-256 由地图清单冻结，随盘保留地图、边界、署名、许可和制作证据的 11 项白名单文件。[地图模块清单](resources/maps/manifest.json) · [署名与来源](resources/maps/ATTRIBUTION.txt) · [OpenStreetMap 说明](resources/maps/SOURCE-OpenStreetMap-copyright.txt) · [Protomaps 说明](resources/maps/SOURCE-Protomaps.txt)
+| 宿主 | 盘内收据 | 要保留的声明和证据 |
+|---|---|---|
+| `ke-web` | `runtimes/windows-x64-ke-web/ke-publish-manifest.json` | .NET 和 ASP.NET Core 的 MIT 及第三方通知，见同目录下 `licenses/`。 |
+| `ocr` | `resources/ocr/manifest.json` | Tesseract.js、core 和中英语言数据的 Apache-2.0 及各内嵌依赖的 MIT、BSD、zlib 等声明，见 `resources/ocr/licenses/`。 |
+| `map-ui` | `resources/vendor/map-ui-manifest.json` | MapLibre GL JS、PMTiles、fflate、Protomaps basemaps 和图标的许可、署名与上游说明，见 `resources/vendor/` 各子目录。 |
+| `glyphs` | `resources/glyphs/glyph-manifest.json` | Noto Sans CJK SC Regular 的 OFL-1.1、字体版权和 font-maker 许可，见 `resources/glyphs/licenses/`。 |
+| `kiwix` | `kiwix-manifest.json` | kiwix-tools、libkiwix、libzim 的作者与 COPYING，依赖、配方和对应源码见 `licenses/`、`sources/` 及 `build-records/`。复核 GPL 等适用的源码提供、安装及构建材料要求。 |
 
-地图数据、边界和制作工具的具体条款分别保存在对应原文中。[ODbL 1.0](resources/maps/LICENSE-ODbL.txt) · [Natural Earth 条款](resources/maps/LICENSE-NaturalEarth-terms.txt) · [go-pmtiles 许可](resources/maps/LICENSE-go-pmtiles.txt)
+Kiwix 静态前端的 cellsByRow 授权、实际嵌入字体 DM Sans、Poppins、Roboto 的精确来源及适用声明仍须确认。保留构建和修改证据，不能仅凭宿主收据认定这些发行条件已满足。
 
-## ke-web 自包含运行环境
+## 9 件机构原件的内容安全分级（5 件 Tier A、4 件 Tier C）
 
-ke-web 使用 `.NET 10.0.14`、`win-x64` 自包含目录发布。运行环境和 ASP.NET Core 的 MIT 原文、第三方声明及其固定 NuGet 来源已归档。制作端 SDK 为 `10.0.403`，SDK 和构建缓存保存在制作端暂存区。[发布清单](runtimes/windows-x64-ke-web/ke-publish-manifest.json) · [运行环境许可来源](runtimes/windows-x64-ke-web/licenses/SOURCES.json) · [.NET 许可](runtimes/windows-x64-ke-web/licenses/microsoft.netcore.app.runtime.win-x64-LICENSE.TXT) · [.NET 第三方声明](runtimes/windows-x64-ke-web/licenses/microsoft.netcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT) · [ASP.NET Core 许可](runtimes/windows-x64-ke-web/licenses/microsoft.aspnetcore.app.runtime.win-x64-LICENSE.TXT) · [ASP.NET Core 第三方声明](runtimes/windows-x64-ke-web/licenses/microsoft.aspnetcore.app.runtime.win-x64-THIRD-PARTY-NOTICES.TXT)
+核对 `resources/manuals/catalog.json` 的机构、日期、适用地区、来源链接和 `license_evidence`。目录的分发复核状态仍待确认。按 `config/tier-a-rules.json` 核验后，仅 Tier A 原件参与生命安全路由。Tier C 可供普通检索。
 
-## 中文维基与 Kiwix
+| 内容分级 | 原件 ID | 来源与限制 |
+|---|---|---|
+| A | `cdc-132189`、`cdc-104068`、`cdc-140835`、`cdc-158986` | 美国 CDC 的四份 PDF。目录依据 CDC Stacks 条目标记 Public Domain，仍须核对使用政策、机构标识及第三方内容。 |
+| C | `government-flood-drought-plan-2022`、`prc-emergency-response-law-2024` | 国务院办公厅的国家防汛抗旱应急预案、全国人大常委会公布的突发事件应对法。保留机关、版本和来源，页面其他材料另核。 |
+| A | `moenv-14042` | 台湾环境部复供饮水公告。 |
+| C | `nema-evacuate`、`nema-supplies` | 新西兰 NEMA 疏散指引与物资清单。 |
 
-本轮中文知识库为 `wikipedia_zh_all_maxi_2026-08.zim`，来源记录固定其字节数、完整 SHA-256、归档日期和上游完整性材料。原条目、媒体、作者署名、版本来源及许可说明随 ZIM 保留，具体内容权利按各条目和媒体页核对。[内容来源清单](licenses/wiki/content-manifest.json) · [CC BY-SA 4.0 原文](licenses/wiki/CC-BY-SA-4.0-legalcode.txt)
+台湾环境部和新西兰 NEMA 三件的目录许可均为 CC BY 4.0。保留署名、来源、许可和修改说明。中国大陆公开分发范围仍待复核。
 
-内容来源清单中的条款观察限定于一篇实际读取的文章，其页脚列出 CC BY-SA 4.0 与例外提示，并提示媒体可能适用额外条款。归档内各项内容按自身署名与条款记录处理。
+## 许可原文附录
 
-Kiwix tools `3.8.2` 采用本轮原生 Windows x64 UCRT64 构建。最终白名单包含 40 个运行 EXE/DLL，以及归档源码、配方、补丁、构建记录、许可材料和静态前端补充证据，共 429 项。模块清单位于成品根目录，逐个二进制绑定对应 `source_id`、源码摘要和依赖文件，记录实际选用的 33 个原生包及其 28 份精确源码归档。[Kiwix 模块清单](kiwix-manifest.json)
+下列副本取自制作仓库内对应版本。Qwen4 附录中的版权归属仅适用于对应作品。其他组件须保留各自的版权与通知。
 
-| 内容 | 随盘原文与来源记录 |
-|---|---|
-| kiwix-tools `3.8.2` | [COPYING](licenses/upstream/kiwix-tools-3.8.2/COPYING) · [作者](licenses/upstream/kiwix-tools-3.8.2/AUTHORS) |
-| libkiwix `14.2.0` | [COPYING](licenses/upstream/libkiwix-windows/COPYING) · [作者](licenses/upstream/libkiwix-windows/AUTHORS) |
-| libzim `9.5.0` | [COPYING](licenses/upstream/libzim-9.5.0/COPYING) · [作者](licenses/upstream/libzim-9.5.0/AUTHORS) |
-| docopt 与 Mustache | [docopt MIT](licenses/upstream/docopt-prepared/LICENSE-MIT) · [docopt Boost](licenses/upstream/docopt-prepared/LICENSE-Boost-1.0) · [Mustache 许可](licenses/upstream/mustache-4.1/LICENSE) |
-| 原生依赖与运行库 | [实际许可与署名清单](build-records/licenses/final-license-inventory.json) · [补充原始通知提取记录](build-records/licenses/native-original-notices.json) |
-| CRT 与 headers | [独立配方与共用源码映射](sources/msys2/crt-headers-closure/mapping.json) |
-| 制作与安装 | [冻结制作脚本](build-scripts/scripts/prepare-kiwix-ucrt64.py) · [制作入口、成品布局与验证范围](build-records/acceptance/KIWIX_UCRT64_BUILD.md) |
+### llama.cpp b13267 · MIT
 
-源码保存在根下 `sources/`，构建与安装脚本保存在 `build-scripts/`，原许可和署名保存在 `licenses/`，实际构建、链接和核对记录保存在 `build-records/`。原生依赖的逐件材料由模块清单和许可清单关联，原始源码归档与其通知一并保留。
+```text
+MIT License
 
-本轮受限 PATH 下的运行检查及实际中文 ZIM 首页、词条、图片、全文检索和回环服务清理已记录。干净普通用户环境与真实断网整包验收继续按发布验收项记录。[实际中文 ZIM 验证](build-records/acceptance/kiwix-3.8.2-zim.json)
+Copyright (c) 2023-2026 The ggml authors
 
-### Kiwix 静态前端与发行核对
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-静态资源补充清单关联实际嵌入内容、固定来源、许可原文和拼接差异，材料按成品根目录的相对路径解析。[来源与声明证据](build-records/static-resources/SOURCE_AND_NOTICE_PROOF.json) · [补充声明](licenses/upstream/kiwix-static-resources/NOTICE.txt)
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-| 内容 | 随盘来源、原文与差异 |
-|---|---|
-| autoComplete.js `10.2.6` | [Apache-2.0 原文](licenses/upstream/kiwix-static-resources/autocomplete/LICENSE-APACHE-2.0.txt)，可读源码随[完整 libkiwix 源码](sources/upstream/libkiwix-14.2.0.tar.gz)保留 |
-| Mustache.js `4.2.0` | [固定 ES 模块源码](sources/upstream/kiwix-static-resources/mustache-js/mustache.esm.js) · [MIT 原文](licenses/upstream/kiwix-static-resources/mustache-js/LICENSE-MIT.txt) |
-| Isotope `3.0.6` 与七项依赖 | [固定完整源码](sources/upstream/kiwix-static-resources/isotope/isotope-3.0.6-ad008079.tar.gz) · [GPL-3.0 原文](licenses/upstream/kiwix-static-resources/licenses/GPL-3.0.txt) · [依赖所引用的作者 MIT 原文](licenses/upstream/kiwix-static-resources/licenses/David-DeSandro-MIT.txt)。七项同版依赖源码、原 README 与来源元数据由补充清单逐件关联 |
-| cellsByRow `1.1.4` 附加段 | [固定来源归档](sources/upstream/kiwix-static-resources/review-only/cells-by-row-1.1.4-f3f4fe96.tar.gz) · [官方源码副本](build-records/static-resources/review-only/official-cells-by-row-1.1.4.js) · [实际附加段](build-records/static-resources/review-only/actual-cells-by-row-suffix.js) · [拼接格式差异](build-records/static-resources/review-only/cells-source-formatting.diff) |
-| DM Sans、Poppins、Roboto 实际字体 | [实际名称、版本与哈希](build-records/static-resources/evidence/actual-inventory.json) · [内嵌字段与声明](licenses/upstream/kiwix-static-resources/fonts/NOTICE.txt) · [同版候选核对记录](build-records/static-resources/fonts/receipt/font-notices-evidence.json) · [DM Sans OFL](licenses/upstream/kiwix-static-resources/fonts/DMSans-OFL.txt) · [Poppins OFL](licenses/upstream/kiwix-static-resources/fonts/Poppins-OFL.txt) · [Roboto 许可](licenses/upstream/kiwix-static-resources/fonts/Roboto-LICENSE.txt) |
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
-发行核对保留以下三项边界。
+### Qwen4-35B-A3B · Apache-2.0
 
-- **cellsByRow `1.1.4` 的明确授权待证，属于发行硬门槛。** 覆盖附加段的授权证据须经确认后，方可对外分发。该门槛同时适用于第三方私发和共享链接。
-- **三份实际 TTF 的精确构建来源及适用声明待复核。** 实际文件的哈希、内嵌版权与许可字段、同版上游候选及字节差异均按证据保留，发行审查须确认所附许可与署名适用于实际嵌入字体。
-- **压缩器版本、参数与同 SHA 重现状态单列待证。** 该重现状态作为单列工程记录，发行所需的来源核对以实际产物、对应源码、拼接改动和构建脚本之间的可复核关联为准。
+```text
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
 
-## 录音转写
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
-本轮已冻结 whisper.cpp `v1.9.5`、源码提交 `d1be6fde11ac6e0407606b4e42fe72d34add8037` 的 Windows x64 CPU 静态构建，运行入口为 `runtimes/windows-x64-whisper/whisper-cli.exe`。多语言模型采用固定提交 `90a64d80ea254cf67575b41a5971f972c79f7b45` 的 `ggml-small.bin`。随盘白名单含运行器、10 项许可或上游声明材料及模块清单。清单记录构建来源、x86-64 指令基线、PE 导入审计和制作机合成录音验证，干净 Windows 断网验收单独记录。[转写模块清单](licenses/whisper/manifest.json)
+   1. Definitions.
 
-| 内容 | 随盘原文与声明 |
-|---|---|
-| whisper.cpp 与 GGML | [whisper.cpp MIT](licenses/whisper/WHISPER-MIT.txt) · [GGML MIT](licenses/whisper/GGML-MIT.txt) |
-| Whisper 模型 | [OpenAI Whisper 许可](licenses/whisper/OPENAI-WHISPER-LICENSE.txt) · [模型卡](licenses/whisper/MODEL-CARD.md) · [固定模型 LFS 指针](licenses/whisper/MODEL-LFS.txt) |
-| 静态运行库 | [GCC 条款](licenses/whisper/COPYING.GCC.txt) · [GCC Runtime Library Exception](licenses/whisper/COPYING.RUNTIME) · [MinGW-w64 运行库声明](licenses/whisper/COPYING.MinGW-w64-runtime.txt) |
-| 内嵌音频组件 | [miniaudio 随附声明](licenses/whisper/third-party/miniaudio.h) · [stb_vorbis 随附声明](licenses/whisper/third-party/stb_vorbis.c) |
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
 
-## 应急原文（选装）
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
 
-只收录通过来源与文件校验的原文。以 resources/manuals/catalog.json 和该目录的来源说明为准。海外和地区资料的适用前提需逐件确认。旧手册编写稿已撤下。
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
 
-## 离线编程引擎与 Codex CLI
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
 
-KE 随盘提供双档位离线编程能力：内置轻量工作台与 CLI（`KnowledgeEmber.Coding` 于 `ke-web.exe`）适配 1.7B / 4B / 9B / 27B 及纯 CPU 环境；高配档另行捆绑开放源码的 OpenAI Codex CLI `rust-v0.169.0`（Apache-2.0 许可）。Codex 二进制、依赖运行库许可声明、完整对应源码归档及模块清单全部随盘保留，配置与临时工作目录强制留在盘内 `user/codex-home` 与 `work/codex-temp`。[Codex 模块清单](codex-manifest.json) · [Codex 许可证](licenses/upstream/codex/LICENSE) · [Codex 声明](licenses/upstream/codex/NOTICE) · [Codex 上游源码归档](sources/codex/codex-rust-v0.169.0.tar.gz)
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2026 Alibaba Cloud
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```

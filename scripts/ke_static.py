@@ -49,7 +49,9 @@ def stage(root, originals, cache, prints):
     for name in ("index.html", "KE.txt"):
         source = read(PROJECT / "static-reader" / name).decode("utf8")
         reader.write(root, name, section(source, prints is not None, name.endswith(".html")))
-    for name in ("core/index.html", "core/KE.txt"):
+    for name in ("core/index.html", "core/KE.txt", "core/locale-cn-card.html",
+                 "offgrid-power/index.html", "offgrid-power/OFFGRID-POWER.txt",
+                 "examples/powercalc/index.html"):
         reader.write(root, name, read(PROJECT / name))
     manuals = originals / "resources/manuals"
     cat.require(reader.checked(manuals).is_dir(), "Choose a prepared source with resources/manuals")

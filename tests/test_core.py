@@ -35,8 +35,22 @@ class BookletTests(unittest.TestCase):
         pages = [a["id"] for tag, a in tags if tag == "article"]
         self.assertEqual(pages, ["contact", "ledger", "calculate", "source", "lesson"])
         links = [a["href"] for _, a in tags if "href" in a]
-        self.assertEqual(set(links), {"#" + name for name in pages + ["start"]})
-        self.assertTrue(all(href[1:] in ids for href in links))
+        fragment_links = {href for href in links if href.startswith("#")}
+        file_links = {href for href in links if not href.startswith("#")}
+        self.assertEqual(fragment_links, {"#" + name for name in pages + ["start"]})
+        self.assertTrue(all(href[1:] in ids for href in fragment_links))
+        # v0.3 adds static relative links to companion offline tools in the non-print sidebar.
+        expected_companions = {
+            "locale-cn-card.html",
+            "../offgrid-power/index.html",
+            "../examples/powercalc/index.html",
+            "../find.html",
+        }
+        self.assertEqual(file_links, expected_companions)
+        for rel in file_links - {"../find.html"}:
+            target = (ROOT / rel).resolve()
+            target.relative_to(ROOT.parent.resolve())
+            self.assertTrue(target.is_file(), rel)
         for tag, attrs in tags:
             self.assertFalse(set(attrs) & {"src", "srcset", "poster", "action"})
             self.assertFalse(any(name.startswith("on") for name in attrs))

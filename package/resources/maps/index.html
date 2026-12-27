@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>浙江离线地图 · 智识火种 KE</title>
+  <title>地区离线地图 · 智识火种 KE</title>
   <link rel="stylesheet" href="../vendor/ke-home.css">
   <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
   <link rel="stylesheet" href="map-ui.css">
@@ -13,20 +14,22 @@
 <body>
 <main class="map-page">
   <nav class="topline" aria-label="主导航"><a class="brand" href="../index.html">智识火种 KE</a><a href="../../guide.html">开始使用</a></nav>
-  <header class="map-heading"><div><p class="eyebrow">ZHEJIANG / OFFLINE MAP</p><h1>浙江离线地图</h1></div><p>资料快照 <time id="map-date" datetime="2026-11-09">2026-11-09</time><br>浙江省界裁切 · 瓦片 z0–15</p></header>
-  <div class="map-toolbar" aria-label="快速定位">
-    <span>快速定位</span>
-    <button type="button" data-view="province">浙江全省</button>
-    <button type="button" data-view="hangzhou">杭州</button>
-    <button type="button" data-view="jinhua">金华</button>
-    <button type="button" data-view="zhoushan">舟山</button>
-    <button type="button" data-view="shengsi">嵊泗</button>
-  </div>
+  <header class="map-heading">
+    <div>
+      <p id="map-eyebrow" class="eyebrow">OFFLINE MAP · WGS-84</p>
+      <h1 id="map-title">地区离线地图</h1>
+    </div>
+    <p>资料快照 <time id="map-date">待核对</time><br><span id="map-meta-detail">等待载入地区资料</span></p>
+  </header>
+  <aside id="wgs84-notice" class="map-crs-warning" role="note">
+    <strong>坐标系提示（WGS-84）：</strong>本离线底图使用国际标准 WGS-84，与手机原生 GPS 吻合；请勿直接叠加高德/腾讯 GCJ-02 坐标，否则会偏移 300–500 米。
+  </aside>
+  <div id="preset-toolbar" class="map-toolbar" aria-label="快速定位"></div>
   <div data-map-tools>
     <div class="map-tools">
       <form id="place-form" class="map-toolbar" role="search" autocomplete="off">
         <label for="place-name">找地名</label>
-        <input id="place-name" type="search" maxlength="60" placeholder="如金华" aria-describedby="place-scope" spellcheck="false">
+        <input id="place-name" type="search" maxlength="60" placeholder="如地名、医院、集合点或车站" aria-describedby="place-scope" spellcheck="false">
         <button type="submit" id="place-find" disabled>查找</button>
       </form>
       <div class="map-toolbar">
@@ -34,27 +37,28 @@
         <button type="button" id="map-print" aria-describedby="print-status" disabled>打印当前地图</button>
       </div>
     </div>
-    <p id="place-scope" class="map-tip">仅查 5 个预设和本屏已显示的居民地标签，支持部分简繁别名。找不到时可先移图或放大再查。不能查门牌、路线或本人位置。</p>
+    <p id="place-scope" class="map-tip">查找地标、预设和本屏居民地，优先显示名称或别名完全相同的结果。参考点仅供定位，入口、通行和开放状态请向当地机构核实。不能查门牌、路线或本人位置。</p>
     <p id="place-status" class="map-tip" role="status"></p>
     <div id="place-results" class="map-toolbar"></div>
     <p id="print-status" class="map-tip" role="status">等图面载入后用「打印当前地图」。预览时核对图面和署名。</p>
   </div>
   <p id="map-status" class="map-status" role="status">地图正在准备。请通过启动器的「百科与工具」打开本页。</p>
-  <div id="map" class="map-canvas" aria-label="浙江离线地图，可用鼠标拖动、滚轮缩放或使用地图缩放按钮"></div>
+  <div id="map" class="map-canvas" aria-label="地区离线地图，可用鼠标拖动、滚轮缩放或使用地图缩放按钮"></div>
   <section class="map-notes">
     <p>拖动地图查看周边，滚轮或右上角按钮缩放。道路、水系和居民点来自该批离线资料，现场通行情况请核实并另行记录。</p>
-    <p>数据来自 OpenStreetMap 贡献者，按 ODbL 提供。底图由 Protomaps 制作，中文字体为 Noto Sans CJK SC Regular，采用 OFL 1.1。裁切保留与省界相交的整张瓦片，边缘可显示邻省地物。</p>
-    <details><summary>查看资料来源与许可证</summary><p><a href="manifest.json">地图制作清单</a> · <a href="../glyphs/glyph-manifest.json">中文字体制作清单</a> · <a href="../vendor/map-ui-manifest.json">地图前端资源清单</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 署名与许可</a> · <a href="https://protomaps.com">Protomaps</a></p></details>
+    <p><strong>坐标系说明：</strong>本离线底图与地名索引均采用国际标准 WGS-84（EPSG:4326），与手机原生 GPS 硬件读数一致；请勿直接套用高德、腾讯或百度地图加密偏移坐标（GCJ-02 / BD-09），否则会产生约 300–500 米偏差。</p>
+    <p>数据来自 OpenStreetMap 贡献者，按 ODbL 提供。底图由 Protomaps 制作，中文字体为 Noto Sans CJK SC Regular，采用 OFL 1.1。裁切保留与区域边界相交的整张瓦片，边缘可显示邻近地区地物。</p>
+    <details><summary>查看资料来源与许可证</summary><p><a href="region-manifest.json">区域地图清单</a> · <a href="manifest.json">地图制作清单</a> · <a href="../glyphs/glyph-manifest.json">中文字体制作清单</a> · <a href="../vendor/map-ui-manifest.json">地图前端资源清单</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 署名与许可</a> · <a href="https://protomaps.com">Protomaps</a></p></details>
   </section>
 </main>
 <section id="map-paper" aria-label="纸质地图交接">
   <p id="paper-blocked">未生成可交接的地图。请取消打印，等地图完整载入，使用页面上的「打印当前地图」。若载入失败，请核对盘内地图和配套资源。</p>
   <div id="paper-sheet" hidden>
-    <h1>浙江离线地图　·　资料快照 <span id="paper-date"></span></h1>
+    <h1><span id="paper-title">地区离线地图</span>　·　资料快照 <span id="paper-date"></span></h1>
     <p id="paper-view"></p>
     <canvas id="paper-image" width="1" height="1" aria-label="当前地图的静态图像"></canvas>
     <p id="paper-scale"></p>
-    <p>省界裁切可能缺图或显示邻省地物，空白处也可能有道路。现场位置与通行情况请另行核实。</p>
+    <p>坐标系：WGS-84（与手机原生 GPS 吻合，勿与高德/腾讯 GCJ-02 坐标混叠，否则偏移 300–500 米）。区域裁切可能缺图或显示邻区地物，现场位置与通行情况请另行核实。</p>
     <p class="paper-write">核对日期 ____________　核对位置 __________________________　记录人 ____________</p>
     <p class="paper-credit">© OpenStreetMap contributors · Protomaps Basemap · ODbL 1.0 · www.openstreetmap.org/copyright</p>
   </div>
